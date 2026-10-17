@@ -8,7 +8,8 @@ import {
   setDoc,
 } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
-import { db } from './firebase';
+import { db, auth } from './firebase';
+import { isPaceAdmin, isGhostModeEnabled } from './admin';
 
 export interface LeaderboardEntry {
   uid: string;
@@ -21,6 +22,7 @@ export interface LeaderboardEntry {
   updatedAt: number;
   rank?: number;
   isCurrentUser?: boolean;
+  ghostMode?: boolean;
 }
 
 export type TierLevel =
@@ -154,11 +156,19 @@ export async function publishToLeaderboard(
 ): Promise<{ success: boolean; error?: LeaderboardError }> {
   if (!db || !uid) return { success: false };
 
+  const isAdmin = isPaceAdmin(user ?? auth?.currentUser ?? null);
+  const ghostActive = isAdmin && isGhostModeEnabled();
+
   const displayName =
     user?.displayName ||
     (user?.email ? user.email.split('@')[0] : 'Pacer');
 
   const photoURL = user?.photoURL || '';
+
+  const effectiveSolved = ghostActive ? 0 : (Number(stats.solvedCount) || 0);
+  const effectiveStreak = ghostActive ? 0 : (Number(stats.streak) || 0);
+  const effectiveWeekly = ghostActive ? 0 : (Number(stats.weeklyCount) || 0);
+  const effectiveActiveDays = ghostActive ? 0 : (Number(stats.activeDays) || 0);
 
   try {
     await setDoc(
@@ -168,10 +178,11 @@ export async function publishToLeaderboard(
         displayName,
         photoURL,
         email: user?.email || '',
-        solvedCount: Number(stats.solvedCount) || 0,
-        streak: Number(stats.streak) || 0,
-        weeklyCount: Number(stats.weeklyCount) || 0,
-        activeDays: Number(stats.activeDays) || 0,
+        solvedCount: effectiveSolved,
+        streak: effectiveStreak,
+        weeklyCount: effectiveWeekly,
+        activeDays: effectiveActiveDays,
+        ghostMode: ghostActive,
         updatedAt: Date.now(),
       },
       { merge: true }
@@ -254,14 +265,19 @@ function processLeaderboardSnap(
     const uid = data.uid || docSnap.id;
     if (uid && !deletedUids.has(uid) && !data.deleted) {
       const override = userOverrides[uid];
+      const isGhost =
+        data.ghostMode === true ||
+        (isPaceAdmin({ email: data.email }) && (data.ghostMode === true || isGhostModeEnabled()));
+
       combinedMap.set(uid, {
         uid,
         displayName: override?.displayName || data.displayName || 'Pacer',
         photoURL: data.photoURL || '',
-        solvedCount: override?.solvedCount !== undefined ? override.solvedCount : (Number(data.solvedCount) || 0),
-        streak: override?.streak !== undefined ? override.streak : (Number(data.streak) || 0),
-        weeklyCount: override?.weeklyCount !== undefined ? override.weeklyCount : (Number(data.weeklyCount) || 0),
-        activeDays: override?.activeDays !== undefined ? override.activeDays : (Number(data.activeDays) || 0),
+        solvedCount: isGhost ? 0 : (override?.solvedCount !== undefined ? override.solvedCount : (Number(data.solvedCount) || 0)),
+        streak: isGhost ? 0 : (override?.streak !== undefined ? override.streak : (Number(data.streak) || 0)),
+        weeklyCount: isGhost ? 0 : (override?.weeklyCount !== undefined ? override.weeklyCount : (Number(data.weeklyCount) || 0)),
+        activeDays: isGhost ? 0 : (override?.activeDays !== undefined ? override.activeDays : (Number(data.activeDays) || 0)),
+        ghostMode: isGhost,
         updatedAt: Number(data.updatedAt) || Date.now(),
       });
     }
@@ -271,14 +287,18 @@ function processLeaderboardSnap(
   if (currentUser && currentUser.uid && !deletedUids.has(currentUser.uid)) {
     const existing = combinedMap.get(currentUser.uid);
     const userOverride = userOverrides[currentUser.uid];
+    const isCurrentUserAdmin = isPaceAdmin(auth?.currentUser || { email: (currentUser as any).email });
+    const isGhost = (isCurrentUserAdmin && isGhostModeEnabled()) || existing?.ghostMode === true;
+
     combinedMap.set(currentUser.uid, {
       uid: currentUser.uid,
       displayName: userOverride?.displayName || currentUser.displayName || existing?.displayName || 'You',
       photoURL: currentUser.photoURL || existing?.photoURL || '',
-      solvedCount: userOverride?.solvedCount !== undefined ? userOverride.solvedCount : currentUser.solvedCount,
-      streak: userOverride?.streak !== undefined ? userOverride.streak : currentUser.streak,
-      weeklyCount: userOverride?.weeklyCount !== undefined ? userOverride.weeklyCount : currentUser.weeklyCount,
-      activeDays: userOverride?.activeDays !== undefined ? userOverride.activeDays : currentUser.activeDays,
+      solvedCount: isGhost ? 0 : (userOverride?.solvedCount !== undefined ? userOverride.solvedCount : currentUser.solvedCount),
+      streak: isGhost ? 0 : (userOverride?.streak !== undefined ? userOverride.streak : currentUser.streak),
+      weeklyCount: isGhost ? 0 : (userOverride?.weeklyCount !== undefined ? userOverride.weeklyCount : currentUser.weeklyCount),
+      activeDays: isGhost ? 0 : (userOverride?.activeDays !== undefined ? userOverride.activeDays : currentUser.activeDays),
+      ghostMode: isGhost,
       updatedAt: Date.now(),
       isCurrentUser: true,
     });

@@ -11,6 +11,8 @@ import {
   getLocalBannedUsers,
   setLocalBannedUsers,
   isPaceAdmin,
+  isGhostModeEnabled,
+  setLocalGhostMode,
 } from '../lib/admin';
 
 export type SyncStatus = 'signed-out' | 'syncing' | 'synced' | 'offline';
@@ -248,6 +250,7 @@ function pushToFirestore(uid: string) {
   lastPushedAt = now;
 
   // Use mergeFields so that deleted keys inside maps are completely overwritten and removed
+  const ghostMode = isGhostModeEnabled();
   setDoc(
     doc(db, 'users', uid),
     {
@@ -259,10 +262,11 @@ function pushToFirestore(uid: string) {
       registeredTracks: payload.registeredTracks,
       customTracks: payload.customTracks,
       tutorChats,
+      ghostMode,
       resetVersion: 2,
       updatedAt: now,
     },
-    { mergeFields: ['progress', 'notes', 'bookmarks', 'solveLog', 'planner', 'registeredTracks', 'customTracks', 'tutorChats', 'resetVersion', 'updatedAt'] }
+    { mergeFields: ['progress', 'notes', 'bookmarks', 'solveLog', 'planner', 'registeredTracks', 'customTracks', 'tutorChats', 'ghostMode', 'resetVersion', 'updatedAt'] }
   )
     .then(() => {
       setStatus('synced');
@@ -346,7 +350,12 @@ async function startSyncing(user: User) {
       // Ignore in-flight local writes
       if (snap.metadata.hasPendingWrites) return;
 
-      const remoteData = snap.data() as Partial<SyncableState & { updatedAt?: number; resetVersion?: number; deleted?: boolean; banned?: boolean }>;
+      const remoteData = snap.data() as Partial<SyncableState & { updatedAt?: number; resetVersion?: number; deleted?: boolean; banned?: boolean; ghostMode?: boolean }>;
+
+      // Sync ghost mode preference across devices for admin
+      if (isPaceAdmin(user) && remoteData?.ghostMode !== undefined) {
+        setLocalGhostMode(Boolean(remoteData.ghostMode));
+      }
 
       // Check for ban status
       if (remoteData?.banned === true || getLocalBannedUsers().includes(user.uid)) {

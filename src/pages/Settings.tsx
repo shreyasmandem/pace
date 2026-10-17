@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { Download, Moon, Sun, Upload, Monitor, LogOut, Cloud, CloudOff, RefreshCw, Check, AlertCircle } from 'lucide-react';
+import { Download, Moon, Sun, Upload, Monitor, LogOut, Cloud, CloudOff, RefreshCw, Check, AlertCircle, Ghost } from 'lucide-react';
 import { usePaceStore, currentStreak } from '../state/store';
 import type { Theme, TutorLanguage } from '../state/store';
 import type { TrackId } from '../types';
@@ -11,6 +11,7 @@ import { doc, setDoc } from 'firebase/firestore';
 import { useAuthUser, useSyncStatus, notifyProfileUpdated } from '../hooks/useAuth';
 import { signInWithGoogle, signOut, firebaseEnabled, updateUserDisplayName, db } from '../lib/firebase';
 import { updateLeaderboardDisplayName, publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard';
+import { isPaceAdmin, isGhostModeEnabled, setAdminGhostMode } from '../lib/admin';
 import styles from './Settings.module.css';
 
 const THEME_OPTIONS: { value: Theme; label: string; icon: typeof Sun }[] = [
@@ -92,6 +93,52 @@ export default function Settings() {
   const [savingName, setSavingName] = useState(false);
   const [nameSuccess, setNameSuccess] = useState<string | null>(null);
   const [nameError, setNameError] = useState<string | null>(null);
+
+  const isAdmin = isPaceAdmin(user);
+  const [ghostMode, setGhostMode] = useState<boolean>(() => isGhostModeEnabled());
+  const [isTogglingGhost, setIsTogglingGhost] = useState<boolean>(false);
+  const [ghostFeedback, setGhostFeedback] = useState<string | null>(null);
+
+  useEffect(() => {
+    function handleGhostChange(e: Event) {
+      const customEvent = e as CustomEvent<{ enabled: boolean }>;
+      if (customEvent.detail && typeof customEvent.detail.enabled === 'boolean') {
+        setGhostMode(customEvent.detail.enabled);
+      } else {
+        setGhostMode(isGhostModeEnabled());
+      }
+    }
+    window.addEventListener('pace-ghost-mode-change', handleGhostChange);
+    return () => window.removeEventListener('pace-ghost-mode-change', handleGhostChange);
+  }, []);
+
+  async function handleToggleGhostMode() {
+    if (!user || isTogglingGhost) return;
+    setIsTogglingGhost(true);
+    setGhostFeedback(null);
+    const nextVal = !ghostMode;
+    try {
+      const store = usePaceStore.getState();
+      const realStats = {
+        solvedCount: Object.keys(store.progress || {}).length,
+        streak: currentStreak(store.solveLog || {}),
+        weeklyCount: calculateWeeklySolves(store.solveLog || {}),
+        activeDays: Object.keys(store.solveLog || {}).length,
+      };
+      await setAdminGhostMode(nextVal, user, realStats);
+      setGhostMode(nextVal);
+      setGhostFeedback(
+        nextVal
+          ? 'Ghost Mode enabled. Your public leaderboard score is frozen at zero. Personal progress continues to sync privately.'
+          : 'Ghost Mode disabled. Your real solves and streak are restored to the leaderboard.'
+      );
+      setTimeout(() => setGhostFeedback(null), 4500);
+    } catch (err) {
+      console.error('Failed to toggle ghost mode:', err);
+    } finally {
+      setIsTogglingGhost(false);
+    }
+  }
 
   useEffect(() => {
     if (user) {
@@ -378,6 +425,52 @@ export default function Settings() {
               </div>
               {authError && <p className={styles.importMessage}>{authError}</p>}
             </>
+          )}
+        </section>
+      )}
+
+      {isAdmin && (
+        <section className={styles.block}>
+          <div className={styles.ghostHeader}>
+            <div className={styles.ghostTitleRow}>
+              <Ghost size={18} className={styles.ghostIcon} />
+              <h2 className={styles.blockTitle} style={{ margin: 0 }}>Ghost Mode</h2>
+              <span className={ghostMode ? styles.ghostBadgeActive : styles.ghostBadgeInactive}>
+                {ghostMode ? 'Active' : 'Off'}
+              </span>
+            </div>
+          </div>
+          <p className={styles.blockText}>
+            Disables global leaderboard updates for your account. When enabled, your personal progress, streaks, bookmarks, and notes continue to sync across all your devices privately, but your score on the community leaderboard is frozen at zero. Nobody can see your progress.
+          </p>
+
+          <div className={styles.ghostToggleCard}>
+            <div className={styles.ghostToggleInfo}>
+              <span className={styles.ghostToggleName}>Leaderboard Ghosting</span>
+              <span className={styles.ghostToggleSub}>
+                {ghostMode
+                  ? 'Leaderboard progress disabled — your public entry displays 0 solved, 0 streak.'
+                  : 'Leaderboard progress enabled — your real solves and streak update publicly.'}
+              </span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={ghostMode}
+              className={`${styles.toggleSwitch} ${ghostMode ? styles.toggleSwitchActive : ''}`}
+              onClick={handleToggleGhostMode}
+              disabled={isTogglingGhost}
+              aria-label="Toggle Ghost Mode"
+            >
+              <span className={styles.toggleKnob} />
+            </button>
+          </div>
+
+          {ghostFeedback && (
+            <div className={styles.ghostFeedbackRow}>
+              <Check size={14} />
+              <span>{ghostFeedback}</span>
+            </div>
           )}
         </section>
       )}

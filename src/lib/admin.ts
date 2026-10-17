@@ -13,7 +13,7 @@ import { db, auth } from './firebase';
 
 export const ADMIN_EMAIL = 'shreyas0381@gmail.com';
 
-export function isPaceAdmin(user: { email?: string | null; displayName?: string | null } | null): boolean {
+export function isPaceAdmin(user: { email?: string | null; displayName?: string | null } | null | undefined): boolean {
   if (!user || !user.email) return false;
   return user.email.toLowerCase().trim() === ADMIN_EMAIL;
 }
@@ -64,6 +64,108 @@ const AUDIT_LOG_KEY = 'pace_admin_audit_log_v1';
 const BROADCAST_STORAGE_KEY = 'pace_global_broadcast';
 const DELETED_USERS_KEY = 'pace_admin_deleted_users_v1';
 const BANNED_USERS_KEY = 'pace_admin_banned_users_v1';
+export const GHOST_MODE_KEY = 'pace_admin_ghost_mode';
+
+export function isGhostModeEnabled(): boolean {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return false;
+    return localStorage.getItem(GHOST_MODE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function setLocalGhostMode(enabled: boolean): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    localStorage.setItem(GHOST_MODE_KEY, enabled ? 'true' : 'false');
+    window.dispatchEvent(new CustomEvent('pace-ghost-mode-change', { detail: { enabled } }));
+  } catch {
+    // ignore
+  }
+}
+
+export async function setAdminGhostMode(
+  enabled: boolean,
+  user: { uid: string; email?: string | null } | null,
+  realStats?: {
+    solvedCount: number;
+    streak: number;
+    weeklyCount: number;
+    activeDays: number;
+  }
+): Promise<boolean> {
+  if (!user || !isPaceAdmin(user)) return false;
+
+  setLocalGhostMode(enabled);
+
+  if (db && user.uid) {
+    try {
+      // 1. Update user private document to preserve ghost mode state across devices
+      await setDoc(
+        doc(db, 'users', user.uid),
+        {
+          ghostMode: enabled,
+          updatedAt: Date.now(),
+        },
+        { merge: true }
+      );
+    } catch (err) {
+      console.warn('Failed to update ghostMode on user document:', err);
+    }
+
+    try {
+      // 2. Update public leaderboard collection entry
+      if (enabled) {
+        // Zero out public leaderboard entry immediately
+        await setDoc(
+          doc(db, 'leaderboard', user.uid),
+          {
+            solvedCount: 0,
+            streak: 0,
+            weeklyCount: 0,
+            activeDays: 0,
+            ghostMode: true,
+            updatedAt: Date.now(),
+          },
+          { merge: true }
+        );
+      } else {
+        // Restore real stats if provided
+        const solvedCount = Number(realStats?.solvedCount) || 0;
+        const streak = Number(realStats?.streak) || 0;
+        const weeklyCount = Number(realStats?.weeklyCount) || 0;
+        const activeDays = Number(realStats?.activeDays) || 0;
+
+        await setDoc(
+          doc(db, 'leaderboard', user.uid),
+          {
+            solvedCount,
+            streak,
+            weeklyCount,
+            activeDays,
+            ghostMode: false,
+            updatedAt: Date.now(),
+          },
+          { merge: true }
+        );
+      }
+    } catch (err) {
+      console.warn('Failed to update ghostMode on leaderboard document:', err);
+    }
+  }
+
+  addAuditLog(
+    enabled ? 'Ghost Mode Enabled' : 'Ghost Mode Disabled',
+    user.email || 'Admin',
+    enabled
+      ? 'Public leaderboard entry frozen at 0 solved/streak. Personal progress continues to sync privately.'
+      : 'Public leaderboard updates restored with real solved count.',
+    'success'
+  );
+
+  return true;
+}
 
 export function getLocalDeletedUsers(): string[] {
   try {

@@ -31,6 +31,7 @@ import {
   type LeaderboardEntry,
   type LeaderboardError,
 } from '../lib/leaderboard';
+import { isPaceAdmin, isGhostModeEnabled } from '../lib/admin';
 import Lane from '../components/Lane';
 import InteractiveHeatmap from '../components/InteractiveHeatmap';
 import AchievementBadges from '../components/AchievementBadges';
@@ -69,6 +70,20 @@ export default function Stats() {
 
   // Inspect competitor modal state
   const [inspectEntry, setInspectEntry] = useState<LeaderboardEntry | null>(null);
+  const [ghostMode, setGhostMode] = useState<boolean>(() => isGhostModeEnabled());
+
+  useEffect(() => {
+    function handleGhostChange(e: Event) {
+      const customEvent = e as CustomEvent<{ enabled: boolean }>;
+      if (customEvent.detail && typeof customEvent.detail.enabled === 'boolean') {
+        setGhostMode(customEvent.detail.enabled);
+      } else {
+        setGhostMode(isGhostModeEnabled());
+      }
+    }
+    window.addEventListener('pace-ghost-mode-change', handleGhostChange);
+    return () => window.removeEventListener('pace-ghost-mode-change', handleGhostChange);
+  }, []);
 
   // Difficulty breakdown across registered tracks
   const diffBreakdown = useMemo(() => {
@@ -122,29 +137,31 @@ export default function Stats() {
   // Current user object for leaderboard
   const currentUserObj = useMemo(() => {
     if (!user) return undefined;
+    const isGhost = isPaceAdmin(user) && ghostMode;
     return {
       uid: user.uid,
       displayName:
         user.displayName || (user.email ? user.email.split('@')[0] : 'You'),
       photoURL: user.photoURL || undefined,
-      solvedCount: aggregate.solved,
-      streak,
-      weeklyCount: weeklySolves,
-      activeDays: activeDaysCount,
+      solvedCount: isGhost ? 0 : aggregate.solved,
+      streak: isGhost ? 0 : streak,
+      weeklyCount: isGhost ? 0 : weeklySolves,
+      activeDays: isGhost ? 0 : activeDaysCount,
     };
-  }, [user, aggregate.solved, streak, weeklySolves, activeDaysCount]);
+  }, [user, aggregate.solved, streak, weeklySolves, activeDaysCount, ghostMode]);
 
   // Auto-sync signed-in user's live score to Firestore leaderboard
   useEffect(() => {
     if (user && db) {
+      const isGhost = isPaceAdmin(user) && ghostMode;
       publishToLeaderboard(user.uid, user, {
-        solvedCount: aggregate.solved,
-        streak,
-        weeklyCount: weeklySolves,
-        activeDays: activeDaysCount,
+        solvedCount: isGhost ? 0 : aggregate.solved,
+        streak: isGhost ? 0 : streak,
+        weeklyCount: isGhost ? 0 : weeklySolves,
+        activeDays: isGhost ? 0 : activeDaysCount,
       });
     }
-  }, [user, aggregate.solved, streak, weeklySolves, activeDaysCount]);
+  }, [user, aggregate.solved, streak, weeklySolves, activeDaysCount, ghostMode]);
 
   // Subscribe to real-time leaderboard entries from Firestore
   useEffect(() => {
@@ -670,7 +687,11 @@ service cloud.firestore {
                       <span className={styles.solverName}>
                         {entry.displayName}
                       </span>
-                      {isMe && <span className={styles.youBadge}>You</span>}
+                      {isMe && (
+                        <span className={styles.youBadge}>
+                          {isPaceAdmin(user) && ghostMode ? 'You (Ghost)' : 'You'}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -705,7 +726,9 @@ service cloud.firestore {
             <div className={styles.personalLeft}>
               <div className={styles.personalRankIcon}>
                 {user ? (
-                  userRank && userRank <= 3 ? (
+                  isPaceAdmin(user) && ghostMode ? (
+                    '👻'
+                  ) : userRank && userRank <= 3 ? (
                     userRank === 1 ? '👑' : userRank === 2 ? '🥈' : '🥉'
                   ) : (
                     <Medal size={20} color="var(--accent)" />
@@ -717,14 +740,20 @@ service cloud.firestore {
               <div className={styles.personalText}>
                 <span className={styles.personalTitle}>
                   {user
-                    ? userRank
+                    ? isPaceAdmin(user) && ghostMode
+                      ? 'Ghost Mode Active'
+                      : userRank
                       ? `You're #${userRank} on Pace`
                       : 'Working out your rank…'
                     : 'See where you stand'}
                 </span>
                 <span className={styles.personalSub}>
                   {user ? (
-                    nextTargetEntry ? (
+                    isPaceAdmin(user) && ghostMode ? (
+                      <span>
+                        <strong>Ghost Mode active.</strong> Your solves and streak are hidden from the community leaderboard and display as zero.
+                      </span>
+                    ) : nextTargetEntry ? (
                       <span>
                         <strong>
                           {leaderboardTab === 'streak'
