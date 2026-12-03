@@ -5,14 +5,14 @@ export const SYSDESIGN_PART3 = [
   {
     id: 'sd-08-lld-foundations',
     title: '08 · Low-Level Design (LLD): OOP, SOLID, Patterns & Concurrency',
-    videoUrl: 'https://www.youtube.com/watch?v=rliSgjoOFTs',
+    videoUrl: 'https://www.youtube.com/watch?v=tv-_1er1mWI',
     problems: [
       {
         id: 'sd-lld-approach',
         title: 'How to Ace a 60-Min LLD / Machine Coding Round',
         difficulty: 'Easy',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=mQM3V8E13yc',
+          youtube: 'https://www.youtube.com/watch?v=tv-_1er1mWI',
           article: 'https://blog.algomaster.io/p/how-to-answer-a-lld-interview-problem',
           github: 'https://github.com/ashishps1/awesome-low-level-design',
         },
@@ -30,7 +30,7 @@ Campus & product-company LLD rounds (Flipkart, Swiggy, Uber, Amazon, Atlassian) 
         title: 'OOP Class Relationships & SOLID Principles with Real Refactors',
         difficulty: 'Easy',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=XI7zep97c-Y',
+          youtube: 'https://www.youtube.com/watch?v=_jDNAf3CzeY',
           article: 'https://blog.algomaster.io/p/solid-principles-explained-with-code',
           github: 'https://github.com/ashishps1/awesome-low-level-design',
         },
@@ -50,9 +50,9 @@ Campus & product-company LLD rounds (Flipkart, Swiggy, Uber, Amazon, Atlassian) 
         title: 'Creational Patterns: Thread-Safe Singleton (DCL), Factory, Abstract Factory & Builder',
         difficulty: 'Easy',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=OuNOyFg942M',
+          youtube: 'https://www.youtube.com/watch?v=EcFVTgRHJLM',
           article: 'https://refactoring.guru/design-patterns/creational-patterns',
-          doc: 'https://www.youtube.com/watch?v=upfrQvOgC24',
+          doc: 'https://www.youtube.com/watch?v=hUE_j6q0LTQ',
         },
         studyNote: `## Top 4 Creational Patterns in Placement Interviews
 1. **Singleton**: Guarantees 1 instance globally (Logger, Config, ConnectionPool).
@@ -66,7 +66,7 @@ Campus & product-company LLD rounds (Flipkart, Swiggy, Uber, Amazon, Atlassian) 
         title: 'Structural Patterns: Adapter, Decorator, Proxy, Facade & Composite',
         difficulty: 'Medium',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=WxGtmIBZszk',
+          youtube: 'https://www.youtube.com/watch?v=lPsSL6_7NBg',
           article: 'https://refactoring.guru/design-patterns/structural-patterns',
           doc: 'https://refactoring.guru/design-patterns/decorator',
         },
@@ -82,7 +82,7 @@ Campus & product-company LLD rounds (Flipkart, Swiggy, Uber, Amazon, Atlassian) 
         title: 'Behavioral Patterns I: Strategy, Observer & State (Top 3 Interview Patterns)',
         difficulty: 'Easy',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=u8DttUrXtEw',
+          youtube: 'https://www.youtube.com/watch?v=v9ejT8FO-7I',
           article: 'https://refactoring.guru/design-patterns/behavioral-patterns',
           doc: 'https://refactoring.guru/design-patterns/strategy',
         },
@@ -101,9 +101,9 @@ Campus & product-company LLD rounds (Flipkart, Swiggy, Uber, Amazon, Atlassian) 
         title: 'Behavioral Patterns II: Command, Chain of Responsibility, Mediator & Template',
         difficulty: 'Medium',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=DBDnUkTobaE',
+          youtube: 'https://www.youtube.com/watch?v=9qA5kw8dcSU',
           article: 'https://refactoring.guru/design-patterns/chain-of-responsibility',
-          doc: 'https://www.youtube.com/watch?v=E1lce5CWhE0',
+          doc: 'https://www.youtube.com/watch?v=7ocpwK9uesw',
         },
         studyNote: `## High-Yield Secondary Behavioral Patterns
 1. **Chain of Responsibility**: Passes a request along a chain of handlers until one handles it (or all process it).
@@ -138,7 +138,7 @@ Whenever 2 threads read-modify-write shared state (booking the last seat, parkin
         title: 'Concurrency Patterns: Deadlock Prevention, Producer-Consumer & Optimistic Locking',
         difficulty: 'Hard',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=D3XhDu--uoI',
+          youtube: 'https://www.youtube.com/watch?v=EfIhi8bQFyI',
           article: 'https://algomaster.io/learn/concurrency-interview/deadlock',
           doc: 'https://www.youtube.com/watch?v=LWHBZnjIr-k',
         },
@@ -161,14 +161,14 @@ Classic transfer bug: Thread 1 locks \`Account A → waits for B\`; Thread 2 loc
   {
     id: 'sd-09-lld-machine-coding',
     title: '09 · LLD Machine Coding Practice (Top 12 Placement Problems)',
-    videoUrl: 'https://www.youtube.com/watch?v=MtjZf7291zc',
+    videoUrl: 'https://www.youtube.com/watch?v=NU16qSPUmus',
     problems: [
       {
         id: 'sd-lld-parking-lot',
         title: 'LLD: Design a Multi-Floor Parking Lot System',
         difficulty: 'Easy',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=MtjZf7291zc',
+          youtube: 'https://www.youtube.com/watch?v=NU16qSPUmus',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/parking-lot.md',
           article: 'https://www.youtube.com/watch?v=-TSwjzJB74k',
         },
@@ -185,7 +185,7 @@ Classic transfer bug: Thread 1 locks \`Account A → waits for B\`; Thread 2 loc
         title: 'LLD: Design Extensible N×N Tic-Tac-Toe',
         difficulty: 'Easy',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=x8N3fINNdTE',
+          youtube: 'https://www.youtube.com/watch?v=gktZsX9Z8Kw',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/tic-tac-toe.md',
           article: 'https://www.youtube.com/watch?v=Mw0fHf7d-38',
         },
@@ -203,7 +203,7 @@ Classic transfer bug: Thread 1 locks \`Account A → waits for B\`; Thread 2 loc
         title: 'LLD: Design a Vending Machine (State Pattern)',
         difficulty: 'Easy',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=wOXs5Z_z0Ew',
+          youtube: 'https://www.youtube.com/watch?v=8CcB3xAt9p4',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/vending-machine.md',
           doc: 'https://refactoring.guru/design-patterns/state',
         },
@@ -224,7 +224,7 @@ Classic transfer bug: Thread 1 locks \`Account A → waits for B\`; Thread 2 loc
         title: 'LLD: Design a Logging Framework (Log4j / Chain of Responsibility)',
         difficulty: 'Easy',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=gvIn5QBdGDk',
+          youtube: 'https://www.youtube.com/watch?v=hOzH7ecc8vg',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/logging-framework.md',
           doc: 'https://refactoring.guru/design-patterns/chain-of-responsibility',
         },
@@ -243,7 +243,7 @@ Classic transfer bug: Thread 1 locks \`Account A → waits for B\`; Thread 2 loc
         title: 'LLD: Design Snake & Ladder Game',
         difficulty: 'Medium',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=88bcV-XV0wo',
+          youtube: 'https://www.youtube.com/watch?v=L7hvkK188Ek',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/snake-and-ladder.md',
         },
         studyNote: `## Design Blueprint: Snake & Ladder
@@ -261,7 +261,7 @@ Classic transfer bug: Thread 1 locks \`Account A → waits for B\`; Thread 2 loc
         links: {
           youtube: 'https://www.youtube.com/watch?v=fODT0ldeBiU',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/elevator-system.md',
-          article: 'https://www.youtube.com/watch?v=9ORcPv_Tbz8',
+          article: 'https://www.youtube.com/watch?v=4OjHA-BcJhw',
         },
         studyNote: `## Design Blueprint: Multi-Elevator System
 - **Core Entities**: \`ElevatorSystem\`, \`ElevatorController\`, \`ElevatorCar\` (id, currentFloor, \`Direction\`, \`ElevatorState\`, weightLimit), \`ExternalRequest(floor, dir)\`, \`InternalRequest(destFloor)\`.
@@ -278,7 +278,7 @@ Classic transfer bug: Thread 1 locks \`Account A → waits for B\`; Thread 2 loc
         title: 'LLD: Design an ATM Machine (State + Cash Dispenser Chain)',
         difficulty: 'Medium',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=JH7gcXeR3ds',
+          youtube: 'https://www.youtube.com/watch?v=GSuaqBR0Wpc',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/atm.md',
         },
         studyNote: `## Design Blueprint: ATM System
@@ -314,7 +314,7 @@ Combines **TWO** classic design patterns seamlessly:
         title: 'LLD: Design a Car Rental System (ZoomCar)',
         difficulty: 'Medium',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=J4GO6hmR6TA',
+          youtube: 'https://www.youtube.com/watch?v=uj6fMmjRkUk',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/car-rental-system.md',
         },
         studyNote: `## Design Blueprint: Car Rental (ZoomCar / Hertz)
@@ -332,8 +332,9 @@ Combines **TWO** classic design patterns seamlessly:
         title: 'LLD: Design BookMyShow / Movie Ticket Booking (Seat Hold Concurrency)',
         difficulty: 'Hard',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=wCyzvDn3Pp8',
+          youtube: 'https://www.youtube.com/watch?v=dX5iHM2jlZw',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/movie-ticket-booking-system.md',
+          doc: 'https://www.youtube.com/watch?v=dC-lz_GGTL4',
         },
         studyNote: `## Design Blueprint: BookMyShow (The #1 Placement LLD Concurrency Question!)
 - **Core Entities**: \`City → Theater → Screen → Seat(row, col, SeatCategory)\`, \`Movie\`, \`Show(movie, screen, startTime)\`, \`ShowSeat(seat, status: AVAILABLE | LOCKED | BOOKED, version)\`, \`Booking\`, \`Payment\`.
@@ -349,9 +350,8 @@ Combines **TWO** classic design patterns seamlessly:
         title: 'LLD: Design Splitwise (Split Strategies & Debt Simplification)',
         difficulty: 'Hard',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=I4xf4STXgmU',
+          youtube: 'https://www.youtube.com/watch?v=2QvlBrhLLHc',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/splitwise.md',
-          doc: 'https://www.youtube.com/watch?v=6UeDb7ORVPI',
         },
         studyNote: `## Design Blueprint: Splitwise
 - **Core Entities**: \`User\`, \`Group\`, \`Expense(paidBy, totalAmount, List<Split>, SplitType)\`, \`Split(user, amount)\`, \`BalanceSheet\` (\`Map<User, Map<User, BigDecimal>>\` — always use \`BigDecimal\` / integer paise, **NEVER float/double** for money!).
@@ -367,7 +367,7 @@ Combines **TWO** classic design patterns seamlessly:
         title: 'LLD: Design a Chess Game (Polymorphic Pieces, Rules & Undo)',
         difficulty: 'Hard',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=kk6QkWxz5jM',
+          youtube: 'https://www.youtube.com/watch?v=Mmw-sEUuCNs',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/chess-game.md',
         },
         studyNote: `## Design Blueprint: Chess
@@ -423,7 +423,7 @@ The foundation of OS page caches, Redis, CDNs, and DB buffer pools!
         difficulty: 'Practice',
         links: {
           leetcode: 'https://leetcode.com/problems/design-hashmap/',
-          youtube: 'https://www.youtube.com/watch?v=AsAymWn7D40',
+          youtube: 'https://www.youtube.com/watch?v=cNWsgbKwwoU',
         },
         studyNote: `## Under the Hood of HashMap / ConcurrentHashMap
 - **Bucket Array + Separate Chaining** (Java 8 switches long chains > 8 nodes to a Red-Black Tree to protect worst-case \`O(log N)\` against hash-collision DoS attacks!).

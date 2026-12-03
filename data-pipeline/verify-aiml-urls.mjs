@@ -10,12 +10,38 @@ const UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
 async function checkYouTube(url) {
-  const res = await fetch(
+  const oe = await fetch(
     `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`,
     { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(10000) }
   );
-  if (!res.ok) return { ok: false, status: res.status, detail: 'oEmbed failed' };
-  const data = await res.json();
+  if (!oe.ok) return { ok: false, status: oe.status, detail: 'oEmbed failed' };
+  const data = await oe.json();
+
+  // Verify video is NOT members-only / paid / private via YouTube InnerTube player endpoint
+  const vidMatch = url.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+  if (vidMatch) {
+    const pr = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'User-Agent': UA },
+      body: JSON.stringify({
+        videoId: vidMatch[1],
+        context: { client: { clientName: 'WEB', clientVersion: '2.20240726.00.00', hl: 'en', gl: 'US' } },
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (pr.ok) {
+      const pj = await pr.json();
+      const ps = pj.playabilityStatus || {};
+      const psStr = JSON.stringify(ps);
+      if (/members|join this channel|channel's members|purchase|paid/i.test(psStr)) {
+        return { ok: false, status: 402, detail: `Members-only / paid video: ${ps.reason || data.title}` };
+      }
+      if (ps.status === 'ERROR' || ps.status === 'LOGIN_REQUIRED' || !pj.videoDetails?.title) {
+        return { ok: false, status: 403, detail: `Unavailable (${ps.status}): ${ps.reason || ''}` };
+      }
+    }
+  }
+
   return { ok: true, status: 200, detail: data.title };
 }
 

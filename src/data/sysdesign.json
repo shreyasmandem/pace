@@ -680,14 +680,14 @@
     {
       "id": "sd-08-lld-foundations",
       "title": "08 · Low-Level Design (LLD): OOP, SOLID, Patterns & Concurrency",
-      "videoUrl": "https://www.youtube.com/watch?v=rliSgjoOFTs",
+      "videoUrl": "https://www.youtube.com/watch?v=tv-_1er1mWI",
       "problems": [
         {
           "id": "sd-lld-approach",
           "title": "How to Ace a 60-Min LLD / Machine Coding Round",
           "difficulty": "Easy",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=mQM3V8E13yc",
+            "youtube": "https://www.youtube.com/watch?v=tv-_1er1mWI",
             "article": "https://blog.algomaster.io/p/how-to-answer-a-lld-interview-problem",
             "github": "https://github.com/ashishps1/awesome-low-level-design"
           },
@@ -698,7 +698,7 @@
           "title": "OOP Class Relationships & SOLID Principles with Real Refactors",
           "difficulty": "Easy",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=XI7zep97c-Y",
+            "youtube": "https://www.youtube.com/watch?v=_jDNAf3CzeY",
             "article": "https://blog.algomaster.io/p/solid-principles-explained-with-code",
             "github": "https://github.com/ashishps1/awesome-low-level-design"
           },
@@ -709,9 +709,9 @@
           "title": "Creational Patterns: Thread-Safe Singleton (DCL), Factory, Abstract Factory & Builder",
           "difficulty": "Easy",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=OuNOyFg942M",
+            "youtube": "https://www.youtube.com/watch?v=EcFVTgRHJLM",
             "article": "https://refactoring.guru/design-patterns/creational-patterns",
-            "doc": "https://www.youtube.com/watch?v=upfrQvOgC24"
+            "doc": "https://www.youtube.com/watch?v=hUE_j6q0LTQ"
           },
           "studyNote": "## Top 4 Creational Patterns in Placement Interviews\n1. **Singleton**: Guarantees 1 instance globally (Logger, Config, ConnectionPool).\n   - **Interview Follow-Up**: *Why does Double-Checked Locking need `volatile`?* Without `volatile`, CPU instruction reordering lets Thread B read a **partially constructed object reference** before Thread A finishes the constructor! Even cleaner: **Bill Pugh Static Inner Holder** or **Enum Singleton**.\n2. **Factory Method**: Encapsulates object creation logic (`NotificationFactory.create(\"SMS\")`) so callers never couple to concrete `new SMSNotification()`.\n3. **Abstract Factory**: Factory of factories creating **compatible families** of objects (e.g., `DarkUIFactory` → `DarkButton + DarkModal` vs `LightUIFactory`).\n4. **Builder**: Constructs complex immutable objects with many optional parameters cleanly (`HttpRequest.builder().url(...).timeout(5000).retry(3).build()`) — eliminates telescoping constructors!"
         },
@@ -720,7 +720,7 @@
           "title": "Structural Patterns: Adapter, Decorator, Proxy, Facade & Composite",
           "difficulty": "Medium",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=WxGtmIBZszk",
+            "youtube": "https://www.youtube.com/watch?v=lPsSL6_7NBg",
             "article": "https://refactoring.guru/design-patterns/structural-patterns",
             "doc": "https://refactoring.guru/design-patterns/decorator"
           },
@@ -731,7 +731,7 @@
           "title": "Behavioral Patterns I: Strategy, Observer & State (Top 3 Interview Patterns)",
           "difficulty": "Easy",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=u8DttUrXtEw",
+            "youtube": "https://www.youtube.com/watch?v=v9ejT8FO-7I",
             "article": "https://refactoring.guru/design-patterns/behavioral-patterns",
             "doc": "https://refactoring.guru/design-patterns/strategy"
           },
@@ -742,9 +742,9 @@
           "title": "Behavioral Patterns II: Command, Chain of Responsibility, Mediator & Template",
           "difficulty": "Medium",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=DBDnUkTobaE",
+            "youtube": "https://www.youtube.com/watch?v=9qA5kw8dcSU",
             "article": "https://refactoring.guru/design-patterns/chain-of-responsibility",
-            "doc": "https://www.youtube.com/watch?v=E1lce5CWhE0"
+            "doc": "https://www.youtube.com/watch?v=7ocpwK9uesw"
           },
           "studyNote": "## High-Yield Secondary Behavioral Patterns\n1. **Chain of Responsibility**: Passes a request along a chain of handlers until one handles it (or all process it).\n   - *Classic LLD questions*: **Logging Framework** (`INFO → DEBUG → ERROR`), **ATM Cash Dispenser** (`₹2000 → ₹500 → ₹100`), HTTP middleware pipelines!\n2. **Command**: Wraps a request as an object with `execute()` and `undo()`.\n   - *Classic LLD questions*: **Text Editor Undo/Redo**, Chess move history, Job Queues, Smart Home Remote.\n3. **Mediator**: Central hub coordinating many-to-many interactions so objects don't hold direct references to each other (Online Auction Room, Chat Room, Air Traffic Control).\n4. **Template Method**: Base class fixes the skeleton algorithm (`parse() → validate() → save()`) while subclasses override specific hook steps.\n5. **Iterator**: Sequential traversal over custom collections without exposing internal structure (Trees, Graphs, Paginated APIs)."
         },
@@ -764,7 +764,7 @@
           "title": "Concurrency Patterns: Deadlock Prevention, Producer-Consumer & Optimistic Locking",
           "difficulty": "Hard",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=D3XhDu--uoI",
+            "youtube": "https://www.youtube.com/watch?v=EfIhi8bQFyI",
             "article": "https://algomaster.io/learn/concurrency-interview/deadlock",
             "doc": "https://www.youtube.com/watch?v=LWHBZnjIr-k"
           },
@@ -775,14 +775,14 @@
     {
       "id": "sd-09-lld-machine-coding",
       "title": "09 · LLD Machine Coding Practice (Top 12 Placement Problems)",
-      "videoUrl": "https://www.youtube.com/watch?v=MtjZf7291zc",
+      "videoUrl": "https://www.youtube.com/watch?v=NU16qSPUmus",
       "problems": [
         {
           "id": "sd-lld-parking-lot",
           "title": "LLD: Design a Multi-Floor Parking Lot System",
           "difficulty": "Easy",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=MtjZf7291zc",
+            "youtube": "https://www.youtube.com/watch?v=NU16qSPUmus",
             "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/parking-lot.md",
             "article": "https://www.youtube.com/watch?v=-TSwjzJB74k"
           },
@@ -793,7 +793,7 @@
           "title": "LLD: Design Extensible N×N Tic-Tac-Toe",
           "difficulty": "Easy",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=x8N3fINNdTE",
+            "youtube": "https://www.youtube.com/watch?v=gktZsX9Z8Kw",
             "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/tic-tac-toe.md",
             "article": "https://www.youtube.com/watch?v=Mw0fHf7d-38"
           },
@@ -804,7 +804,7 @@
           "title": "LLD: Design a Vending Machine (State Pattern)",
           "difficulty": "Easy",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=wOXs5Z_z0Ew",
+            "youtube": "https://www.youtube.com/watch?v=8CcB3xAt9p4",
             "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/vending-machine.md",
             "doc": "https://refactoring.guru/design-patterns/state"
           },
@@ -815,7 +815,7 @@
           "title": "LLD: Design a Logging Framework (Log4j / Chain of Responsibility)",
           "difficulty": "Easy",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=gvIn5QBdGDk",
+            "youtube": "https://www.youtube.com/watch?v=hOzH7ecc8vg",
             "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/logging-framework.md",
             "doc": "https://refactoring.guru/design-patterns/chain-of-responsibility"
           },
@@ -826,7 +826,7 @@
           "title": "LLD: Design Snake & Ladder Game",
           "difficulty": "Medium",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=88bcV-XV0wo",
+            "youtube": "https://www.youtube.com/watch?v=L7hvkK188Ek",
             "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/snake-and-ladder.md"
           },
           "studyNote": "## Design Blueprint: Snake & Ladder\n- **Core Entities**: `Game`, `Board(size)`, `Jump` (unified abstraction for both `Snake(start > end)` and `Ladder(start < end)` stored in `Map<Integer, Jump>`), `Dice(count, faces)`, `Player`.\n- **Clean Rules & Edge Cases**:\n  - Validate no infinite loops (a snake head cannot chain back into a ladder creating a cycle) and no two jumps starting on the same cell.\n  - Overshooting cell `100`: stay on current position.\n  - Consecutive 6s rule (3 sixes forfeit turn) encapsulated via `TurnStrategy`.\n  - `BoardBuilder` to generate randomized valid boards or load custom configs!"
@@ -838,7 +838,7 @@
           "links": {
             "youtube": "https://www.youtube.com/watch?v=fODT0ldeBiU",
             "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/elevator-system.md",
-            "article": "https://www.youtube.com/watch?v=9ORcPv_Tbz8"
+            "article": "https://www.youtube.com/watch?v=4OjHA-BcJhw"
           },
           "studyNote": "## Design Blueprint: Multi-Elevator System\n- **Core Entities**: `ElevatorSystem`, `ElevatorController`, `ElevatorCar` (id, currentFloor, `Direction`, `ElevatorState`, weightLimit), `ExternalRequest(floor, dir)`, `InternalRequest(destFloor)`.\n- **Key Algorithm — LOOK Scheduling (Beats Naive FCFS!)**:\n  - Maintain **two Priority Queues** per elevator: `upMinHeap` (stops above in ascending order) and `downMaxHeap` (stops below in descending order).\n  - Keep moving in current direction servicing all stops in that heap until empty, then reverse — prevents starvation AND eliminates wasted full-building sweeps!\n- **Key Patterns**:\n  - **Strategy**: `ElevatorSelectionStrategy` (`NearestMovingTowardStrategy`, `OddEvenFloorStrategy`, `LeastBusyStrategy`).\n  - **Observer**: Floor display panels subscribe to elevator floor updates.\n- **Concurrency**: Separate request dispatcher lock from per-elevator movement loop; handle emergency stop & max capacity cleanly."
         },
@@ -847,7 +847,7 @@
           "title": "LLD: Design an ATM Machine (State + Cash Dispenser Chain)",
           "difficulty": "Medium",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=JH7gcXeR3ds",
+            "youtube": "https://www.youtube.com/watch?v=GSuaqBR0Wpc",
             "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/atm.md"
           },
           "studyNote": "## Design Blueprint: ATM System\nCombines **TWO** classic design patterns seamlessly:\n1. **State Pattern** for user session flow:\n   `IdleState → HasCardState → SelectOperationState → CashWithdrawalState / BalanceInquiryState → EjectCardState`.\n2. **Chain of Responsibility** for cash denomination dispensing:\n   `Note2000Dispenser → Note500Dispenser → Note100Dispenser`\n   Each handler computes `min(needed / denom, availableNotes)`, delegates remainder to next handler.\n\n### Critical Edge Cases (Atomicity!)\n- **All-or-Nothing Cash Check**: Verify the entire requested amount can be dispensed *before* debiting the bank account or mutating note counts (rollback if remainder != 0!).\n- **Concurrency**: Lock the user's `BankAccount` and ATM `CashInventory` cleanly during withdrawal; handle network timeout to BankService with idempotent transaction IDs."
@@ -867,7 +867,7 @@
           "title": "LLD: Design a Car Rental System (ZoomCar)",
           "difficulty": "Medium",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=J4GO6hmR6TA",
+            "youtube": "https://www.youtube.com/watch?v=uj6fMmjRkUk",
             "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/car-rental-system.md"
           },
           "studyNote": "## Design Blueprint: Car Rental (ZoomCar / Hertz)\n- **Core Entities**: `RentalSystem`, `Store(location)`, `Vehicle` (Car/SUV/Bike, licensePlate, status), `Reservation(vehicle, user, startDate, endDate, status)`, `Bill`, `Payment`.\n- **Preventing Overlapping Date Bookings**:\n  - Interval overlap check: `newStart < existingEnd && existingStart < newEnd`.\n  - Lock per **`Vehicle`** during availability check + reservation insertion (fine-grained locking so users booking different cars never contend!).\n- **Patterns**:\n  - **Strategy**: `PricingStrategy` (Daily vs Hourly vs Surge/Weekend pricing).\n  - **Observer**: Send booking confirmation & reminder notifications.\n  - **Filter/Specification**: Search vehicles by city, type, transmission, and price range."
@@ -877,8 +877,9 @@
           "title": "LLD: Design BookMyShow / Movie Ticket Booking (Seat Hold Concurrency)",
           "difficulty": "Hard",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=wCyzvDn3Pp8",
-            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/movie-ticket-booking-system.md"
+            "youtube": "https://www.youtube.com/watch?v=dX5iHM2jlZw",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/movie-ticket-booking-system.md",
+            "doc": "https://www.youtube.com/watch?v=dC-lz_GGTL4"
           },
           "studyNote": "## Design Blueprint: BookMyShow (The #1 Placement LLD Concurrency Question!)\n- **Core Entities**: `City → Theater → Screen → Seat(row, col, SeatCategory)`, `Movie`, `Show(movie, screen, startTime)`, `ShowSeat(seat, status: AVAILABLE | LOCKED | BOOKED, version)`, `Booking`, `Payment`.\n  - *Crucial distinction*: `Seat` is physical hardware in a Screen; **`ShowSeat`** tracks per-show availability & price!\n- **Solving Concurrent Seat Selection (The Money Shot!)**:\n  1. **Seat Lock with TTL (5–10 min)**: `SeatLockProvider` stores `(showId, seatId) → SeatLock(userId, lockedAt, ttlSeconds)`.\n  2. **Multi-Seat Deadlock Prevention**: User A picks `[S2, S1]`, User B picks `[S1, S2]` → **sort `seatIds` ascending** before acquiring locks!\n  3. **Optimistic Locking Fallback**: On final payment confirm, verify lock still belongs to `userId`, hasn't expired, and atomically transition `LOCKED → BOOKED`.\n  4. Expired locks are automatically ignored/cleaned up so abandoned carts never freeze seats permanently!"
         },
@@ -887,9 +888,8 @@
           "title": "LLD: Design Splitwise (Split Strategies & Debt Simplification)",
           "difficulty": "Hard",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=I4xf4STXgmU",
-            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/splitwise.md",
-            "doc": "https://www.youtube.com/watch?v=6UeDb7ORVPI"
+            "youtube": "https://www.youtube.com/watch?v=2QvlBrhLLHc",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/splitwise.md"
           },
           "studyNote": "## Design Blueprint: Splitwise\n- **Core Entities**: `User`, `Group`, `Expense(paidBy, totalAmount, List<Split>, SplitType)`, `Split(user, amount)`, `BalanceSheet` (`Map<User, Map<User, BigDecimal>>` — always use `BigDecimal` / integer paise, **NEVER float/double** for money!).\n- **Key Pattern — Strategy + Factory**:\n  - `SplitStrategy` implementations: `EqualSplitStrategy`, `ExactSplitStrategy`, `PercentSplitStrategy` — each validates invariants (e.g., percentages sum to 100%, exact splits sum to total) and computes shares cleanly!\n- **Debt Simplification Algorithm (Graph Reduction)**:\n  1. Compute each user's **net balance** (`totalPaid - totalOwed`). Drop zero balances.\n  2. **Greedy Heap (O(N log N))**: Repeatedly match the **largest creditor** with the **largest debtor** (`settle = min(credit, -debit)`) → guarantees at most `N - 1` transactions!\n  3. *Bonus*: True minimum transactions is NP-Hard (subset-sum backtracking on small groups `N ≤ 12`)."
         },
@@ -898,7 +898,7 @@
           "title": "LLD: Design a Chess Game (Polymorphic Pieces, Rules & Undo)",
           "difficulty": "Hard",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=kk6QkWxz5jM",
+            "youtube": "https://www.youtube.com/watch?v=Mmw-sEUuCNs",
             "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/chess-game.md"
           },
           "studyNote": "## Design Blueprint: Chess\n- **Core Entities**: `Game`, `Board(8×8 Cell[][])`, `Player(color)`, abstract `Piece(color)` → subclasses `King, Queen, Rook, Bishop, Knight, Pawn`, `Move(from, to, pieceMoved, pieceCaptured)`, `GameStatus`.\n- **Clean OOP Design**:\n  - **Polymorphism**: Each piece overrides `isValidMove(board, from, to)` (or delegates to reusable `MoveStrategy`: `StraightLine`, `Diagonal`, `LShape` — so Queen simply composes Rook + Bishop strategies!).\n  - **Check / Checkmate Validation**: Temporarily simulate the move on `Board`, check if current player's King is attacked, undo simulation — reject any move that leaves own King in check!\n  - **Command Pattern**: Push every `Move` (including captured piece & castling/en-passant metadata) onto a stack for clean `undo()` and game replay!"
@@ -937,7 +937,7 @@
           "difficulty": "Practice",
           "links": {
             "leetcode": "https://leetcode.com/problems/design-hashmap/",
-            "youtube": "https://www.youtube.com/watch?v=AsAymWn7D40"
+            "youtube": "https://www.youtube.com/watch?v=cNWsgbKwwoU"
           },
           "studyNote": "## Under the Hood of HashMap / ConcurrentHashMap\n- **Bucket Array + Separate Chaining** (Java 8 switches long chains > 8 nodes to a Red-Black Tree to protect worst-case `O(log N)` against hash-collision DoS attacks!).\n- **Load Factor (`0.75`)**: When `size / capacity > 0.75`, double bucket count (power-of-2 lets you use fast bitwise `hash & (cap - 1)`) and rehash all entries.\n- **Interview Follow-Up**: *How does `ConcurrentHashMap` scale?* Bucket-level CAS + `synchronized` on the head node of ONLY that single bucket (instead of locking the entire table!)."
         },
