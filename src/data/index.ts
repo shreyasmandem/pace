@@ -4,6 +4,7 @@ import nc250Raw from './neetcode250.json';
 import blind75Raw from './blind75.json';
 import sysdesignRaw from './sysdesign.json';
 import aimlRaw from './aiml.json';
+import mlcoreRaw from './mlcore.json';
 import topicNotesRaw from './topic-notes.json';
 import companiesRaw from './companies.json';
 import type {
@@ -26,6 +27,7 @@ const nc250 = nc250Raw as GroupedTrackData;
 const blind75 = blind75Raw as GroupedTrackData;
 const sysdesign = sysdesignRaw as GroupedTrackData;
 const aiml = aimlRaw as GroupedTrackData;
+const mlcore = mlcoreRaw as GroupedTrackData;
 
 export const topicNotes = topicNotesRaw as TopicNotes;
 
@@ -84,12 +86,21 @@ export const TRACK_META: Record<TrackId, TrackMeta> = {
     sourceUrl: 'https://github.com/chiphuyen/aie-book',
     accent: 'var(--track-aiml)',
   },
+  mlcore: {
+    id: 'mlcore',
+    label: 'Core ML & LLM Mechanics',
+    shortLabel: 'ML & LLM',
+    subtitle: 'Math, classical ML, Transformers, RLHF/GRPO, coding drills & orals.',
+    source: 'CS229 · Karpathy · Deep-ML',
+    sourceUrl: 'https://cs229.stanford.edu/main_notes.pdf',
+    accent: 'var(--track-mlcore)',
+  },
 } as Record<TrackId, TrackMeta>;
 
 export const ADMIN_ONLY_TRACKS: TrackId[] = [];
 
-export const BASE_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'sysdesign', 'aiml'];
-export const BASE_PUBLIC_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'sysdesign', 'aiml'];
+export const BASE_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'sysdesign', 'aiml', 'mlcore'];
+export const BASE_PUBLIC_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'sysdesign', 'aiml', 'mlcore'];
 
 export const TRACK_ORDER: TrackId[] = [...BASE_TRACK_ORDER];
 export const PUBLIC_TRACK_ORDER: TrackId[] = [...BASE_PUBLIC_TRACK_ORDER];
@@ -118,6 +129,7 @@ const NORMALIZED: Record<TrackId, NormalizedTrack> = {
   blind75: normalizeGrouped(blind75),
   sysdesign: normalizeGrouped(sysdesign),
   aiml: normalizeGrouped(aiml),
+  mlcore: normalizeGrouped(mlcore),
 } as Record<TrackId, NormalizedTrack>;
 
 const customTracksRegistry: Record<string, CustomTrack> = {};
@@ -231,6 +243,7 @@ export function getTopicNote(trackId: TrackId, groupId: string, groupTitle: stri
   if (trackId === 'a2z') return topicNotes.a2z[groupId] ?? null;
   if (trackId === 'sysdesign') return topicNotes.sysdesign?.[groupId] ?? null;
   if (trackId === 'aiml') return topicNotes.aiml?.[groupId] ?? null;
+  if (trackId === 'mlcore') return topicNotes.mlcore?.[groupId] ?? null;
   return topicNotes.neetcode[groupTitle] ?? null;
 }
 

@@ -1,0 +1,1367 @@
+{
+  "trackId": "mlcore",
+  "title": "Core ML & LLM Mechanics",
+  "groups": [
+    {
+      "id": "ml-01-math-foundations",
+      "title": "01 · Math Foundations: Linear Algebra, Calculus, Probability & Info Theory",
+      "videoUrl": "https://www.youtube.com/watch?v=fNk_zzaMoSs",
+      "problems": [
+        {
+          "id": "ml-vectors-matrices",
+          "title": "Vectors, Norms (L1/L2/L∞), Projections, Orthogonality & Matrix Rank",
+          "difficulty": "Easy",
+          "sourceRef": "Mathematics for Machine Learning (Ch. 2–3) · 3Blue1Brown",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=fNk_zzaMoSs",
+            "doc": "https://mml-book.github.io/",
+            "practice": "https://www.deep-ml.com/problems/1"
+          },
+          "studyNote": "## Linear Algebra Intuition Every ML Engineer Must Master\n- **Dot Product & Cosine Similarity**: `a · b = ||a|| ||b|| cos(θ)`. Measures alignment; dividing by norms gives scale-invariant cosine similarity (backbone of embeddings & attention!).\n- **Vector Norms**:\n  - **L1 (`Σ|x_i|`)**: Diamond ball with sharp corners on axes → induces **sparsity** (Lasso!).\n  - **L2 (`sqrt(Σ x_i^2)`)**: Smooth Euclidean sphere → shrinks weights evenly (Ridge / Weight Decay!).\n  - **L∞ (`max |x_i|`)**: Adversarial perturbation budget (`||δ||_∞ ≤ ε`).\n- **Orthogonal Projection**: Projecting `y` onto column space of `X` minimizes squared distance `||y - Xw||_2^2` — this geometric fact **IS** Ordinary Least Squares!\n- **Matrix Rank**: Number of linearly independent columns (= rows). If `rank(X) < d` (collinear features), `X^T X` is **singular (non-invertible)** — solved by Ridge `(X^T X + λI)^-1` or SVD!"
+        },
+        {
+          "id": "ml-eigen-svd",
+          "title": "Eigenvalues, Eigenvectors, Positive Semi-Definite Matrices & SVD",
+          "difficulty": "Medium",
+          "sourceRef": "MML Ch. 4 · 3Blue1Brown · Steve Brunton SVD",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=PFDu9oVAE-g",
+            "doc": "https://www.youtube.com/watch?v=gXbThCXjZFM",
+            "practice": "https://www.deep-ml.com/problems/6"
+          },
+          "studyNote": "## Spectral Decomposition & SVD (The Swiss Army Knife of ML!)\n- **Eigenvector `v` & Eigenvalue `λ`**: `A v = λ v` (directions stretched without rotation!).\n  - Symmetric matrices (like covariance `Σ`) ALWAYS have real eigenvalues and **orthogonal eigenvectors** (`A = Q Λ Q^T`).\n  - **Positive Semi-Definite (PSD)**: `x^T A x ≥ 0` for all `x` ⇔ all `λ_i ≥ 0` (required for valid covariance matrices, convex Hessians, and Mercer kernels!).\n- **Singular Value Decomposition (SVD)** works on **ANY rectangular `m × n` matrix**:\n  `A = U Σ V^T`\n  - `U` (`m×m` orthogonal), `V` (`n×n` orthogonal), `Σ` (diagonal non-negative singular values `σ_1 ≥ σ_2 ≥ ...`).\n  - **Best Rank-`r` Approximation (Eckart-Young Theorem)**: Keep top `r` singular triplets → minimizes Frobenius error! Powers **PCA, LoRA low-rank intuition, Latent Semantic Analysis, and matrix factorization**!"
+        },
+        {
+          "id": "ml-matrix-calculus",
+          "title": "Matrix Calculus: Gradients, Jacobians, Hessians & Chain Rule for ML",
+          "difficulty": "Medium",
+          "sourceRef": "The Matrix Calculus You Need For Deep Learning (Parr & Howard)",
+          "links": {
+            "article": "https://explained.ai/matrix-calculus/",
+            "doc": "https://cs229.stanford.edu/main_notes.pdf"
+          },
+          "studyNote": "## Essential Matrix Derivatives (Memorize & Know Shape Rules!)\n- **Gradient `∇_x f(x)`**: Same shape as `x`, points in direction of steepest ascent.\n- **Jacobian `J`**: Matrix of partial derivatives `J_ij = ∂f_i / ∂x_j` for vector-to-vector map `R^n → R^m`.\n- **Hessian `H`**: Matrix of 2nd partials `H_ij = ∂²f / (∂x_i ∂x_j)`. If `H ≽ 0` everywhere → function is **convex** (every local minimum is global!). Its **condition number `λ_max / λ_min`** governs how violently gradient descent zig-zags!\n\n### Top 4 Derivatives Used in Derivations\n```text\n∂(a^T x) / ∂x   = a\n∂(x^T A x) / ∂x = (A + A^T) x    (= 2Ax when A is symmetric!)\nFor Y = X W (X: B×d_in, W: d_in×d_out, dL/dY: B×d_out):\n  dL/dX = (dL/dY) · W^T   (shape check: (B×d_out)(d_out×d_in) = B×d_in!)\n  dL/dW = X^T · (dL/dY)   (shape check: (d_in×B)(B×d_out) = d_in×d_out!)\n```\n**Golden Interview Trick**: Always verify matrix backprop formulas by **matching shapes** — there is almost always only ONE transpose/order whose inner dimensions match!"
+        },
+        {
+          "id": "ml-probability-bayes",
+          "title": "Probability Rules, Independence, Bayes Theorem & Naive Bayes",
+          "difficulty": "Easy",
+          "sourceRef": "MML Ch. 6 · 3Blue1Brown Bayes · StatQuest Naive Bayes",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+            "article": "https://www.youtube.com/watch?v=O2L2Uv9pdDA",
+            "doc": "https://mml-book.github.io/"
+          },
+          "studyNote": "## Bayes Theorem & Generative vs Discriminative Classifiers\n```text\nPosterior = (Likelihood × Prior) / Evidence\nP(y | x)  =  P(x | y) · P(y) / P(x)\n```\n- **Classic Medical/Fraud Base-Rate Trap**: Test has 99% sensitivity & 99% specificity, disease prevalence is 0.1%. Positive test → `P(disease|+) ≈ 0.001×0.99 / (0.001×0.99 + 0.999×0.01) ≈ 9%` — NOT 99%!\n- **Naive Bayes Assumption**: Assumes features are **conditionally independent given class `y`**: `P(x_1..x_d | y) = Π P(x_j | y)`.\n  - Use **log-probabilities** (`Σ log P(x_j | y)`) to prevent floating-point underflow!\n  - Use **Laplace Smoothing (`+α`)** so an unseen word doesn't multiply the entire class probability by `0`!\n- **Generative (`P(x, y)`: Naive Bayes, GMM, Diffusion)** vs **Discriminative (`P(y | x)`: Logistic Regression, Neural Nets)**: Discriminative models usually beat generative on classification with enough data because they don't waste capacity modeling `P(x)`!"
+        },
+        {
+          "id": "ml-distributions-clt",
+          "title": "Core Distributions (Gaussian, Bernoulli, Softmax/Exp Family), Covariance & CLT",
+          "difficulty": "Easy",
+          "sourceRef": "CS229 Notes · Probabilistic ML (Murphy)",
+          "links": {
+            "article": "https://cs229.stanford.edu/main_notes.pdf",
+            "github": "https://github.com/probml/pml-book",
+            "practice": "https://www.deep-ml.com/problems/10"
+          },
+          "studyNote": "## Probability Toolkit for ML Interviews\n- **Expectation & Variance Identities**:\n  - `E[aX + bY] = aE[X] + bE[Y]` (ALWAYS true, even if dependent!).\n  - `Var(X) = E[X^2] - (E[X])^2`; `Var(aX) = a^2 Var(X)`; `Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y)`.\n  - *Directly proves Attention scaling*: If `q_i, k_i ~ N(0, 1)` indep, `Var(Σ_{i=1..d} q_i k_i) = d` → divide by `sqrt(d)` to restore unit variance!\n- **Multivariate Gaussian `N(μ, Σ)`**: Diagonal `Σ` = uncorrelated features; full `Σ` rotates ellipse along eigenvectors.\n- **Central Limit Theorem (CLT)**: Sample mean of `n` i.i.d. variables approaches `N(μ, σ^2/n)` → std error shrinks as `1 / sqrt(n)` (cutting A/B confidence interval in half requires **4× more samples!**).\n- **Jensen's Inequality**: For convex `f`, `f(E[X]) ≤ E[f(X)]` (and concave `log`: `E[log X] ≤ log E[X]`) — directly derives **ELBO in VAEs & EM**!"
+        },
+        {
+          "id": "ml-mle-map",
+          "title": "Maximum Likelihood (MLE) vs Maximum A Posteriori (MAP) & Loss Equivalence",
+          "difficulty": "Medium",
+          "sourceRef": "CS229 Notes · StatQuest MLE",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=XepXtl9YKwc",
+            "doc": "https://cs229.stanford.edu/main_notes.pdf"
+          },
+          "studyNote": "## The Unifying Bridge Between Probability and Loss Functions!\n- **MLE**: Pick `θ` maximizing data likelihood `argmax Σ log P(y_i | x_i; θ)` (= minimizing **Negative Log-Likelihood**!).\n  - **Gaussian noise `y ~ N(w^T x, σ^2)`** → MLE **literally equals MSE (Mean Squared Error)**!\n  - **Bernoulli `y ~ Bern(σ(w^T x))`** → MLE **literally equals Binary Cross-Entropy**!\n  - **Categorical / Softmax** → MLE **literally equals Cross-Entropy** (and LLM next-token loss)!\n- **MAP**: Add a prior belief `P(θ)`: `argmax [ Σ log P(y_i | x_i; θ) + log P(θ) ]`.\n  - **Gaussian Prior `w ~ N(0, τ^2 I)`** → MAP **literally equals L2 Regularization (Ridge / Weight Decay)**!\n  - **Laplace Prior `w ~ Laplace(0, b)`** → MAP **literally equals L1 Regularization (Lasso)**!\n- **As `n → ∞`**: Data likelihood overwhelms prior, so MAP converges to MLE."
+        },
+        {
+          "id": "ml-info-theory",
+          "title": "Information Theory: Entropy, Cross-Entropy, Perplexity & KL Divergence",
+          "difficulty": "Medium",
+          "sourceRef": "Chris Olah: Visual Information Theory · 3Blue1Brown · StatQuest",
+          "links": {
+            "article": "https://colah.github.io/posts/2015-09-Visual-Information/",
+            "youtube": "https://www.youtube.com/watch?v=YtebGVx-Fxw",
+            "doc": "https://www.youtube.com/watch?v=GlYgs6v2YfU"
+          },
+          "studyNote": "## The Core Formulas Behind Classification, Trees & LLM Training\n- **Entropy `H(P) = -Σ P(x) log P(x)`**: Minimum average bits needed to encode samples from true distribution `P`. Uniform = max entropy; deterministic = 0.\n- **Cross-Entropy `H(P, Q) = -Σ P(x) log Q(x)`**: Average bits spent when encoding `P` using model `Q`.\n- **KL Divergence `KL(P || Q) = Σ P(x) log(P(x) / Q(x)) = H(P, Q) - H(P) ≥ 0`**:\n  - Extra wasted bits from using `Q` instead of true `P`!\n  - Since `H(P)` is constant wrt model params `θ`, **minimizing Cross-Entropy IS minimizing `KL(P_data || Q_θ)`!**\n- **Asymmetry of KL (Frontier RLHF Favorite!)**:\n  - **Forward KL `KL(P || Q)`** (*mean-seeking / mode-covering*): Penalizes `Q(x) → 0` whenever `P(x) > 0` → forces `Q` to cover all modes (pretraining MLE!).\n  - **Reverse KL `KL(Q || P)`** (*mode-seeking*): Forces `Q(x) = 0` wherever `P(x) = 0` → concentrates sharply on one high-density mode (RLHF & Variational Inference!)."
+        },
+        {
+          "id": "ml-bias-variance-cv",
+          "title": "Bias-Variance Decomposition, Overfitting & Cross-Validation",
+          "difficulty": "Easy",
+          "sourceRef": "ISLR/ISLP Ch. 2 & Ch. 5 · StatQuest",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+            "article": "https://www.statlearning.com/",
+            "doc": "https://scikit-learn.org/stable/modules/cross_validation.html"
+          },
+          "studyNote": "## Exact Decomposition of Expected Squared Test Error\n```text\nE[ (y - f̂(x))^2 ] = Bias(f̂(x))^2  +  Var(f̂(x))  +  σ_ε^2 (Irreducible Noise)\n```\n- **High Bias (Underfitting)**: Model too rigid (linear fit on curved data) → **both train & val error are high**. *Fixes*: More expressive model, better features, lower regularization, train longer.\n- **High Variance (Overfitting)**: Model memorizes training noise → **low train error, huge val gap**. *Fixes*: More data, stronger L1/L2/dropout regularization, bagging (Random Forest), simpler model, data augmentation.\n- **Cross-Validation Rules**:\n  - **Stratified K-Fold**: Preserves class ratios on imbalanced classification.\n  - **Group K-Fold**: Keeps all records of the same `user_id` / patient in ONE fold (prevents leakage!).\n  - **Time-Series Rolling Split**: Always train on past, validate on future!"
+        }
+      ]
+    },
+    {
+      "id": "ml-02-classical-supervised",
+      "title": "02 · Classical Supervised ML: Linear Models, Trees, Boosting & SVMs",
+      "videoUrl": "https://www.youtube.com/watch?v=Gv9_4yMHFhI",
+      "problems": [
+        {
+          "id": "ml-linear-regression",
+          "title": "Linear Regression: OLS Normal Equation, Gradient Descent & Collinearity",
+          "difficulty": "Easy",
+          "sourceRef": "StatQuest Linear Regression · Stanford CS229 · ISLP Ch. 3",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7ArmBVF2dCs",
+            "doc": "https://cs229.stanford.edu/main_notes.pdf",
+            "practice": "https://www.deep-ml.com/problems/14"
+          },
+          "studyNote": "## Closed-Form vs Iterative Optimization\nMinimize `J(w) = (1/2n) ||Xw - y||_2^2`:\n- **Normal Equation**: Setting `∇_w J = 0` gives `w* = (X^T X)^-1 X^T y`.\n  - *Complexity*: `O(d^3 + n d^2)` — instant when `d < 10,000`, unusable when `d = 10^6`!\n  - *Failure mode*: Singular/ill-conditioned `X^T X` when features are multicollinear or `d > n` → use **SVD pseudoinverse** or **Ridge `(X^T X + λI)^-1`**!\n- **Gradient Descent**: `w ← w - η · (1/n) X^T (Xw - y)` — `O(nd)` per epoch, scales to billions of rows (needs **feature scaling** so loss contours aren't stretched ellipses!).\n- **Outlier Sensitivity**: Squared error magnifies outliers quadratically → swap MSE for **Huber Loss** (quadratic near 0, linear in tails) or L1 (MAE)!"
+        },
+        {
+          "id": "ml-regularization-l1-l2",
+          "title": "Regularization: Ridge (L2) vs Lasso (L1) Geometry & Sparsity Proof",
+          "difficulty": "Easy",
+          "sourceRef": "ISLP Ch. 6 · StatQuest Ridge vs Lasso",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Xm2C_gTAl8c",
+            "article": "https://www.statlearning.com/",
+            "practice": "https://www.deep-ml.com/problems/43"
+          },
+          "studyNote": "## Why Does L1 Produce Exact Zeros While L2 Only Shrinks?\n1. **Geometric View**: Contours of OLS error hit the **L1 diamond `|w_1| + |w_2| ≤ t`** right at its sharp **corners on the axes** (`w_j = 0`!), whereas the smooth **L2 circle `w_1^2 + w_2^2 ≤ t`** touches off-axis!\n2. **Gradient View**:\n   - L2 penalty gradient is `2λw` → vanishes as `w → 0`, so weights shrink asymptotically toward 0 without hitting exact 0.\n   - L1 subgradient is `λ · sign(w)` → constant push of magnitude `λ` all the way into **exact `0`** (automatic feature selection!).\n- **Correlated Features Trap**: Lasso arbitrarily picks 1 feature from a correlated pair and zeros the other; Ridge shares weight evenly. **Elastic Net (`λ_1 ||w||_1 + λ_2 ||w||_2^2`)** gets BOTH sparsity and stability!\n- **Remember**: ALWAYS standardize features before L1/L2, and **never regularize the bias intercept `b`**!"
+        },
+        {
+          "id": "ml-logistic-regression",
+          "title": "Logistic Regression: Sigmoid, Log-Odds, Convexity & Softmax Generalization",
+          "difficulty": "Easy",
+          "sourceRef": "CS229 Notes · StatQuest Logistic Regression",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=yIYKR4sgzI8",
+            "practice": "https://www.deep-ml.com/problems/106",
+            "doc": "https://cs229.stanford.edu/main_notes.pdf"
+          },
+          "studyNote": "## Why Logistic Regression Uses Cross-Entropy — NOT MSE!\n- Models log-odds linearly: `log(p / (1-p)) = w^T x + b  ⇒  p = σ(z) = 1 / (1 + e^-z)`.\n- **Why MSE Fails Here**: Plugging sigmoid into MSE creates a **non-convex** loss with flat vanishing-gradient plateaus!\n- **Binary Cross-Entropy (Log Loss)**: `L = -[y log p + (1-y) log(1-p)]` is **strictly convex** AND yields a magically clean gradient:\n  `∇_w L = (1/n) X^T (p - y)` (identical form to Linear Regression — zero `σ'(z)` vanishing factor!).\n- **Linearly Separable Data Gotcha**: Without L2 regularization, weights grow to `±∞` trying to push sigmoid to exact `0` and `1`!\n- **Multi-Class**: Softmax `P(y=k|x) = exp(z_k) / Σ_j exp(z_j)` + categorical cross-entropy (translation invariant: subtracting `max(z)` doesn't change probabilities!)."
+        },
+        {
+          "id": "ml-decision-trees",
+          "title": "Decision Trees (CART): Gini vs Information Gain, Splits & Overfitting",
+          "difficulty": "Easy",
+          "sourceRef": "ISLP Ch. 8 · StatQuest Decision Trees",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=_L39rN6gz7Y",
+            "practice": "https://www.deep-ml.com/problems/20",
+            "article": "https://www.statlearning.com/"
+          },
+          "studyNote": "## How CART Builds Trees Greedily\nAt each node, test candidate `(feature, threshold)` splits and maximize impurity reduction:\n- **Gini Impurity** (default in sklearn, faster — no `log`!): `G = 1 - Σ p_k^2`.\n- **Entropy / Information Gain**: `H = -Σ p_k log_2 p_k`; `IG = H(parent) - weighted_avg(H(children))`.\n- **Regression Trees**: Minimize weighted **Variance / MSE** inside child leaves (leaf prediction = mean of samples in leaf).\n- **Strengths**: Zero feature scaling needed, handles non-linear interactions & missing values, totally interpretable.\n- **Fatal Weakness**: **Extremely high variance** (tiny data tweak changes root split completely!) and **axis-aligned step boundaries** (cannot extrapolate linear trends outside training range!) → fixed by **Ensembles**!"
+        },
+        {
+          "id": "ml-bagging-random-forest",
+          "title": "Bagging & Random Forests: Variance Reduction Math & Out-of-Bag Error",
+          "difficulty": "Easy",
+          "sourceRef": "ISLP Ch. 8 · StatQuest Random Forests",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=J4Wdy0Wc_xQ",
+            "doc": "https://scikit-learn.org/stable/modules/ensemble.html"
+          },
+          "studyNote": "## Why Averaging Trees Works — And Why Feature Subsampling Is the Secret!\nFor `B` identically distributed trees each with variance `σ^2` and pairwise correlation `ρ`:\n```text\nVar(average of B trees) = ρ · σ^2  +  ((1 - ρ) / B) · σ^2\n```\n- **Pure Bagging** trains deep trees on bootstrap samples (sampling `n` rows with replacement — leaves **~36.8% (`1/e`) Out-of-Bag (OOB)** samples per tree for free validation!).\n  - *Problem*: If 1 dominant feature drives every tree's top split, `ρ` stays high, bottlenecking variance reduction!\n- **Random Forest Breakthrough**: At **every split**, restrict search to a random subset of **`m ≈ sqrt(d)`** features (classification) or `d/3` (regression) → **decorrelates trees (slashes `ρ`)**, dramatically cutting variance while keeping low bias!\n- **Parallelizable**: All `B` trees train independently (unlike sequential Boosting!)."
+        },
+        {
+          "id": "ml-gradient-boosting-xgboost",
+          "title": "Gradient Boosting & XGBoost / LightGBM: 2nd-Order Newton Steps & Regularization",
+          "difficulty": "Medium",
+          "sourceRef": "XGBoost Paper (Chen & Guestrin, 2016) · StatQuest XGBoost",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=OtD8wVaFm6E",
+            "doc": "https://arxiv.org/abs/1603.02754",
+            "article": "https://xgboost.readthedocs.io/en/stable/tutorials/model.html"
+          },
+          "studyNote": "## Bagging vs Boosting (Classic Placement Comparison!)\n- **Random Forest (Bagging)**: Deep high-variance trees trained **in parallel** → reduces **Variance**.\n- **Gradient Boosting**: Shallow high-bias trees (depth 3–8) trained **sequentially**, where tree `t` fits the **negative gradient (pseudo-residuals)** of loss wrt prior ensemble `F_{t-1}(x)` → primarily reduces **Bias**!\n\n### What Makes XGBoost & LightGBM So Fast & Accurate\n1. **2nd-Order Taylor Approximation**: Uses BOTH 1st derivative `g_i` AND 2nd derivative (Hessian) `h_i` → closed-form optimal leaf weight `w_j* = -Σ g_i / (Σ h_i + λ)` and exact Split Gain formula with L2 leaf penalty `λ` and complexity cost `γ`!\n2. **Sparsity-Aware Split Finding**: Learns optimal default branch direction for missing values automatically.\n3. **Histogram Binning & Leaf-Wise Growth (LightGBM)**: Buckets continuous values into 256 bins (10× faster!) and grows the single leaf with highest gain reduction (watch `max_depth` to prevent overfitting small datasets!)."
+        },
+        {
+          "id": "ml-svm-kernels",
+          "title": "Support Vector Machines (SVM): Maximum Margin, Hinge Loss & Kernel Trick",
+          "difficulty": "Medium",
+          "sourceRef": "CS229 Notes · StatQuest SVM · Scikit-Learn",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=efR1C6CvhmE",
+            "doc": "https://scikit-learn.org/stable/modules/svm.html",
+            "practice": "https://www.deep-ml.com/problems/21"
+          },
+          "studyNote": "## Maximum-Margin Geometry & The Kernel Trick\n- **Objective (Soft-Margin Primal)**: Maximize geometric margin `2 / ||w||` ⇔ minimize `(1/2) ||w||^2 + C · Σ max(0, 1 - y_i (w^T x_i + b))` (**Hinge Loss**!).\n  - Large `C` = narrow strict margin (low bias, high variance); small `C` = wider forgiving margin (stronger regularization).\n- **Support Vectors**: Only training points lying on or inside the margin have non-zero dual weights `α_i > 0` — moving all other points changes the decision boundary **zero**!\n- **The Kernel Trick**: In the Dual formulation, data ONLY appears as dot products `x_i · x_j`. Replace with a PSD **Kernel `K(x, z) = φ(x) · φ(z)`** (e.g., **RBF Kernel `exp(-γ ||x - z||^2)`** = infinite-dimensional feature space!) without ever computing `φ(x)` explicitly!\n- **Scaling Note**: Exact Kernel SVM takes `O(n^2 – n^3)` → great for small/medium high-dim data, beaten by linear models / GBDTs / neural nets at millions of rows!"
+        },
+        {
+          "id": "ml-metrics-roc-pr",
+          "title": "Classification Metrics: Precision/Recall, ROC-AUC vs PR-AUC & Threshold Tuning",
+          "difficulty": "Easy",
+          "sourceRef": "StatQuest ROC & AUC · Deep-ML Metrics",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=4jRBRDbJemM",
+            "practice": "https://www.deep-ml.com/problems/77",
+            "doc": "https://www.deep-ml.com/problems/46"
+          },
+          "studyNote": "## Exact Definitions & Probabilistic Interpretation\n- **Precision** = `TP / (TP + FP)` (*\"Of flagged positives, how many are truly positive?\"* — optimize when false alarms are costly: spam filter, auto-ban).\n- **Recall (TPR / Sensitivity)** = `TP / (TP + FN)` (*\"Of all true positives, how many did we catch?\"* — optimize when misses are catastrophic: cancer screening, fraud ring).\n- **F1** = Harmonic mean `2PR / (P + R)` (punishes extreme imbalance between P and R far more than arithmetic mean!).\n- **ROC-AUC Probabilistic Meaning (Favorite Interview Question!)**: Literally equals the probability that the model assigns a **higher score to a randomly chosen positive example than to a randomly chosen negative example**! Completely threshold-invariant (only cares about ranking order, NOT calibration!).\n- **Why PR-AUC Wins on Rare Classes (0.1% positives)**: Adding 10,000 false positives barely nudges `FPR = FP/(FP+TN)` on ROC, so ROC-AUC stays 0.99 while Precision crashes to 5% — **PR-AUC exposes that immediately!**"
+        }
+      ]
+    },
+    {
+      "id": "ml-03-unsupervised-dimred",
+      "title": "03 · Unsupervised Learning, Clustering & Dimensionality Reduction",
+      "videoUrl": "https://www.youtube.com/watch?v=FgakZw6K1QQ",
+      "problems": [
+        {
+          "id": "ml-kmeans-knn",
+          "title": "KNN & K-Means Clustering: Lloyd Algorithm, K-Means++ & Distance Pitfalls",
+          "difficulty": "Easy",
+          "sourceRef": "ISLP Ch. 12 · StatQuest K-Means & KNN",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=4b5d3muPQmA",
+            "doc": "https://www.youtube.com/watch?v=HVXime0nQeI",
+            "practice": "https://www.deep-ml.com/problems/17"
+          },
+          "studyNote": "## K-Means vs KNN (Never Mix Them Up!)\n- **KNN (Supervised, Non-Parametric)**: Zero training time, `O(nd)` inference (accelerated by KD-Trees / HNSW). High `K` = smoother boundary (higher bias, lower variance); `K=1` = zero training error, high variance!\n- **K-Means (Unsupervised)**: Minimizes within-cluster sum of squares (**WCSS / Inertia**):\n  1. **Assign** each point to nearest centroid.\n  2. **Update** each centroid to mean of assigned points. Repeat until convergence!\n- **Key K-Means Limitations & Fixes**:\n  - Converges to **local optima** → use **K-Means++** (pick subsequent centroids with probability `∝ D(x)^2`) + multiple random restarts!\n  - Assumes **spherical, equal-variance clusters** & sensitive to outliers/feature scale!\n  - Picking `K`: **Elbow Method** (inertia bend) + **Silhouette Score** `(b - a) / max(a, b) ∈ [-1, 1]`."
+        },
+        {
+          "id": "ml-pca-svd",
+          "title": "Principal Component Analysis (PCA): Covariance Eigenvectors & SVD Equivalence",
+          "difficulty": "Easy",
+          "sourceRef": "MML Ch. 10 · StatQuest PCA · Deep-ML #19",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=FgakZw6K1QQ",
+            "doc": "https://mml-book.github.io/",
+            "practice": "https://www.deep-ml.com/problems/19"
+          },
+          "studyNote": "## Two Equivalent Derivations of PCA (Know Both!)\nGiven **mean-centered** data `X ∈ R^{n×d}`:\n1. **Maximum Variance View**: Find unit vector `v_1` maximizing projected variance `v_1^T Σ v_1` subject to `||v_1||^2 = 1`. Using Lagrange multiplier `λ` gives `Σ v_1 = λ v_1` → **top eigenvectors of covariance `Σ = (1/n) X^T X`!**\n2. **Minimum Reconstruction Error View**: Minimizing `||X - X V_k V_k^T||_F^2` yields the exact same top-`k` eigenvectors!\n3. **SVD Equivalence (How Sklearn Actually Computes PCA)**: If `X = U S V^T`, then `X^T X = V S^2 V^T` — right singular vectors `V` ARE the principal components, and explained variance ratios are `s_i^2 / Σ s_j^2` (numerically stable without squaring condition number!).\n- **Pitfalls**: Must standardize features first (otherwise large-unit features dominate PC1!), purely linear, and unsupervised (high-variance direction ≠ most predictive direction for `y`!)."
+        },
+        {
+          "id": "ml-gmm-em",
+          "title": "Gaussian Mixture Models (GMM) & Expectation-Maximization (EM) Derivation",
+          "difficulty": "Hard",
+          "sourceRef": "CS229 Notes · Probabilistic ML",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=C7jhwN6H9LU",
+            "doc": "https://cs229.stanford.edu/main_notes.pdf"
+          },
+          "studyNote": "## Soft Elliptical Clustering & Latent-Variable MLE\nK-Means is literally a hard-assignment, isotropic-covariance special case of **GMM**: `P(x) = Σ_k π_k N(x | μ_k, Σ_k)`.\n- **Why Direct MLE Fails**: The `log(Σ_k ...)` couples all cluster params so setting gradient = 0 has no closed form!\n- **EM Algorithm (Derived via Jensen's Inequality — Maximizes ELBO Monotonically!)**:\n  1. **E-Step**: Compute soft posterior responsibilities `γ_ik = P(z_i = k | x_i) = π_k N(x_i|μ_k,Σ_k) / Σ_j ...`.\n  2. **M-Step**: Update `π_k, μ_k, Σ_k` via closed-form responsibility-weighted averages!\n- **Degeneracy Trap**: If 1 Gaussian collapses onto a single data point (`Σ_k → 0`), likelihood shoots to `+∞`! *Fix*: Add small diagonal jitter `εI` to `Σ_k`!"
+        },
+        {
+          "id": "ml-hierarchical-dbscan",
+          "title": "DBSCAN, Hierarchical Clustering & Isolation Forest Anomaly Detection",
+          "difficulty": "Medium",
+          "sourceRef": "ISLP Ch. 12 · Scikit-Learn Unsupervised",
+          "links": {
+            "article": "https://www.statlearning.com/",
+            "doc": "https://scikit-learn.org/stable/modules/ensemble.html"
+          },
+          "studyNote": "## When K-Means Fails (Non-Spherical Shapes & Outliers)\n- **DBSCAN**: Density-based clustering using `(ε, minPts)`. Discovers **arbitrary non-convex shapes** (crescents, rings), needs **no pre-specified `K`**, and labels sparse points naturally as **noise/outliers**! *Weakness*: Struggles when clusters have wildly different densities (use **HDBSCAN**) or in high dimensions where Euclidean distances concentrate!\n- **Agglomerative Hierarchical Clustering**: Builds a full dendrogram bottom-up (Single, Complete, Average, or **Ward** linkage) — cut at any height afterward. `O(n^2 log n)` limits huge `n`.\n- **Isolation Forest (Production Favorite for Anomaly Detection!)**: Randomly splits features; **anomalies are few and different, so they get isolated in much shorter random tree path lengths** than dense normal points!"
+        },
+        {
+          "id": "ml-manifold-tsne-umap",
+          "title": "Non-Linear Visualization: t-SNE vs UMAP & Interpretation Traps",
+          "difficulty": "Medium",
+          "sourceRef": "Understanding Deep Learning · Manifold Embeddings",
+          "links": {
+            "article": "https://udlbook.github.io/udlbook/",
+            "doc": "https://mml-book.github.io/"
+          },
+          "studyNote": "## Inspecting High-Dimensional LLM & Image Embeddings Without Fooling Yourself\n- **t-SNE**: Models local pairwise affinities in high-D as Gaussians and in 2D as **heavy-tailed Student-t** (prevents the \"crowding problem\"), minimizing `KL(P || Q)`.\n- **UMAP**: Constructs fuzzy topological neighbor graph and optimizes cross-entropy — **10× faster**, scales to millions of vectors, preserves **more global structure**, and supports `.transform()` on new points!\n- **4 Mandatory Interpretation Rules**:\n  1. Never treat cluster **sizes** or **distances between far clusters** in t-SNE as literal metric distances!\n  2. Always run PCA first (e.g. 1536 → 50 dims) to denoise before t-SNE.\n  3. Perplexity / `n_neighbors` dramatically changes apparent cluster counts — inspect multiple values!"
+        },
+        {
+          "id": "ml-feature-selection-stat",
+          "title": "Hypothesis Testing, p-Values, Multiple Testing (Bonferroni/FDR) & Mutual Info",
+          "difficulty": "Easy",
+          "sourceRef": "StatQuest FDR · Statistical Inference for ML",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=L3nlGfSyHV0",
+            "article": "https://www.statlearning.com/"
+          },
+          "studyNote": "## Statistics Every ML & Data Interview Tests\n- **p-Value Definition (Get This Word-for-Word Right!)**: Probability of observing a test statistic *at least as extreme as yours*, **assuming the Null Hypothesis `H_0` is true** — it is **NOT** `P(H_0 is true | data)`!\n- **Type I (`α`, False Positive)** vs **Type II (`β`, False Negative; Power = `1 - β`)**.\n- **Multiple Testing Problem**: Testing 20 independent metrics at `α = 0.05` gives a `1 - 0.95^20 = 64%` chance of at least 1 bogus \"statistically significant\" winner!\n  - *Fixes*: **Bonferroni** (`α / m`, conservative) or **Benjamini-Hochberg FDR** (controls expected fraction of false discoveries!).\n- **Pearson Correlation vs Mutual Information**: Pearson ONLY detects linear relationships (`r = 0` on `y = x^2`!); **Mutual Information `I(X; Y) = KL(P(X,Y) || P(X)P(Y))`** captures arbitrary non-linear statistical dependence!"
+        }
+      ]
+    },
+    {
+      "id": "ml-04-neural-nets-backprop",
+      "title": "04 · Neural Networks, Backpropagation & Training Dynamics",
+      "videoUrl": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+      "problems": [
+        {
+          "id": "ml-perceptron-mlp",
+          "title": "Perceptrons, MLPs & Universal Approximation Theorem",
+          "difficulty": "Easy",
+          "sourceRef": "3Blue1Brown Deep Learning Ch. 1 · Understanding Deep Learning Ch. 3–4",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=aircAruvnKk",
+            "doc": "https://udlbook.github.io/udlbook/",
+            "practice": "https://www.deep-ml.com/problems/24"
+          },
+          "studyNote": "## Why Depth Beats Pure Width\n- A single linear layer cannot even solve **XOR** (not linearly separable!). Stacking linear layers without a non-linearity collapses to 1 matrix: `W_2(W_1 x) = (W_2 W_1) x`!\n- **Universal Approximation Theorem**: A 1-hidden-layer MLP with a non-polynomial activation can approximate any continuous function on a compact set — **but may need exponentially many neurons**!\n- **Why Deep Networks Win**: Depth creates **hierarchical compositional piecewise-linear regions** — `L` layers of width `D` create exponentially more linear regions (`O((D/d)^L)`) than a single shallow wide layer with the same parameter count!"
+        },
+        {
+          "id": "ml-autograd-backprop",
+          "title": "Computational Graphs, Reverse-Mode Autodiff & Backpropagation",
+          "difficulty": "Medium",
+          "sourceRef": "Karpathy Micrograd · Chris Olah Backprop · 3Blue1Brown Ch. 3–4",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+            "article": "https://colah.github.io/posts/2015-08-Backprop/",
+            "github": "https://github.com/karpathy/micrograd"
+          },
+          "studyNote": "## Why Deep Learning Uses Reverse-Mode (Not Forward-Mode) Autodiff!\nIn ML we map **billions of parameters `θ ∈ R^N` → 1 scalar loss `L ∈ R`**:\n- **Forward-mode autodiff** computes 1 column of the Jacobian per pass → needs **`N` (billions of) passes!**\n- **Reverse-mode autodiff (Backpropagation)** computes **ALL `N` gradients `∂L/∂θ` in ONE single backward pass** (~2× forward FLOPs)!\n\n### Key Local Gradient Rules (Graph Gates)\n- **Add gate (`z = x + y`)**: Distributes upstream gradient equally (`dx += dz, dy += dz`).\n- **Mul gate (`z = x * y`)**: Swaps inputs (`dx += y * dz, dy += x * dz`).\n- **Max gate (`ReLU: max(0, x)`)**: Routes gradient ONLY to active branch (`dx += (x > 0) * dz`).\n- **Fan-out (variable reused twice)**: **SUM** incoming gradients from all branches (classic bug in custom autograd: overwriting `grad =` instead of accumulating `grad +=`!)."
+        },
+        {
+          "id": "ml-activations",
+          "title": "Activation Functions: Sigmoid/Tanh Saturation, ReLU, GELU, SiLU & SwiGLU",
+          "difficulty": "Easy",
+          "sourceRef": "StatQuest GELU/SiLU/SwiGLU · Shazeer GLU Paper (2020)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=2FaI2Fen1mQ",
+            "doc": "https://arxiv.org/abs/2002.05202",
+            "practice": "https://www.deep-ml.com/problems/42"
+          },
+          "studyNote": "## Evolution of Non-Linearities From 1990s to Modern LLMs\n- **Sigmoid**: `σ'(x) = σ(x)(1 - σ(x)) ≤ 0.25`! Multiplying `0.25` across 20 layers shrinks gradients by `10^-12` (vanishing gradient) + non-zero-centered outputs cause zig-zag updates! Use ONLY on final binary probability output!\n- **ReLU (`max(0, x)`)**: Constant gradient `1` for `x > 0` → unlocked deep networks! *Issue*: **Dying ReLU** (if a large update pushes a neuron permanently `< 0`, its gradient stays `0` forever!).\n- **GELU / SiLU (Swish = `x · σ(x)`)**: Smooth, non-monotonic slight negative dip near `x ≈ -0.5`, zero dead-neuron corner — standard in GPT-2/BERT/ViT!\n- **SwiGLU (LLaMA / PaLM / Qwen / DeepSeek)**: `(SiLU(x W_gate) ⊙ (x W_up)) W_down` — multiplicative gating acts like dynamic per-token feature routing!"
+        },
+        {
+          "id": "ml-weight-init",
+          "title": "Weight Initialization: Symmetry Breaking, Xavier/Glorot vs He/Kaiming",
+          "difficulty": "Medium",
+          "sourceRef": "Karpathy Makemore Part 3 · Understanding Deep Learning Ch. 7",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+            "doc": "https://udlbook.github.io/udlbook/"
+          },
+          "studyNote": "## Preserving Signal & Gradient Variance Across 100 Layers!\n- **Why Zero Initialization Fails**: Every neuron in a hidden layer outputs identical values and receives **identical gradients** → symmetry never breaks (1,000 neurons behave like 1 neuron!).\n- **Variance Propagation Math**: For `y = Σ_{i=1..n_in} w_i x_i`, `Var(y) = n_in · Var(w) · Var(x)`.\n  - If `n_in · Var(w) > 1` → activations **explode** exponentially across layers; if `< 1` → they **vanish to 0**!\n- **Exact Formulas**:\n  - **Xavier / Glorot (Tanh/Linear)**: `Var(w) = 2 / (n_in + n_out)` (or `1 / n_in`).\n  - **He / Kaiming (ReLU)**: ReLU zeroes half the distribution, halving variance → double weight variance: **`Var(w) = 2 / n_in`**!\n  - **GPT-2 / LLM Residual Projection Scaling**: Scale output projections (`W_O`, `W_down`) by **`1 / sqrt(2 · n_layers)`** so residual stream variance doesn't grow linearly with depth `L`!"
+        },
+        {
+          "id": "ml-vanishing-residuals",
+          "title": "Vanishing/Exploding Gradients, Gradient Clipping & Residual Streams",
+          "difficulty": "Easy",
+          "sourceRef": "ResNet (He et al., 2015) · Karpathy Backprop Ninja",
+          "links": {
+            "doc": "https://arxiv.org/abs/1512.03385",
+            "youtube": "https://www.youtube.com/watch?v=q8SA3rM6ckI"
+          },
+          "studyNote": "## Why Deep Plain Networks Degrade Even on Training Error!\nResNet revealed that a 56-layer plain CNN had **higher training error** than a 20-layer CNN — NOT overfitting, but an **optimization failure** (product of 56 Jacobians either shrinks to 0 or blows up)!\n- **Residual Skip Connection (`x_{l+1} = x_l + F(x_l)`)**:\n  `∂L / ∂x_l = (∂L / ∂x_L) · (1 + ∂(Σ F)/∂x_l)`\n  That **`+ 1` identity term** routes clean gradients directly from the loss to layer 1 unmodified!\n- **Gradient Clipping (`clip_grad_norm_(params, 1.0)`)**: If global L2 gradient norm `||g|| > C`, rescale `g ← g · (C / ||g||)` — keeps exact update **direction** while preventing exploding cliff steps from wrecking weights!"
+        },
+        {
+          "id": "ml-normalization",
+          "title": "Normalization Internals: BatchNorm vs LayerNorm vs RMSNorm & QK-Norm",
+          "difficulty": "Medium",
+          "sourceRef": "BatchNorm (2015) · LayerNorm (2016) · RMSNorm (2019)",
+          "links": {
+            "doc": "https://arxiv.org/abs/1502.03167",
+            "article": "https://arxiv.org/abs/1910.07467",
+            "practice": "https://www.deep-ml.com/problems/115"
+          },
+          "studyNote": "## The Exact Axis Difference Every ML Interviewer Tests!\nFor tensor shape `(B, T, D)` (or CNN `(B, C, H, W)`):\n| Norm | Normalizes Across | Train vs Eval Difference? | Where Used |\n|---|---|---|---|\n| **BatchNorm** | Batch `B` (per feature/channel) | **YES!** Uses batch stats at train, EMA running mean/var at eval (`model.eval()` bug!) | CNNs / Vision |\n| **LayerNorm** | Feature dim `D` (per token independently!) | **NO!** Zero batch coupling — works at `B=1` & variable seq lengths! | Transformers (GPT-2/BERT) |\n| **RMSNorm** | Feature dim `D` (drops mean centering, scales by RMS only!) | **NO!** ~10–15% faster, equal quality | Modern LLMs (LLaMA 3, Qwen, Gemma) |\n| **QK-Norm** | Applied to `Q` and `K` heads before dot product | Prevents attention logit explosion at huge scale! | Frontier LLMs & DiT |\n\n**Why Transformers Ditched BatchNorm**: Variable sequence lengths, small micro-batches on multi-GPU training, and unstable batch-axis token statistics!"
+        },
+        {
+          "id": "ml-regularization-dl",
+          "title": "Deep Regularization: Inverted Dropout, Label Smoothing & Weight Decay",
+          "difficulty": "Easy",
+          "sourceRef": "Deep Learning Book Ch. 7 · Deep-ML #151 & #194",
+          "links": {
+            "doc": "https://www.deeplearningbook.org/",
+            "practice": "https://www.deep-ml.com/problems/151",
+            "article": "https://www.deep-ml.com/problems/194"
+          },
+          "studyNote": "## How Deep Regularizers Actually Work Under the Hood\n1. **Inverted Dropout (Why We Divide by `1 - p` During Training!)**:\n   - During training, randomly zero activations with prob `p` AND **scale survivors by `1 / (1 - p)`** so expected activation stays identical between training and inference (zero extra compute at test time!). Acts as an implicit ensemble of `2^N` sub-networks!\n   - *LLM Note*: Frontier single-epoch LLM pretraining (trillions of unique tokens) sets **dropout = 0.0** (no overfitting on 1 pass!), re-enabling slight dropout only during small SFT!\n2. **Label Smoothing (`y_smooth = (1 - ε) y_onehot + ε / V`)**: Prevents overconfident infinite logits, improves probability calibration & generalization.\n3. **Data Augmentation**: Random crops/Mixup/CutMix (vision) or synthetic paraphrases — cheapest way to inject true domain invariances!"
+        },
+        {
+          "id": "ml-training-diagnostics",
+          "title": "Karpathy Recipe for Training Neural Nets: Sanity Checks & Debugging",
+          "difficulty": "Medium",
+          "sourceRef": "Andrej Karpathy: A Recipe for Training Neural Networks",
+          "links": {
+            "article": "https://karpathy.github.io/2019/04/25/recipe/",
+            "youtube": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+            "github": "https://github.com/karpathy/makemore"
+          },
+          "studyNote": "## The 6 Non-Negotiable Sanity Checks Before Scaling Any Run (Karpathy)\n1. **Verify Loss at Init**: Before 1 gradient step, random classifier over `V` balanced classes MUST have `loss ≈ ln(V)` (e.g., `ln(10) ≈ 2.30`, `ln(50257) ≈ 10.82`)! If init loss is 40.0, your output weights are way too large (\"hockey-stick loss\" wasted compute!).\n2. **Overfit ONE Tiny Batch (8–32 samples)**: Turn off regularization and verify train loss drops straight to `0.000`! Catches 90% of silent bugs (wrong loss shape, forgotten `zero_grad()`, wrong transpose, inverted mask!).\n3. **Input-Independent Baseline**: Feed all-zero inputs — verify real inputs beat all-zeros!\n4. **Visualize Exact Batch Right Before `model(x)`**: Catches mis-normalized images, shifted targets, or leaked labels instantly!\n5. **Track Update-to-Data Ratio**: `std(lr * grad) / std(weight)` should sit near `~1e-3` across layers (if `1e-1` → LR too high; if `1e-5` → dead layer!)."
+        }
+      ]
+    },
+    {
+      "id": "ml-05-optimization-generalization",
+      "title": "05 · Optimization, Loss Functions & Modern Generalization Theory",
+      "videoUrl": "https://www.youtube.com/watch?v=IHZwWFHWa-w",
+      "problems": [
+        {
+          "id": "ml-sgd-momentum",
+          "title": "SGD, Mini-Batch Gradient Noise, Momentum & Nesterov Acceleration",
+          "difficulty": "Easy",
+          "sourceRef": "Distill: Why Momentum Really Works · 3Blue1Brown Ch. 2",
+          "links": {
+            "article": "https://distill.pub/2017/momentum/",
+            "youtube": "https://www.youtube.com/watch?v=IHZwWFHWa-w",
+            "practice": "https://www.deep-ml.com/problems/47"
+          },
+          "studyNote": "## Why Mini-Batch SGD + Momentum Beats Full-Batch GD\n- **Ill-Conditioned Ravines**: When curvature is steep along one axis and flat along another, vanilla GD oscillates wildly across walls and crawls down the valley.\n- **Momentum (`v_t = β v_{t-1} + g_t; w ← w - η v_t`)**: Exponential moving average of past gradients cancels opposite oscillations while accelerating consistent downhill directions by `1 / (1 - β)` (10× at `β = 0.9`)!\n- **Nesterov Momentum (NAG)**: Evaluates gradient at the **lookahead position `w - η β v_{t-1}`**, braking smoothly before overshooting minima!\n- **Implicit Regularization of Mini-Batch Noise**: Stochastic gradient noise naturally kicks parameters out of sharp brittle minima toward **flatter, better-generalizing basins**!"
+        },
+        {
+          "id": "ml-adaptive-adamw",
+          "title": "Adaptive Optimizers: RMSProp, Adam Bias Correction & AdamW Decoupled Decay",
+          "difficulty": "Medium",
+          "sourceRef": "Adam (2014) · AdamW (Loshchilov & Hutter, 2017)",
+          "links": {
+            "doc": "https://arxiv.org/abs/1711.05101",
+            "article": "https://arxiv.org/abs/1412.6980",
+            "practice": "https://www.deep-ml.com/problems/169"
+          },
+          "studyNote": "## Exact AdamW Equations (Must Know Cold!)\n```text\nm_t = β1 · m_{t-1} + (1 - β1) · g_t           (1st moment: momentum, β1 = 0.9)\nv_t = β2 · v_{t-1} + (1 - β2) · g_t^2         (2nd moment: uncentered variance, β2 = 0.95–0.999)\nm̂_t = m_t / (1 - β1^t),   v̂_t = v_t / (1 - β2^t)   (bias correction for zero init!)\nw_t = w_{t-1} - η · λ · w_{t-1} - η · m̂_t / (sqrt(v̂_t) + ε)\n```\n### Two Crucial Interview Questions\n1. **Why is bias correction needed?** Because `m_0 = v_0 = 0`, at step `t=1` `v_1 = 0.001 g_1^2` is tiny unless divided by `(1 - 0.999^1)`!\n2. **Why Adam + L2 != AdamW?** Putting `λw` inside `g_t` causes L2 decay to get **divided by `sqrt(v̂_t)`**, so weights with large gradients get almost NO regularization! **AdamW decouples weight decay** cleanly — standard across every modern Transformer! *(Note: in LLMs, `β2 = 0.95` adapts faster to spikes than `0.999`!)*"
+        },
+        {
+          "id": "ml-muon-second-order",
+          "title": "Frontier Optimizers: Muon (Newton-Schulz Orthogonalization) & 2nd-Order Intuition",
+          "difficulty": "Hard",
+          "sourceRef": "Deep-ML #170 & #172 · Frontier LLM Optimization",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/170",
+            "doc": "https://www.deep-ml.com/problems/172"
+          },
+          "studyNote": "## Going Beyond Elementwise Adaptive Updates (2025/2026 Frontier!)\n- **Newton's Method**: Uses exact inverse Hessian `w ← w - H^-1 g` (quadratic convergence, zero ravine zig-zag!), **but storing & inverting `N × N` Hessian is `O(N^3)` — impossible for `N = 10^10`!**\n- **AdamW** approximates only the *diagonal* of `H`.\n- **Muon (MomentUm Orthogonalized by Newton-Schulz)**:\n  - For 2D weight matrices (Attention & MLP projections), gradient updates are often low-rank and dominated by a few huge singular directions!\n  - Muon computes momentum matrix `M` and **orthogonalizes it** (`U V^T`, forcing all singular values to ~1) efficiently in **BF16 via 5 Newton-Schulz matrix-multiply iterations** — zero SVD needed!\n  - Amplifies rare important learning directions, cutting compute-to-target-loss by ~20–35% on Transformers (paired with AdamW for 1D biases/norms/embeddings)!"
+        },
+        {
+          "id": "ml-lr-schedules",
+          "title": "Learning Rate Schedules: Warmup, Cosine Decay, WSD & Critical Batch Size",
+          "difficulty": "Medium",
+          "sourceRef": "Deep-ML #155 · Scaling & Optimization Dynamics",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/155",
+            "doc": "https://d2l.ai/"
+          },
+          "studyNote": "## Controlling Step Sizes Across Training\n1. **Linear Warmup (First 1–5% of steps)**: At step 0, Adam's `v_t` variance estimates are noisy and random weights produce huge outlier gradients → ramping `lr: 0 → lr_max` prevents early divergence & attention collapse!\n2. **Cosine Annealing**: Decays smoothly from `lr_max` down to `0.1 × lr_max` — big steps explore basins early, small steps settle cleanly into deep valleys!\n3. **WSD (Warmup → Stable → Decay)**: Modern frontier favorite! Keeps LR constant at plateau indefinitely so you can branch off a short rapid **Cooldown/Decay** phase (annealing on high-quality math/code data!) at **any** token horizon without knowing total tokens upfront!\n4. **Batch Size Scaling**: Doubling batch size cuts gradient variance by 2× (linear/sqrt LR scaling works ONLY up to the **Critical Batch Size `B_crit`**; past `B_crit`, larger batches waste FLOPs with diminishing returns!)."
+        },
+        {
+          "id": "ml-loss-functions-deep",
+          "title": "Deep Loss Taxonomy: Cross-Entropy, Focal, Huber & InfoNCE Contrastive",
+          "difficulty": "Medium",
+          "sourceRef": "Lilian Weng Contrastive · Deep-ML Losses",
+          "links": {
+            "article": "https://lilianweng.github.io/posts/2021-05-31-contrastive/",
+            "practice": "https://www.deep-ml.com/problems/192"
+          },
+          "studyNote": "## Matching Loss Functions to Geometry & Noise\n- **MSE vs MAE vs Huber (`δ`)**: MSE = Gaussian noise (sensitive to outliers); MAE = Laplace noise (median, non-differentiable at 0); **Huber** blends smooth quadratic MSE near 0 with outlier-proof linear MAE beyond `|e| > δ`!\n- **Focal Loss**: `-(1 - p_t)^γ log(p_t)` (typically `γ = 2`). Multiplies easy well-classified background negatives (`p_t = 0.99 → (0.01)^2 = 0.0001`) by near-zero so gradients focus exclusively on hard misclassified examples!\n- **InfoNCE / NT-Xent Contrastive Loss**:\n  `L = -log( exp(sim(q, k^+) / τ) / Σ_j exp(sim(q, k_j) / τ) )`\n  - **Temperature `τ`** (e.g., `0.05–0.07`): Controls hardness! Small `τ` puts huge gradient weight on the **hardest negatives**; too small causes collapse if false negatives exist!"
+        },
+        {
+          "id": "ml-double-descent",
+          "title": "Modern Generalization: Classical U-Curve vs Deep Double Descent",
+          "difficulty": "Hard",
+          "sourceRef": "Deep Double Descent (OpenAI, 2019) · Welch Labs",
+          "links": {
+            "doc": "https://arxiv.org/abs/1912.02292",
+            "youtube": "https://www.youtube.com/watch?v=z64a7USuGX0"
+          },
+          "studyNote": "## Why 100-Billion-Parameter Models Don't Overfit Horribly!\n- **Classical Regime**: As capacity increases, test error goes down then spikes up as model fits noise.\n- **Interpolation Threshold (`Params ≈ Effective Data`)**: Test error **PEAKS sharply** right where the model has barely enough capacity to memorize 100% of training data (forced to contort wildly to hit every noisy label!).\n- **Modern Over-Parameterized Regime (`Params >> Data`)**: Past the threshold, infinitely many solutions achieve 0 train loss — and **SGD's implicit bias** selects the **smoothest, minimum-norm interpolating solution**, causing test error to **drop a SECOND time** below the classical minimum!\n- **Interview Insight**: Explains both **model-wise** AND **epoch-wise** double descent (and why early stopping matters most right at the interpolation threshold!)."
+        },
+        {
+          "id": "ml-grokking-scaling",
+          "title": "Grokking, Neural Scaling Laws & μP (Maximal Update Parameterization)",
+          "difficulty": "Hard",
+          "sourceRef": "Grokking (OpenAI, 2022) · Chinchilla · Lilian Weng Scaling Laws",
+          "links": {
+            "doc": "https://arxiv.org/abs/2201.02177",
+            "article": "https://lilianweng.github.io/posts/2026-06-24-scaling-laws/",
+            "youtube": "https://www.youtube.com/watch?v=IHikLL8ULa4"
+          },
+          "studyNote": "## Surprising Phase Transitions & Transferring Hyperparameters to 100B Scale\n- **Grokking**: On algorithmic tasks (e.g., modular addition), a Transformer first **memorizes** training pairs (100% train, 0% val), then after 10×–100× more steps under **weight decay**, suddenly snaps to **100% validation accuracy**! *Mechanism*: Weight decay penalizes high-norm memorization circuits until a simpler, lower-norm generalizing Fourier/algorithmic circuit wins!\n- **Chinchilla Scaling Law**: `L(N, D) = E + A / N^α + B / D^β` (`E ≈ 1.69` = irreducible entropy of natural language!).\n- **μP (Maximal Update Parameterization)**: Under standard parameterization, optimal LR shrinks unpredictably as model width grows (too expensive to sweep at 70B!). **μP** scales per-layer init & LR precisely with width `1/width` so the exact optimal LR tuned on a **40M proxy model transfers zero-shot to a 100B run**!"
+        }
+      ]
+    },
+    {
+      "id": "ml-06-vision-sequence-repr",
+      "title": "06 · CNNs, Sequence Models & Representation Learning",
+      "videoUrl": "https://www.youtube.com/watch?v=YCzL96nL7j0",
+      "problems": [
+        {
+          "id": "ml-cnn-mechanics",
+          "title": "CNN Mechanics: Output Shape Formula, Receptive Fields & Depthwise Convolutions",
+          "difficulty": "Easy",
+          "sourceRef": "Deep Learning Book Ch. 9 · Deep-ML #41",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=QzY57FaENXg",
+            "practice": "https://www.deep-ml.com/problems/41",
+            "doc": "https://d2l.ai/"
+          },
+          "studyNote": "## Exact Convolution Shape & Parameter Formulas\n- **Output Spatial Size**: `H_out = floor((H_in + 2P - K) / S) + 1` (with dilation `D`: replace `K` with `D(K-1) + 1`).\n- **Parameters per Conv2D Layer**: `(K_h × K_w × C_in + 1) × C_out` — completely **independent of image resolution `H × W`** thanks to **weight sharing** (translation equivariance + local inductive bias)!\n- **Why Two `3×3` Convs Beat One `5×5` Conv (VGG Insight)**: Same `5×5` effective receptive field, **28% fewer parameters** (`18 C^2` vs `25 C^2`), and an extra non-linearity!\n- **Depthwise Separable Conv (MobileNet)**: Splits spatial `3×3` per-channel conv + pointwise `1×1` channel mixing → **8×–9× fewer FLOPs!**"
+        },
+        {
+          "id": "ml-resnet-vit",
+          "title": "Vision Architectures: ResNet Inductive Bias vs Vision Transformer (ViT)",
+          "difficulty": "Medium",
+          "sourceRef": "ResNet (2015) · ViT (Dosovitskiy et al., 2020)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=TrdevFK_am4",
+            "doc": "https://arxiv.org/abs/2010.11929"
+          },
+          "studyNote": "## Inductive Bias vs Data Scaling Trade-Off\n- **CNNs (ResNet)**: Hard-coded **locality & translation equivariance** → data-efficient on small/medium datasets (<1M images), limited global receptive field in early layers.\n- **Vision Transformer (ViT)**: Slices image `(H, W, 3)` into `N = (H/P)(W/P)` patches (e.g. `16×16`), applies 1 linear patch projection (= Conv2D with `kernel=stride=16`!), adds learned 2D/RoPE positional embeddings + optional `[CLS]` token, and runs pure global self-attention!\n  - **Weak inductive bias**: Underperforms ResNet on small ImageNet-1K without strong augmentation/pretraining, **but crushes CNNs when scaled to 100M+ image-text pairs (CLIP/SigLIP)** and unifies seamlessly with LLMs!"
+        },
+        {
+          "id": "ml-rnn-bptt",
+          "title": "Recurrent Neural Networks (RNNs) & BPTT Vanishing Gradient Math",
+          "difficulty": "Easy",
+          "sourceRef": "Deep Learning Book Ch. 10 · Deep-ML #54",
+          "links": {
+            "doc": "https://www.deeplearningbook.org/",
+            "practice": "https://www.deep-ml.com/problems/54"
+          },
+          "studyNote": "## Why Vanilla RNNs Cannot Remember Long Context\nRecurrence: `h_t = tanh(W_hh h_{t-1} + W_xh x_t + b)`.\n- **BPTT (Backpropagation Through Time)**: Gradient from step `T` back to step `1` multiplies the **exact same matrix `W_hh` `(T - 1)` times**:\n  `∂h_T / ∂h_1 = Π_{t=2..T} diag(1 - h_t^2) · W_hh`\n- If largest singular value `σ_max(W_hh) < 1` → **vanishes exponentially** (forgets anything >15 tokens ago!).\n- If `σ_max(W_hh) > 1` → **explodes exponentially** (fixed only partially by gradient clipping!).\n- **Secondary Fatal Flaw**: Strictly **sequential** across time `T` — cannot parallelize training across GPUs like Transformers!"
+        },
+        {
+          "id": "ml-lstm-gru",
+          "title": "Gated Sequence Models: LSTM Cell-State Highway vs GRU",
+          "difficulty": "Medium",
+          "sourceRef": "Chris Olah: Understanding LSTMs · StatQuest LSTM",
+          "links": {
+            "article": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+            "youtube": "https://www.youtube.com/watch?v=YCzL96nL7j0",
+            "practice": "https://www.deep-ml.com/problems/59"
+          },
+          "studyNote": "## How LSTM Fixed Vanishing Gradients Before Transformers\nIntroduces an **additive Cell State `c_t`** (the temporal equivalent of a ResNet skip connection!) controlled by 3 sigmoid gates:\n```text\nForget Gate: f_t = σ(W_f [h_{t-1}, x_t])    (what fraction of old memory to keep)\nInput Gate:  i_t = σ(W_i [h_{t-1}, x_t])    (what new candidate c̃_t to write)\nCell Update: c_t = f_t ⊙ c_{t-1} + i_t ⊙ tanh(W_c [h_{t-1}, x_t])\nOutput Gate: o_t = σ(W_o [h_{t-1}, x_t]);   h_t = o_t ⊙ tanh(c_t)\n```\n- Because `∂c_t / ∂c_{t-1} = f_t` (no repeated `W_hh` matrix multiplication!), setting `f_t ≈ 1` preserves gradients over hundreds of steps!\n- **GRU**: Merges cell & hidden state into 1 vector with only **2 gates (Reset & Update)** → ~25% fewer params, comparable accuracy! Still sequential (`O(T)`), which is why Transformers took over!"
+        },
+        {
+          "id": "ml-seq2seq-bahdanau",
+          "title": "Seq2Seq Bottleneck & Bahdanau (Additive) vs Luong (Multiplicative) Attention",
+          "difficulty": "Medium",
+          "sourceRef": "Bahdanau et al. (2014) · Dive into Deep Learning",
+          "links": {
+            "doc": "https://arxiv.org/abs/1409.0473",
+            "article": "https://d2l.ai/"
+          },
+          "studyNote": "## The Exact Motivation That Invented Modern Attention\n- **Early Seq2Seq Flaw**: Encoder squeezed an entire 100-word sentence into **ONE fixed-size vector `h_T`** → translation quality collapsed on long sentences!\n- **Bahdanau Attention (2014)**: Let the decoder peek directly at **ALL encoder hidden states `{h_1, ..., h_T}`** at every output step via learned alignment weights!\n  - **Additive (Bahdanau)**: `e_ij = v^T tanh(W_s s_{i-1} + W_h h_j)`.\n  - **Multiplicative / Dot-Product (Luong → Vaswani Transformer)**: `e_ij = s_i^T W h_j` — runs as a single blazing-fast GPU matrix multiply!\n- **Next Leap (2017)**: Vaswani et al. noticed if attention connects every token to every other token directly in `O(1)` path length, **you can delete the RNN completely!**"
+        },
+        {
+          "id": "ml-word2vec-tfidf",
+          "title": "From TF-IDF to Distributed Embeddings: Word2Vec & Negative Sampling",
+          "difficulty": "Easy",
+          "sourceRef": "Word2Vec (Mikolov, 2013) · Jay Alammar · StatQuest",
+          "links": {
+            "article": "https://jalammar.github.io/illustrated-word2vec/",
+            "youtube": "https://www.youtube.com/watch?v=viZrOnJclY0",
+            "doc": "https://arxiv.org/abs/1301.3781"
+          },
+          "studyNote": "## Why Dense Embeddings Replaced Sparse Bag-of-Words\n- **TF-IDF / BM25**: Sparse `V`-dimensional vector weighting local frequency × inverse document rarity `log(N / df)`. Orthogonal vectors (`\"car\"` and `\"automobile\"` have 0 dot product!), yet still unbeatable for exact keyword matching!\n- **Word2Vec (Distributional Hypothesis: \"Words in similar contexts share meaning\")**:\n  - **Skip-Gram**: Predict surrounding context words from center word (better for rare words!). **CBOW**: Predict center from context average.\n  - **Negative Sampling Breakthrough**: Computing full softmax over `V = 100,000` words every step is way too slow → turn it into **binary logistic regression** contrasting 1 true neighbor pair against `K = 5..20` randomly sampled negative words (`∝ freq^0.75`)!\n- **Static vs Contextual Limitation**: Word2Vec assigns ONE vector to `\"bank\"` (river vs finance); Transformers compute **dynamic context-dependent vectors**!"
+        },
+        {
+          "id": "ml-contrastive-clip",
+          "title": "Self-Supervised & Contrastive Learning: BERT MLM vs SimCLR vs CLIP",
+          "difficulty": "Medium",
+          "sourceRef": "CLIP (2021) · Umar Jamil BERT & CLIP · Lilian Weng",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=90mGPxR2GgY",
+            "article": "https://lilianweng.github.io/posts/2021-05-31-contrastive/",
+            "doc": "https://arxiv.org/abs/2103.00020"
+          },
+          "studyNote": "## Learning World-Class Representations Without Manual Labels\n1. **Masked Language Modeling (BERT — Bidirectional Encoder)**: Mask 15% of tokens and predict them using **both left & right context** → produces rich bidirectional embeddings for classification, NER, and rerankers (cannot autoregressively generate fluently!).\n2. **Causal LM (GPT/LLaMA/Claude — Autoregressive Decoder)**: Predict next token left-to-right → **100% of tokens contribute gradient every step** (vs 15% in BERT!) AND unifies all tasks as generation!\n3. **Contrastive Learning (SimCLR / CLIP / Sentence-BERT)**: Pull positive pairs (2 augmented views of an image, or `(image, caption)`) together and push `B - 1` in-batch negatives apart using symmetric InfoNCE loss — **larger batch size `B` = harder negatives = sharper representations!**"
+        }
+      ]
+    },
+    {
+      "id": "ml-07-transformer-mechanics",
+      "title": "07 · Transformer Mechanics: Line-by-Line Math & Tensor Shapes",
+      "videoUrl": "https://www.youtube.com/watch?v=bCz4OMemCcA",
+      "problems": [
+        {
+          "id": "ml-tokenization-mechanics",
+          "title": "Tokenization Mechanics: BPE, WordPiece, Unigram & Embedding Weight Tying",
+          "difficulty": "Easy",
+          "sourceRef": "Karpathy minbpe · Stanford CS336 Lecture 1",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=zduSFxRajkE",
+            "github": "https://github.com/karpathy/minbpe",
+            "doc": "https://www.youtube.com/watch?v=SQ3fZ1sAqXI"
+          },
+          "studyNote": "## Under the Hood of LLM Tokenizers & Embeddings\n- **BPE (Byte-Pair Encoding — GPT/LLaMA/Claude)**: Bottom-up greedy frequency merging starting from 256 raw UTF-8 bytes → guarantees zero `<UNK>` on any Unicode/emoji/code byte!\n- **WordPiece (BERT)**: Merges pair maximizing likelihood ratio `count(ab) / (count(a) · count(b))`.\n- **Unigram LM (SentencePiece / T5)**: Top-down — starts with huge vocab and prunes tokens causing smallest corpus likelihood drop.\n- **Embedding Matrix & Weight Tying**:\n  - Input lookup `E ∈ R^{V × d}` maps token ID → vector; Output LM-head `W_out ∈ R^{d × V}` projects final hidden state to vocab logits.\n  - **Weight Tying (`W_out = E^T`)**: Cuts params drastically in small models (e.g. GPT-2 124M saves 38M params!); frontier 70B+ models often **untie** `E` and `W_out` for extra expressivity since `V·d` is a tiny fraction of total params!"
+        },
+        {
+          "id": "ml-scaled-attention-math",
+          "title": "Scaled Dot-Product Attention: Variance Proof, Masking & Softmax Jacobian",
+          "difficulty": "Medium",
+          "sourceRef": "Attention Is All You Need · 3Blue1Brown Ch. 6 · Umar Jamil",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+            "doc": "https://arxiv.org/abs/1706.03762",
+            "article": "https://jalammar.github.io/illustrated-transformer/"
+          },
+          "studyNote": "## Exact Derivation Interviewers Ask on the Whiteboard\n```text\nS = (Q · K^T) / sqrt(d_k)   [shape: (B, H, T_q, T_k)]\nA = softmax(S + M, dim=-1)  [rows sum to 1]\nO = A · V                   [shape: (B, H, T_q, d_v)]\n```\n1. **Exact Variance Proof for `1 / sqrt(d_k)`**:\n   Assume `q_i, k_i` are i.i.d. with mean `0` and variance `1`:\n   `Var(q · k) = Σ_{i=1..d_k} Var(q_i k_i) = Σ_{i=1..d_k} (E[q_i^2]E[k_i^2] - 0) = d_k`.\n   Standard deviation grows as `sqrt(d_k)` → unscaled dot products hit `±30`, pushing softmax to near one-hot where **softmax Jacobian `diag(a) - a a^T ≈ 0`** (dead gradients!). Dividing by `sqrt(d_k)` restores variance = `1`!\n2. **Softmax Backward Pass (Classic Coding Follow-Up!)**:\n   Given upstream `dA`, `dS_i = A_i · (dA_i - Σ_j A_j dA_j)` — clean 1-line vectorized formula!"
+        },
+        {
+          "id": "ml-mha-tensor-flow",
+          "title": "Multi-Head Attention Tensor Flow: Shapes, Subspace Rank & Output Mixing",
+          "difficulty": "Medium",
+          "sourceRef": "Umar Jamil Transformer From Scratch · Illustrated Transformer",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=ISNdQcPhsts",
+            "article": "https://jalammar.github.io/illustrated-transformer/",
+            "practice": "https://www.deep-ml.com/problems/94"
+          },
+          "studyNote": "## Trace Every Single Tensor Dimension!\nInput `X: (B, T, D)`, `H` heads, `d_k = D / H`:\n```text\n1. Fused QKV Projection:  X @ W_qkv         → (B, T, 3D) → split into Q, K, V each (B, T, D)\n2. Split Heads & Permute: view(B, T, H, d_k).transpose(1, 2) → (B, H, T, d_k)\n3. Batched Attention:     softmax(Q @ K^T / sqrt(d_k)) @ V   → (B, H, T, d_k)\n4. Concat Heads:          transpose(1, 2).contiguous().view(B, T, D)\n5. Output Mixing:         concat @ W_O                       → (B, T, D)\n```\n### Why `W_O` Is Mandatory (Even Though Shapes Already Match!)\nWithout `W_O`, heads would stay siloed in separate `d_k` slices — `W_O` linearly **mixes information across all `H` heads** and projects each head's low-rank result back into the shared residual stream!\n**Parameter Count per MHA Layer** (no biases): `4 × D^2` (`W_Q, W_K, W_V, W_O`)!"
+        },
+        {
+          "id": "ml-causal-masking",
+          "title": "Causal Masking, Teacher Forcing, Exposure Bias & Encoder vs Decoder",
+          "difficulty": "Easy",
+          "sourceRef": "Illustrated GPT-2 · Karpathy GPT From Scratch",
+          "links": {
+            "article": "https://jalammar.github.io/illustrated-gpt2/",
+            "youtube": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+            "practice": "https://www.deep-ml.com/problems/107"
+          },
+          "studyNote": "## How Autoregressive Training Parallelizes Over All `T` Tokens\n- **Training (Teacher Forcing)**: Feed ground-truth sequence `[t_0, t_1, ..., t_{T-1}]`, apply upper-triangular `-∞` mask so position `i` only attends to `0..i`, and compute cross-entropy against shifted targets `[t_1, t_2, ..., t_T]` **all in ONE parallel forward pass!**\n- **Exposure Bias**: During training, the model always sees clean ground-truth prefix tokens; during inference, it conditions on its **own sampled tokens** — one early slip can snowball! (Mitigated by RL / on-policy post-training!).\n- **Why Decoder-Only Won Over Encoder-Decoder (T5) & Encoder-Only (BERT)**: Simpler uniform scaling, 100% token gradient density, seamless KV-cache prefix reuse, and handles classification/translation/coding/chat all via unified prompting!"
+        },
+        {
+          "id": "ml-positional-rope",
+          "title": "Positional Encodings: Sinusoidal, ALiBi & Exact RoPE 2D Rotation Math",
+          "difficulty": "Hard",
+          "sourceRef": "RoFormer (Su et al., 2021) · LLaMA Architecture",
+          "links": {
+            "doc": "https://arxiv.org/abs/2104.09864",
+            "youtube": "https://www.youtube.com/watch?v=Mn_9W1nCFLo",
+            "practice": "https://www.deep-ml.com/problems/85"
+          },
+          "studyNote": "## Why Self-Attention Is Permutation-Equivariant — And How RoPE Solves It\nWithout positional info, attention treats `\"dog bites man\"` and `\"man bites dog\"` as identical sets!\n1. **Absolute Sinusoidal / Learned**: Added to input embeddings (`x + p_m`). Struggles to extrapolate beyond max training length `L_train`.\n2. **ALiBi**: Adds linear negative slope penalty `-m_h · |i - j|` straight to attention logits — simple & strong length extrapolation, slightly weaker long-range sharp recall.\n3. **RoPE (Rotary Position Embedding — Industry Standard!)**:\n   - Pairs adjacent features `(x_{2i}, x_{2i+1})` of **`Q` and `K` ONLY** (NOT `V`!) and rotates pair `i` at position `m` by angle `m · θ_i`, where `θ_i = base^(-2i / d_k)`!\n   - **Exact Relative Property**: `(R_m q)^T (R_n k) = q^T R_m^T R_n k = q^T R_{n - m} k` — dot product depends **EXACTLY on relative offset `(n - m)`!**\n   - Low indices rotate fast (local syntax); high indices rotate slow (long-distance structure)!"
+        },
+        {
+          "id": "ml-gqa-mla-math",
+          "title": "Attention Variants: MHA vs MQA vs GQA vs DeepSeek MLA Math",
+          "difficulty": "Hard",
+          "sourceRef": "GQA (2023) · DeepSeek-V3 MLA (2024)",
+          "links": {
+            "doc": "https://arxiv.org/abs/2305.13245",
+            "article": "https://arxiv.org/abs/2412.19437",
+            "youtube": "https://www.youtube.com/watch?v=oM4VmoabDAI"
+          },
+          "studyNote": "## Comparing KV-Cache Footprints Across Frontier Architectures\n| Variant | KV Heads | KV Cache Size Ratio | Quality vs MHA | Used In |\n|---|---|---|---|---|\n| **MHA** | `H` (= `H_q`) | `1.0×` (baseline) | Baseline | GPT-3, LLaMA 1 |\n| **MQA** | `1` | `1/H` (e.g., 64× smaller!) | Slight degradation | PaLM, Falcon |\n| **GQA** | `G` (e.g., `8`) | `G/H` (e.g., **8× smaller!**) | Virtually identical! | LLaMA 3, Qwen, Mistral, Gemma |\n| **MLA (DeepSeek)** | Low-rank latent `c_KV` (`d_c ≈ 512`) + decoupled RoPE `k_R` | **~15×–20× smaller!** | **Matches/beats MHA!** | DeepSeek-V2 / V3 / R1 |\n\n### The Algebraic Absorption Trick in MLA\nBecause `q^T (W_{UK} c_KV) = (q^T W_{UK}) c_KV`, DeepSeek absorbs the up-projection `W_{UK}` directly into `W_Q` at inference time — never materializing full multi-head `K` or `V` matrices in HBM! *(Separate small decoupled RoPE vector handles position so RoPE doesn't block matrix absorption!)*"
+        },
+        {
+          "id": "ml-prenorm-ffn-memory",
+          "title": "Pre-Norm vs Post-Norm, Residual Stream & FFN as Key-Value Memory",
+          "difficulty": "Medium",
+          "sourceRef": "3Blue1Brown Ch. 7 · Transformer Circuits · Geva et al.",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=9-Jl0dxWQs8",
+            "article": "https://transformer-circuits.pub/2021/framework/index.html",
+            "practice": "https://www.deep-ml.com/problems/178"
+          },
+          "studyNote": "## What Attention and FFN Actually Do Inside a Transformer!\n- **Attention** = **Information Routing** (*moves information BETWEEN token positions*).\n- **FFN / MLP** (`~2/3` of all model parameters!) = **Knowledge Storage & Computation** (*processes information WITHIN each token independently!*).\n  - Mechanistic view (Geva et al. / 3Blue1Brown Ch. 7): First matrix `W_up` matches input patterns (**Keys**), activation gates matches, and `W_down` writes factual associations (**Values**) back into the residual stream (*\"Michael Jordan\" → \"basketball\"*!).\n- **Pre-Norm (`x + Sublayer(Norm(x))`) vs Post-Norm (`Norm(x + Sublayer(x))`)**:\n  - Post-Norm forces gradients through LayerNorm on every skip path → unstable without careful warmup!\n  - Pre-Norm keeps a **pure unscaled identity highway** from layer 0 to layer `L` → trains stably at 100+ layers (requires 1 final Norm before the LM-head!)."
+        },
+        {
+          "id": "ml-kv-cache-mechanics",
+          "title": "KV-Cache Mechanics: Exact Tensor Shapes, FLOPs Savings & Memory Math",
+          "difficulty": "Medium",
+          "sourceRef": "LLaMA KV-Cache Walkthrough · Google Scaling Book",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Mn_9W1nCFLo",
+            "article": "https://jax-ml.github.io/scaling-book/inference/"
+          },
+          "studyNote": "## Why Generation Without KV-Cache Is `O(T^3)` — And How Caching Fixes It!\nGenerating token `t` ONLY requires the single new query vector `q_t (B, H, 1, d_k)` attending against ALL prior keys `K_{1..t}` and values `V_{1..t}`!\n- **Without KV-Cache**: Recomputes `K, V` for all `1..t-1` previous tokens at EVERY decode step → `O(T^2)` wasted projections and `O(T^3)` total attention work!\n- **With KV-Cache**:\n  1. **Prefill** (prompt length `P`): Compute `K, V` for all `P` tokens in parallel; save into cache `(B, H_kv, P, d_k)`.\n  2. **Decode step `t`**: Feed ONLY **1 new token** `(B, 1, D)`, compute `q_t, k_t, v_t`, append `k_t, v_t` to cache, run `softmax(q_t @ K_cache^T / sqrt(d_k)) @ V_cache`!\n- **Exact Formula**: `KV_bytes = 2 × n_layers × n_kv_heads × d_head × seq_len × batch × bytes_per_elem`.\n  - **Example (8B LLaMA-3: 32L, 8 KV heads, d=128, BF16)**: `2 × 32 × 8 × 128 × 2 = 131 KB / token` → **16.4 GB for 128K context!**"
+        },
+        {
+          "id": "ml-long-context-mechanics",
+          "title": "Context Extrapolation Mechanics: RoPE Base Scaling, YaRN & Sliding Window",
+          "difficulty": "Hard",
+          "sourceRef": "RoPE / YaRN · Mixtral Sliding Window Attention",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UiX8K-xBUpE",
+            "doc": "https://arxiv.org/abs/2104.09864"
+          },
+          "studyNote": "## Why Models Fail Beyond Training Length — And Exact Mathematical Fixes\n1. **Position Interpolation (PI)**: Scales position index `m → m · (L_train / L_target)` linearly — squeezes all dimensions equally, blurring high-frequency local token precision!\n2. **NTK-Aware & YaRN Scaling**: Increases RoPE base `θ` (e.g., `10,000 → 500,000`), keeping **high-frequency local dimensions untouched** while interpolating **low-frequency global dimensions** + small attention temperature rescale `sqrt(t)`!\n3. **Sliding Window Attention (SWA — Mistral / Gemma 2)**: Each token attends ONLY to the last `W = 4,096` tokens → **bounded `O(W)` KV-cache!** Across `L` stacked layers, effective receptive field still grows to `L × W` (e.g., `32 × 4K = 128K`!) — best paired with periodic 1-in-4 full global attention layers!"
+        }
+      ]
+    },
+    {
+      "id": "ml-08-llm-efficiency-mechanics",
+      "title": "08 · LLM Decoding, Quantization, LoRA, FlashAttention & MoE Mechanics",
+      "videoUrl": "https://www.youtube.com/watch?v=zy8ChVd_oTM",
+      "problems": [
+        {
+          "id": "ml-decoding-sampling-math",
+          "title": "Decoding & Sampling Math: Greedy, Beam Search, Temperature, Top-K, Top-P & Min-P",
+          "difficulty": "Easy",
+          "sourceRef": "Chip Huyen: Sampling · HuggingFace LLM Course",
+          "links": {
+            "article": "https://huyenchip.com/2024/01/16/sampling.html",
+            "doc": "https://huggingface.co/learn/llm-course/chapter1/1"
+          },
+          "studyNote": "## Turning Raw Logits `z ∈ R^V` Into Output Tokens\n- **Temperature `T`**: `P_i = exp(z_i / T) / Σ exp(z_j / T)`.\n  - `T → 0`: Sharpens into Greedy `argmax`. `T = 1`: Raw model distribution. `T > 1`: Flattens distribution (higher entropy/creativity, higher hallucination risk!).\n- **Beam Search (Width `B`)**: Tracks top-`B` highest cumulative log-probability sequences (`Σ log P(t_i)`, with length normalization `/ len^α` so shorter sequences aren't unfairly favored!). Great for translation/ASR, **causes dull repetition in open-ended chat!**\n- **Nucleus Sampling (Top-P)**: Sort probs descending, take smallest prefix summing `≥ p`, renormalize.\n- **Min-P**: Keep tokens with `P_i ≥ min_p · max(P)` — stays crisp when model is 95% confident, stays diverse when 10 tokens tie at 8%!"
+        },
+        {
+          "id": "ml-perplexity-bits",
+          "title": "Language Modeling Metrics: Cross-Entropy, Perplexity & Bits-Per-Byte (BPB)",
+          "difficulty": "Easy",
+          "sourceRef": "Information Theory for LMs · Karpathy GPT-2",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=6ArSys5qHAU",
+            "article": "https://colah.github.io/posts/2015-09-Visual-Information/"
+          },
+          "studyNote": "## Exact Relationship Between Loss and Perplexity\n```text\nPerplexity (PPL) = exp( -(1/T) Σ log P(x_t | x_<t) ) = exp( CrossEntropyLoss )\n```\n- **Intuition**: PPL = `10` means on average the model is as uncertain as choosing uniformly among **10 equally likely next tokens**! Random guessing over `V = 50,000` gives `PPL = 50,000`!\n- **Crucial Frontier Gotcha (Never Compare Raw Perplexity Across Different Tokenizers!)**:\n  - A character-level tokenizer has way lower per-token PPL (predicting `\"e\"` after `\"th\"` is easy!) than a 128K BPE tokenizer — even if the BPE model is 10× smarter!\n  - **Fair Tokenizer-Agnostic Metric**: **Bits Per Byte (BPB)** = `(Total_NLL_in_bits) / Total_UTF8_Bytes`!"
+        },
+        {
+          "id": "ml-flash-attention-math",
+          "title": "FlashAttention Math: Online Safe Softmax Recurrence & IO Complexity",
+          "difficulty": "Hard",
+          "sourceRef": "FlashAttention-2 (Dao, 2023) · Umar Jamil Triton Derivation",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=zy8ChVd_oTM",
+            "doc": "https://arxiv.org/abs/2307.08691"
+          },
+          "studyNote": "## Exact Online Softmax Recurrence (How FlashAttention Avoids `O(N^2)` HBM!)\nSuppose block 1 gave running max `m_1`, denominator `l_1`, unnormalized output `O_1`. Now tile 2 arrives with scores `S_2` and values `V_2`:\n```text\nm_new = max(m_1, rowmax(S_2))\nl_new = exp(m_1 - m_new) · l_1  +  rowsum( exp(S_2 - m_new) )\nO_new = exp(m_1 - m_new) · O_1  +  exp(S_2 - m_new) @ V_2\n(At very end of all K,V tiles: O_final = O_new / l_new!)\n```\n- **Why It's Exact (Zero Approximation!)**: Rescaling previous partial sums by `exp(m_old - m_new)` corrects all prior exponentials mathematically identically to computing global softmax in one pass!\n- **HBM IO Complexity**: Standard attention = `O(N d + N^2)` HBM accesses; FlashAttention = **`O(N^2 d^2 / M_SRAM)`** — up to **10× fewer slow HBM trips!**"
+        },
+        {
+          "id": "ml-mixed-precision-fp8",
+          "title": "Floating-Point Formats (FP32 / FP16 / BF16 / FP8) & Master Weights Math",
+          "difficulty": "Hard",
+          "sourceRef": "Deep-ML #160 · DeepSeek-V3 FP8 · Google Scaling Book",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/160",
+            "article": "https://jax-ml.github.io/scaling-book/training/",
+            "doc": "https://arxiv.org/abs/2412.19437"
+          },
+          "studyNote": "## Bit Anatomy of ML Floating-Point Formats\n| Format | Sign | Exponent (Range) | Mantissa (Precision) | Max Value | Key Property |\n|---|---|---|---|---|---|\n| **FP32** | 1 | 8 bits | 23 bits | `3.4 × 10^38` | Optimizer master weights & accumulations |\n| **FP16** | 1 | **5 bits** | 10 bits | `65,504` | Overflows/underflows easily → **needs dynamic Loss Scaling!** |\n| **BF16** | 1 | **8 bits** | 7 bits | `3.4 × 10^38` | Same range as FP32 → drop-in stable training! |\n| **FP8 E4M3** | 1 | 4 bits | 3 bits | `448` | Forward/weights (more precision, needs block scaling!) |\n| **FP8 E5M2** | 1 | 5 bits | 2 bits | `57,344` | Gradients (wider dynamic range!) |\n\n### Why FP32 Master Weights Are Still Required During BF16 Training\nBF16's 7-bit mantissa has relative precision `~0.8%`. When `lr · grad ≈ 1e-4 · w`, adding it to a BF16 weight **rounds straight back to `w` (zero learning!)** — so AdamW updates an **FP32 master copy** and casts down to BF16 for fast Tensor Core matmuls!"
+        },
+        {
+          "id": "ml-lora-qlora-math",
+          "title": "LoRA & QLoRA Math: Low-Rank Hypothesis, Initialization, Scaling & NF4",
+          "difficulty": "Medium",
+          "sourceRef": "LoRA (2021) · QLoRA (2023) · Umar Jamil",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=PXWYUTMt-AU",
+            "doc": "https://arxiv.org/abs/2106.09685",
+            "article": "https://arxiv.org/abs/2305.14314"
+          },
+          "studyNote": "## Exact Math of Low-Rank Adaptation\nWeight update `W = W_0 + (α / r) · B · A`, where `W_0 ∈ R^{d×k}` is frozen, `A ∈ R^{r×k}`, `B ∈ R^{d×r}`.\n1. **Why `A ~ N(0, σ^2)` and `B = 0` (and NOT both zero!)?**\n   - `B = 0` guarantees `ΔW = 0` at step 0 (preserves pretrained model cleanly!).\n   - If BOTH `A = 0` and `B = 0`, `∂L/∂A = B^T · ... = 0` AND `∂L/∂B = ... · A^T = 0` → **saddle point, zero gradient forever!** Having `A ≠ 0` gives non-zero gradient to `B` on step 1, which then gives non-zero gradient to `A` on step 2!\n2. **Why `α / r` scaling?** Keeps update magnitude roughly invariant when tuning rank `r`.\n3. **QLoRA NF4 (NormalFloat-4)**: Neural weights follow a zero-mean Gaussian — NF4 spaces its 16 quantization bins at **equal probability quantiles** of `N(0, 1)` (information-theoretically optimal 4-bit bins!) + Double Quantization quantizes the quantization constants themselves!"
+        },
+        {
+          "id": "ml-quantization-math",
+          "title": "Quantization Math: Affine vs Symmetric, Calibration, Outliers & AWQ/GPTQ",
+          "difficulty": "Hard",
+          "sourceRef": "Umar Jamil Quantization · AWQ / GPTQ",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=0VdNflU08yA",
+            "article": "https://lilianweng.github.io/posts/2023-01-10-inference-optimization/"
+          },
+          "studyNote": "## Exact Mapping Between FP16 and INT8/INT4\n- **Symmetric Quantization** (centered around 0): `q = clip(round(x / s), -127, 127)`, `s = max(|x|) / 127`. Fast (zero-point = 0, no extra cross-terms in matmul!).\n- **Asymmetric / Affine**: `q = clip(round(x / s) + z, 0, 255)` — better dynamic range for skewed post-ReLU activations.\n- **Granularity**: Per-tensor (crude) → Per-channel → **Per-Group (e.g., 128 weights per scale factor)** — slashes error dramatically!\n- **Why Outliers Break Naive INT8/INT4**: Emergent huge activation channels (`|x| > 50`) blow up scale `s`, crushing 99.9% of normal weights into 1–2 bits!\n  - **SmoothQuant**: Migrates scale mathematically `(X · diag(s)^-1)(diag(s) · W)` from spiky activations into smooth weights!\n  - **AWQ**: Scales up the ~1% salient weight channels (identified by activation magnitudes) before INT4 rounding!\n  - **GPTQ**: Uses approximate inverse Hessian (Optimal Brain Quantization) to compensate remaining unquantized weights for rounding error!"
+        },
+        {
+          "id": "ml-sparse-moe-math",
+          "title": "Sparse MoE Mechanics: Router Softmax, Auxiliary Balance Loss & Shared Experts",
+          "difficulty": "Hard",
+          "sourceRef": "Mixtral (2024) · DeepSeekMoE · Deep-ML #125",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UiX8K-xBUpE",
+            "doc": "https://arxiv.org/abs/2401.04088",
+            "practice": "https://www.deep-ml.com/problems/125"
+          },
+          "studyNote": "## Exact Sparse MoE Forward & Balancing Math\nGiven token `x ∈ R^D`, `E` experts, select top-`K`:\n```text\ng(x) = TopK_Softmax( x · W_router )        [only K entries non-zero!]\ny    = Σ_{i ∈ TopK} g_i(x) · Expert_i(x)   (+ SharedExpert(x) in DeepSeekMoE!)\n```\n- **Auxiliary Load-Balancing Loss (Why It's Differentiable!)**:\n  `L_aux = α · E · Σ_{i=1..E} ( f_i · P_i )`\n  - `f_i` = fraction of tokens dispatched to expert `i` (non-differentiable indicator).\n  - `P_i` = average router probability assigned to expert `i` (**differentiable!**).\n  - Minimized strictly when `f_i = P_i = 1/E` (uniform load across all `E` experts)!\n- **DeepSeek-V3 Upgrade (Aux-Loss-Free Balancing)**: Adds a dynamic bias `b_i` *only* to the Top-K selection score (increasing `b_i` for underloaded experts, decreasing for overloaded) — zero interference with cross-entropy gradients!"
+        },
+        {
+          "id": "ml-ssm-mamba-math",
+          "title": "State Space Models (S4 / Mamba): Discretization & Selective Parallel Scan",
+          "difficulty": "Hard",
+          "sourceRef": "Umar Jamil Mamba & S4 · Gu & Dao (2023)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8Q_tqwpTpVU",
+            "article": "https://www.youtube.com/watch?v=iUfUFKQLGBQ"
+          },
+          "studyNote": "## Linear Recurrence With Parallel Training Speed!\n- **Continuous Linear State Space**: `h'(t) = A h(t) + B x(t)`, `y(t) = C h(t)`.\n- **Zero-Order Hold (ZOH) Discretization** (step size `Δ`):\n  `Ā = exp(Δ A)`, `B̄ = (Δ A)^-1 (exp(Δ A) - I) · Δ B` → discrete recurrence `h_t = Ā h_{t-1} + B̄ x_t`!\n- **Why Mamba Beat Earlier S4 (Selectivity!)**:\n  - S4 kept `Δ, B, C` fixed (LTI → couldn't dynamically ignore filler tokens or copy specific keys!).\n  - **Mamba** makes `Δ_t, B_t, C_t` **input-dependent linear projections of `x_t`** (acting like dynamic LSTM input/forget gates!), losing FFT convolution trick — **recovered via Hardware-Aware Associative Parallel Scan in SRAM** in `O(L)` time and `O(1)` inference state!"
+        }
+      ]
+    },
+    {
+      "id": "ml-09-rl-alignment-math",
+      "title": "09 · Reinforcement Learning, RLHF, DPO & Frontier Reasoning Math",
+      "videoUrl": "https://www.youtube.com/watch?v=8jtAzxUwDj0",
+      "problems": [
+        {
+          "id": "ml-mdp-bellman",
+          "title": "RL Foundations: MDPs, Discounted Return & Bellman Optimality Equations",
+          "difficulty": "Easy",
+          "sourceRef": "OpenAI Spinning Up Ch. 1 · Lilian Weng RL Overview",
+          "links": {
+            "article": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+            "doc": "https://lilianweng.github.io/posts/2018-02-19-rl-overview/",
+            "practice": "https://www.deep-ml.com/problems/157"
+          },
+          "studyNote": "## Mathematical Foundations of Sequential Decision-Making\nAn **MDP** is `(S, A, P, R, γ)` maximizing expected discounted return `G_t = Σ_{k=0..∞} γ^k r_{t+k}`:\n- **State Value `V^π(s)`**: Expected return starting from state `s` under policy `π`.\n- **Action Value `Q^π(s, a)`**: Expected return taking action `a` in state `s`, then following `π`.\n- **Advantage `A^π(s, a) = Q^π(s, a) - V^π(s)`**: How much **better or worse** action `a` is compared to the average action in state `s`!\n- **Bellman Optimality Equation**:\n  `Q*(s, a) = E[ r + γ · max_{a'} Q*(s', a') ]`\n  - **On-Policy** (REINFORCE, PPO, GRPO): Learns strictly from fresh rollouts of current policy `π_θ`.\n  - **Off-Policy** (Q-Learning / DQN / SAC): Can reuse historical replay buffer transitions!"
+        },
+        {
+          "id": "ml-policy-gradient-reinforce",
+          "title": "Policy Gradient Theorem, Log-Derivative Trick & Baseline Variance Reduction",
+          "difficulty": "Medium",
+          "sourceRef": "OpenAI Spinning Up Ch. 3 · Lilian Weng Policy Gradients",
+          "links": {
+            "article": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+            "doc": "https://lilianweng.github.io/posts/2018-04-08-policy-gradient/",
+            "practice": "https://www.deep-ml.com/problems/122"
+          },
+          "studyNote": "## Exact Derivation of the Policy Gradient Theorem!\nWe want `∇_θ J(θ) = ∇_θ E_{τ ~ π_θ}[ R(τ) ]`, where rewards `R(τ)` (e.g., unit tests passing!) are **NOT differentiable** wrt `θ`!\n- **Log-Derivative Trick (`∇ P = P · ∇ log P`)**:\n  ```text\n  ∇_θ J(θ) = E_{τ ~ π_θ} [ Σ_t ∇_θ log π_θ(a_t | s_t) · (G_t - b(s_t)) ]\n  ```\n  Notice the environment dynamics `P(s_{t+1}|s_t, a_t)` **cancel out completely** — you never need a differentiable simulator!\n- **Why Subtracting Any State-Only Baseline `b(s_t)` Is Unbiased (Favorite Frontier Proof!)**:\n  `E_{a ~ π}[ ∇_θ log π(a|s) · b(s) ] = b(s) · Σ_a ∇_θ π(a|s) = b(s) · ∇_θ(1) = 0`!\n  Expected gradient is **100% unchanged**, while variance plummets (and negative advantages actively push down bad trajectories)!"
+        },
+        {
+          "id": "ml-actor-critic-gae",
+          "title": "Actor-Critic Methods, TD Error & Generalized Advantage Estimation (GAE)",
+          "difficulty": "Medium",
+          "sourceRef": "OpenAI Spinning Up · Schulman GAE",
+          "links": {
+            "article": "https://lilianweng.github.io/posts/2018-04-08-policy-gradient/",
+            "doc": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
+          },
+          "studyNote": "## Balancing Bias vs Variance in Advantage Estimation\n- **Monte Carlo Return (`G_t - V(s_t)`)**: **Zero bias**, **huge variance** (noisy over long trajectories!).\n- **1-Step TD Residual (`δ_t = r_t + γ V(s_{t+1}) - V(s_t)`)**: **Low variance**, **biased** if Critic `V` is inaccurate!\n- **GAE (`λ ∈ [0, 1]`)**: Exponentially weighted blend of k-step TD errors:\n  `Â_t^{GAE} = Σ_{l=0..∞} (γ λ)^l δ_{t+l}`\n  - `λ = 0` → pure 1-step TD (low variance); `λ = 1` → pure Monte Carlo (zero bias); `λ ≈ 0.95` is the PPO sweet spot!\n- **LLM Note**: In RLHF, reward only arrives at the final `<EOS>` token (`r_T = RM(x, y)`, intermediate `r_t = -β KL_t`), so accurate Critic credit assignment is hard — motivating Critic-free GRPO!"
+        },
+        {
+          "id": "ml-ppo-math",
+          "title": "Proximal Policy Optimization (PPO): Importance Ratio & Clipped Surrogate",
+          "difficulty": "Hard",
+          "sourceRef": "PPO (Schulman et al., 2017) · OpenAI Spinning Up · Julia Turc",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8jtAzxUwDj0",
+            "doc": "https://arxiv.org/abs/1707.06347",
+            "article": "https://spinningup.openai.com/en/latest/algorithms/ppo.html"
+          },
+          "studyNote": "## Why Naive Policy Gradient Collapses — And How PPO Prevents It!\nTaking multiple gradient steps on one batch of rollouts pushes `π_θ` too far from `π_old` → catastrophic collapse!\n- **Importance Sampling Ratio**: `r_t(θ) = π_θ(a_t | s_t) / π_old(a_t | s_t)` (starts at `1.0`).\n- **PPO Clipped Surrogate Objective**:\n  ```text\n  L_CLIP(θ) = E[ min( r_t(θ) · Â_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · Â_t ) ]    (ε ≈ 0.2)\n  ```\n- **Exact Pessimistic Mechanism (Trace Both Signs of `Â_t`!)**:\n  - If `Â_t > 0` (good action): objective caps once `r_t > 1 + ε` → stops greedily over-boosting that token!\n  - If `Â_t < 0` (bad action): objective caps once `r_t < 1 - ε` → stops catastrophically collapsing probability to 0!\n  - Taking `min` gives a **pessimistic lower bound**, enabling safe multi-epoch minibatch updates per rollout batch!"
+        },
+        {
+          "id": "ml-rlhf-bradley-terry",
+          "title": "RLHF Mechanics: Bradley-Terry Reward Model & Reverse-KL Regularization",
+          "difficulty": "Hard",
+          "sourceRef": "InstructGPT (2022) · Umar Jamil RLHF Math & PyTorch",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=qGyFrqc34yc",
+            "doc": "https://arxiv.org/abs/2203.02155",
+            "article": "https://huyenchip.com/2023/05/02/rlhf.html"
+          },
+          "studyNote": "## Exact Math of RLHF From Pairwise Comparisons\n1. **Bradley-Terry Preference Model**: Probability human prefers `y_w` over `y_l` given prompt `x`:\n   `P(y_w ≻ y_l | x) = σ( r_φ(x, y_w) - r_φ(x, y_l) )`\n   Train scalar Reward Model `r_φ` by minimizing `-log σ(r(x, y_w) - r(x, y_l))`. *(Notice: shift-invariant — adding `+100` to all rewards doesn't change loss, so normalize RM outputs before RL!)*\n2. **KL-Regularized RL Objective**:\n   `max_θ E[ r_φ(x, y) - β · log(π_θ(y|x) / π_ref(y|x)) ]`\n   - Uses **Reverse KL `KL(π_θ || π_ref)`** (mode-seeking) to prevent the model from drifting out of the Reward Model's training distribution (where RM scores become garbage = **Goodhart's Law / Reward Hacking**)!"
+        },
+        {
+          "id": "ml-dpo-derivation",
+          "title": "DPO Mathematical Derivation: Closed-Form Policy & Implicit Reward",
+          "difficulty": "Hard",
+          "sourceRef": "DPO (Rafailov et al., 2023) · Umar Jamil Derivation",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=hvGa5Mba4c8",
+            "doc": "https://arxiv.org/abs/2305.18290"
+          },
+          "studyNote": "## The 4-Line Proof That Took Over Alignment Interviews!\n1. The KL-regularized RLHF objective has an **exact closed-form optimal policy**:\n   `π*(y|x) = (1 / Z(x)) · π_ref(y|x) · exp( r(x, y) / β )`\n2. Solve algebraically for the reward `r(x, y)` in terms of `π*`:\n   `r(x, y) = β · log( π*(y|x) / π_ref(y|x) ) + β · log Z(x)`\n3. Substitute into Bradley-Terry `r(x, y_w) - r(x, y_l)` — the intractable partition function **`β log Z(x)` CANCELS OUT IDENTICALLY!!**\n4. **Resulting DPO Loss**:\n   `L_DPO = -log σ( β log(π_θ(y_w)/π_ref(y_w)) - β log(π_θ(y_l)/π_ref(y_l)) )`\n- **Gradient Intuition**: Weights each pair dynamically by **how badly the current policy mis-ranks it** (`σ(r̂_l - r̂_w)`), pushing `π_θ(y_w)` up and `π_θ(y_l)` down!\n- **Known Pitfall**: Can sometimes lower **both** `log π(y_w)` and `log π(y_l)` (just lowering `y_l` faster!) → mitigated by adding small SFT NLL anchor term or using online rollouts!"
+        },
+        {
+          "id": "ml-grpo-rlvr-math",
+          "title": "Frontier Reasoning Math (DeepSeek-R1): RLVR & GRPO Group-Normalized Advantage",
+          "difficulty": "Hard",
+          "sourceRef": "DeepSeek-R1 (2025) · StatQuest GRPO · Lilian Weng Thinking",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=4XqexiQSx_Y",
+            "doc": "https://arxiv.org/abs/2501.12948",
+            "article": "https://lilianweng.github.io/posts/2025-05-01-thinking/"
+          },
+          "studyNote": "## Exact GRPO Objective vs PPO (Must Know for 2025/2026 Frontier Loops!)\n- **PPO** needs a separate **Critic network `V_ψ`** (same 70B+ size as policy!) to estimate baseline advantage.\n- **GRPO (Group Relative Policy Optimization)**:\n  1. Sample `G` full completions `{o_1, ..., o_G}` for the same prompt `q`.\n  2. Score each with a deterministic **Verifier** (`r_i ∈ {0, 1}` for math/code correctness + format tag compliance).\n  3. Compute **Group-Relative Advantage** (applied uniformly to every token `t` in rollout `i`):\n     `Â_i = (r_i - mean(r_1..r_G)) / (std(r_1..r_G) + ε)`\n  4. Optimize PPO-clipped surrogate + **unbiased KL estimator** (Schulman's `k3`: `π_ref/π_θ - log(π_ref/π_θ) - 1 ≥ 0`)!\n- **Subtle Failure Modes (Dr. GRPO / DAPO Improvements!)**:\n  - If all `G` rollouts get 0 or all get 1 → `std = 0` (zero gradient! Fix: dynamic prompt filtering!).\n  - Dividing by `|o_i|` biases incorrect responses to grow longer (length bias) → normalize by constant max length instead!"
+        },
+        {
+          "id": "ml-prm-search-math",
+          "title": "Test-Time Search Mechanics: Best-of-N, Self-Consistency & PRM Verification",
+          "difficulty": "Medium",
+          "sourceRef": "DeepMind Scaling Test-Time Compute (2024) · Raschka Reasoning LLMs",
+          "links": {
+            "doc": "https://arxiv.org/abs/2408.03314",
+            "article": "https://magazine.sebastianraschka.com/p/understanding-reasoning-llms"
+          },
+          "studyNote": "## The Mathematics of Inference-Time Scaling\n- **pass@k Unbiased Estimator (Chen et al., Codex Paper!)**:\n  Drawing `n ≥ k` samples with `c` correct answers:\n  `pass@k = 1 - C(n - c, k) / C(n, k)` (compute via log-gamma/product loop to avoid factorial overflow!).\n- **Self-Consistency (Majority Voting)**: Marginalizes over latent reasoning paths `P(a | x) = Σ_r P(a, r | x)` — boosts math accuracy sharply when wrong answers scatter across different errors while right answers converge!\n- **Process Reward Model (PRM) Beam Search**: Scores each intermediate step `s_1, s_2, ...` and multiplies/mins step probabilities to expand only the top-`B` promising reasoning branches — DeepMind showed a smaller model + PRM search can beat a **14× larger model** on fixed test-time FLOPs!"
+        }
+      ]
+    },
+    {
+      "id": "ml-10-generative-models",
+      "title": "10 · Generative Modeling Theory: VAEs, GANs, Diffusion & Flow Matching",
+      "videoUrl": "https://www.youtube.com/watch?v=iwEzwTTalbg",
+      "problems": [
+        {
+          "id": "ml-vae-elbo",
+          "title": "Variational Autoencoders (VAE): ELBO Derivation & Reparameterization Trick",
+          "difficulty": "Hard",
+          "sourceRef": "Kingma & Welling (2013) · Umar Jamil VAE · Lilian Weng VAE",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=iwEzwTTalbg",
+            "article": "https://lilianweng.github.io/posts/2018-08-12-vae/",
+            "doc": "https://arxiv.org/abs/1312.6114"
+          },
+          "studyNote": "## Exact ELBO Derivation (Top Research Interview Proof!)\nGoal: Maximize intractable marginal log-likelihood `log P(x) = log ∫ P(x|z) P(z) dz`. Multiply & divide by encoder `q_φ(z|x)` and apply **Jensen's Inequality**:\n```text\nlog P(x) ≥ E_{z ~ q_φ(z|x)}[ log P_θ(x | z) ]  -  KL( q_φ(z | x) || P(z) )   = ELBO!\n             (Reconstruction Fidelity)             (Latent Regularity toward N(0,I))\n```\n### Why the Reparameterization Trick Is Mandatory\nSampling `z ~ N(μ_φ, σ_φ^2)` is a **non-differentiable random node** — backprop cannot flow through `μ_φ, σ_φ`!\n- **Fix**: Isolate randomness into parameter-free `ε ~ N(0, I)` and write **`z = μ_φ(x) + σ_φ(x) ⊙ ε`** → deterministic & cleanly differentiable wrt `φ`!\n- **Posterior Collapse**: If decoder is too strong (e.g., autoregressive), it ignores `z` and drives `KL → 0` (mitigated by KL warmup / β-VAE). Today VAEs are the **exact latent compressors powering Stable Diffusion, Flux & Sora!**"
+        },
+        {
+          "id": "ml-gan-minimax",
+          "title": "GANs: Minimax Game, Jensen-Shannon Divergence, Mode Collapse & WGAN",
+          "difficulty": "Medium",
+          "sourceRef": "Goodfellow GAN (2014) · Lilian Weng GAN · Normalized Nerd",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Gib_kiXgnvA",
+            "article": "https://lilianweng.github.io/posts/2017-08-20-gan/",
+            "doc": "https://arxiv.org/abs/1406.2661"
+          },
+          "studyNote": "## Minimax Equilibrium & Why GANs Are Hard to Train\n`min_G max_D  E_{x~p_data}[log D(x)] + E_{z~p_z}[log(1 - D(G(z)))]`\n- For fixed `G`, optimal discriminator is `D*(x) = p_data(x) / (p_data(x) + p_g(x))`. Plugging `D*` back shows the Generator minimizes **`2 · JSD(p_data || p_g) - log 4`**!\n- **3 Classic GAN Failure Modes**:\n  1. **Vanishing Generator Gradients**: If `D` gets too good early, `log(1 - D(G(z)))` saturates flat → practical fix maximizes `log D(G(z))` instead!\n  2. **Mode Collapse**: Generator outputs only 1–2 realistic faces that fool `D` instead of covering full diversity.\n  3. **Disjoint Support**: When `p_data` and `p_g` live on low-dim manifolds that don't overlap, JSD is a constant `log 2` (zero gradient!) → **Wasserstein GAN (WGAN)** swaps JSD for Earth-Mover distance (via 1-Lipschitz Critic) providing smooth gradients everywhere!"
+        },
+        {
+          "id": "ml-diffusion-ddpm",
+          "title": "Denoising Diffusion (DDPM): Closed-Form Noising, ε-Prediction & DDIM",
+          "difficulty": "Hard",
+          "sourceRef": "DDPM (Ho et al., 2020) · Lilian Weng Diffusion · Umar Jamil",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=I1sPXkm2NH4",
+            "article": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+            "doc": "https://arxiv.org/abs/2006.11239"
+          },
+          "studyNote": "## The Magic Closed-Form Property of Gaussian Diffusion\n- **Forward Process**: Add small Gaussian noise `β_t` over `T = 1,000` steps. Because sums of Gaussians stay Gaussian, jump **directly to ANY timestep `t` in ONE step**:\n  `x_t = sqrt(ᾱ_t) · x_0 + sqrt(1 - ᾱ_t) · ε`,  where `ε ~ N(0, I)`, `α_t = 1 - β_t`, `ᾱ_t = Π_{s=1..t} α_s`!\n- **Simplified Training Objective (Ho et al.)**: Rather than predicting `x_0` or mean `μ_t`, train U-Net/DiT to simply **predict the added noise `ε`**:\n  `L_simple = E_{t, x_0, ε}[ || ε - ε_θ(x_t, t) ||_2^2 ]`\n- **DDIM (Fast Deterministic Sampling)**: Removes reverse stochastic noise, turning 1,000-step Markov chain into a deterministic ODE solved in **20–50 steps** with zero retraining!"
+        },
+        {
+          "id": "ml-score-cfg",
+          "title": "Score Matching, Tweedie Formula & Classifier-Free Guidance (CFG) Math",
+          "difficulty": "Hard",
+          "sourceRef": "Song Score SDEs · Lilian Weng Diffusion · CFG",
+          "links": {
+            "article": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+            "doc": "https://arxiv.org/abs/2006.11239"
+          },
+          "studyNote": "## Unifying Diffusion With Score-Based Generative Modeling\n- **Score Function**: Gradient of log data density wrt data: `s(x) = ∇_x log p(x)` (points uphill toward dense real-image regions!).\n- **Exact Equivalence (Tweedie's Formula)**: Predicting noise `ε_θ(x_t, t)` is **strictly proportional to predicting the score**:\n  `∇_{x_t} log p(x_t) = -ε_θ(x_t, t) / sqrt(1 - ᾱ_t)`!\n- **Classifier-Free Guidance (CFG — Why Text-to-Image Looks Sharp!)**:\n  - During training, randomly drop text prompt `c → ∅` 10–15% of the time so ONE network learns both conditional `ε_θ(x_t, c)` and unconditional `ε_θ(x_t, ∅)` scores!\n  - At sampling: `ε̃ = ε_θ(x_t, ∅) + w · (ε_θ(x_t, c) - ε_θ(x_t, ∅))` (`w ≈ 5–7.5`).\n  - Effectively samples from sharpened implicit posterior `p(x) · p(c | x)^w` — **trades sample diversity for dramatic prompt alignment!**"
+        },
+        {
+          "id": "ml-flow-matching",
+          "title": "Flow Matching & Rectified Flows (Flux / SD3): Straight ODE Velocity Paths",
+          "difficulty": "Hard",
+          "sourceRef": "Flow Matching (Lipman et al., 2022) · Yannic Kilcher",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7cMzfkWFWhI",
+            "doc": "https://arxiv.org/abs/2210.02747",
+            "article": "https://www.youtube.com/watch?v=7NNxK3CqaDk"
+          },
+          "studyNote": "## Why Modern Frontier Generators (Flux, SD3, MovieGen) Switched to Flow Matching!\n- DDPM curves along noisy stochastic variance schedules → requires many small curved steps!\n- **Conditional Flow Matching / Rectified Flow**: Define a **straight-line linear interpolation** between pure noise `x_0 ~ N(0, I)` and real data `x_1`:\n  ```text\n  x_t = (1 - t) · x_0 + t · x_1      (t ∈ [0, 1])\n  Target constant velocity:  v* = dx_t / dt = x_1 - x_0\n  Loss: E_{t, x_0, x_1} [ || v_θ(x_t, t) - (x_1 - x_0) ||_2^2 ]\n  ```\n- **Why Straight Paths Win**: Nearly constant velocity along straight trajectories lets an Euler ODE solver take **huge clean steps** (high quality in 10–25 steps, and trivial to distill down to **1–4 steps!**) with a super simple, schedule-free loss!"
+        },
+        {
+          "id": "ml-autoregressive-vs-diffusion",
+          "title": "Unified Generative Trilemma: Autoregressive vs Diffusion vs VAE vs GAN",
+          "difficulty": "Medium",
+          "sourceRef": "Understanding Deep Learning Ch. 14–18",
+          "links": {
+            "article": "https://udlbook.github.io/udlbook/",
+            "doc": "https://www.deeplearningbook.org/"
+          },
+          "studyNote": "## Side-by-Side Comparison of the 4 Generative Families\n| Family | Exact Likelihood? | Mode Coverage | Sample Quality | Sampling Speed | Best Domain |\n|---|---|---|---|---|---|\n| **Autoregressive (LLM)** | **Exact** (`Π P(x_t|x_<t)`) | Excellent | State of the art | Sequential `O(T)` (KV-cache) | Discrete tokens: Text, Code, Audio codecs |\n| **Diffusion / Flow** | Variational bound / ODE | Excellent | State of the art | Iterative (4–30 steps) | Continuous: Images, Video, 3D, Molecules |\n| **VAE** | Lower bound (ELBO) | Good | Blurry pixels | **1 forward pass** | Latent compression (Front-end for Diffusion!) |\n| **GAN** | None (implicit) | Poor (collapse!) | Sharp | **1 forward pass** | Fast specialized super-res / distillation |"
+        }
+      ]
+    },
+    {
+      "id": "ml-11-interp-icl",
+      "title": "11 · In-Context Learning & Mechanistic Interpretability",
+      "videoUrl": "https://www.youtube.com/watch?v=lg1-M8hEX50",
+      "problems": [
+        {
+          "id": "ml-icl-induction",
+          "title": "In-Context Learning Mechanics: Induction Heads & Implicit Gradient Descent",
+          "difficulty": "Hard",
+          "sourceRef": "Anthropic Transformer Circuits: In-Context Learning & Induction Heads (2022)",
+          "links": {
+            "article": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html",
+            "youtube": "https://www.youtube.com/watch?v=lg1-M8hEX50"
+          },
+          "studyNote": "## How Frozen Weights \"Learn\" New Tasks Right Inside the Prompt!\nAnthropic discovered a sudden **phase change** during Transformer training where In-Context Learning (ICL) leaps abruptly — coinciding with the exact formation of **Induction Heads**!\n- **2-Layer Induction Circuit**:\n  1. **Layer 1 (Previous-Token Head)**: Copies information from token `i - 1` into position `i` (so `B` remembers *\"I came right after `A`\"*!).\n  2. **Layer 2 (Induction Head)**: When seeing `... [A] [B] ... [A]`, its query for the second `[A]` matches `[B]`'s copied key `\"preceded by A\"` and boosts output logits for `[B]`!\n- **Algorithmic Generalization**: Induction heads don't just copy verbatim tokens — they generalize to fuzzy semantic analogies (*\"dog→bark, cat→meow\"*) and approximate **implicit gradient-descent steps in activation space**!"
+        },
+        {
+          "id": "ml-residual-logit-lens",
+          "title": "Transformer Circuits Framework: Residual Stream, QK vs OV Circuits & Logit Lens",
+          "difficulty": "Hard",
+          "sourceRef": "Anthropic: A Mathematical Framework for Transformer Circuits (2021)",
+          "links": {
+            "article": "https://transformer-circuits.pub/2021/framework/index.html",
+            "youtube": "https://www.youtube.com/watch?v=9-Jl0dxWQs8"
+          },
+          "studyNote": "## Thinking of the Residual Stream as Shared Communication RAM\nEvery attention head and MLP **reads** from a low-rank subspace of the residual stream `x` and **adds** its result back into `x`!\n- **Factoring Each Attention Head Into TWO Independent Circuits**:\n  1. **QK Circuit (`W_Q^T W_K`)**: Decides **WHERE** to attend (which source token matters for the current destination token!).\n  2. **OV Circuit (`W_V W_O`)**: Decides **WHAT** information to copy/transform from the attended token into the destination's logits!\n- **Logit Lens / Tuned Lens**: Project any intermediate layer's residual stream `h_l` directly through the final `Norm + W_unembed` — lets you watch the model iteratively refine its predicted next-token guess layer by layer!"
+        },
+        {
+          "id": "ml-activation-patching",
+          "title": "Causal Mediation Analysis: Activation Patching & Representation Steering",
+          "difficulty": "Hard",
+          "sourceRef": "Mechanistic Interpretability Methods · Umar Jamil Interp",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=lg1-M8hEX50",
+            "article": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html"
+          },
+          "studyNote": "## Proving Causality (Not Just Correlation!) Inside Neural Nets\nLooking at high attention weights does NOT prove a head caused an output!\n- **Activation Patching (Causal Tracing)**:\n  1. Run **Clean Prompt** (*\"The Eiffel Tower is in...\" → \"Paris\"*) and cache activations.\n  2. Run **Corrupted Prompt** (*\"The Colosseum is in...\" → \"Rome\"*).\n  3. Swap **one single component** (e.g., Layer 12 MLP or Head 9.3) from the Clean run into the Corrupted run and measure how much logit difference `logit(\"Paris\") - logit(\"Rome\")` recovers!\n  - Localizes exact factual recall & circuit bottlenecks causally!\n- **Activation Steering (Contrastive Addition)**: Compute mean residual difference `v_honest = E[h(honest)] - E[h(deceptive)]` and add `+α · v_honest` during inference to steer behavior without changing weights!"
+        },
+        {
+          "id": "ml-superposition-sae",
+          "title": "Superposition Hypothesis & Sparse Autoencoder (SAE) Dictionary Learning Math",
+          "difficulty": "Hard",
+          "sourceRef": "Anthropic: Toy Models of Superposition (2022) & Monosemanticity (2023)",
+          "links": {
+            "article": "https://transformer-circuits.pub/2022/toy_model/index.html",
+            "doc": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+            "youtube": "https://www.youtube.com/watch?v=j2knrqAzYVY"
+          },
+          "studyNote": "## How `d` Dimensions Pack Exponentially More Than `d` Features!\n- **Johnson-Lindenstrauss Geometry**: In `R^d`, you can only fit `d` exact orthogonal axes, **but you can fit `exp(c · ε^2 · d)` almost-orthogonal vectors** (`|v_i · v_j| < ε`)!\n- Because real-world concepts are **sparse** (only ~50 of 1,000,000 concepts are active on any single token!), networks pack features in **Superposition** — causing individual neurons to look **polysemantic**!\n- **Sparse Autoencoder (SAE) Objective**:\n  ```text\n  f = ReLU( W_enc (x - b_dec) + b_enc )     [f ∈ R^M where M >> d, e.g. 64× wider!]\n  x̂ = W_dec f + b_dec\n  Loss = || x - x̂ ||_2^2  +  λ · || f ||_1  (or Top-K / JumpReLU sparsity!)\n  ```\n  Disentangles polysemantic activations into clean interpretable monosemantic features with minimal reconstruction loss!"
+        },
+        {
+          "id": "ml-emergent-failure-mechanics",
+          "title": "Mechanistic Root Causes of LLM Failures: Hallucination, Reversal Curse & Calibration",
+          "difficulty": "Medium",
+          "sourceRef": "Lilian Weng Hallucination · Frontier Error Mechanics",
+          "links": {
+            "article": "https://lilianweng.github.io/posts/2024-07-07-hallucination/",
+            "doc": "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/"
+          },
+          "studyNote": "## Explaining Famous LLM Quirks From First Principles!\n1. **Why LLMs Confidently Hallucinate**: Pretraining rewards guessing a plausible continuation on every token (never rewards *\"I don't know\"*!), and RLHF human raters often prefer confident fluent answers over hedged uncertainty!\n2. **The Reversal Curse**: Training on *\"A is B's parent\"* updates directional associative weights `A → B`, NOT the reverse gradient `B → A` (autoregressive factorization is strictly directional!).\n3. **Post-RLHF Miscalibration**: Base pretrained models are surprisingly **well-calibrated** (80% confidence ≈ 80% accuracy); RLHF sharpens distributions toward high-reward modes, making chat models **severely overconfident**!\n4. **Attention Sinks**: Early tokens (`<BOS>`) absorb leftover softmax probability mass when a head has nothing relevant to attend to (since softmax MUST sum to 1 — explains why dropping token 0 crashes StreamingLLM!)."
+        }
+      ]
+    },
+    {
+      "id": "ml-12-practice-classical",
+      "title": "12 · Hands-On Practice I: Math & Classical ML From Scratch (Deep-ML)",
+      "videoUrl": "https://www.youtube.com/watch?v=rLOyrWV8gmA",
+      "problems": [
+        {
+          "id": "ml-drill-eigen-svd",
+          "title": "Code: Eigenvalues, Covariance Matrix & 2×2 SVD From Scratch",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #6, #10 & #12 · Linear Algebra Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/6",
+            "doc": "https://www.deep-ml.com/problems/10",
+            "article": "https://www.deep-ml.com/problems/12"
+          },
+          "studyNote": "## Hands-On Drill: Spectral Linear Algebra Without Black-Box Wrappers\n- **Covariance Matrix (#10)**: Subtract per-feature mean `X_c = X - mean(X)`, compute `(1 / (n - 1)) X_c^T X_c` (watch `n - 1` Bessel correction vs `n`!).\n- **2×2 Eigenvalues (#6)**: Solve characteristic quadratic `λ^2 - trace(A)·λ + det(A) = 0` cleanly!\n- **SVD (#12)**: Compute eigenvectors `V` of `A^T A`, singular values `σ_i = sqrt(λ_i)`, and `u_i = A v_i / σ_i`!"
+        },
+        {
+          "id": "ml-drill-linreg",
+          "title": "Code: Linear Regression (Normal Equation & Gradient Descent)",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #14 & #15 · Classical Supervised Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/14",
+            "doc": "https://www.deep-ml.com/problems/15",
+            "github": "https://github.com/eriklindernoren/ML-From-Scratch"
+          },
+          "studyNote": "## Hands-On Drill: OLS Closed-Form vs Vectorized GD\n- **Normal Equation (#14)**: `theta = np.linalg.inv(X.T @ X) @ X.T @ y` (in production use `np.linalg.solve` or `lstsq` for numerical stability — never invert explicitly!).\n- **Gradient Descent (#15)**: Vectorized update `theta -= lr * (1/m) * (X.T @ (X @ theta - y))`; verify loss decreases monotonically on every iteration!"
+        },
+        {
+          "id": "ml-drill-ridge-lasso",
+          "title": "Code: Ridge (L2) Loss & Lasso (L1) via Iterative Soft-Thresholding (ISTA)",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #43 & #50 · Regularization Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/43",
+            "doc": "https://www.deep-ml.com/problems/50"
+          },
+          "studyNote": "## Hands-On Drill: Non-Smooth L1 Optimization\n- **Ridge (#43)**: `L = mean((y - Xw)^2) + alpha * sum(w^2)` (smooth everywhere!).\n- **Lasso via ISTA (#50)**: Because `|w|` isn't differentiable at `0`, take a standard MSE gradient step `z = w - lr * grad_mse`, then apply the **Proximal Soft-Thresholding Operator**:\n  `w_new = sign(z) * max(|z| - lr * alpha, 0)` — watch small weights snap cleanly to **exact `0.0`**!"
+        },
+        {
+          "id": "ml-drill-logreg",
+          "title": "Code: Logistic Regression With Numerically Stable Sigmoid & GD",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #106 & #22 · Classification Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/106",
+            "doc": "https://www.deep-ml.com/problems/22"
+          },
+          "studyNote": "## Hands-On Drill: Logistic Regression From Scratch\n- **Stable Sigmoid**: Clip `z` or branch on `z >= 0` (`1/(1+exp(-z))`) vs `z < 0` (`exp(z)/(1+exp(z))`) so `exp(1000)` never overflows!\n- **Loss**: Clip probabilities `p = np.clip(p, 1e-15, 1 - 1e-15)` before `log(p)`.\n- **Gradient**: `grad = (1/m) * X.T @ (p - y)` — clean 1-line vectorized update!"
+        },
+        {
+          "id": "ml-drill-decision-tree",
+          "title": "Code: Decision Tree Learning (Entropy & Information Gain Splitting)",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #20 · Recursive Tree Induction",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/20",
+            "github": "https://github.com/eriklindernoren/ML-From-Scratch"
+          },
+          "studyNote": "## Hands-On Drill: Implement ID3 / CART Splitting Recursively\n1. Base cases: all labels pure → return majority label; no features left or `depth == max_depth` → return majority label.\n2. For each candidate feature/threshold split, compute weighted child entropy `Σ (n_c / n) H(y_c)` and pick the split maximizing **Information Gain**.\n3. Recurse cleanly on each partition!"
+        },
+        {
+          "id": "ml-drill-adaboost",
+          "title": "Code: AdaBoost Weighted Weak-Learner Boosting Fit",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #38 · Boosting Mechanics Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/38",
+            "github": "https://github.com/trekhleb/homemade-machine-learning"
+          },
+          "studyNote": "## Hands-On Drill: How Boosting Reweights Hard Examples\n1. Initialize sample weights uniformly `w_i = 1/n`.\n2. Fit decision stump minimizing weighted error `err = Σ_{y_i ≠ ŷ_i} w_i`.\n3. Compute learner weight `α = 0.5 * ln((1 - err) / (err + 1e-10))` (watch `err > 0.5` polarity flip!).\n4. Up-weight misclassified samples `w_i ← w_i * exp(-α · y_i · ŷ_i)` and re-normalize `w /= sum(w)`!"
+        },
+        {
+          "id": "ml-drill-svm",
+          "title": "Code: Pegasos Kernel Support Vector Machine (SVM)",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #21 · Kernel SVM Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/21",
+            "doc": "https://www.deep-ml.com/problems/45"
+          },
+          "studyNote": "## Hands-On Drill: Primal Subgradient Kernel SVM\n- Uses stochastic subgradient updates directly on the kernelized margin objective with step size `η_t = 1 / (λ · t)`!\n- Checks margin violation `y_i · (1/(λt)) Σ_j α_j y_j K(x_j, x_i) < 1`; increments support-vector counter `α_i += 1` only on margin violations — builds deep intuition for dual coefficients and RBF kernels!"
+        },
+        {
+          "id": "ml-drill-pca",
+          "title": "Code: Principal Component Analysis (PCA) From Scratch",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #19 · Dimensionality Reduction Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/19",
+            "youtube": "https://www.youtube.com/watch?v=FgakZw6K1QQ"
+          },
+          "studyNote": "## Hands-On Drill: 5-Line Standardize → Cov → Eig → Project Pipeline\n1. Standardize `X_std = (X - mean) / std` (handle zero-std columns safely!).\n2. Compute covariance matrix `cov = np.cov(X_std, rowvar=False)`.\n3. `vals, vecs = np.linalg.eigh(cov)` (guaranteed real eigenvalues for symmetric `cov`!).\n4. Sort descending by `vals`, take top `k` eigenvectors `V_k`, return `X_std @ V_k`!"
+        },
+        {
+          "id": "ml-drill-kmeans-knn",
+          "title": "Code: K-Means Clustering & K-Nearest Neighbors (Vectorized)",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #17 & #173 · Distance-Based ML Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/17",
+            "doc": "https://www.deep-ml.com/problems/173"
+          },
+          "studyNote": "## Hands-On Drill: Clean Zero-Loop NumPy Distance Computation\n- Compute pairwise squared Euclidean distances via broadcasting `((X[:, None, :] - C[None, :, :]) ** 2).sum(axis=-1)`!\n- **K-Means**: Guard against empty clusters cleanly and stop early when centroids shift `< tol`.\n- **KNN**: Use `np.argpartition` (`O(n)`) instead of full sort (`O(n log n)`) when `k << n`!"
+        },
+        {
+          "id": "ml-drill-naive-bayes",
+          "title": "Code: Bernoulli / Gaussian Naive Bayes Classifier",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #140 · Generative Probabilistic Classifier",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/140",
+            "youtube": "https://www.youtube.com/watch?v=O2L2Uv9pdDA"
+          },
+          "studyNote": "## Hands-On Drill: Log-Space Bayes Rule With Laplace Smoothing\n- Compute class log-priors `log P(y=c)` and Laplace-smoothed feature likelihoods `(count(x_j=1, c) + α) / (count(c) + 2α)`.\n- Sum log-probabilities across features (never multiply raw probabilities!) and return `argmax_c`!"
+        },
+        {
+          "id": "ml-drill-cv-metrics",
+          "title": "Code: K-Fold Cross-Validation, Classification Metrics & TF-IDF",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #18, #77 & #60 · Evaluation & NLP Basics",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/18",
+            "doc": "https://www.deep-ml.com/problems/77",
+            "article": "https://www.deep-ml.com/problems/60"
+          },
+          "studyNote": "## Hands-On Drill: Evaluation Infrastructure From Scratch\n- **K-Fold CV (#18)**: Handle `n % k != 0` remainders cleanly (distribute remainder across first `n % k` folds, shuffle with deterministic seed!).\n- **Metrics (#77)**: Implement Accuracy, Precision, Recall, F1, Specificity from TP/FP/TN/FN with zero-division guards.\n- **TF-IDF (#60)**: Smooth IDF `log((1 + N) / (1 + df)) + 1` + L2 row normalization!"
+        },
+        {
+          "id": "ml-drill-kl-entropy",
+          "title": "Code: KL Divergence & Label-Smoothed Multi-Class Cross-Entropy",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #56, #136 & #194 · Information Theory Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/56",
+            "doc": "https://www.deep-ml.com/problems/136",
+            "article": "https://www.deep-ml.com/problems/194"
+          },
+          "studyNote": "## Hands-On Drill: Closed-Form Gaussian KL & Label Smoothing\n- **1D Gaussian KL (#56)**: `log(σ_2/σ_1) + (σ_1^2 + (μ_1 - μ_2)^2) / (2 σ_2^2) - 0.5` (exact formula used inside every VAE!).\n- **Label-Smoothed Cross-Entropy (#194)**: Blend `(1 - ε) * NLL(true_class) + ε * mean(-log_probs)` — numerically stable via `log_softmax`!"
+        }
+      ]
+    },
+    {
+      "id": "ml-13-practice-dl-llm",
+      "title": "13 · Hands-On Practice II: Deep Learning, Transformers & RL From Scratch",
+      "videoUrl": "https://www.youtube.com/watch?v=ISNdQcPhsts",
+      "problems": [
+        {
+          "id": "ml-drill-autograd-neuron",
+          "title": "Code: Basic Autograd Engine & Single Neuron Backpropagation",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #25 & #26 · Karpathy Micrograd",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/26",
+            "doc": "https://www.deep-ml.com/problems/25",
+            "github": "https://github.com/karpathy/micrograd"
+          },
+          "studyNote": "## Hands-On Drill: Build a Scalar Reverse-Mode Autograd Engine!\n1. Each `Value` stores `data`, `grad = 0.0`, `_prev` children, and `_backward` closure.\n2. On `loss.backward()`, run **DFS topological sort** of the DAG, set `loss.grad = 1.0`, and call `v._backward()` in **reverse topological order**!\n3. Always use `+=` (not `=`) when accumulating gradients so diamond/shared nodes sum properly!"
+        },
+        {
+          "id": "ml-drill-dense-conv2d",
+          "title": "Code: Custom Dense Layer & 2D Convolution Forward Pass",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #40 & #41 · Core Neural Layers",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/40",
+            "doc": "https://www.deep-ml.com/problems/41"
+          },
+          "studyNote": "## Hands-On Drill: Clean Forward & Backward Layer Interfaces\n- **Dense Layer (#40)**: Forward `Y = X @ W + b`; Backward `dW = X.T @ dY`, `db = dY.sum(axis=0)`, `dX = dY @ W.T`.\n- **Conv2D (#41)**: Pad input symmetrically with zeros, slide `(K_h, K_w)` window by `stride`, compute exact output dimensions `(H + 2P - K) // S + 1`!"
+        },
+        {
+          "id": "ml-drill-norm-dropout",
+          "title": "Code: Batch Normalization (BCHW) & Inverted Dropout Layer",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #115 & #151 · Normalization & Regularization",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/115",
+            "doc": "https://www.deep-ml.com/problems/151"
+          },
+          "studyNote": "## Hands-On Drill: Exact Axis Reductions & Train/Eval Parity\n- **BatchNorm BCHW (#115)**: Reduce mean & variance over axes **`(0, 2, 3)`** with `keepdims=True` (one stat per channel `C`!), normalize `(x - mean) / sqrt(var + eps)`, then apply learnable `gamma * x_hat + beta`!\n- **Inverted Dropout (#151)**: In train mode, mask `(rand > p) / (1 - p)`; in eval mode, return `x` untouched!"
+        },
+        {
+          "id": "ml-drill-softmax-ce",
+          "title": "Code: Numerically Stable Softmax & Log-Softmax (Log-Sum-Exp)",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #23 & #39 · Essential Numerical Stability",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/23",
+            "doc": "https://www.deep-ml.com/problems/39"
+          },
+          "studyNote": "## Hands-On Drill: Zero-Overflow Log-Sum-Exp\n- Shift logits by `m = np.max(x, axis=-1, keepdims=True)` before `np.exp(x - m)`!\n- **Log-Softmax**: `(x - m) - np.log(np.sum(np.exp(x - m), axis=-1, keepdims=True))` — never do `log(softmax(x))`!"
+        },
+        {
+          "id": "ml-drill-lstm",
+          "title": "Code: Long Short-Term Memory (LSTM) Cell From Scratch",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #59 · Chris Olah LSTMs",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/59",
+            "article": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/"
+          },
+          "studyNote": "## Hands-On Drill: Implement All 4 Gates Cleanly\nConcatenate `concat = [h_prev, x_t]` once, compute `f, i, o = sigmoid(...)`, `c_tilde = tanh(...)`, update `c_t = f * c_prev + i * c_tilde`, `h_t = o * tanh(c_t)` across all timesteps `t = 0..T-1`!"
+        },
+        {
+          "id": "ml-drill-self-masked-attn",
+          "title": "Code: Scaled Dot-Product Self-Attention & Causal Masked Attention",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #53 & #107 · Karpathy nanoGPT",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/53",
+            "doc": "https://www.deep-ml.com/problems/107",
+            "github": "https://github.com/karpathy/nanoGPT"
+          },
+          "studyNote": "## Hands-On Drill: Core Transformer Building Block\n1. Compute `scores = (Q @ K.T) / sqrt(d_k)`.\n2. Add causal upper-triangular mask (`np.triu(np.full((T, T), -np.inf), k=1)`) BEFORE softmax!\n3. Apply row-wise stable softmax and multiply by `V`! Practice adding a KV-cache parameter next!"
+        },
+        {
+          "id": "ml-drill-mha-pos",
+          "title": "Code: Multi-Head Attention & Positional Encoding / RoPE",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #94 & #85 · LLMs From Scratch",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/94",
+            "doc": "https://www.deep-ml.com/problems/85",
+            "github": "https://github.com/rasbt/LLMs-from-scratch"
+          },
+          "studyNote": "## Hands-On Drill: Multi-Head Tensor Splits & Position Injection\n- Split `(B, T, D) → (B, H, T, d_k)`, run batched attention per head, transpose back to `(B, T, D)`, project with `W_O`!\n- Bonus extension: Replace sinusoidal positional encoding with **RoPE 2D pair rotation** on `Q, K` and upgrade MHA to **GQA**!"
+        },
+        {
+          "id": "ml-drill-swiglu-ffn",
+          "title": "Code: SwiGLU Activation & Pre-Norm Transformer FFN Block",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #156 & #178 · Modern LLaMA Block",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/156",
+            "doc": "https://www.deep-ml.com/problems/178"
+          },
+          "studyNote": "## Hands-On Drill: Code the Exact Modern LLM FFN\n- **SwiGLU (#156)**: `SiLU(x @ W_gate) * (x @ W_up)` where `SiLU(z) = z * sigmoid(z)`, then project down `@ W_down`.\n- **Transformer FFN Block (#178)**: Wire `LayerNorm/RMSNorm → Linear → Activation → Dropout → Linear + Residual` cleanly!"
+        },
+        {
+          "id": "ml-drill-sparse-moe",
+          "title": "Code: Sparse Mixture of Experts (MoE) Top-K Router & Dispatch",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #125 · Mixtral / DeepSeekMoE",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/125",
+            "youtube": "https://www.youtube.com/watch?v=UiX8K-xBUpE"
+          },
+          "studyNote": "## Hands-On Drill: Top-K Gating & Expert Combining\nCompute router logits `x @ W_g`, pick Top-`K` indices & softmax-normalized gate weights per token, route tokens ONLY through their selected `K` expert MLPs, and accumulate weighted outputs!"
+        },
+        {
+          "id": "ml-drill-adamw-muon",
+          "title": "Code: AdamW, Muon (Newton-Schulz) & Cosine Annealing LR Scheduler",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #169, #170 & #155 · Modern Optimizers",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/169",
+            "doc": "https://www.deep-ml.com/problems/170",
+            "article": "https://www.deep-ml.com/problems/155"
+          },
+          "studyNote": "## Hands-On Drill: Implement Frontier Optimizers Step-by-Step\n- **AdamW (#169)**: Update `m, v`, apply bias correction `1 - beta^t`, apply **decoupled** `w -= lr * wd * w` AND adaptive step `lr * m_hat / (sqrt(v_hat) + eps)`.\n- **Muon (#170)**: Orthogonalize 2D momentum matrix via iterative Newton-Schulz polynomial `X ← aX + b(X X^T)X + c(X X^T)^2 X`!"
+        },
+        {
+          "id": "ml-drill-mixed-ckpt",
+          "title": "Code: Mixed Precision Training & Activation (Gradient) Checkpointing",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #160 & #188 · GPU Training Mechanics",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/160",
+            "doc": "https://www.deep-ml.com/problems/188"
+          },
+          "studyNote": "## Hands-On Drill: Memory-Efficient Training Primitives\n- **Mixed Precision (#160)**: Keep FP32 master weights, cast to FP16/BF16 for forward/backward, scale loss up before backward and unscale before gradient clipping & FP32 step!\n- **Gradient Checkpointing (#188)**: Save only checkpoint boundary tensors during forward and recompute segment intermediates on demand during backward!"
+        },
+        {
+          "id": "ml-drill-bellman-reinforce",
+          "title": "Code: Bellman Value Iteration, REINFORCE Policy Gradient & UCB Bandits",
+          "difficulty": "Practice",
+          "sourceRef": "Deep-ML #157, #122 & #162 · RL Foundations Coding",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/157",
+            "doc": "https://www.deep-ml.com/problems/122",
+            "article": "https://www.deep-ml.com/problems/162"
+          },
+          "studyNote": "## Hands-On Drill: Value-Based, Policy-Based & Bandit RL\n- **Value Iteration (#157)**: Repeatedly apply Bellman backup `V(s) ← max_a Σ P(s'|s,a)[R + γ V(s')]` until max delta `< θ`.\n- **REINFORCE (#122)**: Compute discounted returns `G_t` backward from `T-1 → 0`, subtract baseline, update policy params along `∇ log π(a_t|s_t) * A_t`!"
+        }
+      ]
+    },
+    {
+      "id": "ml-14-oral-coding-mocks",
+      "title": "14 · Rapid-Fire Derivations, Tensor Math & Frontier Lab Mocks",
+      "videoUrl": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+      "problems": [
+        {
+          "id": "ml-interview-cheatsheet",
+          "title": "50 Rapid-Fire ML & LLM Mechanics Questions (Placement to Frontier Labs)",
+          "difficulty": "Easy",
+          "sourceRef": "CS229 + Karpathy + Frontier Lab Oral Screening Compendium",
+          "links": {
+            "github": "https://github.com/khangich/machine-learning-interview",
+            "doc": "https://github.com/alirezadir/Machine-Learning-Interviews"
+          },
+          "studyNote": "## High-Frequency Oral Questions — Test Yourself Before Clicking Pacer!\n1. **Why divide attention by `sqrt(d_k)`?** (Exact variance proof + softmax Jacobian saturation!)\n2. **Why does L1 induce sparsity while L2 doesn't?** (Diamond corners + constant subgradient `±λ`!)\n3. **Why does Logistic Regression use Cross-Entropy instead of MSE?** (Convexity + vanishing `σ'(z)`!)\n4. **Why does AdamW beat Adam + L2?** (L2 inside `g_t` gets divided by `sqrt(v̂_t)`!)\n5. **Why can't you use BatchNorm easily in LLMs?** (Variable lengths, small micro-batches, train/eval mismatch!)\n6. **Why initialize LoRA `A ~ N(0, σ^2)` and `B = 0` (not both 0)?** (`ΔW=0` at init + avoids `0`-gradient saddle!)\n7. **Why does FlashAttention stay mathematically exact in `O(N)` memory?** (SRAM block tiling + Online Safe Softmax rescaling!)\n8. **Why is BF16 preferred over FP16 for LLM training?** (8-bit exponent = FP32 range → no loss scaling!)\n9. **How does DPO cancel the intractable partition function `Z(x)`?** (Subtracting `r(x, y_w) - r(x, y_l)` cancels `β log Z(x)`!)\n10. **How does GRPO eliminate PPO's Critic network?** (Group-relative normalized rewards across `G` rollouts per prompt!)"
+        },
+        {
+          "id": "ml-tensor-shape-drills",
+          "title": "Tensor Shape, Parameter Count & FLOP Counting Drills (LLaMA / MoE / ViT)",
+          "difficulty": "Medium",
+          "sourceRef": "Google DeepMind Scaling Book · Stanford CS336",
+          "links": {
+            "article": "https://jax-ml.github.io/scaling-book/transformers/",
+            "github": "https://github.com/stanford-cs336/spring2025-lectures"
+          },
+          "studyNote": "## Exact Parameter & FLOP Counting Formulas (Zero Guessing!)\nFor a modern Transformer (`L` layers, hidden `D`, FFN `D_ff = (8/3)D` for SwiGLU or `4D` for GELU, vocab `V`):\n- **MHA Attention params per layer**: `4 D^2` (with GQA `g` groups: `(2 + 2/g) D^2`!).\n- **SwiGLU FFN params per layer** (3 matrices: `W_gate, W_up, W_down`): `3 · D · D_ff ≈ 8 D^2`!\n- **Total per Transformer layer**: **`≈ 12 D^2`**! (Add `2 · V · D` for untied input/output embeddings!).\n  - *Quick check (LLaMA-3 8B: `L=32, D=4096`)*: `32 × 12 × 4096^2 ≈ 6.4B` + untied 128K vocab (`2 × 128K × 4096 ≈ 1.05B`) ≈ **~7.5–8B!**\n- **FLOPs per token**: Forward ≈ `2 N` (every multiply-add on `N` params = 2 FLOPs!), Backward ≈ `4 N` (wrt activations `2N` + wrt weights `2N`), **Total training = `6 N` FLOPs/token!** (+ attention quadratic `2 · L · T · D` at very long `T`!)."
+        },
+        {
+          "id": "ml-mock-1-classical",
+          "title": "Timed Mock 1 (Placement / SWE-ML): Classical ML, XGBoost & Math Oral",
+          "difficulty": "Practice",
+          "sourceRef": "Pacer AI Interactive Oral Examiner · Campus & FAANG ML Bar",
+          "links": {
+            "doc": "https://cs229.stanford.edu/main_notes.pdf"
+          },
+          "studyNote": "## Timed 30-Minute Classical ML & Statistics Oral Mock\nClick **Run ML Oral Mock** in Pacer AI to be grilled live on:\n- Bias-Variance decomposition & diagnosing train/val learning curves.\n- Deriving OLS Normal Equation, Logistic Regression BCE gradient, and L1 vs L2 MAP equivalence.\n- Random Forest variance reduction formula vs XGBoost 2nd-order Newton leaf weights.\n- Handling 0.1% class imbalance (PR-AUC vs ROC-AUC, threshold tuning, calibration, Group K-Fold)!"
+        },
+        {
+          "id": "ml-mock-2-dl-backprop",
+          "title": "Timed Mock 2 (FAANG ML): Backprop, Norm/AdamW & Live Attention Coding",
+          "difficulty": "Practice",
+          "sourceRef": "Pacer AI Interactive Technical Screen · Deep Learning Bar",
+          "links": {
+            "practice": "https://www.deep-ml.com/problems/94"
+          },
+          "studyNote": "## Timed 45-Minute Deep Learning Theory + Live Coding Screen\nClick **Run ML Oral Mock** in Pacer AI to practice:\n- **Part 1 (Oral, 15 min)**: Derive matrix backprop for `Y = XW`, explain Xavier vs He init, BatchNorm vs LayerNorm vs RMSNorm, AdamW vs Adam+L2, and Karpathy's 1-batch overfit debugging checklist.\n- **Part 2 (Live Code, 30 min)**: Code numerically stable Causal Multi-Head Attention (and upgrade to GQA + KV-Cache) in clean PyTorch with explicit shape annotations!"
+        },
+        {
+          "id": "ml-mock-3-transformer-llm",
+          "title": "Timed Mock 3 (OpenAI / Gemini): RoPE, FlashAttention, MoE & KV-Cache Math",
+          "difficulty": "Practice",
+          "sourceRef": "Pacer AI Interactive Frontier Screen · OpenAI / DeepMind Bar",
+          "links": {
+            "article": "https://jax-ml.github.io/scaling-book/transformers/"
+          },
+          "studyNote": "## Timed 45-Minute Frontier LLM Mechanics Screen\nClick **Run ML Oral Mock** in Pacer AI to face staff-level follow-ups on:\n- Proving RoPE's exact relative position property and explaining YaRN long-context scaling.\n- Computing exact parameter count, BF16 weights, AdamW training VRAM, and GQA vs DeepSeek MLA KV-cache bytes for a 70B model!\n- Deriving FlashAttention's Online Safe Softmax recurrence and Sparse MoE differentiable load-balancing loss!"
+        },
+        {
+          "id": "ml-mock-4-rl-alignment",
+          "title": "Timed Mock 4 (Anthropic / Research): RLHF, PPO vs DPO vs GRPO & Mech Interp",
+          "difficulty": "Practice",
+          "sourceRef": "Pacer AI Interactive Research Screen · Anthropic / Frontier Alignment Bar",
+          "links": {
+            "article": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html"
+          },
+          "studyNote": "## Timed 45-Minute Alignment, RL & Interpretability Screen\nClick **Run ML Oral Mock** in Pacer AI to defend first-principles derivations on:\n- Proving why subtracting a baseline in REINFORCE is unbiased and explaining PPO's pessimistic clipped objective.\n- Deriving DPO's closed-form `Z(x)` cancellation vs GRPO's Critic-free group-normalized verifiable rewards (RLVR) and reward hacking defenses!\n- Explaining Induction Heads, Superposition, Sparse Autoencoder (SAE) dictionary learning, and Activation Patching!"
+        }
+      ]
+    }
+  ]
+}

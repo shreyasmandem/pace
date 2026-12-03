@@ -281,7 +281,15 @@ export default function TrackSheet() {
           patternTip={getTopicNote(id, tutorSession.topicId, tutorSession.topicTitle) ?? undefined}
           problems={tutorSession.problems}
           currentProblem={tutorSession.currentProblem}
-          mode={id === 'sysdesign' ? 'sysdesign' : id === 'aiml' ? 'aiml' : 'dsa'}
+          mode={
+            id === 'sysdesign'
+              ? 'sysdesign'
+              : id === 'aiml'
+              ? 'aiml'
+              : id === 'mlcore'
+              ? 'mlcore'
+              : 'dsa'
+          }
           onClose={handleCloseTutor}
         />
       )}

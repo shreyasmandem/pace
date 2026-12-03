@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { a2zNotes, neetcodeNotes, sysdesignNotes, aimlNotes } from './topic-notes-source.mjs';
+import { a2zNotes, neetcodeNotes, sysdesignNotes, aimlNotes, mlcoreNotes } from './topic-notes-source.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)) + '/..';
 
@@ -43,10 +43,27 @@ function build() {
     throw new Error(`[topic-notes] aiml groups missing notes: ${missingAi.join(', ')}`);
   }
 
-  const out = { a2z: a2zNotes, neetcode: neetcodeNotes, sysdesign: sysdesignNotes, aiml: aimlNotes };
+  const mlcore = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/mlcore.json'), 'utf8'));
+  const validMlIds = new Set(mlcore.groups.map((g) => g.id));
+  const badMlKeys = Object.keys(mlcoreNotes).filter((id) => !validMlIds.has(id));
+  if (badMlKeys.length) {
+    throw new Error(`[topic-notes] mlcore note keys not found in mlcore.json: ${badMlKeys.join(', ')}`);
+  }
+  const missingMl = [...validMlIds].filter((id) => !(id in mlcoreNotes));
+  if (missingMl.length) {
+    throw new Error(`[topic-notes] mlcore groups missing notes: ${missingMl.join(', ')}`);
+  }
+
+  const out = {
+    a2z: a2zNotes,
+    neetcode: neetcodeNotes,
+    sysdesign: sysdesignNotes,
+    aiml: aimlNotes,
+    mlcore: mlcoreNotes,
+  };
   fs.writeFileSync(path.join(ROOT, 'src/data/topic-notes.json'), JSON.stringify(out, null, 2) + '\n');
   console.log(
-    `[topic-notes] ${Object.keys(a2zNotes).length} a2z notes, ${Object.keys(neetcodeNotes).length} neetcode notes, ${Object.keys(sysdesignNotes).length} sysdesign notes, ${Object.keys(aimlNotes).length} aiml notes`
+    `[topic-notes] ${Object.keys(a2zNotes).length} a2z notes, ${Object.keys(neetcodeNotes).length} neetcode notes, ${Object.keys(sysdesignNotes).length} sysdesign notes, ${Object.keys(aimlNotes).length} aiml notes, ${Object.keys(mlcoreNotes).length} mlcore notes`
   );
 }
 

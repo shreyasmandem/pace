@@ -26,7 +26,7 @@ export interface AITutorDrawerProps {
   trackTitle?: string;
   companyName?: string;
   patternTip?: string;
-  mode?: 'dsa' | 'sysdesign' | 'aiml';
+  mode?: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore';
   problems?: Array<{ id: string; title: string; difficulty: string }>;
   currentProblem?: {
     id: string;
@@ -57,15 +57,22 @@ export default function AITutorDrawer({
   const effectiveChatKey = currentProblem?.id || topicKey;
   const hasStudyGuide = Boolean(currentProblem?.studyNote);
   const referenceBadge = currentProblem?.sourceRef || currentProblem?.ddiaRef;
+  const isMLCore =
+    mode === 'mlcore' ||
+    Boolean(currentProblem?.id?.startsWith('ml-')) ||
+    Boolean(trackTitle?.toLowerCase().includes('core ml'));
   const isAIML =
-    mode === 'aiml' ||
-    Boolean(currentProblem?.id?.startsWith('ai-')) ||
-    Boolean(trackTitle?.toLowerCase().includes('ai & ml'));
+    !isMLCore &&
+    (mode === 'aiml' ||
+      Boolean(currentProblem?.id?.startsWith('ai-')) ||
+      Boolean(trackTitle?.toLowerCase().includes('ai & ml')));
   const isSystemDesign =
+    !isMLCore &&
     !isAIML &&
     (mode === 'sysdesign' ||
       Boolean(currentProblem?.id?.startsWith('sd-')) ||
       Boolean(trackTitle?.toLowerCase().includes('system design')));
+  const isMLCodingDrill = Boolean(currentProblem?.id && currentProblem.id.startsWith('ml-drill-'));
   const isLLDItem = Boolean(
     currentProblem?.id &&
       (currentProblem.id.startsWith('sd-lld-') ||
@@ -129,7 +136,14 @@ export default function AITutorDrawer({
       ? 'Rust'
       : 'Neutral';
 
-  const THINKING_MESSAGES = isAIML
+  const THINKING_MESSAGES = isMLCore
+    ? [
+        'Pacer is deriving it from first principles…',
+        'Checking tensor shapes & numerical stability…',
+        'Tracing a small numeric example…',
+        'Writing it up…',
+      ]
+    : isAIML
     ? [
         'Pacer is framing the ML problem…',
         'Checking GPU, KV-cache & latency math…',
@@ -348,7 +362,7 @@ export default function AITutorDrawer({
     problems: problems?.map((p) => ({ title: p.title, difficulty: p.difficulty })),
     currentProblem,
     preferredLanguage: tutorLanguage,
-    mode: isAIML ? 'aiml' : isSystemDesign ? 'sysdesign' : 'dsa',
+    mode: isMLCore ? 'mlcore' : isAIML ? 'aiml' : isSystemDesign ? 'sysdesign' : 'dsa',
   };
 
   const handleSendMessage = async (textToSend?: string, isRetry = false) => {
@@ -610,7 +624,45 @@ export default function AITutorDrawer({
 
   const targetTitle = currentProblem?.title || topicTitle;
 
-  const starterPrompts = isAIML
+  const starterPrompts = isMLCore
+    ? isMLCodingDrill
+      ? [
+          {
+            title: 'Code From Scratch (NumPy / PyTorch)',
+            prompt: `Walk me through "${targetTitle}" from first principles and write a clean, vectorized, numerically stable Python (NumPy/PyTorch) implementation with explicit tensor shape comments and a quick sanity test.`,
+          },
+          {
+            title: 'Step-by-Step Math & Tensor Shapes',
+            prompt: `Derive the exact equations and trace every intermediate tensor shape on a tiny 2x2 numeric example for "${targetTitle}" before writing code.`,
+          },
+          {
+            title: 'Numerical Traps & Interview Follow-Ups',
+            prompt: `What numerical stability traps (overflow, underflow, broadcasting bugs, ddof, gradient vanishing) and frontier-lab follow-ups trip candidates up on "${targetTitle}"?`,
+          },
+          {
+            title: 'Run an ML Coding Screen Mock',
+            prompt: `Run an interactive placement / frontier-lab ML coding screen mock on "${targetTitle}". Give me the exact function signature, input shapes, and edge-case constraints first, then wait for my code or approach one turn at a time before scoring me.`,
+          },
+        ]
+      : [
+          {
+            title: 'Derive From First Principles',
+            prompt: `Derive "${targetTitle}" cleanly from first principles: intuition, exact equations without skipped steps, a tiny concrete numeric example, and why each design choice matters.`,
+          },
+          {
+            title: 'Code Mini Implementation (NumPy / PyTorch)',
+            prompt: `Show a concise, clean Python (NumPy/PyTorch) implementation illustrating "${targetTitle}" with explicit tensor shapes so I can see the math executing in code.`,
+          },
+          {
+            title: 'Interview Traps & Debugging Checks',
+            prompt: `What rapid-fire oral questions, misconceptions, mathematical traps, and real training/inference bugs do placement and Anthropic/OpenAI/Gemini interviewers ask on "${targetTitle}"?`,
+          },
+          {
+            title: 'Run an ML Oral Mock Interview',
+            prompt: `Run an interactive placement / Anthropic / OpenAI / DeepMind ML technical oral mock on "${targetTitle}". Ask me one concrete derivation, debugging, or tensor-shape question first and wait for my answer before probing deeper, then give me a hiring scorecard at the end.`,
+          },
+        ]
+    : isAIML
     ? isAICodingOrMath
       ? [
           {
@@ -764,7 +816,13 @@ export default function AITutorDrawer({
                 <button
                   className={`${styles.tabBtn} ${tab === 'guide' ? styles.tabActive : ''}`}
                   onClick={() => setTab('guide')}
-                  title={isAIML ? 'Study Guide & Frontier Notes' : 'Study Guide & DDIA Notes'}
+                  title={
+                    isMLCore
+                      ? 'Study Guide & Math Notes'
+                      : isAIML
+                      ? 'Study Guide & Frontier Notes'
+                      : 'Study Guide & DDIA Notes'
+                  }
                   aria-label="Study Guide"
                 >
                   <BookOpen size={14} />
@@ -857,7 +915,11 @@ export default function AITutorDrawer({
                 >
                   <Bot size={13} />
                   <span>
-                    {isAIML
+                    {isMLCore
+                      ? isMLCodingDrill
+                        ? 'Run ML Coding Screen'
+                        : 'Run ML Oral Mock'
+                      : isAIML
                       ? isAICodingOrMath
                         ? 'Run AI Lab Screen Mock'
                         : 'Run Frontier Lab Mock'
@@ -880,7 +942,13 @@ export default function AITutorDrawer({
                   </div>
                   <h4 className={styles.welcomeTitle}>Meet Pacer</h4>
                   <p className={styles.welcomeDesc}>
-                    {isAIML ? (
+                    {isMLCore ? (
+                      <>
+                        Master <strong>{targetTitle}</strong> from first principles: derive the
+                        math step-by-step, trace tensor shapes in NumPy/PyTorch, or run an
+                        interactive placement & frontier-lab oral/coding mock.
+                      </>
+                    ) : isAIML ? (
                       <>
                         Practice <strong>{targetTitle}</strong> for placements & frontier AI labs:
                         run an Anthropic/OpenAI/Gemini mock interview, drill GPU/KV-cache math, or
@@ -1011,7 +1079,9 @@ export default function AITutorDrawer({
               value={note}
               onChange={(e) => setNote(noteKey, e.target.value)}
               placeholder={
-                isAIML
+                isMLCore
+                  ? 'Record your own derivations, tensor shape notes, loss/gradient formulas, or mock feedback...'
+                  : isAIML
                   ? 'Record your own GPU/KV-cache math, eval rubrics, architecture trade-offs, or mock feedback...'
                   : isSystemDesign
                   ? 'Record your own architecture trade-offs, capacity math, or mock interview takeaways...'

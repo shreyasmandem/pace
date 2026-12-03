@@ -539,6 +539,11 @@
   color: var(--track-aiml);
 }
 
+.trackPill_mlcore {
+  background: rgba(129, 140, 248, 0.14);
+  color: var(--track-mlcore);
+}
+
 .diffEasy {
   color: var(--difficulty-easy);
   font-weight: 500;

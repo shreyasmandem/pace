@@ -43,12 +43,12 @@ export interface A2ZData {
 }
 
 export interface GroupedTrackData {
-  trackId: 'nc150' | 'nc250' | 'blind75' | 'sysdesign' | 'aiml';
+  trackId: 'nc150' | 'nc250' | 'blind75' | 'sysdesign' | 'aiml' | 'mlcore';
   title: string;
   groups: TopicGroup[];
 }
 
-export type BuiltInTrackId = 'a2z' | 'nc150' | 'nc250' | 'blind75' | 'sysdesign' | 'aiml';
+export type BuiltInTrackId = 'a2z' | 'nc150' | 'nc250' | 'blind75' | 'sysdesign' | 'aiml' | 'mlcore';
 export type TrackId = BuiltInTrackId | `oa_${string}`;
 
 export type OAFocusMode = 'high_frequency' | 'balanced' | 'weakness_focus' | 'crash_course';
@@ -105,6 +105,7 @@ export interface TopicNotes {
   neetcode: Record<string, string>;
   sysdesign: Record<string, string>;
   aiml: Record<string, string>;
+  mlcore: Record<string, string>;
 }
 
 export interface CompanyMeta {
