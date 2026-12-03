@@ -278,8 +278,10 @@ export default function TrackSheet() {
           topicKey={tutorSession.topicKey}
           topicTitle={tutorSession.topicTitle}
           trackTitle={meta.label}
+          patternTip={getTopicNote(id, tutorSession.topicId, tutorSession.topicTitle) ?? undefined}
           problems={tutorSession.problems}
           currentProblem={tutorSession.currentProblem}
+          mode={id === 'sysdesign' ? 'sysdesign' : 'dsa'}
           onClose={handleCloseTutor}
         />
       )}

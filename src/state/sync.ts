@@ -90,7 +90,7 @@ function cleanCustomTracksMap(map: Record<string, CustomTrack> | undefined): Rec
 
 function cleanRegisteredTracks(list: any, customTracks?: Record<string, CustomTrack>): TrackId[] {
   if (!Array.isArray(list)) return [];
-  const validBuiltIn: string[] = ['a2z', 'nc150', 'nc250', 'blind75'];
+  const validBuiltIn: string[] = ['a2z', 'nc150', 'nc250', 'blind75', 'sysdesign'];
   return list.filter((id) => {
     if (typeof id !== 'string') return false;
     if (validBuiltIn.includes(id)) return true;

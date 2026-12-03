@@ -8,6 +8,8 @@ export interface ProblemLinks {
   neetcode?: string | null;
   article?: string | null;
   practice?: string | null;
+  github?: string | null;
+  doc?: string | null;
 }
 
 export interface Problem {
@@ -15,6 +17,8 @@ export interface Problem {
   title: string;
   difficulty: string;
   links: ProblemLinks;
+  studyNote?: string;
+  ddiaRef?: string;
 }
 
 export interface TopicGroup {
@@ -38,12 +42,12 @@ export interface A2ZData {
 }
 
 export interface GroupedTrackData {
-  trackId: 'nc150' | 'nc250' | 'blind75';
+  trackId: 'nc150' | 'nc250' | 'blind75' | 'sysdesign';
   title: string;
   groups: TopicGroup[];
 }
 
-export type BuiltInTrackId = 'a2z' | 'nc150' | 'nc250' | 'blind75';
+export type BuiltInTrackId = 'a2z' | 'nc150' | 'nc250' | 'blind75' | 'sysdesign';
 export type TrackId = BuiltInTrackId | `oa_${string}`;
 
 export type OAFocusMode = 'high_frequency' | 'balanced' | 'weakness_focus' | 'crash_course';
@@ -98,6 +102,7 @@ export interface NormalizedTrack {
 export interface TopicNotes {
   a2z: Record<string, string>;
   neetcode: Record<string, string>;
+  sysdesign: Record<string, string>;
 }
 
 export interface CompanyMeta {

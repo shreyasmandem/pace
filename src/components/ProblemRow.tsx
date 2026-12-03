@@ -55,7 +55,10 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
     problem.links?.practice ||
     problem.links?.gfg ||
     problem.links?.codestudio ||
-    problem.links?.article;
+    problem.links?.article ||
+    problem.links?.github ||
+    problem.links?.doc ||
+    problem.links?.youtube;
 
   return (
     <div ref={ref} className={`${styles.row} ${highlighted ? styles.highlighted : ''}`}>
@@ -82,7 +85,7 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
           <a
             href={primaryLink}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className={`${styles.titleLink} ${solved ? styles.titleSolved : ''}`}
             title={problem.title}
           >
@@ -105,8 +108,8 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
         <button
           className={`${styles.iconButton} ${styles.tutorBtn} ${hasChat || hasNote ? styles.tutorActive : ''}`}
           onClick={handleTutorClick}
-          aria-label="Ask Pacer"
-          title="Ask Pacer"
+          aria-label={problem.studyNote ? 'Study Guide & Pacer AI' : 'Ask Pacer'}
+          title={problem.studyNote ? 'Study Guide & Pacer AI' : 'Ask Pacer'}
         >
           <Sparkles size={13} />
         </button>

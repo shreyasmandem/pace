@@ -1,5 +1,5 @@
-import { FileText } from 'lucide-react';
-import { SiLeetcode, SiGeeksforgeeks, SiYoutube } from 'react-icons/si';
+import { BookOpen, FileText } from 'lucide-react';
+import { SiLeetcode, SiGeeksforgeeks, SiYoutube, SiGithub } from 'react-icons/si';
 import type { IconType } from 'react-icons';
 import type { ProblemLinks } from '../types';
 import styles from './ResourceLinks.module.css';
@@ -13,8 +13,10 @@ interface ResourceDef {
 }
 
 const RESOURCES: ResourceDef[] = [
-  { key: 'practice', label: 'Practice on takeUforward', monogram: 'F', className: styles.practice },
+  { key: 'practice', label: 'Practice problem', monogram: 'F', className: styles.practice },
   { key: 'article', label: 'Read explanation', icon: FileText, className: styles.article },
+  { key: 'doc', label: 'Deep-dive docs / paper', icon: BookOpen, className: styles.doc },
+  { key: 'github', label: 'GitHub guide / code', icon: SiGithub, className: styles.github },
   { key: 'youtube', label: 'Video lecture', icon: SiYoutube, className: styles.youtube },
   { key: 'leetcode', label: 'LeetCode', icon: SiLeetcode, className: styles.leetcode },
   { key: 'gfg', label: 'GeeksforGeeks', icon: SiGeeksforgeeks, className: styles.gfg },

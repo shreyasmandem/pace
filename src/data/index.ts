@@ -2,6 +2,7 @@ import a2zRaw from './a2z.json';
 import nc150Raw from './neetcode150.json';
 import nc250Raw from './neetcode250.json';
 import blind75Raw from './blind75.json';
+import sysdesignRaw from './sysdesign.json';
 import topicNotesRaw from './topic-notes.json';
 import companiesRaw from './companies.json';
 import type {
@@ -22,6 +23,7 @@ const a2z = a2zRaw as A2ZData;
 const nc150 = nc150Raw as GroupedTrackData;
 const nc250 = nc250Raw as GroupedTrackData;
 const blind75 = blind75Raw as GroupedTrackData;
+const sysdesign = sysdesignRaw as GroupedTrackData;
 
 export const topicNotes = topicNotesRaw as TopicNotes;
 
@@ -62,12 +64,21 @@ export const TRACK_META: Record<TrackId, TrackMeta> = {
     sourceUrl: 'https://neetcode.io/practice/practice/blind75',
     accent: 'var(--track-blind75)',
   },
+  sysdesign: {
+    id: 'sysdesign',
+    label: 'System Design Mastery',
+    shortLabel: 'SysDesign',
+    subtitle: 'Zero-to-placement HLD, LLD, DDIA internals, coding drills & mocks.',
+    source: 'DDIA · Hello Interview · Primer',
+    sourceUrl: 'https://github.com/donnemartin/system-design-primer',
+    accent: 'var(--track-sysdesign)',
+  },
 } as Record<TrackId, TrackMeta>;
 
 export const ADMIN_ONLY_TRACKS: TrackId[] = [];
 
-export const BASE_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75'];
-export const BASE_PUBLIC_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75'];
+export const BASE_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'sysdesign'];
+export const BASE_PUBLIC_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'sysdesign'];
 
 export const TRACK_ORDER: TrackId[] = [...BASE_TRACK_ORDER];
 export const PUBLIC_TRACK_ORDER: TrackId[] = [...BASE_PUBLIC_TRACK_ORDER];
@@ -94,6 +105,7 @@ const NORMALIZED: Record<TrackId, NormalizedTrack> = {
   nc150: normalizeGrouped(nc150),
   nc250: normalizeGrouped(nc250),
   blind75: normalizeGrouped(blind75),
+  sysdesign: normalizeGrouped(sysdesign),
 } as Record<TrackId, NormalizedTrack>;
 
 const customTracksRegistry: Record<string, CustomTrack> = {};
@@ -205,6 +217,7 @@ export function getTopicNote(trackId: TrackId, groupId: string, groupTitle: stri
     return customTracksRegistry[trackId]?.sectionMeta?.[groupId]?.reasoning ?? null;
   }
   if (trackId === 'a2z') return topicNotes.a2z[groupId] ?? null;
+  if (trackId === 'sysdesign') return topicNotes.sysdesign?.[groupId] ?? null;
   return topicNotes.neetcode[groupTitle] ?? null;
 }
 

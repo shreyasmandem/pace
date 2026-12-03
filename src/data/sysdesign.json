@@ -1,0 +1,1406 @@
+{
+  "trackId": "sysdesign",
+  "title": "System Design Mastery",
+  "groups": [
+    {
+      "id": "sd-01-foundations",
+      "title": "01 · Interview Framework, Scale Math & Core Metrics",
+      "videoUrl": "https://www.youtube.com/watch?v=FkLAEAcQXcc",
+      "problems": [
+        {
+          "id": "sd-interview-framework",
+          "title": "The 4-Step 45-Minute System Design Interview Framework",
+          "difficulty": "Easy",
+          "ddiaRef": "DDIA Ch. 1: Reliable, Scalable, and Maintainable Applications",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=FkLAEAcQXcc",
+            "article": "https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery",
+            "github": "https://github.com/donnemartin/system-design-primer#how-to-approach-a-system-design-interview-question",
+            "doc": "https://roadmap.sh/system-design"
+          },
+          "studyNote": "## The 45-Minute Interview Clock\nInterviewers grade **structured communication and trade-off reasoning**, not reciting a memorized diagram. Pace yourself strictly:\n\n1. **Requirements & Scope (5 min)**:\n   - List 3–4 **Functional Requirements** (core user actions only; explicitly cut non-core features like analytics/admin).\n   - List 4–5 **Non-Functional Requirements**: read/write ratio, latency target (`p99 < 200ms`), consistency vs availability (CAP), durability, and scale (DAU/QPS).\n2. **Core Entities & API Contract (5 min)**:\n   - Name the 3–4 core nouns (`User`, `Post`, `Booking`) and write clean REST/WebSocket endpoints with auth in headers, not body.\n3. **High-Level Architecture (10–15 min)**:\n   - Draw the **simplest end-to-end working design first** (Client → LB → Service → DB), tracing every functional requirement through boxes and arrows.\n   - Do **not** drop Kafka, Redis, or sharding before naming the exact bottleneck that forces it.\n4. **Deep Dives & Bottlenecks (15–20 min)**:\n   - Proactively pick the 2–3 hardest problems (hot keys, race conditions, fan-out spikes, failover) and defend exact choices with numbers.\n\n### Common Placement Traps\n- Spending 12 minutes on bloated math before drawing a single box — do **just-in-time estimation** when sizing a DB, cache, or shard count.\n- Saying \"we'll use NoSQL because it scales\" without specifying access patterns, partition keys, and consistency trade-offs."
+        },
+        {
+          "id": "sd-reliability-scalability",
+          "title": "Reliability, Scalability, Maintainability & Tail Latency (p50/p95/p99)",
+          "difficulty": "Easy",
+          "ddiaRef": "DDIA Ch. 1: Reliability, Scalability, Maintainability & Describing Performance",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=SqcXvc3ZmRU",
+            "article": "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction",
+            "github": "https://github.com/donnemartin/system-design-primer#performance-vs-scalability"
+          },
+          "studyNote": "## Three Pillars of Production Systems (DDIA Ch. 1)\n- **Reliability**: Continuing to work correctly even when **faults** occur (a fault = one component deviates from spec; a **failure** = the whole system stops serving users). Mitigate hardware faults (redundancy → software fault tolerance), systematic software bugs (isolation, canary deploys), and human error (staging sandboxes, fast rollbacks, telemetry).\n- **Scalability**: Quantify **load parameters** first (e.g., Twitter's 4.6k avg / 12k peak tweets/sec vs 300k home timeline reads/sec) before asking *\"if load doubles, how much extra resource keeps latency flat?\"*\n- **Maintainability**: **Operability** (easy monitoring & automation), **Simplicity** (clean abstractions removing accidental complexity), and **Evolvability** (safe schema/API changes).\n\n### Why Percentiles Beat Averages\n- **Median (`p50`)**: Half of requests are faster. **Tail latencies (`p95`, `p99`, `p999`)**: Slowest 5%, 1%, 0.1% — often your heaviest/most valuable customers!\n- **Tail Latency Amplification**: If a page fans out to `N = 10` parallel backend calls and each has a `1%` chance of being slow, the probability the overall page is slow is `1 - 0.99^10 ≈ 9.6%`.\n- **Golden Rule**: Never average percentiles across machines (mathematically invalid); aggregate histograms (HdrHistogram / t-digest)."
+        },
+        {
+          "id": "sd-latency-numbers",
+          "title": "Latency Numbers Every Programmer Should Know",
+          "difficulty": "Easy",
+          "ddiaRef": "DDIA Ch. 1 & Ch. 3: Memory vs Disk vs Network Order-of-Magnitude Costs",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=FqR5vESuKe0",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know",
+            "doc": "https://colin-scott.github.io/personal_website/research/interactive_latency.html",
+            "github": "https://github.com/donnemartin/system-design-primer#latency-numbers-every-programmer-should-know"
+          },
+          "studyNote": "## Cheat Sheet: Orders of Magnitude (Memorize These)\n```text\nL1 cache reference ................... 1 ns\nMain memory (RAM) reference .......... 100 ns        (0.0001 ms)\nSSD random read ...................... 100 µs        (0.1 ms)\nSame-datacenter network round-trip ... 0.5 ms\nHDD disk seek ........................ 5–10 ms\nRead 1 MB sequentially from RAM ...... 0.25 ms\nRead 1 MB sequentially from SSD ...... 1 ms\nCross-continent packet (US ↔ EU) ..... 100–150 ms\n```\n\n### Throughput Benchmarks (Single Commodity Node)\n- **App / API Server (stateless)**: ~1,000–10,000 QPS (CPU/I/O dependent)\n- **PostgreSQL / MySQL (indexed OLTP)**: ~5,000–15,000 QPS reads, ~2,000–5,000 writes/sec\n- **Redis (in-memory single shard)**: ~100,000 QPS, sub-millisecond latency\n- **Apache Kafka (single broker)**: ~100k–1M messages/sec (sequential disk I/O + zero-copy)\n\n### Interview Signal\nWhen justifying a cache or CDN: *\"A cross-region RTT is ~150 ms, an indexed DB query is ~5–10 ms, whereas an in-region Redis hit is ~0.5–1 ms — a 10×–100× speedup.\"*"
+        },
+        {
+          "id": "sd-capacity-estimation",
+          "title": "Back-of-the-Envelope Math: QPS, Storage, Bandwidth & RAM",
+          "difficulty": "Easy",
+          "ddiaRef": "DDIA Ch. 1: Describing Load Parameters",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=0myM0k1mjZw",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know",
+            "github": "https://github.com/donnemartin/system-design-primer#back-of-the-envelope-calculations"
+          },
+          "studyNote": "## Fast Powers-of-10 Mental Math\n- **Seconds per day**: `86,400 ≈ 10^5` (100k). **100M requests/day ≈ 1,000 QPS**.\n- **Peak multiplier**: Assume **Peak QPS = 2×–3× Average QPS** (or 10× for flash sales).\n- **Data sizes**: `1 KB = 10^3`, `1 MB = 10^6`, `1 GB = 10^9`, `1 TB = 10^12`, `1 PB = 10^15`.\n  - `1 char = 1 byte` (UTF-8 ASCII), `UUID = 16 bytes` (36 chars string), `64-bit int / timestamp = 8 bytes`.\n  - Short text/tweet record ≈ `500 bytes – 1 KB`; compressed photo ≈ `200–500 KB`; 1 min 1080p video ≈ `50–100 MB`.\n\n### 4-Line Worked Example (URL Shortener: 100M new URLs/month, 100:1 read/write)\n```text\nWrite QPS   = 100M / (30 × 10^5) ≈ 33 writes/sec (Peak ~100/s)\nRead QPS    = 33 × 100           ≈ 3,300 reads/sec (Peak ~10k/s)\n5-yr Storage = 100M × 12 × 5 × 500 B = 6B × 500 B = 3 TB (fits on 1–2 shards!)\nCache RAM (80/20 rule, 1 day hot) = 3,300 × 10^5 × 0.2 × 500 B ≈ 33 GB (1 Redis node!)\n```\n**Key Takeaway**: Always connect the number to an **architectural decision** (e.g., *\"3 TB fits comfortably in a single Postgres primary with read replicas — we don't need sharding on day one\"*)."
+        },
+        {
+          "id": "sd-sla-availability",
+          "title": "Availability (Three 9s to Five 9s), Failover & Eliminating SPOFs",
+          "difficulty": "Easy",
+          "ddiaRef": "DDIA Ch. 1 & Ch. 5: Redundancy, Failover & Fault Tolerance",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=-BOysyYErLY",
+            "article": "https://algomaster.io/learn/system-design/availability",
+            "github": "https://github.com/donnemartin/system-design-primer#availability-in-numbers"
+          },
+          "studyNote": "## Availability Math\n`Availability = Uptime / (Uptime + Downtime)`\n\n| SLA | Downtime / Year | Downtime / Month |\n|---|---|---|\n| **99%** (Two 9s) | 3.65 days | 7.3 hours |\n| **99.9%** (Three 9s) | 8.77 hours | 43.8 min |\n| **99.99%** (Four 9s) | 52.6 min | 4.38 min |\n| **99.999%** (Five 9s) | 5.26 min | 26.3 sec |\n\n### Series vs Parallel Reliability\n- **In Series** (A depends on B): `A_total = A_1 × A_2`. Five services each at 99.9% give `0.999^5 = 99.5%`!\n- **In Parallel** (redundant replicas): `A_total = 1 - (1 - A_1)(1 - A_2)`. Two 99% nodes give `99.99%`!\n\n### Eliminating Single Points of Failure (SPOFs)\n- **Active-Passive Failover**: Hot/warm standby takes over on heartbeat failure (watch for **split-brain** — use fencing/quorum).\n- **Active-Active Failover**: Both nodes serve live traffic simultaneously (higher utilization, requires conflict resolution or statelessness).\n- Check every layer for SPOFs: DNS, Load Balancer (pair with VRRP/Anycast), App Tier (multi-AZ), DB Primary (multi-AZ replica), Message Broker (replicated ISR)."
+        },
+        {
+          "id": "sd-scaling-vertical-horizontal",
+          "title": "Vertical vs Horizontal Scaling, Stateless Services & Autoscaling",
+          "difficulty": "Easy",
+          "ddiaRef": "DDIA Ch. 1: Approaches for Coping with Load",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=xpDnVSmNFX0",
+            "article": "https://algomaster.io/learn/system-design/vertical-vs-horizontal-scaling",
+            "github": "https://github.com/karanpratapsingh/system-design#performance-vs-scalability"
+          },
+          "studyNote": "## Scale-Up vs Scale-Out\n- **Vertical Scaling (Scale-Up)**: Bigger CPU, RAM, NVMe disk on one machine. Zero distributed-systems complexity, ACID transactions stay local — **always start here until hardware limits or HA requirements force scale-out!**\n- **Horizontal Scaling (Scale-Out / Shared-Nothing)**: Add commodity nodes behind a load balancer. Theoretically unbounded capacity and fault isolation, but introduces network hops, consistency challenges, and rebalancing.\n\n### Making the Application Tier Stateless\n- **Stateful trap**: Storing user sessions or uploaded files on local web server RAM/disk forces sticky sessions and breaks autoscaling or node restarts.\n- **Stateless fix**: Externalize sessions to **Redis** (or signed JWTs), media to **S3/Object Storage**, and state to **databases**. Now any instance can serve any request, and autoscalers add/remove pods cleanly on CPU/QPS/queue-depth thresholds.\n- **Elastic vs Manual Scaling**: Elastic autoscaling handles unpredictable spikes (news events, sales); manual scaling is safer for stateful DB clusters where surprise rebalancing causes cascading load."
+        },
+        {
+          "id": "sd-tradeoffs-cheatsheet",
+          "title": "Master Trade-Offs: Latency vs Throughput, Push vs Pull, Sync vs Async",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 1: Twitter Fan-Out Case Study & Core Trade-Offs",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Rd_2oviGqnA",
+            "article": "https://blog.algomaster.io/p/system-design-top-15-trade-offs",
+            "doc": "https://www.hellointerview.com/learn/system-design/patterns/scaling-reads"
+          },
+          "studyNote": "## The 6 Trade-Offs Asked in Almost Every Placement Interview\n1. **Latency vs Throughput**: Latency = time for 1 request; Throughput = requests/sec. Batching increases throughput at the cost of slightly higher per-item latency.\n2. **Push (Fan-out-on-Write) vs Pull (Fan-out-on-Read)**:\n   - **Push**: Pre-compute timelines on write → ultra-fast reads, terrible for celebrities with 50M followers (write amplification).\n   - **Pull**: Compute feed at read time → fast writes, expensive reads.\n   - **Hybrid (Twitter/Instagram)**: Push for regular users (<10k followers), pull + merge for celebrities!\n3. **Sync (HTTP/gRPC) vs Async (Queues/Kafka)**: Sync gives immediate feedback but tightly couples availability; Async decouples spikes and enables retries, at the cost of eventual consistency.\n4. **Strong Consistency vs High Availability (CAP / PACELC)**: Financial ledger / seat booking = CP (strict correctness); Social likes / view counts / feeds = AP (fast, eventually consistent).\n5. **Read Optimization (Denormalize + Cache + Index) vs Write Speed**: Every index and cache you add speeds reads while slowing writes and complicating invalidation.\n6. **Stateful vs Stateless**: Push state down to dedicated data stores (DB/Redis/S3) and keep compute tiers stateless whenever possible."
+        }
+      ]
+    },
+    {
+      "id": "sd-02-networking-apis",
+      "title": "02 · Networking, Protocols, APIs & Edge Infrastructure",
+      "videoUrl": "https://www.youtube.com/watch?v=SHkbPm1Wrno",
+      "problems": [
+        {
+          "id": "sd-dns-cdn",
+          "title": "DNS Resolution, Anycast & Content Delivery Networks (CDN)",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=27r4Bzuj5NQ",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/networking-essentials",
+            "github": "https://github.com/donnemartin/system-design-primer#content-delivery-network"
+          },
+          "studyNote": "## DNS Lookup Flow\n`Browser Cache → OS Cache → Recursive Resolver (ISP/8.8.8.8) → Root (.) → TLD (.com) → Authoritative NS → IP`\n- **Record Types**: `A` (IPv4), `AAAA` (IPv6), `CNAME` (alias), `NS` (nameserver), `MX` (mail).\n- **DNS Load Balancing**: GeoDNS returns nearest region IP; weighted round-robin splits traffic. Downside: **TTL caching** means DNS failover takes minutes, not milliseconds.\n\n### Content Delivery Network (CDN)\nGeographically distributed **Edge PoPs** caching static assets (JS/CSS/images/HLS video chunks) close to users, cutting latency from ~150 ms to ~10–20 ms and offloading 90%+ origin traffic.\n- **Pull CDN (most common)**: Edge fetches from Origin on first cache miss, caches until `Cache-Control: max-age` expires.\n- **Push CDN**: Origin proactively uploads large/infrequent files to edges (e.g., Netflix Open Connect overnight movie pushes).\n- **Cache Invalidation**: Versioned filenames (`app.a8f3c.js`) beat explicit purge APIs every time!\n- **Anycast**: Multiple PoPs advertise the same IP via BGP; routers automatically direct users to the topologically closest healthy PoP."
+        },
+        {
+          "id": "sd-tcp-udp-http",
+          "title": "TCP vs UDP, TLS Handshake & HTTP/1.1 → HTTP/2 → HTTP/3 (QUIC)",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=a-sBfyiXysI",
+            "article": "https://algomaster.io/learn/system-design/tcp-vs-udp",
+            "github": "https://github.com/karanpratapsingh/system-design#tcp-and-udp"
+          },
+          "studyNote": "## Transport Layer: TCP vs UDP\n- **TCP**: Connection-oriented (3-way handshake `SYN → SYN-ACK → ACK`), ordered delivery, retransmissions, congestion & flow control. Use for APIs, DBs, file transfer, chat.\n- **UDP**: Connectionless, no guaranteed order/retry, minimal header overhead. Use for **live video/audio (WebRTC), DNS, multiplayer gaming, and QUIC/HTTP3**.\n\n### Evolution of HTTP\n- **HTTP/1.1**: Text-based, persistent connections (keep-alive), but suffers from **application-level Head-of-Line (HoL) blocking** (browsers open 6 parallel TCP connections per domain).\n- **HTTP/2**: Binary framing, **multiplexing** many streams over 1 TCP connection, HPACK header compression, server push. Still suffers **TCP-level HoL blocking** (one dropped packet stalls all streams on that TCP connection).\n- **HTTP/3 (over QUIC/UDP)**: Independent multiplexed streams (zero cross-stream HoL blocking), built-in **TLS 1.3** (1-RTT / 0-RTT connection setup), and **Connection Migration** via Connection ID (switching Wi-Fi → 5G doesn't drop the connection!)."
+        },
+        {
+          "id": "sd-load-balancing",
+          "title": "Reverse Proxy, L4 vs L7 Load Balancing & Routing Algorithms",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=K0Ta65OqQkY",
+            "article": "https://blog.algomaster.io/p/load-balancing-algorithms-explained-with-code",
+            "github": "https://github.com/donnemartin/system-design-primer#load-balancer"
+          },
+          "studyNote": "## Forward Proxy vs Reverse Proxy vs Load Balancer\n- **Forward Proxy**: Sits in front of *clients* (hides client IP, enforces corporate firewall/VPN).\n- **Reverse Proxy**: Sits in front of *servers* (TLS termination, compression, caching, hides backend IPs — e.g., Nginx, Envoy).\n- **Load Balancer**: A reverse proxy that distributes requests across a pool of backend servers and removes unhealthy nodes via **health checks**.\n\n### Layer 4 (Transport) vs Layer 7 (Application)\n- **L4 LB (TCP/UDP)**: Routes purely on IP + Port without decrypting HTTP. Blazingly fast, low CPU, supports raw TCP/WebSockets (AWS NLB).\n- **L7 LB (HTTP/gRPC)**: Terminates TLS and inspects URL path (`/api/video` vs `/api/auth`), headers, cookies, and JWTs. Enables smart routing, rate limiting, and A/B splits (AWS ALB, Envoy, Nginx).\n\n### Routing Algorithms\n- **Round Robin / Weighted Round Robin**: Best for homogeneous / heterogeneous stateless servers.\n- **Least Connections / Least Response Time**: Best when request durations vary widely (e.g., long-lived WebSockets or heavy queries).\n- **Consistent IP/Key Hash**: Routes same key to same server (useful for local caches or stateful routing)."
+        },
+        {
+          "id": "sd-api-gateway",
+          "title": "API Gateway, BFF Pattern & Microservice Edge Routing",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7-6F3b14baA",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/api-gateway",
+            "github": "https://github.com/ByteByteGoHq/system-design-101"
+          },
+          "studyNote": "## What an API Gateway Does\nSingle entry point for external clients into a microservices backend, centralizing cross-cutting concerns so individual services stay lean:\n```text\nClient ─▶ CDN ─▶ API Gateway ─┬─▶ Auth / JWT Validation\n                              ├─▶ Rate Limiting & Throttling\n                              ├─▶ TLS Termination & Routing (/orders, /users)\n                              ├─▶ Request Aggregation / Protocol Translation (REST → gRPC)\n                              └─▶ Metrics, Access Logs & Trace ID Injection\n```\n\n### Key Design Patterns & Pitfalls\n- **BFF (Backend for Frontend)**: Separate lightweight gateways for Web, iOS/Android, and TV so mobile clients get compact payloads without over-fetching.\n- **Don't put business logic in the Gateway**: Keep it thin and stateless; otherwise it becomes a tightly coupled monolith and deployment bottleneck.\n- **Avoid SPOF**: Run horizontally scaled multi-AZ gateways (Kong, Envoy, AWS API Gateway) behind L4/DNS load balancing."
+        },
+        {
+          "id": "sd-rest-graphql-grpc",
+          "title": "API Design: REST vs GraphQL vs gRPC & Cursor Pagination",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 4: Dataflow Through Services — REST and RPC",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=DQ57zYedMdQ",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/api-design",
+            "doc": "https://protobuf.dev/overview/"
+          },
+          "studyNote": "## Choosing the Right API Paradigm\n| Dimension | REST (HTTP + JSON) | GraphQL | gRPC (HTTP/2 + Protobuf) |\n|---|---|---|---|\n| **Best For** | Public APIs, CRUD, caching | Complex UIs, mobile clients avoiding over/under-fetching | Internal service-to-service, low latency, streaming |\n| **Payload** | Human-readable JSON | Client-specified JSON | Compact binary Protobuf (5–10× smaller) |\n| **Caching** | Native HTTP/CDN cache | Hard (POST requests) | Manual/app-level |\n| **Streaming** | Basic / SSE | Subscriptions | Native bidirectional streaming |\n\n### Placement API Best Practices\n- **Cursor Pagination > Offset Pagination**: `OFFSET 100000 LIMIT 20` forces the DB to scan & discard 100k rows AND skips/duplicates items when new rows are inserted! Use `WHERE created_at < :cursor ORDER BY created_at DESC LIMIT 20` with an index → `O(log N)` constant performance.\n- **Never pass `userId` in request body**: Extract identity from the verified auth token/session header to prevent IDOR security bugs.\n- **Versioning**: `/v1/orders` for breaking changes; additive optional fields for backward-compatible evolution."
+        },
+        {
+          "id": "sd-realtime-protocols",
+          "title": "Real-Time Updates: Polling vs Long Polling vs SSE vs WebSockets",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=38IqoJd7j5E",
+            "article": "https://www.hellointerview.com/learn/system-design/patterns/realtime-updates",
+            "github": "https://github.com/ashishps1/awesome-system-design-resources"
+          },
+          "studyNote": "## Decision Matrix for Real-Time Communication\n1. **Short Polling**: Client calls `GET /updates` every N seconds. Simple, stateless, works everywhere — wastes bandwidth & DB QPS if updates are rare. Good for low-frequency status checks (e.g., job completion every 5s).\n2. **Long Polling**: Server holds HTTP request open until new data arrives (or timeout), then client immediately reconnects. Lower latency than short polling, works over standard HTTP proxies.\n3. **Server-Sent Events (SSE)**: Unidirectional **Server → Client** stream over a single persistent HTTP connection (`text/event-stream`), built-in auto-reconnect + `Last-Event-ID`. **Best choice for live feeds, stock tickers, LLM token streaming, notifications!**\n4. **WebSockets**: Full-duplex **bidirectional** persistent TCP connection (upgraded from HTTP). **Best choice for chat (WhatsApp), collaborative editing (Google Docs), multiplayer games.**\n   - *Scaling catch*: WebSockets are **stateful**! Each gateway holds ~50k–200k open sockets; store `userId → gatewayNode` in Redis and route cross-node messages via Redis Pub/Sub or Kafka.\n5. **WebRTC**: Peer-to-peer UDP media streaming (Zoom/Google Meet audio/video) with STUN/TURN NAT traversal."
+        },
+        {
+          "id": "sd-encoding-evolution",
+          "title": "Serialization & Schema Evolution: JSON vs Protobuf vs Avro",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 4: Encoding and Evolution — Formats & Compatibility",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=E7Gk8etqkgU",
+            "article": "https://protobuf.dev/overview/",
+            "github": "https://github.com/karanpratapsingh/system-design"
+          },
+          "studyNote": "## Rolling Upgrades Need Dual Compatibility (DDIA Ch. 4)\nDuring a zero-downtime rolling deploy, old and new versions of services run simultaneously:\n- **Backward Compatibility**: New code can read data written by old code.\n- **Forward Compatibility**: Old code can safely ignore unknown fields written by new code.\n\n### Format Comparison\n- **Avoid Language-Specific Formats** (`pickle`, `java.io.Serializable`): Language lock-in, brittle versioning, and remote code execution (RCE) vulnerabilities.\n- **Textual (JSON/CSV/XML)**: Great for external APIs. Watch out: JS numbers lose precision above `2^53` (Twitter sends 64-bit Snowflake IDs as strings too!), and binary data requires Base64 (+33% bloat).\n- **Protocol Buffers / Thrift**: Schema defines numeric **field tags** (`1, 2, 3`), never field names on the wire (~33 bytes vs ~81 bytes JSON). Safe evolution: you can rename fields freely, only add **optional/defaulted** fields, and **NEVER reuse a deleted tag number**.\n- **Apache Avro**: No tag numbers at all; resolves **writer's schema** against **reader's schema** by field name (ideal for Hadoop/Parquet files & Kafka Schema Registry)."
+        },
+        {
+          "id": "sd-rpc-vs-local",
+          "title": "Why RPC != Local Calls: Timeouts, Retries & Exponential Backoff",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 4 & Ch. 8: Flawed RPC Abstraction & Unreliable Networks",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=S2osKiqQG9s",
+            "article": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+            "doc": "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf"
+          },
+          "studyNote": "## Why Network Calls Are Fundamentally Different (DDIA Ch. 4)\nA local function call either succeeds or throws deterministically in nanoseconds. A network RPC can:\n- Fail unpredictably, hang forever, or **succeed on the server while the response packet drops** (ambiguous timeout!).\n- Multiply traffic dangerously during outages if callers blindly retry (**Retry Storm / Metastable Failure**).\n\n### AWS Builders' Library Golden Rules\n1. **Always set explicit connect + read timeouts** on every outbound call (never infinite default timeouts!).\n2. **Exponential Backoff + Full Jitter**:\n   `sleep = random(0, min(cap, base * 2^attempt))`\n   Without jitter, thousands of failed clients retry in lockstep (\"thundering herd\") and keep crashing the recovering service.\n3. **Retry Budgets & Only Retry Transient Errors**: Retry `429/502/503/504` and network timeouts — NEVER retry `400/401/403/404`. Cap total retries to ~10% of normal traffic and **only retry idempotent operations** (or attach an `Idempotency-Key`).\n4. **Retry at One Layer Only**: If Service A retries 3× calling B, and B retries 3× calling C, C gets `3 × 3 = 9×` amplified load!"
+        }
+      ]
+    },
+    {
+      "id": "sd-03-caching-resilience",
+      "title": "03 · Caching, Rate Limiting & Fault-Tolerant Patterns",
+      "videoUrl": "https://www.youtube.com/watch?v=1NngTUYPdpI",
+      "problems": [
+        {
+          "id": "sd-caching-patterns",
+          "title": "Caching Patterns: Cache-Aside, Write-Through, Write-Back & Refresh-Ahead",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=1NngTUYPdpI",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/caching",
+            "doc": "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/",
+            "github": "https://github.com/donnemartin/system-design-primer#cache"
+          },
+          "studyNote": "## The 4 Core Caching Strategies\n1. **Cache-Aside (Lazy Loading — Default Choice)**:\n   - Read: Check cache → hit returns; miss reads DB, populates cache with TTL, returns.\n   - Write: Update DB, then **invalidate (delete)** cache key (deleting beats overwriting to reduce concurrent race stale data).\n   - *Pros*: Only caches requested data; resilient to cache node failure. *Cons*: First request misses; brief staleness window.\n2. **Read-Through / Write-Through**:\n   - App talks only to cache; cache synchronously reads/writes DB.\n   - *Pros*: Strong cache-DB consistency, simple app code. *Cons*: Higher write latency (2 hops), caches rarely-read writes.\n3. **Write-Back (Write-Behind)**:\n   - App writes to cache and returns immediately; cache asynchronously batches writes to DB.\n   - *Pros*: Massive write throughput (ideal for view counters, game telemetry). *Cons*: **Data loss risk** if cache crashes before flush!\n4. **Refresh-Ahead**: Proactively reloads hot keys just before TTL expires so users never experience cache-miss tail latency."
+        },
+        {
+          "id": "sd-eviction-policies",
+          "title": "Eviction (LRU/LFU) & Solving Cache Stampede, Penetration & Avalanche",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=dGAgxozNWFE",
+            "article": "https://blog.algomaster.io/p/7-cache-eviction-strategies",
+            "doc": "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/"
+          },
+          "studyNote": "## Eviction Policies\n- **LRU (Least Recently Used)**: HashMap + Doubly Linked List (`O(1)`). Best general-purpose default. Redis uses **approximated LRU** (samples 5 random keys) to save RAM.\n- **LFU (Least Frequently Used)**: Keeps truly frequent items even if a scan burst temporarily passes through (good for CDN/catalogs; decay counts over time).\n- **TTL (Time-to-Live)**: Always set a TTL as a safety net against leaked/stale keys!\n\n### The 3 Production Cache Failures (Favorite Placement Follow-Up!)\n1. **Cache Stampede (Thundering Herd)**: One ultra-hot key expires → 10,000 concurrent requests miss and slam the DB simultaneously.\n   - *Fixes*: **Request coalescing / single-flight lock** (only 1 thread queries DB while others wait), **probabilistic early expiration**, or background refresh.\n2. **Cache Penetration**: Attackers/bugs query non-existent IDs (`user_id = -999`) → every request misses cache and hits DB.\n   - *Fixes*: Cache negative `NULL` sentinel with short TTL (60s) + **Bloom Filter** in front of DB.\n3. **Cache Avalanche**: Thousands of keys expire at the exact same second (or whole cluster restarts).\n   - *Fixes*: Add **random jitter to TTLs** (`base_ttl + random(0, 15%)`) and keep multi-AZ replicas + circuit breakers."
+        },
+        {
+          "id": "sd-redis-internals",
+          "title": "Redis Deep Dive: Event Loop, Data Structures, Persistence & Cluster",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 3: Keeping Everything in Memory",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=fmT5nlEkl3U",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/redis",
+            "doc": "https://redis.io/docs/latest/develop/data-types/"
+          },
+          "studyNote": "## Why Single-Threaded Redis Hits ~100k+ QPS\n- Operates directly on in-memory data structures (zero disk encoding/page parsing overhead, zero mutex contention/context switches).\n- Uses OS **I/O multiplexing** (`epoll` / `kqueue`) to handle tens of thousands of sockets non-blockingly. *(Never run `KEYS *` or massive `O(N)` Lua scripts in prod — they block the single event loop!)*\n\n### Redis Data Structures Mapped to Interview Problems\n- **String / Counter (`INCR`, `SET NX EX`)**: Caching, rate limits, distributed locks.\n- **Hash**: User profiles/sessions (update single field without re-serializing whole JSON).\n- **Sorted Set (`ZSET` = Skip List + HashMap)**: **Leaderboards**, delayed job queues (score = executeAt), sliding-window rate limiter logs.\n- **Geospatial (`GEOADD/GEOSEARCH`)**: Nearby drivers/restaurants (backed by ZSET geohashes).\n- **HyperLogLog**: Unique visitors count in **12 KB RAM** (~0.81% error).\n- **Streams / Pub-Sub**: Lightweight event fan-out & chat routing.\n\n### Persistence & Scaling\n- **RDB** (periodic point-in-time snapshots, fast restart, up to minutes of data loss) vs **AOF** (append-only command log, `appendfsync everysec` loses ≤1s).\n- **Redis Cluster**: Auto-shards across **16,384 hash slots** (`CRC16(key) mod 16384`) with primary-replica failover."
+        },
+        {
+          "id": "sd-rate-limiting-algos",
+          "title": "Rate Limiting Algorithms: Token Bucket, Leaky Bucket & Sliding Windows",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=mhUQe4BKZXs",
+            "article": "https://blog.algomaster.io/p/rate-limiting-algorithms-explained-with-code",
+            "doc": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter"
+          },
+          "studyNote": "## Compare All 5 Rate Limiting Algorithms\n1. **Token Bucket** *(AWS/Stripe favorite)*: Bucket holds max `B` tokens, refilled at rate `R/sec`. Each request spends 1 token. **Allows controlled bursts** up to `B`; tiny state (only 2 fields: `tokens`, `last_refill_ts`).\n2. **Leaky Bucket**: Requests enter FIFO queue and drain at a **strictly constant output rate**. Smooths traffic to downstream DBs, but bursts queue up or drop.\n3. **Fixed Window Counter**: Increment key `user:minute_bucket`. Tiny memory, **boundary burst flaw** (2× limit allowed across minute 0:59 and 1:00).\n4. **Sliding Window Log**: Store exact timestamps in a Redis `ZSET`, prune older than `now - window`, check `ZCARD`. 100% accurate, **high RAM** if limits are huge.\n5. **Sliding Window Counter** *(Cloudflare production pick)*: Weighted blend of previous & current fixed windows:\n   `count = prev_count * (1 - elapsed_pct) + curr_count`\n   Tiny O(1) memory AND eliminates boundary bursts!\n\n### Interview Essentials\n- Return **HTTP `429 Too Many Requests`** with `X-RateLimit-Remaining` and `Retry-After` headers.\n- Run check-and-increment inside a **Redis Lua script** so distributed gateways don't suffer read-then-write race conditions."
+        },
+        {
+          "id": "sd-circuit-breaker",
+          "title": "Resilience Patterns: Circuit Breaker, Bulkhead & Load Shedding",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=K5AdUe5Eu-Y",
+            "article": "https://martinfowler.com/bliki/CircuitBreaker.html",
+            "doc": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+          },
+          "studyNote": "## Stopping Cascading Failures\nWhen one downstream microservice slows from 10 ms to 10 s, upstream thread pools fill up waiting, starving unrelated endpoints until the entire platform collapses.\n\n### Core Resilience Patterns\n1. **Circuit Breaker** (3-state machine):\n   - **Closed**: Normal calls flow; tracks rolling error/timeout rate.\n   - **Open**: Failure rate crosses threshold → **fail fast immediately** (0 ms) with cached/fallback response, giving downstream time to recover.\n   - **Half-Open**: After cooldown, allow a few probe requests; if healthy → Closed, else → Open.\n2. **Bulkhead Isolation**: Partition thread pools / connection pools per downstream dependency (just like watertight ship compartments) so a slow Recommendations API cannot exhaust threads needed by Checkout!\n3. **Load Shedding**: Reject excess low-priority requests early at the gateway when queue latency/CPU exceeds threshold (keep core paths alive for 90% of users instead of 100% timing out).\n4. **Graceful Degradation**: Serve slightly stale cached catalog or default popular recommendations when personalized ranking is down."
+        },
+        {
+          "id": "sd-idempotency-retries",
+          "title": "Idempotency Keys & Exactly-Once Side Effects in APIs",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 7 & Ch. 11: Idempotence & Safe Transaction Retries",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=DUcxGJ4k7AU",
+            "article": "https://stripe.com/blog/idempotency",
+            "doc": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+          },
+          "studyNote": "## Why Idempotency Is Mandatory for Payments & Bookings\nNetwork timeouts are ambiguous: the user tapped \"Pay ₹500\", the Wi-Fi blinked, and the mobile app retries. Without idempotency, you **double-charge the user**.\n\n### How Stripe-Style Idempotency Works\n1. Client generates a UUID `Idempotency-Key` per logical user action (e.g., checkout attempt) and sends it in the HTTP header.\n2. Server checks `idempotency_keys(key PK, status, response_body, payload_hash)` **inside the same ACID transaction** as the payment mutation:\n   - **First time**: Insert key `IN_PROGRESS`, execute mutation, store final `200 OK` response body, commit.\n   - **Concurrent duplicate** (still `IN_PROGRESS`): Return `409 Conflict` (retry shortly).\n   - **Completed duplicate**: Verify payload hash matches, return the **exact saved response** without re-executing!\n3. Expire keys after 24–72 hours.\n\n### HTTP Method Semantics\n- Naturally idempotent: `GET`, `PUT`, `DELETE` (repeating leaves same final state).\n- NOT naturally idempotent: `POST` (creates a new resource/charge each call) — always guard state-mutating `POST`s with an idempotency key!"
+        },
+        {
+          "id": "sd-shuffle-sharding",
+          "title": "Multi-Tenant Isolation, Heartbeats & Shuffle Sharding",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8dz0riI13j8",
+            "article": "https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/",
+            "doc": "https://blog.algomaster.io/p/heartbeats-in-distributed-systems"
+          },
+          "studyNote": "## Containing Noisy Neighbors (Blast Radius Reduction)\n- **Shared Pool**: 8 workers serve all customers. One buggy/DDoS tenant takes down **100%** of customers.\n- **Simple Sharding (4 shards of 2 workers)**: A bad tenant takes down **25%** of customers.\n- **Shuffle Sharding**: Assign each tenant a **unique random subset** of 2 workers out of 8 (`C(8, 2) = 28` distinct combinations!). Now two random tenants have only a **`1/28 = 3.5%`** chance of sharing both workers; if one worker is poisoned, other tenants still have a healthy second worker!\n- Used heavily by AWS Route 53, SQS, and multi-tenant SaaS platforms.\n\n### Failure Detection: Heartbeats & Phi Accrual\n- Nodes periodically send heartbeats (or gossip health status).\n- Fixed timeout threshold is brittle under GC pauses or bursty networks; **Phi Accrual Failure Detector** (used in Cassandra & Akka) tracks heartbeat inter-arrival distribution and outputs a continuous suspicion score `φ`, adapting dynamically to network jitter."
+        }
+      ]
+    },
+    {
+      "id": "sd-04-storage-databases",
+      "title": "04 · Databases, Data Models & Storage Engine Internals",
+      "videoUrl": "https://www.youtube.com/watch?v=kkeFE6iRfMM",
+      "problems": [
+        {
+          "id": "sd-sql-vs-nosql",
+          "title": "Data Models: Relational vs Document vs KV vs Wide-Column vs Graph",
+          "difficulty": "Easy",
+          "ddiaRef": "DDIA Ch. 2: Data Models and Query Languages",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=kkeFE6iRfMM",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling",
+            "github": "https://github.com/donnemartin/system-design-primer#database"
+          },
+          "studyNote": "## Picking the Right Database in an Interview (DDIA Ch. 2)\nDefault to **PostgreSQL (Relational)** unless a concrete workload requirement justifies a specialized store:\n\n| Type | Examples | Best Workload | Avoid When |\n|---|---|---|---|\n| **Relational (SQL)** | PostgreSQL, MySQL | Structured schemas, joins, ACID multi-row transactions (banking, bookings, orders) | Extreme write fan-out >100k/s without sharding |\n| **Document** | MongoDB, DynamoDB | Tree-structured 1-to-many data loaded as a whole (product catalog, CMS, resumes) | Heavy many-to-many joins |\n| **Key-Value** | Redis, DynamoDB, RocksDB | Ultra-fast primary-key lookups, sessions, caches, carts | Ad-hoc multi-field queries |\n| **Wide-Column** | Cassandra, ScyllaDB, HBase | Massive append-heavy time-series / chat messages / IoT writes with predictable partition key | Cross-partition joins or strong ACID |\n| **Graph** | Neo4j, Amazon Neptune | Multi-hop relationships (friends-of-friends, fraud rings, knowledge graphs) | Flat tabular aggregations |\n| **Search / Inverted** | Elasticsearch, OpenSearch | Full-text search, fuzzy matching, faceted filters | Source of truth (derive via CDC!) |\n\n### DDIA Ch. 2 Insight: Locality & Schema Evolution\n- Document DBs give **storage locality** (1 disk read fetches user + nested items) and **schema-on-read** (flexible), whereas SQL enforces **schema-on-write** and excels at normalized many-to-many joins."
+        },
+        {
+          "id": "sd-btree-vs-lsm",
+          "title": "Storage Engines: B+ Trees vs LSM-Trees, SSTables & WAL",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 3: Storage and Retrieval — Hash Indexes, SSTables, LSM-Trees & B-Trees",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=ciGAVER_erw",
+            "article": "https://www.youtube.com/watch?v=I6jB0nM9SKU",
+            "doc": "https://www.cs.umb.edu/~poneil/lsmtree.pdf"
+          },
+          "studyNote": "## How Databases Actually Write Bytes to Disk (DDIA Ch. 3)\n### 1. B+ Trees (PostgreSQL, MySQL InnoDB)\n- Fixed-size **4 KB–16 KB pages** updated **in-place**; branching factor ~500 means a 4-level tree holds **256 TB** (`O(log N)` reads).\n- **Crash recovery**: Write-Ahead Log (**WAL** / redo log) records every mutation before modifying pages in place.\n- **Strengths**: Predictable low-latency reads, clean row locking (each key exists in **exactly one place**).\n- **Weakness**: Random disk I/O + **write amplification** (changing 10 bytes rewrites a full 4 KB page + WAL + page splits).\n\n### 2. LSM-Trees + SSTables (RocksDB, Cassandra, LevelDB, ScyllaDB)\n```text\nWrite ─▶ WAL (crash safety) + Memtable (in-RAM Red-Black/SkipList)\n            │ (when full, flush sequentially)\n            ▼\n       Immutable Sorted SSTables (L0 → L1 → L2) + Background Compaction\n```\n- **Reads**: Check Memtable → **Bloom Filter** (skips SSTables that definitely lack key!) → Sparse Index → Binary search block.\n- **Strengths**: Blazing **sequential write throughput** & higher disk compression (smaller footprint).\n- **Weakness**: Background compaction competes with live traffic, causing **p99 latency spikes**; reads may check multiple levels."
+        },
+        {
+          "id": "sd-db-indexing",
+          "title": "Database Indexing: Clustered, Composite, Covering & Inverted Indexes",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 3: Other Indexing Structures (Clustered, Covering, Multi-Column)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=BHCSL_ZifI0",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/db-indexing",
+            "github": "https://github.com/karanpratapsingh/system-design#indexing"
+          },
+          "studyNote": "## Indexing Rules That Show Production Depth\n- **Clustered Index** (InnoDB PK): Table rows are physically stored in PK B-tree order → ultra-fast PK range scans. Secondary indexes store PK pointers (requires 2nd lookup).\n- **Heap File** (PostgreSQL default): Indexes point to physical heap tuple location (`ctid`); updates don't rewrite all secondary indexes unless row moves.\n- **Covering Index (`INCLUDE`)**: Index contains every column in the `SELECT` + `WHERE` clause → **Index-Only Scan** (never touches main table!).\n- **Composite Index Leftmost Prefix Rule**: Index on `(user_id, created_at DESC)` accelerates `WHERE user_id = ?` and `WHERE user_id = ? AND created_at > ?`, but **CANNOT** accelerate `WHERE created_at > ?` alone!\n  - *Rule of thumb*: Put **Equality** columns first, **Range/Sort** columns second.\n- **Inverted Index** (Elasticsearch / Lucene): Maps `term → sorted list of doc_ids` (posting lists) for millisecond full-text search.\n\n### Cost of Over-Indexing\nEvery extra index speeds reads but **slows every `INSERT/UPDATE/DELETE`** and inflates RAM/disk. Only index verified hot query patterns."
+        },
+        {
+          "id": "sd-probabilistic-ds",
+          "title": "Big Data Probabilistic Structures: Bloom Filters, Count-Min Sketch & HyperLogLog",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 3 & Ch. 11: Bloom Filters & Stream Analytics Sketches",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=IgyU0iFIoqM",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/data-structures-for-big-data",
+            "doc": "https://algomaster.io/learn/system-design/bloom-filters"
+          },
+          "studyNote": "## When Exact HashSets Won't Fit in RAM\nStoring 1 billion 64-bit user IDs in a HashSet takes ~16+ GB RAM. Probabilistic sketches trade tiny bounded error (~1%) for **1000× less memory**:\n\n1. **Bloom Filter** (*\"Have I definitely NOT seen this item?\"*):\n   - Bit array of `m` bits + `k` hash functions.\n   - **Zero False Negatives**, small tunable **False Positive** rate (~1% needs only ~10 bits per item → 1B items in ~1.2 GB!).\n   - *Uses*: LSM-Tree SSTable lookups (RocksDB/Cassandra), Web Crawler URL dedup, Malicious URL checking, Cache Penetration shield.\n   - *Catch*: Standard Bloom filter cannot delete (use **Counting Bloom Filter** or **Cuckoo Filter** if deletes needed).\n2. **HyperLogLog (HLL)** (*\"How many UNIQUE items?\"*):\n   - Counts distinct elements (DAU, unique page views) across billions of events in **12 KB RAM** with ~0.81% error (built into Redis: `PFADD` / `PFCOUNT`).\n3. **Count-Min Sketch** (*\"Approximate frequency of heavy hitters?\"*):\n   - 2D counter grid with `d` hash rows; returns `min` across rows (never undercounts, slight overcount). Paired with a min-heap for **Real-Time Top-K Trending**!"
+        },
+        {
+          "id": "sd-geospatial-indexes",
+          "title": "Geospatial Indexing: Geohash, QuadTree, R-Tree & Google S2",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 3: Multi-Dimensional Indexes",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=dQXdSxn7d1g",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/proximity-search",
+            "doc": "https://www.youtube.com/watch?v=OcUKFIjhKu0"
+          },
+          "studyNote": "## Why Standard B-Trees Fail on `(lat, lng)` Queries\nA 1D B-Tree can filter `lat BETWEEN a AND b`, but still scans huge strips of longitudes globally. Spatial indexes map 2D coordinates into 1D locality-preserving structures:\n\n1. **Geohash**: Recursively divides world grid into Base32 prefixes (`9q8yy`). Nearby places *usually* share a prefix!\n   - *Edge Case*: **Boundary problem** (two points 50m apart across a grid line have totally different prefixes) → always query **current cell + 8 neighboring cells**!\n   - *Best for*: Redis `GEOADD/GEOSEARCH`, static places (Yelp), fast in-memory updates (Uber driver cells).\n2. **QuadTree**: In-memory tree recursively splitting a node into 4 quadrants only when point count > `K` (e.g., 100). Automatically adapts to dense cities (NYC) vs sparse deserts!\n   - *Best for*: Read-heavy static/slowly-changing POIs (Yelp/Google Places); less ideal for 1M writes/sec moving drivers due to tree rebalancing locks.\n3. **PostGIS (R-Tree)** / **Google S2 (Hilbert Curve on Sphere)**: Production-grade spatial queries handling Earth curvature cleanly."
+        },
+        {
+          "id": "sd-oltp-olap-columnar",
+          "title": "OLTP vs OLAP, Column-Oriented Storage (Parquet) & Star Schemas",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 3: Transaction Processing or Analytics & Column-Oriented Storage",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Zt7rqtJ3uWA",
+            "article": "https://www.youtube.com/watch?v=lHfcMmAX42g",
+            "github": "https://github.com/karanpratapsingh/system-design"
+          },
+          "studyNote": "## Why You Never Run Heavy Analytics on Your Production OLTP DB (DDIA Ch. 3)\n| Dimension | OLTP (Postgres, MySQL) | OLAP (ClickHouse, BigQuery, Redshift, Parquet) |\n|---|---|---|\n| **Read pattern** | Small # of records by key | Aggregate millions of rows across 3–4 columns |\n| **Write pattern** | Random low-latency user writes | Bulk ETL / CDC streaming ingestion |\n| **Storage layout** | **Row-oriented** (fetch whole user fast) | **Column-oriented** (read only `price` & `date` columns!) |\n| **Bottleneck** | Disk seek / random I/O / lock contention | Disk & RAM scan bandwidth |\n\n### Why Column Stores Are 100× Faster for Analytics\n- Reads ONLY the 3 columns referenced in `SELECT SUM(revenue) WHERE year=2026`, skipping 97 other columns completely.\n- **Compression magic**: Same-type sorted column values compress massively via **Run-Length Encoding (RLE)** and **Bitmap Encoding** + CPU **SIMD vectorized execution**.\n- **Star Schema**: Huge central **Fact Table** (every click/order event) joined to compact **Dimension Tables** (who/what/where/when)."
+        },
+        {
+          "id": "sd-object-blob-storage",
+          "title": "Object & Blob Storage (S3): Presigned URLs, Multipart Uploads & CDN",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=RvaMHMxHjp4",
+            "article": "https://www.hellointerview.com/learn/system-design/patterns/large-blobs",
+            "doc": "https://www.youtube.com/watch?v=zplIwqWBhwg"
+          },
+          "studyNote": "## Never Store Images/Videos Inside Your Relational Database!\nStore raw media binaries in **Object Storage (AWS S3 / GCS)** (11 nines durability, cheap $/GB, virtually infinite scale) and keep only **metadata + object URL/key** in your DB.\n\n### The Gold-Standard Upload Pattern: Presigned URLs\nNever proxy 500 MB uploads through your API servers (wastes bandwidth, ties up workers, doubles egress cost):\n```text\n1. Client ─▶ API Server: POST /uploads/init { filename, size }\n2. API Server ─▶ Client: { uploadId, presignedS3Url (expires in 15m) }\n3. Client ─▶ S3 Directly: PUT binary chunks (parallel Multipart Upload!)\n4. S3 ─▶ Event Notification (SQS/Kafka) ─▶ Media Worker (resize/transcode) ─▶ Mark DB READY\n```\n\n### Key Features to Mention in Interviews\n- **Multipart Upload + Resumability**: Split large files into 5–10 MB chunks; upload in parallel; retry only failed chunks using ETags/checksums.\n- **Content-Addressable Deduplication**: Hash chunks (SHA-256) so identical files/blocks aren't stored twice (Dropbox).\n- **Lifecycle Tiers**: Hot (S3 Standard) → Infrequent Access → Cold Archive (Glacier)."
+        },
+        {
+          "id": "sd-postgres-deep-dive",
+          "title": "PostgreSQL Deep Dive: MVCC, Connection Pooling & Scaling Reads",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 7: Implementing Snapshot Isolation (MVCC)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=x6-RN-_i5Xs",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/postgres",
+            "doc": "https://www.postgresql.org/docs/current/transaction-iso.html"
+          },
+          "studyNote": "## Why PostgreSQL Is the Default Interview Workhorse\nModern Postgres comfortably handles **TB-scale data, 10k+ QPS**, strict ACID transactions, `JSONB` semi-structured columns, `PostGIS` geospatial, full-text `GIN` indexes, and `pgvector` embeddings.\n\n### Internals Worth Knowing\n- **MVCC (Multi-Version Concurrency Control)**: Updates append a new row version tagged with `xmin/xmax` transaction IDs instead of overwriting in place → **readers never block writers, writers never block readers**.\n- **VACUUM**: Background process reclaims dead tuples left by updates/deletes (crucial on high-churn tables to avoid bloat & transaction ID wraparound).\n- **Connection Pooling (PgBouncer)**: Each Postgres connection spawns an OS process (~5–10 MB RAM); 1,000 microservice pods opening 20 connections = 20,000 connections → OOM crash! Put **PgBouncer** in transaction-pooling mode to multiplex 10,000 app connections onto ~100 DB connections.\n- **Scaling Ladder**: Indexes + query tuning → Vertical scale → Connection pooling → Read Replicas (with replication-lag awareness) → Caching (Redis) → Partitioning / Sharding (Citus)."
+        },
+        {
+          "id": "sd-nosql-deep-dive",
+          "title": "NoSQL Deep Dive: DynamoDB vs Cassandra vs Elasticsearch vs Time-Series",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=2X2SO3Y-af8",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/dynamodb",
+            "doc": "https://www.hellointerview.com/learn/system-design/deep-dives/cassandra"
+          },
+          "studyNote": "## Knowing the Internals of the Big 4 NoSQL Stores\n1. **Amazon DynamoDB**: Managed KV/Wide-Column with `(Partition Key, Sort Key)`. Single-digit ms at any scale, supports **Conditional Writes** (great for optimistic concurrency!), **TTL**, **DynamoDB Streams (CDC)**, and **GSIs** (eventually consistent global secondary indexes). *Pitfall*: Hot partition limits (1k WCU / 3k RCU per partition).\n2. **Apache Cassandra / ScyllaDB**: Leaderless P2P ring (Dynamo architecture + Bigtable LSM storage). Tunable consistency (`QUORUM`, `LOCAL_QUORUM`, `ONE`). **Design tables around exact query patterns** (`PRIMARY KEY ((channel_id, bucket), message_id)` — just like Discord!).\n3. **Elasticsearch**: Distributed Lucene inverted index for full-text search, typo tolerance, and faceted filtering. **Never use as primary database** — keep Postgres/DynamoDB as source of truth and sync to ES via CDC/Kafka.\n4. **Time-Series DBs (InfluxDB, TimescaleDB, Prometheus)**: Optimized for append-only timestamped metrics with time-bucket partitioning, delta/gorilla compression, and automatic retention rollups."
+        }
+      ]
+    },
+    {
+      "id": "sd-05-replication-sharding",
+      "title": "05 · Replication, Sharding & Distributed Data",
+      "videoUrl": "https://www.youtube.com/watch?v=uvRcYQ8fdMs",
+      "problems": [
+        {
+          "id": "sd-single-leader-rep",
+          "title": "Single-Leader Replication: Sync vs Async, WAL/Binlog & Failover Hazards",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 5: Leaders and Followers — Sync/Async, Logs & Failover",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8h-a7TsXw28",
+            "article": "https://algomaster.io/learn/system-design/database-replication",
+            "doc": "https://www.youtube.com/watch?v=mBUCF1WGI_I"
+          },
+          "studyNote": "## How Leader-Follower Replication Works (DDIA Ch. 5)\nAll writes go to the **Leader**; followers pull the replication log and apply changes in order, scaling read throughput and providing failover.\n\n- **Synchronous**: Leader waits for follower ACK before returning to client. Guarantees zero data loss, **but 1 slow/dead follower stalls ALL writes!**\n- **Semi-Synchronous (Production Sweet Spot)**: 1 follower is synchronous (guaranteed up-to-date backup), all other followers are asynchronous.\n- **Asynchronous**: Fastest writes, survives follower outages, **but uncommitted async writes are lost if leader dies**.\n\n### Replication Log Formats\n- **Logical / Row-Based Log (MySQL Binlog, Postgres Logical)**: Decoupled from storage engine bytes → allows zero-downtime upgrades AND powers **Change Data Capture (CDC)**! *(Avoid statement-based logs: non-deterministic `NOW()`/`RAND()` diverges replicas!)*\n\n### Failover Hazards (Interview Gold!)\n1. **Discarded Writes & ID Reuse**: Old leader comes back with un-replicated writes — if auto-increment PKs were reused while it was down, external caches/Redis point to the wrong user (famous GitHub incident!).\n2. **Split-Brain**: Two nodes both believe they are leader and accept conflicting writes → prevent with **quorum consensus + fencing (STONITH)**."
+        },
+        {
+          "id": "sd-replication-lag",
+          "title": "Replication Lag Anomalies: Read-Your-Writes, Monotonic & Consistent Prefix",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 5: Problems with Replication Lag",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Y29yuEoBmjM",
+            "article": "https://www.hellointerview.com/learn/system-design/patterns/scaling-reads",
+            "doc": "https://jepsen.io/consistency"
+          },
+          "studyNote": "## 3 Anomalies Users Hit Under Async Read Replicas (DDIA Ch. 5)\n1. **Violation of Read-After-Write (Read-Your-Writes)**:\n   - User edits bio → refreshes → reads stale follower → *\"My save disappeared!\"*\n   - *Fixes*: Read user's own editable profile from **leader**; or route reads to leader for `T = 1 min` after a write; or pass the client's **last write timestamp/LSN** so replicas wait until caught up before answering.\n2. **Violation of Monotonic Reads (Moving Backward in Time)**:\n   - Request 1 hits up-to-date Replica A (sees comment). Request 2 hits lagging Replica B (comment vanishes!).\n   - *Fix*: Pin each user to a deterministic replica via `hash(user_id) mod R` (fail over only if that replica dies).\n3. **Violation of Consistent Prefix Reads (Causality Reversed)**:\n   - Observer sees Answer *before* Question because Question & Answer were written to different sharded partitions with unequal lag.\n   - *Fix*: Co-locate causally related writes (e.g., all messages in one chat room) in the **same partition**, or track causal dependencies explicitly."
+        },
+        {
+          "id": "sd-multi-leader-crdt",
+          "title": "Multi-Leader Replication, Conflict Resolution, LWW & CRDTs",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 5: Multi-Leader Replication & Handling Write Conflicts",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=tffuvQtiTwY",
+            "article": "https://www.youtube.com/watch?v=FG5Varj1Ows",
+            "doc": "https://www.youtube.com/watch?v=OqqliwwG0SM"
+          },
+          "studyNote": "## When Multi-Leader Makes Sense (DDIA Ch. 5)\n- **Multi-Datacenter Active-Active**: Local writes in US & India complete with low latency, then replicate asynchronously across regions.\n- **Offline-First Apps & Collaborative Editors** (Calendar apps, Figma, Google Docs): Every device is effectively a local leader syncing later.\n\n### Handling Write Conflicts (The Hard Part!)\n1. **Conflict Avoidance (Best Whenever Possible)**: Route all writes for a given user/record to a **sticky home datacenter** so concurrent edits never collide.\n2. **Last-Write-Wins (LWW)**: Pick highest timestamp. *Warning*: Clock skew silently **drops valid user data** — only acceptable for caches or idempotent overwrites.\n3. **Merge / Siblings**: Store both conflicting versions and merge on read (Amazon shopping cart union) or prompt user (Git merge conflict).\n4. **CRDTs (Conflict-Free Replicated Data Types)**: Data structures (G-Counter, PN-Counter, OR-Set, RGA text) whose merge operation is commutative, associative, and idempotent → replicas mathematically converge without central coordination!"
+        },
+        {
+          "id": "sd-leaderless-quorums",
+          "title": "Leaderless Replication (Dynamo): Quorums (W+R>N), Read Repair & Version Vectors",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 5: Leaderless Replication — Quorums, Sloppy Quorums & Version Vectors",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=DAONthD50g0",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/cassandra",
+            "doc": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+          },
+          "studyNote": "## Dynamo-Style Leaderless Architecture (Cassandra, Riak, Voldemort)\nClient (or coordinator node) sends writes and reads to **all `N` replicas in parallel** — no failover delay!\n\n### Quorum Math: `W + R > N`\n- Common config: **`N = 3, W = 2, R = 2`** (tolerates 1 dead node for both reads & writes).\n- Fast reads: `N = 3, W = 3, R = 1`. Fast writes: `N = 3, W = 1, R = 3`.\n- Because `W + R > N`, the read set and write set **overlap by at least 1 node** containing the newest version.\n\n### Self-Healing Mechanisms\n- **Read Repair**: Client reads stale value from Replica 3 alongside fresh value from Replicas 1 & 2, and writes the fresh value back to Replica 3.\n- **Anti-Entropy**: Background Merkle-tree comparison continuously syncs missing ranges across replicas.\n\n### Why `W + R > N` Alone Is NOT Strictly Linearizable (DDIA Ch. 5 Gotcha!)\n- **Sloppy Quorums & Hinted Handoff**: Writing to temporary fallback nodes outside the home `N` keeps availability high during partitions, but breaks overlap until handoff completes!\n- **Concurrent Writes**: Require **Version Vectors** (per-replica counters) to detect causality vs concurrent siblings — LWW timestamps silently lose updates."
+        },
+        {
+          "id": "sd-partitioning-sharding",
+          "title": "Partitioning & Sharding: Key-Range vs Hash Sharding & Hot-Spot Salting",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 6: Partitioning — Key-Range, Hash & Skewed Workloads",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=L521gizea4s",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/sharding",
+            "github": "https://github.com/donnemartin/system-design-primer#sharding"
+          },
+          "studyNote": "## Splitting Data Across Machines (DDIA Ch. 6)\n**Rule #0**: Only shard when vertical scaling + indexing + caching + read replicas are genuinely exhausted — sharding breaks cross-shard joins and multi-shard ACID transactions!\n\n### 1. Key-Range Partitioning (HBase, Bigtable)\n- Assign continuous key ranges (`A–F`, `G–M`, ...) to partitions.\n- *Pro*: Ultra-fast range scans. *Con*: **Timestamp hot spots** (all \"today\" writes slam the latest partition!) → fix by prefixing key with entity/sensor ID: `sensor_id + timestamp`.\n\n### 2. Hash Partitioning (Cassandra, DynamoDB, Sharded Postgres)\n- `partition = hash(shard_key)` spreads writes uniformly across nodes.\n- *Pro*: Eliminates sequential write hot spots. *Con*: Destroys range queries across keys.\n- **Compound Key Trick (Cassandra/DynamoDB)**: `PRIMARY KEY (user_id, created_at)` — hashes `user_id` to pick the partition, then **sorts by `created_at` inside that partition** for instant user timeline range scans!\n\n### Handling Celebrity Skew (Hot Keys)\nIf Taylor Swift gets 100k likes/sec on one `post_id`, hash sharding still routes all 100k writes to 1 shard!\n- **Fix (Key Salting)**: Append a random 2-digit suffix `post_id#00` .. `post_id#99` → spreads writes across **100 shards**; reads fan-out & sum the 100 buckets (only apply salting to flagged hot keys!)."
+        },
+        {
+          "id": "sd-consistent-hashing",
+          "title": "Consistent Hashing, Hash Rings, Virtual Nodes & Rebalancing",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 6: Rebalancing Partitions",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=vccwdhfqIrI",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/consistent-hashing",
+            "doc": "https://www.youtube.com/watch?v=zaRkONvyGr8"
+          },
+          "studyNote": "## Why `hash(key) % N` Is Catastrophic When Scaling\nIf `N` changes from 10 to 11 servers, `~91%` of keys remap to different servers → massive cache miss storm and terabytes of cross-network data shuffling!\n\n### Consistent Hashing Ring\n1. Hash both **servers** and **keys** onto a circular space `[0, 2^32 - 1]`.\n2. Each key belongs to the **first server clockwise** from `hash(key)` (binary search over sorted ring positions in `O(log S)`).\n3. Adding/removing 1 server only moves **`1/N`** of the keys (just its immediate clockwise slice)!\n\n### Virtual Nodes (VNodes) — Essential Placement Follow-Up!\nWith only 3 physical servers on a ring, random placement creates wildly uneven arcs (one node might own 65% of traffic) and a dead node dumps 100% of its load onto 1 unlucky neighbor.\n- **Fix**: Map each physical machine to **100–200 Virtual Nodes** scattered around the ring.\n  - Smooths load variance to <5%.\n  - When a node dies, its traffic spreads evenly across **all** surviving servers.\n  - Beefier machines simply receive more vnodes!\n\n### DDIA Alternative: Fixed Partition Count\nCreate e.g. **1,000 logical partitions** for 10 nodes (100/node) up front; adding node #11 simply steals ~9 partitions from each existing node (used by Elasticsearch, Kafka, Riak, Redis Cluster's 16,384 hash slots)."
+        },
+        {
+          "id": "sd-secondary-indexes-routing",
+          "title": "Local vs Global Secondary Indexes & Partition Request Routing",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 6: Partitioning and Secondary Indexes & Request Routing",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Bt8ZMC_Yuys",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/sharding",
+            "doc": "https://www.youtube.com/watch?v=z-xxLoJAfmY"
+          },
+          "studyNote": "## Secondary Indexes Across Shards (DDIA Ch. 6)\nSuppose cars are sharded by `car_id`, and users search `WHERE color = 'red'`:\n\n1. **Document-Partitioned (Local) Secondary Index** (MongoDB, Elasticsearch, Cassandra):\n   - Each shard maintains a local index *only* for its own documents.\n   - *Writes*: Fast (touch 1 shard).\n   - *Reads*: **Scatter / Gather** across ALL shards → suffers **tail-latency amplification** (slowest shard determines response time).\n2. **Term-Partitioned (Global) Secondary Index** (DynamoDB GSI):\n   - Index itself is sharded by index term (`color = 'red'` lives on Partition 2).\n   - *Reads*: Fast (query 1 index partition!).\n   - *Writes*: Must update multiple partitions → almost always **asynchronous / eventually consistent** to avoid slow 2PC distributed transactions.\n\n### 3 Ways Requests Find the Right Shard\n1. **Any-Node Forwarding** (Cassandra Gossip): Client hits any node, which forwards to the owner.\n2. **Routing Tier** (MongoDB `mongos`, Envoy): Partition-aware stateless proxy consults **ZooKeeper/etcd** metadata.\n3. **Partition-Aware Client** (Kafka, Redis Cluster): Client caches partition map directly (zero extra network hop!)."
+        }
+      ]
+    },
+    {
+      "id": "sd-06-transactions-consensus",
+      "title": "06 · Transactions, Concurrency & Distributed Consensus",
+      "videoUrl": "https://www.youtube.com/watch?v=oGmxzUBCYtY",
+      "problems": [
+        {
+          "id": "sd-acid-isolation",
+          "title": "ACID & Weak Isolation: Read Committed, MVCC Snapshot Isolation & Lost Updates",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 7: Transactions — Weak Isolation Levels & Preventing Lost Updates",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Tgpa9TrxsfU",
+            "article": "https://www.postgresql.org/docs/current/transaction-iso.html",
+            "doc": "https://www.youtube.com/watch?v=_6ef7AQ83rc"
+          },
+          "studyNote": "## ACID Demystified (DDIA Ch. 7)\n- **Atomicity**: *Abortability* (all-or-nothing rollback on crash/error — NOT thread concurrency!).\n- **Consistency**: Application invariants (e.g., debits = credits); enforced by your app + DB constraints.\n- **Isolation**: Concurrent transactions don't step on each other's toes.\n- **Durability**: Committed data survives crashes (WAL + fsync / replicated quorum).\n\n### Isolation Levels & Anomalies They Prevent\n1. **Read Committed** *(Postgres/Oracle default)*:\n   - Prevents **Dirty Reads** (never see uncommitted data) and **Dirty Writes** (row-level write locks).\n   - *Still vulnerable to*: **Read Skew** (Alice transfers ₹100 from A→B; backup reads A before commit and B after commit, seeing ₹100 vanish!).\n2. **Snapshot Isolation / Repeatable Read (MVCC)** *(MySQL InnoDB default)*:\n   - Each transaction reads a consistent point-in-time snapshot (`txid` visibility). **Readers never block writers; writers never block readers!**\n   - *Still vulnerable to*: **Lost Updates** (unless detected) and **Write Skew**.\n\n### Fixing Lost Updates (Read-Modify-Write Race on Counters/Inventory)\n- **Atomic SQL**: `UPDATE seats SET count = count - 1 WHERE id = 1 AND count > 0` (best!).\n- **Pessimistic Locking**: `SELECT ... FOR UPDATE` locks the row until commit.\n- **Optimistic Concurrency (CAS)**: `UPDATE ... SET bal = 90, version = version + 1 WHERE id = 1 AND version = 5` — retry if 0 rows affected!"
+        },
+        {
+          "id": "sd-write-skew-serializable",
+          "title": "Write Skew, Phantoms & Serializability: Serial Execution, 2PL vs SSI",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 7: Write Skew, Phantoms & Serializability",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=eym48yrObhY",
+            "article": "https://www.hellointerview.com/learn/system-design/patterns/dealing-with-contention",
+            "doc": "https://www.youtube.com/watch?v=4TAKYRzm_dA"
+          },
+          "studyNote": "## Write Skew: The Bug Snapshot Isolation Misses! (DDIA Ch. 7)\n**Classic Example (Double-Booking a Meeting Room / On-Call Doctors)**:\n- Two doctors are on call (invariant: ≥1 must stay on call). Both click \"Leave\" simultaneously.\n- Under Snapshot Isolation, Tx1 queries `COUNT(*) = 2` and updates Alice; Tx2 queries `COUNT(*) = 2` and updates Bob.\n- They modified **different rows**, so no write lock conflicts — BOTH commit and **0 doctors remain on call**!\n- **Phantom**: A write in Tx2 changes the result of a search query in Tx1 (e.g., two users simultaneously checking `SELECT * FROM bookings WHERE room=1` → 0 rows → both `INSERT`, so `SELECT FOR UPDATE` had no row to lock!).\n\n### The 3 Ways Databases Achieve True Serializability\n1. **Actual Serial Execution** (Redis Lua, VoltDB): 1 thread executes fast in-memory stored procedures sequentially. Zero lock overhead, limited to single-core throughput.\n2. **Two-Phase Locking (2PL — Pessimistic)**: Readers block writers AND writers block readers (shared/exclusive + next-key predicate locks). Guarantees strict serializability, **but deadlocks & awful tail latency under contention**.\n3. **Serializable Snapshot Isolation (SSI — Optimistic, Postgres `SERIALIZABLE`)**: Runs lock-free on MVCC, tracks read dependencies (`SIREAD` locks), and **aborts/retries** only if a real serialization conflict occurred!"
+        },
+        {
+          "id": "sd-unreliable-clocks",
+          "title": "Distributed Faults: Partial Failures, NTP vs Monotonic Clocks & Spanner TrueTime",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 8: The Trouble with Distributed Systems — Networks & Unreliable Clocks",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=ax39W2blN00",
+            "article": "https://www.youtube.com/watch?v=FQ_2N3AQu0M",
+            "doc": "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf"
+          },
+          "studyNote": "## Why Distributed Systems Break Single-Machine Assumptions (DDIA Ch. 8)\n- **Partial Failures**: Unlike a single PC that either works or crashes cleanly, a distributed network produces non-deterministic ambiguity: you **cannot tell** whether a request was lost, the remote server crashed, or the reply was delayed.\n\n### Two Completely Different Clocks Inside Every OS\n1. **Time-of-Day Clock (`CLOCK_REALTIME` / `Date.now()`)**: Synced via NTP — **can jump backward or forward** by milliseconds/seconds (or smear leap seconds)!\n   - *Rule*: **NEVER use wall-clock timestamps to measure elapsed time** or order concurrent writes (LWW across nodes silently drops data due to clock skew!).\n2. **Monotonic Clock (`CLOCK_MONOTONIC` / `performance.now()`)**: Guaranteed to only move forward at steady rate. Use for timeouts, rate-limit windows, and latency measurement (meaningless to compare across two different machines).\n\n### How Google Spanner Solves Global Ordering: TrueTime\nInstead of a single timestamp, GPS + atomic clocks return an uncertainty interval `[earliest, latest]` (~1–7 ms wide). Before committing a transaction, Spanner deliberately **waits out the uncertainty window** (`commit-wait`), guaranteeing causal & external consistency globally!"
+        },
+        {
+          "id": "sd-distributed-locks-fencing",
+          "title": "Distributed Locks, GC Process Pauses, Leases & Fencing Tokens",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 8: Process Pauses & Fencing Tokens",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=1At8wV8fwp8",
+            "article": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+            "doc": "https://www.youtube.com/watch?v=v7x75aN9liM"
+          },
+          "studyNote": "## The Famous Distributed Lock Trap (Kleppmann / DDIA Ch. 8)\nNever claim *\"we'll just use Redis `SET NX EX` for correctness-critical locks\"* without explaining the **GC Pause Bug**:\n```text\n1. Client 1 acquires Lease (TTL 10s) from Lock Service.\n2. Client 1 hits a 15s Stop-The-World GC pause (or VM freeze / network delay).\n3. Lease expires! Client 2 acquires Lease and writes safely to Storage.\n4. Client 1 wakes up, thinks it still owns the lock, and OVERWRITES Client 2's data!\n```\n\n### Two Uses of Distributed Locks\n- **Efficiency** (avoid duplicate work like sending 2 emails): Simple Redis `SET NX EX` + Lua release is totally fine — occasional overlap is harmless.\n- **Correctness** (preventing data corruption / double-charging): **Must use Fencing Tokens!**\n\n### How Fencing Tokens Guarantee Safety\n1. Lock service (ZooKeeper `zxid` / etcd revision / Postgres sequence) returns a **strictly monotonically increasing token** with every lease (Client 1 gets `33`, Client 2 gets `34`).\n2. Every write to Storage includes the token. Storage tracks `max_token_seen` and **rejects any write with `token < max_token_seen`** — Client 1's stale write (`33 < 34`) is blocked atomically!"
+        },
+        {
+          "id": "sd-cap-pacelc-linearizability",
+          "title": "CAP vs PACELC, Linearizability vs Serializability & Causal Consistency",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 9: Consistency and Consensus — Linearizability & CAP",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=VdrEq0cODu4",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/cap-theorem",
+            "doc": "https://www.youtube.com/watch?v=noUNH3jDLC0"
+          },
+          "studyNote": "## Moving Beyond the Naive \"Pick 2 of 3\" CAP Cliché (DDIA Ch. 9)\nNetwork partitions (**P**) WILL happen in any distributed system, so you don't \"drop P\". The real choice **when a partition happens** is:\n- **CP (Consistent / Linearizable)**: Reject/timeout requests on the minority side rather than serve stale/conflicting data (Banking, Ticketmaster seat locks, ZooKeeper).\n- **AP (Available)**: Every reachable node responds with best-effort data and reconciles later (Shopping cart, DNS, Social likes, Cassandra).\n- **PACELC Theorem**: Even **Else** (when there is NO partition!), you still trade **Latency vs Consistency** — linearizable coordination requires cross-node RTTs!\n\n### Linearizability vs Serializability (Huge Staff-Level Signal!)\n- **Serializability** = **Multi-object transaction isolation** (equivalent to *some* serial order — may still return slightly stale data!).\n- **Linearizability** = **Single-object recency guarantee** (as soon as a write completes, *every* subsequent read globally sees it — illusion of a single copy).\n- **Strict Serializability** = Both together (Spanner, 2PL).\n- **Causal Consistency**: Strongest consistency achievable *without* sacrificing availability under partitions — preserves cause-before-effect order."
+        },
+        {
+          "id": "sd-distributed-tx-2pc-saga",
+          "title": "Distributed Transactions: Two-Phase Commit (2PC) vs Saga Pattern",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 9: Atomic Commit and Two-Phase Commit (2PC)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=DOFflggE_0Q",
+            "article": "https://microservices.io/patterns/data/saga.html",
+            "doc": "https://www.youtube.com/watch?v=-_rdWB9hN1c"
+          },
+          "studyNote": "## Coordinating Writes Across Multiple Microservices / Shards\n### 1. Two-Phase Commit (2PC) — Atomic, Blocking\n```text\nPhase 1 (Prepare): Coordinator ─▶ All Participants (\"Can you commit? Write to WAL & lock!\")\nPhase 2 (Commit):  If ALL vote YES ─▶ Coordinator writes decision to disk ─▶ Send COMMIT\n                   If ANY votes NO ─▶ Send ABORT\n```\n- **Fatal Flaw (Blocking Protocol)**: If the Coordinator crashes *after* Phase 1 YES votes, participants are **in-doubt** and MUST hold row locks indefinitely until coordinator recovers! Avoid across microservices.\n\n### 2. Saga Pattern — Production Standard for Microservices!\nBreak a distributed workflow (Order → Payment → Inventory → Shipping) into **local ACID transactions** paired with **Compensating Transactions** on failure:\n- **Choreography**: Services publish domain events via Kafka (`OrderCreated → PaymentCharged → InventoryReserved`). Simple for 2–3 steps, hard to debug at 10+ steps.\n- **Orchestration**: A central **Saga Orchestrator** (or Temporal workflow) drives each step and triggers compensations (`RefundPayment`, `ReleaseInventory`) on failure.\n- *Trade-off*: Sacrifices **Isolation** (intermediate states are visible — mitigate with `PENDING` status flags & idempotent compensations!)."
+        },
+        {
+          "id": "sd-consensus-raft",
+          "title": "Consensus Algorithms: Lamport Clocks, Paxos & Raft Interactive Walkthrough",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 9: Fault-Tolerant Consensus & Total Order Broadcast",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=uXEYuDwm7e4",
+            "article": "https://thesecretlivesofdata.com/raft/",
+            "doc": "https://raft.github.io/"
+          },
+          "studyNote": "## Why Consensus Is the Crown Jewel of Distributed Systems (DDIA Ch. 9)\nConsensus guarantees all non-faulty nodes agree on a single value/log order — powering **leader election, atomic broadcast, configuration stores (etcd/ZooKeeper), and Raft-backed DBs (CockroachDB, TiKV, KRaft)**.\n\n### How Raft Works (Master the 3 Mechanisms)\nEvery node is **Leader**, **Follower**, or **Candidate** in monotonically increasing **Terms** (epochs):\n1. **Leader Election**: If a follower's randomized election timeout (150–300 ms) fires without hearing a leader heartbeat, it increments `term`, votes for itself, and requests votes. First node to get a **strict majority (`N/2 + 1`)** wins! *(Randomized timers break split-vote ties!)*\n2. **Log Replication**: Leader appends client command to its log → sends `AppendEntries` RPC to followers → once a **majority** persists it, leader **commits** and applies to state machine.\n3. **Safety**: Candidates must have a log at least as up-to-date as a majority to win election → committed entries are **never lost**.\n\n### Placement Numbers\n- Cluster size should always be **odd** (`3` tolerates 1 failure, `5` tolerates 2 failures). Adding node #4 gives zero extra fault tolerance while increasing quorum size from 2 to 3!"
+        },
+        {
+          "id": "sd-coordination-zookeeper",
+          "title": "Coordination Services: ZooKeeper / etcd, Service Discovery & Gossip",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 9: Membership and Coordination Services",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=F06tdYgcz_A",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/zookeeper",
+            "doc": "https://www.usenix.org/legacy/event/usenix10/tech/full_papers/Hunt.pdf"
+          },
+          "studyNote": "## What ZooKeeper / etcd Actually Do (And Don't Do!)\nDo **NOT** use ZooKeeper/etcd to store gigabytes of application data — they are small, linearizable, Raft/Zab-backed **coordination brains** storing kilobytes/megabytes of critical cluster metadata!\n\n### 4 Superpowers Used Across Distributed Infrastructure\n1. **Leader Election**: Nodes compete to create an **ephemeral node** `/leader`; winner becomes leader. If leader crashes, session times out → node auto-deletes → watchers elect a new leader immediately.\n2. **Distributed Configuration & Partition Mapping**: Stores which Kafka broker or DB shard owns Partition 42.\n3. **Fencing Tokens**: Every write increments a globally ordered transaction ID (`zxid` / `revision`).\n4. **Service Discovery & Watch Notifications**: Services register `IP:Port` as ephemeral nodes; API Gateways/clients subscribe to watches instead of polling.\n\n### Service Discovery: Client-Side vs Server-Side\n- **Server-Side** (AWS ALB / Kubernetes Service): Client calls fixed VIP; load balancer queries registry.\n- **Client-Side** (Netflix Eureka / Consul): Client fetches healthy IPs and load-balances locally (1 fewer hop).\n- **Decentralized Gossip** (Cassandra): Nodes periodically swap peer health lists randomly — scales to thousands of nodes with eventual convergence."
+        }
+      ]
+    },
+    {
+      "id": "sd-07-messaging-data",
+      "title": "07 · Async Messaging, Event-Driven Systems & Big Data",
+      "videoUrl": "https://www.youtube.com/watch?v=DU8o-OTeoCc",
+      "problems": [
+        {
+          "id": "sd-queues-vs-logs",
+          "title": "Message Queues (RabbitMQ / SQS) vs Partitioned Event Logs (Kafka)",
+          "difficulty": "Easy",
+          "ddiaRef": "DDIA Ch. 11: Transmitting Event Streams — Message Brokers vs Partitioned Logs",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=1HOVtQ-_fcE",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/kafka",
+            "doc": "https://kafka.apache.org/documentation/#intro_concepts_and_terms"
+          },
+          "studyNote": "## The #1 Async Interview Choice: Queue vs Log (DDIA Ch. 11)\n| Dimension | Traditional Queue (SQS, RabbitMQ) | Partitioned Log (Apache Kafka, Kinesis) |\n|---|---|---|\n| **Message Lifecycle** | **Deleted** after consumer ACK | **Retained on disk** (7 days / compacted) — replayable! |\n| **Multiple Consumers** | Competing workers share 1 queue (or copy to fan-out queues) | Independent **Consumer Groups** each track their own offset |\n| **Ordering** | Breaks on redelivery / multi-consumer | **Strictly ordered per partition** |\n| **Throughput** | 10k–50k msg/sec | **100k–1M+ msg/sec** (sequential I/O + zero-copy) |\n| **Best For** | Independent background tasks (email, image resize, retries/delays) | Event streaming, CDC, analytics, fan-out to many downstream services |\n\n### Why Async Brokers Transform System Design\n1. **Load Leveling (Shock Absorber)**: Flash sale sends 50k orders/sec; DB handles 5k/sec → Queue buffers spike smoothly instead of crashing DB!\n2. **Decoupling**: Producer doesn't care if Analytics or Email service is temporarily down."
+        },
+        {
+          "id": "sd-kafka-internals",
+          "title": "Kafka Deep Dive: Partitions, Consumer Groups, Zero-Copy & DLQs",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 11: Partitioned Logs — Offsets, Consumer Groups & Replaying",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=DU8o-OTeoCc",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/kafka",
+            "doc": "https://www.youtube.com/watch?v=UNUz1-msbOM"
+          },
+          "studyNote": "## Why Apache Kafka Is Insanely Fast\n1. **Sequential Disk Append**: Appending to partition log files is as fast as RAM writes (no random seeks).\n2. **OS Page Cache + Zero-Copy (`sendfile`)**: Transfers bytes directly from disk page cache → NIC socket buffer without copying into JVM user space!\n3. **Batching & Compression**: Producers batch records and compress (LZ4/Snappy) per batch.\n\n### Core Mental Model (Memorize for Interviews!)\n- **Topic → `P` Partitions**: Each partition is an immutable, strictly ordered append-only log replicated across brokers (**ISR** = In-Sync Replicas; set `acks=all` for durability).\n- **Partition Key**: `hash(key) % P` routes all events for the same `order_id` or `user_id` to the **same partition**, preserving entity ordering!\n- **Consumer Group Parallelism Rule**: Max active consumers in one group = **number of partitions `P`** (extra consumers sit idle!). Multiple *different* consumer groups (Billing, Search, Analytics) each get a full independent stream.\n- **Poison Pills & DLQ**: Never let 1 malformed event stall a partition forever — after `N` retries with backoff, route it to a **Dead Letter Queue (DLQ)** + alert!"
+        },
+        {
+          "id": "sd-cdc-outbox",
+          "title": "Solving Dual Writes: Transactional Outbox & Change Data Capture (CDC)",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 11: Keeping Systems in Sync — Change Data Capture",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=rizhPxLuIlM",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/change-data-capture",
+            "doc": "https://microservices.io/patterns/data/transactional-outbox.html"
+          },
+          "studyNote": "## The Dual-Write Bug (Huge Interview Differentiator!)\nSuppose Checkout writes to **PostgreSQL** AND publishes `OrderCreated` to **Kafka** (or updates **Elasticsearch**):\n- **Crash between calls**: DB commits, app crashes before Kafka publish → Inventory never reserves!\n- **Concurrent reordering**: Tx1 & Tx2 commit in order `1 → 2` in DB, but arrive at Search as `2 → 1` → permanent index corruption!\n\n### Solution 1: Transactional Outbox Pattern\n1. Inside the **same local DB ACID transaction**, write to `orders` AND insert the event row into an `outbox` table.\n2. A background relay (or CDC connector) reads unpublished rows from `outbox`, pushes to Kafka, and marks published. *(Consumers must be idempotent since relay is at-least-once!)*\n\n### Solution 2: Change Data Capture (CDC — Debezium)\n- Tails the database's **WAL / Binlog** directly and streams every committed row mutation into Kafka in exact commit order!\n- Keeps **Elasticsearch, Redis caches, Analytics warehouses, and microservices** automatically in sync from ONE source of truth (**DDIA Ch. 11**)."
+        },
+        {
+          "id": "sd-cqrs-event-sourcing",
+          "title": "Event Sourcing, CQRS & Derived Materialized Views",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 11: Event Sourcing & State, Streams, and Immutability",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=rJHTK2TfZ1I",
+            "article": "https://martinfowler.com/bliki/CQRS.html",
+            "doc": "https://martinfowler.com/eaaDev/EventSourcing.html"
+          },
+          "studyNote": "## Separating Write Truth from Read Views (DDIA Ch. 11)\n- **Event Sourcing**: Instead of overwriting mutable state (`balance = 500`), store an **immutable append-only log of domain events** (`Deposited 1000`, `Withdrew 500`). Current state is simply a fold over the log (+ periodic **snapshots** so replays stay fast).\n  - *Best for*: **Financial ledgers**, audit trails, collaborative undo/history, debugging production bugs by replaying exact state!\n- **CQRS (Command Query Responsibility Segregation)**:\n  - **Command (Write) Model**: Normalized, strongly consistent, optimized for validation & atomic writes (Postgres).\n  - **Query (Read) Models**: Multiple denormalized **derived views** updated asynchronously via Kafka/CDC — e.g., Elasticsearch for search, Redis for user timeline, ClickHouse for dashboards!\n- **Trade-off**: Adds eventual consistency between write and read models and extra operational complexity — only adopt when read/write patterns genuinely diverge."
+        },
+        {
+          "id": "sd-batch-mapreduce-spark",
+          "title": "Batch Processing: HDFS/GFS, MapReduce Joins & Apache Spark Dataflow",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 10: Batch Processing — MapReduce, Joins & Beyond MapReduce",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=VySrBndGlOs",
+            "article": "https://research.google.com/archive/mapreduce-osdi04.pdf",
+            "doc": "https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf"
+          },
+          "studyNote": "## How Big Data Batch Pipelines Work (DDIA Ch. 10)\n- **Distributed Filesystem (HDFS / S3)**: Splits petabyte files into large blocks (128 MB) replicated across nodes; **moves computation to where the data lives**.\n- **MapReduce Pattern**:\n  1. **Map**: Extracts `(key, value)` pairs in parallel across input splits.\n  2. **Shuffle & Sort**: Hashes keys to reducers and sorts every partition by key.\n  3. **Reduce**: Aggregates all values for each key (word counts, inverted search index, daily ad revenue).\n- **Joins at Scale**:\n  - *Map-Side Broadcast Hash Join*: When one table is small (e.g., countries/products), load it in RAM on every mapper → **zero shuffle!**\n  - *Reduce-Side Sort-Merge Join*: Both tables huge → emit tagged records under join key; watch for **hot-key skew** (split hot keys across random reducers).\n- **Why Spark / Dataflow Beat Hadoop MapReduce**: MapReduce materializes every intermediate stage to HDFS disk! **Spark** pipelines DAG operators in memory using **RDD lineage** (recomputes only lost partitions on crash) → 10×–100× faster."
+        },
+        {
+          "id": "sd-stream-processing-flink",
+          "title": "Stream Processing (Flink): Event Time, Windowing, Watermarks & Exactly-Once",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 11: Processing Streams — Reasoning About Time, Windows & Fault Tolerance",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=JDtf4drFTNo",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/flink",
+            "doc": "https://www.youtube.com/watch?v=XFAx53P9NWE"
+          },
+          "studyNote": "## Processing Unbounded Real-Time Data (DDIA Ch. 11)\nEssential for **Ad Click Aggregator, Fraud Detection, Uber Surge Pricing, and Real-Time Top-K**:\n\n### Event Time vs Processing Time\n- **Processing Time**: Clock on the Flink worker when it reads the event. *Trap*: If Kafka lags 30 min and replays backlog, processing-time windows merge 30 min of clicks into a single fake spike!\n- **Event Time**: Timestamp embedded when the event actually happened. Use **Watermarks** (*\"we assume no events older than `T - 30s` will arrive\"*) to close windows + handle late stragglers (update or side-output).\n\n### The 4 Window Types\n1. **Tumbling**: Fixed, non-overlapping (every 1 min: `[10:00–10:01), [10:01–10:02)`).\n2. **Hopping**: Fixed size, overlapping advance (5-min window computed every 1 min).\n3. **Sliding**: Triggered continuously around every event within distance `Δt`.\n4. **Session**: Dynamic window grouping user activity until `N` minutes of inactivity.\n\n### Fault Tolerance (Exactly-Once Semantics)\n**Apache Flink** injects **Chandy-Lamport checkpoint barriers** into the stream to snapshot operator state + Kafka offsets atomically to S3/RocksDB, paired with **idempotent / transactional sinks**!"
+        },
+        {
+          "id": "sd-backpressure-workflows",
+          "title": "Backpressure, Multi-Step Processes & Durable Execution (Temporal)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=GT9k8OSjzX8",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/temporal",
+            "doc": "https://www.hellointerview.com/learn/system-design/patterns/multi-step-processes"
+          },
+          "studyNote": "## Handling Long-Running & Multi-Step Workflows\nWhen a job takes minutes or days (video transcoding DAG, payment settlement, ride lifecycle, approval flows), naive HTTP calls or cron loops lose state on server crashes.\n\n### Backpressure (Preventing OOM Meltdowns)\nWhen producers push faster than consumers can drain:\n1. **Pull-based consumption** (Kafka consumers fetch only what they can process).\n2. **Bounded queues** + drop/shed load or return `429/503` upstream.\n3. **Auto-scale consumers** based on **consumer lag / queue depth**, not just CPU!\n\n### Durable Execution (Temporal / Step Functions)\n- Models multi-step workflows as normal code backed by a **durable event history log**.\n- If a worker crashes midway through Step 3 of 5 (or sleeps for 7 days!), another worker **replays completed steps from history** without re-executing side effects and resumes seamlessly at Step 3 with built-in retries, timeouts, and Saga rollbacks!"
+        }
+      ]
+    },
+    {
+      "id": "sd-08-lld-foundations",
+      "title": "08 · Low-Level Design (LLD): OOP, SOLID, Patterns & Concurrency",
+      "videoUrl": "https://www.youtube.com/watch?v=rliSgjoOFTs",
+      "problems": [
+        {
+          "id": "sd-lld-approach",
+          "title": "How to Ace a 60-Min LLD / Machine Coding Round",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=mQM3V8E13yc",
+            "article": "https://blog.algomaster.io/p/how-to-answer-a-lld-interview-problem",
+            "github": "https://github.com/ashishps1/awesome-low-level-design"
+          },
+          "studyNote": "## The 5-Step Machine Coding / LLD Blueprint\nCampus & product-company LLD rounds (Flipkart, Swiggy, Uber, Amazon, Atlassian) test **clean, extensible, thread-safe object modeling**, not clever DSA tricks:\n\n1. **Clarify Requirements & Scope (5 min)**: List core actors, use cases, edge cases (e.g., concurrent booking, cancellation, pricing rules), and ask if persistence is in-memory.\n2. **Identify Core Entities & Relationships (10 min)**: Extract nouns → classes/enums (`ParkingLot`, `Floor`, `Spot`, `Ticket`, `Vehicle`). Prefer **Composition (\"has-a\")** over Inheritance (\"is-a\").\n3. **Define Clean Interfaces & Patterns (10 min)**: Isolate things that **change frequently** behind interfaces (`PricingStrategy`, `PaymentProcessor`, `SpotAllocationStrategy`).\n4. **Write Clean, Modular Code (25–30 min)**: Keep classes small (SRP), inject dependencies via constructors, handle exceptions cleanly, and keep a working `Main` driver demo!\n5. **Address Concurrency & Extensibility (5 min)**: Identify shared mutable state (seat availability, balance, spots) and explain fine-grained locking / CAS + how adding a new vehicle/payment type requires **zero edits** to existing classes."
+        },
+        {
+          "id": "sd-oop-solid",
+          "title": "OOP Class Relationships & SOLID Principles with Real Refactors",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=XI7zep97c-Y",
+            "article": "https://blog.algomaster.io/p/solid-principles-explained-with-code",
+            "github": "https://github.com/ashishps1/awesome-low-level-design"
+          },
+          "studyNote": "## SOLID Principles — Concrete Interview Refactors\n- **S — Single Responsibility Principle**: A class should have **one reason to change**. Split `Invoice` (business data), `InvoicePrinter` (rendering), and `InvoiceRepository` (DB persistence).\n- **O — Open/Closed Principle**: Open for extension, closed for modification. Replace giant `if (type == \"UPI\") ... else if (type == \"CARD\")` chains with a `PaymentStrategy` interface!\n- **L — Liskov Substitution Principle**: Subclasses must honor the parent's contract without throwing `UnsupportedOperationException`. Classic trap: `Ostrich extends Bird` where `Bird.fly()` throws — instead split `FlyingBird` interface!\n- **I — Interface Segregation Principle**: Prefer small role-specific interfaces (`Printable`, `Scannable`) over fat god-interfaces (`MultiFunctionPrinter`).\n- **D — Dependency Inversion Principle**: High-level services depend on **abstractions** (`NotificationSender`), NOT concrete `EmailClient` — inject concrete implementations via constructor for easy unit testing!\n\n### Composition vs Aggregation vs Association\n- **Composition (strong ownership)**: `Order` owns `LineItem` (items die if Order is deleted).\n- **Aggregation (weak has-a)**: `Department` has `Professor` (professor exists independently)."
+        },
+        {
+          "id": "sd-patterns-creational",
+          "title": "Creational Patterns: Thread-Safe Singleton (DCL), Factory, Abstract Factory & Builder",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=OuNOyFg942M",
+            "article": "https://refactoring.guru/design-patterns/creational-patterns",
+            "doc": "https://www.youtube.com/watch?v=upfrQvOgC24"
+          },
+          "studyNote": "## Top 4 Creational Patterns in Placement Interviews\n1. **Singleton**: Guarantees 1 instance globally (Logger, Config, ConnectionPool).\n   - **Interview Follow-Up**: *Why does Double-Checked Locking need `volatile`?* Without `volatile`, CPU instruction reordering lets Thread B read a **partially constructed object reference** before Thread A finishes the constructor! Even cleaner: **Bill Pugh Static Inner Holder** or **Enum Singleton**.\n2. **Factory Method**: Encapsulates object creation logic (`NotificationFactory.create(\"SMS\")`) so callers never couple to concrete `new SMSNotification()`.\n3. **Abstract Factory**: Factory of factories creating **compatible families** of objects (e.g., `DarkUIFactory` → `DarkButton + DarkModal` vs `LightUIFactory`).\n4. **Builder**: Constructs complex immutable objects with many optional parameters cleanly (`HttpRequest.builder().url(...).timeout(5000).retry(3).build()`) — eliminates telescoping constructors!"
+        },
+        {
+          "id": "sd-patterns-structural",
+          "title": "Structural Patterns: Adapter, Decorator, Proxy, Facade & Composite",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=WxGtmIBZszk",
+            "article": "https://refactoring.guru/design-patterns/structural-patterns",
+            "doc": "https://refactoring.guru/design-patterns/decorator"
+          },
+          "studyNote": "## Top 5 Structural Patterns\n1. **Decorator** *(Coffee Shop / Pizza Toppings / Java `BufferedInputStream`)*: Dynamically stacks responsibilities by wrapping an object implementing the **same interface** — prevents exponential class explosion (`EspressoWithMilkAndMochaAndWhip`).\n2. **Adapter**: Translates an incompatible third-party interface (`StripeSDK`, `RazorpaySDK`) into your unified `PaymentGateway` interface.\n3. **Proxy**: Surrogate implementing the same interface to add **caching, auth checks, rate limiting, lazy loading, or logging** before forwarding to the real service.\n4. **Facade**: Simple high-level entry point hiding a messy multi-subsystem workflow (e.g., `OrderFacade.placeOrder()` coordinating Inventory + Payment + Shipping + Notification).\n5. **Composite**: Treats individual leaves and nested containers uniformly via one interface — classic for **File System** (`File` & `Directory` both implement `FileSystemNode.getSize()`) and Org Charts."
+        },
+        {
+          "id": "sd-patterns-behavioral-1",
+          "title": "Behavioral Patterns I: Strategy, Observer & State (Top 3 Interview Patterns)",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=u8DttUrXtEw",
+            "article": "https://refactoring.guru/design-patterns/behavioral-patterns",
+            "doc": "https://refactoring.guru/design-patterns/strategy"
+          },
+          "studyNote": "## The Big 3 Patterns You'll Use in 80% of LLD Rounds!\n1. **Strategy** (*\"Swappable algorithm at runtime\"*):\n   - Inject an interface (`PricingStrategy`, `ParkingSpotStrategy`, `SplitStrategy`, `EvictionPolicy`).\n   - Caller delegates computation without `if/switch` branching!\n2. **Observer (Pub-Sub)** (*\"Notify N listeners on state change\"*):\n   - `Subject` maintains a list of `Observer` interfaces (`StockTicker → MobileApp, EmailAlert`, `OrderStatus → Customer, Rider, Restaurant`).\n   - Decouples publisher from subscribers; watch out for slow observers blocking the publisher (dispatch asynchronously!).\n3. **State** (*\"Behavior changes completely based on current state\"*):\n   - Each state (`IdleState`, `HasMoneyState`, `DispenseState` in Vending Machine or ATM) is its own class implementing `VendingState`, encapsulating **valid transitions** and rejecting illegal actions cleanly without nested `switch (state)` spaghetti!"
+        },
+        {
+          "id": "sd-patterns-behavioral-2",
+          "title": "Behavioral Patterns II: Command, Chain of Responsibility, Mediator & Template",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=DBDnUkTobaE",
+            "article": "https://refactoring.guru/design-patterns/chain-of-responsibility",
+            "doc": "https://www.youtube.com/watch?v=E1lce5CWhE0"
+          },
+          "studyNote": "## High-Yield Secondary Behavioral Patterns\n1. **Chain of Responsibility**: Passes a request along a chain of handlers until one handles it (or all process it).\n   - *Classic LLD questions*: **Logging Framework** (`INFO → DEBUG → ERROR`), **ATM Cash Dispenser** (`₹2000 → ₹500 → ₹100`), HTTP middleware pipelines!\n2. **Command**: Wraps a request as an object with `execute()` and `undo()`.\n   - *Classic LLD questions*: **Text Editor Undo/Redo**, Chess move history, Job Queues, Smart Home Remote.\n3. **Mediator**: Central hub coordinating many-to-many interactions so objects don't hold direct references to each other (Online Auction Room, Chat Room, Air Traffic Control).\n4. **Template Method**: Base class fixes the skeleton algorithm (`parse() → validate() → save()`) while subclasses override specific hook steps.\n5. **Iterator**: Sequential traversal over custom collections without exposing internal structure (Trees, Graphs, Paginated APIs)."
+        },
+        {
+          "id": "sd-lld-concurrency-locks",
+          "title": "Concurrency in LLD: Race Conditions, Mutex, Semaphore, ReadWriteLock & CAS",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=d8rmosXttTE",
+            "article": "https://algomaster.io/learn/concurrency-interview/race-conditions-and-critical-sections",
+            "github": "https://github.com/ashishps1/awesome-low-level-design"
+          },
+          "studyNote": "## Thread Safety Separates Strong Hire from Hire in LLD!\nWhenever 2 threads read-modify-write shared state (booking the last seat, parking in the last spot, decrementing stock), a **Race Condition** occurs unless synchronized:\n\n### Core Primitives\n- **Mutex / `synchronized` / `ReentrantLock`**: Exclusive access to 1 thread at a time. Keep critical sections tiny!\n- **Fine-Grained Locking**: NEVER lock the entire `ParkingLot` or `Theater` — lock at the **`Spot` / `ShowSeat` / `Account`** level so unrelated users never block each other!\n- **ReadWriteLock**: Allows **N concurrent readers** OR **1 exclusive writer** (huge win for read-heavy caches/configs).\n- **Semaphore**: Limits concurrent access to **`K` permits** (e.g., DB connection pool of size 10, rate limiter permits).\n- **Compare-And-Swap (CAS / `AtomicInteger`)**: Lock-free CPU hardware instruction `compareAndSet(expected, updated)` — zero thread context-switch overhead under low/moderate contention!"
+        },
+        {
+          "id": "sd-lld-concurrency-patterns",
+          "title": "Concurrency Patterns: Deadlock Prevention, Producer-Consumer & Optimistic Locking",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=D3XhDu--uoI",
+            "article": "https://algomaster.io/learn/concurrency-interview/deadlock",
+            "doc": "https://www.youtube.com/watch?v=LWHBZnjIr-k"
+          },
+          "studyNote": "## Avoiding Deadlocks & Scaling Concurrent LLD Systems\n### Deadlock Prevention (Coffman's 4 Conditions)\nClassic transfer bug: Thread 1 locks `Account A → waits for B`; Thread 2 locks `Account B → waits for A`.\n- **Canonical Fix (Lock Ordering)**: Always acquire locks in deterministic **ascending ID order** (`lock(min(A, B))` then `lock(max(A, B))`)! Works for multi-seat BookMyShow reservations too — sort `seatIds` before locking!\n- **Backup Fix**: `tryLock(timeout)` — back off and release already-held locks if timeout expires.\n\n### Optimistic vs Pessimistic Locking\n- **Pessimistic**: Lock before reading (`ReentrantLock` / `SELECT FOR UPDATE`). Best under **high contention** (last 5 concert seats).\n- **Optimistic**: Read `version`, compute, commit with `WHERE version = oldVersion`; retry on mismatch. Best under **low contention** (editing user profile, normal inventory).\n\n### Core Patterns\n- **Producer-Consumer**: Bounded `BlockingQueue` with `Condition` variables (`notFull`, `notEmpty`) — always check conditions in a **`while` loop** (not `if`) to guard against spurious wakeups!\n- **Thread Pool**: Bounded worker threads + task queue prevents thread-per-request OOM."
+        }
+      ]
+    },
+    {
+      "id": "sd-09-lld-machine-coding",
+      "title": "09 · LLD Machine Coding Practice (Top 12 Placement Problems)",
+      "videoUrl": "https://www.youtube.com/watch?v=MtjZf7291zc",
+      "problems": [
+        {
+          "id": "sd-lld-parking-lot",
+          "title": "LLD: Design a Multi-Floor Parking Lot System",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=MtjZf7291zc",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/parking-lot.md",
+            "article": "https://www.youtube.com/watch?v=-TSwjzJB74k"
+          },
+          "studyNote": "## Design Blueprint: Parking Lot\n- **Core Entities**: `ParkingLot` (Singleton) → `List<ParkingFloor>` → `List<ParkingSpot>`, `Vehicle` (Enum `MOTORCYCLE, COMPACT, LARGE`), `ParkingTicket`, `EntranceGate`, `ExitGate`.\n- **Key Patterns**:\n  - **Strategy**: `SpotAssignmentStrategy` (`NearestToEntryStrategy` using Min-Heap per gate + spot type!) and `FeeCalculationStrategy` (Hourly / Weekend / EV Charging).\n  - **Factory**: Create spots/vehicles cleanly.\n- **Concurrency**: Two cars enter two gates simultaneously for the last Compact spot → lock at the **`ParkingSpot`** level (or atomic `compareAndSet(FREE, OCCUPIED)`) so no two tickets claim the same spot!\n- **Interview Follow-Up**: *\"How do you support electric vehicles with charging meters or multiple entry gates finding the closest free spot in `O(log N)`?\"* → Maintain a min-heap of free spots ordered by distance per gate."
+        },
+        {
+          "id": "sd-lld-tic-tac-toe",
+          "title": "LLD: Design Extensible N×N Tic-Tac-Toe",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=x8N3fINNdTE",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/tic-tac-toe.md",
+            "article": "https://www.youtube.com/watch?v=Mw0fHf7d-38"
+          },
+          "studyNote": "## Design Blueprint: N×N Tic-Tac-Toe\n- **Core Entities**: `Game`, `Board(size N)`, `Cell`, `Player`, `Symbol` (extensible beyond X/O for `K` players!), `Move`, `GameStatus` (`IN_PROGRESS, WIN, DRAW`).\n- **O(1) Win Detection Optimization (Must-Know!)**:\n  - Naive scan checks entire row/col/diagonals in `O(N)` or `O(N^2)`.\n  - Maintain per-player counters: `rowCounts[r]`, `colCounts[c]`, `diagCount`, `antiDiagCount`. On placing at `(r, c)`, increment counters; if any equals `N` → **instant `O(1)` win!**\n- **Extensibility**:\n  - `PlayingStrategy` interface for Human vs Bot (`EasyRandomBot`, `MinimaxBot`).\n  - `Deque<Player>` for turn rotation + `Stack<Move>` (**Command Pattern**) for Undo!"
+        },
+        {
+          "id": "sd-lld-vending-machine",
+          "title": "LLD: Design a Vending Machine (State Pattern)",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=wOXs5Z_z0Ew",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/vending-machine.md",
+            "doc": "https://refactoring.guru/design-patterns/state"
+          },
+          "studyNote": "## Design Blueprint: Vending Machine (Textbook State Pattern!)\n- **States**:\n  ```text\n  IdleState ─(insertCoin)─▶ HasMoneyState ─(selectItem)─▶ DispenseState ─▶ IdleState\n                                 │ (cancel / insufficient funds)\n                                 ▼\n                           ReturnChangeState ─▶ IdleState\n  ```\n- **Core Entities**: `VendingMachine` (Context holding current `State`, `Inventory`, `CoinInventory`, `currentBalance`), `ItemShelf(code, item, qty)`, `Coin` enum.\n- **Why State Pattern Shines**: In `IdleState`, `dispense()` throws clean error; in `DispenseState`, `insertCoin()` is rejected. Zero giant `if/else` state checks!\n- **Edge Cases**: Exact-change verification (greedy coin change check before accepting purchase), refund on out-of-stock, thread-safe restocking."
+        },
+        {
+          "id": "sd-lld-logging-framework",
+          "title": "LLD: Design a Logging Framework (Log4j / Chain of Responsibility)",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=gvIn5QBdGDk",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/logging-framework.md",
+            "doc": "https://refactoring.guru/design-patterns/chain-of-responsibility"
+          },
+          "studyNote": "## Design Blueprint: Logging Framework\n- **Core Requirements**: Log levels (`DEBUG < INFO < WARN < ERROR < FATAL`), multiple output sinks (Console, File, Remote/Kafka), pluggable formatting (JSON/PlainText), thread-safe & low-latency!\n- **Key Patterns**:\n  - **Singleton**: Thread-safe `Logger` manager.\n  - **Chain of Responsibility**: `DebugProcessor → InfoProcessor → ErrorProcessor` filters messages by configured threshold.\n  - **Observer / Strategy**: `LogAppender` (`ConsoleAppender`, `RollingFileAppender`) + `LogFormatter`.\n- **Production Performance Deep Dive (Bonus Signal!)**:\n  - Synchronous file I/O inside `logger.info()` blocks request threads!\n  - Use an **Async Ring Buffer / Bounded `BlockingQueue`** (like Log4j2 Disruptor): app threads enqueue `LogEvent` in nanoseconds while a background flusher thread batches writes to disk!"
+        },
+        {
+          "id": "sd-lld-snake-ladder",
+          "title": "LLD: Design Snake & Ladder Game",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=88bcV-XV0wo",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/snake-and-ladder.md"
+          },
+          "studyNote": "## Design Blueprint: Snake & Ladder\n- **Core Entities**: `Game`, `Board(size)`, `Jump` (unified abstraction for both `Snake(start > end)` and `Ladder(start < end)` stored in `Map<Integer, Jump>`), `Dice(count, faces)`, `Player`.\n- **Clean Rules & Edge Cases**:\n  - Validate no infinite loops (a snake head cannot chain back into a ladder creating a cycle) and no two jumps starting on the same cell.\n  - Overshooting cell `100`: stay on current position.\n  - Consecutive 6s rule (3 sixes forfeit turn) encapsulated via `TurnStrategy`.\n  - `BoardBuilder` to generate randomized valid boards or load custom configs!"
+        },
+        {
+          "id": "sd-lld-elevator",
+          "title": "LLD: Design an Elevator System (LOOK Scheduling & Dispatcher)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=fODT0ldeBiU",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/elevator-system.md",
+            "article": "https://www.youtube.com/watch?v=9ORcPv_Tbz8"
+          },
+          "studyNote": "## Design Blueprint: Multi-Elevator System\n- **Core Entities**: `ElevatorSystem`, `ElevatorController`, `ElevatorCar` (id, currentFloor, `Direction`, `ElevatorState`, weightLimit), `ExternalRequest(floor, dir)`, `InternalRequest(destFloor)`.\n- **Key Algorithm — LOOK Scheduling (Beats Naive FCFS!)**:\n  - Maintain **two Priority Queues** per elevator: `upMinHeap` (stops above in ascending order) and `downMaxHeap` (stops below in descending order).\n  - Keep moving in current direction servicing all stops in that heap until empty, then reverse — prevents starvation AND eliminates wasted full-building sweeps!\n- **Key Patterns**:\n  - **Strategy**: `ElevatorSelectionStrategy` (`NearestMovingTowardStrategy`, `OddEvenFloorStrategy`, `LeastBusyStrategy`).\n  - **Observer**: Floor display panels subscribe to elevator floor updates.\n- **Concurrency**: Separate request dispatcher lock from per-elevator movement loop; handle emergency stop & max capacity cleanly."
+        },
+        {
+          "id": "sd-lld-atm",
+          "title": "LLD: Design an ATM Machine (State + Cash Dispenser Chain)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=JH7gcXeR3ds",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/atm.md"
+          },
+          "studyNote": "## Design Blueprint: ATM System\nCombines **TWO** classic design patterns seamlessly:\n1. **State Pattern** for user session flow:\n   `IdleState → HasCardState → SelectOperationState → CashWithdrawalState / BalanceInquiryState → EjectCardState`.\n2. **Chain of Responsibility** for cash denomination dispensing:\n   `Note2000Dispenser → Note500Dispenser → Note100Dispenser`\n   Each handler computes `min(needed / denom, availableNotes)`, delegates remainder to next handler.\n\n### Critical Edge Cases (Atomicity!)\n- **All-or-Nothing Cash Check**: Verify the entire requested amount can be dispensed *before* debiting the bank account or mutating note counts (rollback if remainder != 0!).\n- **Concurrency**: Lock the user's `BankAccount` and ATM `CashInventory` cleanly during withdrawal; handle network timeout to BankService with idempotent transaction IDs."
+        },
+        {
+          "id": "sd-lld-pub-sub",
+          "title": "LLD: Design an In-Memory Pub-Sub / Message Queue (Kafka-Lite)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=oUJbuFMyBDk",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/pub-sub-system.md"
+          },
+          "studyNote": "## Design Blueprint: In-Memory Pub-Sub / Kafka-Lite (Flipkart / Uber Favorite!)\n- **Core Entities**: `Broker`, `Topic(name, List<Message>)`, `Subscriber` interface, `TopicSubscriber(subscriber, AtomicInteger offset)`, `SubscriberWorker(Runnable)`.\n- **Key Design Decisions**:\n  - Store messages in an append-only list per topic so **multiple subscribers consume at independent speeds** and can **`resetOffset(0)` to replay** history!\n  - Dedicated `SubscriberWorker` thread per `(Topic, Subscriber)` (or thread pool) so a slow subscriber **never blocks the publisher or fast subscribers**!\n  - Wait/notify synchronization: Worker calls `wait()` when `offset >= topic.messages.size()`; Publisher appends message and calls `notifyAll()` on subscriber monitors.\n- **Follow-Ups**: Add message TTL expiration, regex/tag filtering, retries + Dead Letter Queue, and partitioned consumer groups!"
+        },
+        {
+          "id": "sd-lld-car-rental",
+          "title": "LLD: Design a Car Rental System (ZoomCar)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=J4GO6hmR6TA",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/car-rental-system.md"
+          },
+          "studyNote": "## Design Blueprint: Car Rental (ZoomCar / Hertz)\n- **Core Entities**: `RentalSystem`, `Store(location)`, `Vehicle` (Car/SUV/Bike, licensePlate, status), `Reservation(vehicle, user, startDate, endDate, status)`, `Bill`, `Payment`.\n- **Preventing Overlapping Date Bookings**:\n  - Interval overlap check: `newStart < existingEnd && existingStart < newEnd`.\n  - Lock per **`Vehicle`** during availability check + reservation insertion (fine-grained locking so users booking different cars never contend!).\n- **Patterns**:\n  - **Strategy**: `PricingStrategy` (Daily vs Hourly vs Surge/Weekend pricing).\n  - **Observer**: Send booking confirmation & reminder notifications.\n  - **Filter/Specification**: Search vehicles by city, type, transmission, and price range."
+        },
+        {
+          "id": "sd-lld-bookmyshow",
+          "title": "LLD: Design BookMyShow / Movie Ticket Booking (Seat Hold Concurrency)",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=wCyzvDn3Pp8",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/movie-ticket-booking-system.md"
+          },
+          "studyNote": "## Design Blueprint: BookMyShow (The #1 Placement LLD Concurrency Question!)\n- **Core Entities**: `City → Theater → Screen → Seat(row, col, SeatCategory)`, `Movie`, `Show(movie, screen, startTime)`, `ShowSeat(seat, status: AVAILABLE | LOCKED | BOOKED, version)`, `Booking`, `Payment`.\n  - *Crucial distinction*: `Seat` is physical hardware in a Screen; **`ShowSeat`** tracks per-show availability & price!\n- **Solving Concurrent Seat Selection (The Money Shot!)**:\n  1. **Seat Lock with TTL (5–10 min)**: `SeatLockProvider` stores `(showId, seatId) → SeatLock(userId, lockedAt, ttlSeconds)`.\n  2. **Multi-Seat Deadlock Prevention**: User A picks `[S2, S1]`, User B picks `[S1, S2]` → **sort `seatIds` ascending** before acquiring locks!\n  3. **Optimistic Locking Fallback**: On final payment confirm, verify lock still belongs to `userId`, hasn't expired, and atomically transition `LOCKED → BOOKED`.\n  4. Expired locks are automatically ignored/cleaned up so abandoned carts never freeze seats permanently!"
+        },
+        {
+          "id": "sd-lld-splitwise",
+          "title": "LLD: Design Splitwise (Split Strategies & Debt Simplification)",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=I4xf4STXgmU",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/splitwise.md",
+            "doc": "https://www.youtube.com/watch?v=6UeDb7ORVPI"
+          },
+          "studyNote": "## Design Blueprint: Splitwise\n- **Core Entities**: `User`, `Group`, `Expense(paidBy, totalAmount, List<Split>, SplitType)`, `Split(user, amount)`, `BalanceSheet` (`Map<User, Map<User, BigDecimal>>` — always use `BigDecimal` / integer paise, **NEVER float/double** for money!).\n- **Key Pattern — Strategy + Factory**:\n  - `SplitStrategy` implementations: `EqualSplitStrategy`, `ExactSplitStrategy`, `PercentSplitStrategy` — each validates invariants (e.g., percentages sum to 100%, exact splits sum to total) and computes shares cleanly!\n- **Debt Simplification Algorithm (Graph Reduction)**:\n  1. Compute each user's **net balance** (`totalPaid - totalOwed`). Drop zero balances.\n  2. **Greedy Heap (O(N log N))**: Repeatedly match the **largest creditor** with the **largest debtor** (`settle = min(credit, -debit)`) → guarantees at most `N - 1` transactions!\n  3. *Bonus*: True minimum transactions is NP-Hard (subset-sum backtracking on small groups `N ≤ 12`)."
+        },
+        {
+          "id": "sd-lld-chess",
+          "title": "LLD: Design a Chess Game (Polymorphic Pieces, Rules & Undo)",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=kk6QkWxz5jM",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/chess-game.md"
+          },
+          "studyNote": "## Design Blueprint: Chess\n- **Core Entities**: `Game`, `Board(8×8 Cell[][])`, `Player(color)`, abstract `Piece(color)` → subclasses `King, Queen, Rook, Bishop, Knight, Pawn`, `Move(from, to, pieceMoved, pieceCaptured)`, `GameStatus`.\n- **Clean OOP Design**:\n  - **Polymorphism**: Each piece overrides `isValidMove(board, from, to)` (or delegates to reusable `MoveStrategy`: `StraightLine`, `Diagonal`, `LShape` — so Queen simply composes Rook + Bishop strategies!).\n  - **Check / Checkmate Validation**: Temporarily simulate the move on `Board`, check if current player's King is attacked, undo simulation — reject any move that leaves own King in check!\n  - **Command Pattern**: Push every `Move` (including captured piece & castling/en-passant metadata) onto a stack for clean `undo()` and game replay!"
+        }
+      ]
+    },
+    {
+      "id": "sd-10-hands-on-coding",
+      "title": "10 · Hands-On Design & Concurrency Coding Drills (LeetCode)",
+      "videoUrl": "https://www.youtube.com/watch?v=9wJgeze4esA",
+      "problems": [
+        {
+          "id": "sd-lc-lru-cache",
+          "title": "Code: LRU Cache (O(1) Doubly Linked List + HashMap)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/lru-cache/",
+            "github": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/lru-cache.md",
+            "youtube": "https://www.youtube.com/watch?v=9wJgeze4esA"
+          },
+          "studyNote": "## Why Every System Design Prep Starts by Coding LRU Cache\nThe foundation of OS page caches, Redis, CDNs, and DB buffer pools!\n- **Data Structures**: `HashMap<Key, Node>` for `O(1)` lookup + **Doubly Linked List** with dummy `head` (most recent) and `tail` (least recent) sentinels for `O(1)` move-to-front and tail eviction (zero null-pointer edge cases!).\n- **Follow-Up (Thread Safety & TTL)**:\n  - Wrap with `ReentrantReadWriteLock` (note: even `get()` mutates DLL order, so needs write lock unless using striped/sharded locks!).\n  - Add `expiresAt` per node for lazy + background TTL expiration."
+        },
+        {
+          "id": "sd-lc-lfu-cache",
+          "title": "Code: LFU Cache (O(1) Frequency Bucket DLLs)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/lfu-cache/",
+            "article": "https://blog.algomaster.io/p/7-cache-eviction-strategies"
+          },
+          "studyNote": "## O(1) LFU Cache Architecture\n- **Data Structures**:\n  1. `keyToNode: Map<Key, Node(key, val, freq)>`\n  2. `freqToList: Map<Freq, DoublyLinkedList>` (each bucket maintains LRU order for tie-breaking!)\n  3. Track integer `minFreq`.\n- **On `get(k)`**: Remove node from `freqToList[f]`, increment `f`, add to `freqToList[f+1]`; if `f == minFreq` and old bucket is now empty, increment `minFreq`.\n- **On `put(k, v)` at capacity**: Evict tail of `freqToList[minFreq]`, insert new node with `freq = 1`, reset `minFreq = 1`.\n- **Real-World Note**: Production caches (Caffeine / W-TinyLFU) periodically halve frequencies so stale viral items don't occupy cache forever!"
+        },
+        {
+          "id": "sd-lc-design-hashmap",
+          "title": "Code: Design HashMap (Separate Chaining, Load Factor & Rehashing)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/design-hashmap/",
+            "youtube": "https://www.youtube.com/watch?v=AsAymWn7D40"
+          },
+          "studyNote": "## Under the Hood of HashMap / ConcurrentHashMap\n- **Bucket Array + Separate Chaining** (Java 8 switches long chains > 8 nodes to a Red-Black Tree to protect worst-case `O(log N)` against hash-collision DoS attacks!).\n- **Load Factor (`0.75`)**: When `size / capacity > 0.75`, double bucket count (power-of-2 lets you use fast bitwise `hash & (cap - 1)`) and rehash all entries.\n- **Interview Follow-Up**: *How does `ConcurrentHashMap` scale?* Bucket-level CAS + `synchronized` on the head node of ONLY that single bucket (instead of locking the entire table!)."
+        },
+        {
+          "id": "sd-lc-tinyurl",
+          "title": "Code: Encode and Decode TinyURL (Base62 & Collision Handling)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/encode-and-decode-tinyurl/",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly"
+          },
+          "studyNote": "## Coding the Core of Bit.ly\n- **Base62 Encoding**: `[0-9a-zA-Z]` → 7 characters gives `62^7 ≈ 3.5 trillion` unique URLs!\n- **Approaches**:\n  1. **Monotonic Counter → Base62**: Zero collisions, predictable (add random offset/Feistel cipher or pre-allocated ranges if hiding volume).\n  2. **Hash Prefix (`SHA-256(url)[:7]`)**: Deterministic dedup, requires collision check + salt retry on conflict.\n- Practice writing clean bi-directional maps + Base62 encoder/decoder from scratch without external libraries."
+        },
+        {
+          "id": "sd-lc-design-twitter",
+          "title": "Code: Design Twitter (K-Way Merge Pull Timeline)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/design-twitter/",
+            "youtube": "https://www.youtube.com/watch?v=Nfa-uUHuFHg"
+          },
+          "studyNote": "## Coding Fan-Out-on-Read Timeline Merge\nThis LeetCode problem IS the core algorithm behind Twitter/Instagram's **pull-based celebrity timeline merge**:\n- Store each user's tweets as an append-only list tagged with monotonic `timestamp`.\n- `getNewsFeed(userId)`: Push only the **latest tweet** of each followed user into a **Max-Heap** (size `F`), pop top tweet, and push the previous tweet from that same author — repeat **10 times** → `O(F + 10 log F)` instead of sorting all historical tweets!\n- Connect directly to HLD: Explain why this works for celebrities while regular users pre-populate Redis timelines via fan-out-on-write!"
+        },
+        {
+          "id": "sd-lc-randomized-set",
+          "title": "Code: Insert Delete GetRandom O(1) (Array Swap-Delete + Map)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/"
+          },
+          "studyNote": "## Classic Load-Balancer Backend Pool Data Structure!\nUsed inside load balancers & service registries to maintain a dynamic set of healthy backend IPs and pick a random node in **`O(1)`**:\n- Maintain `ArrayList<T>` (for `O(1)` random index access) + `HashMap<T, Integer>` mapping value → array index.\n- **Swap-with-Last Delete trick**: To delete element at index `i` in `O(1)`, copy `lastElement` into `arr[i]`, update `map[lastElement] = i`, pop back of array, and erase key from map!"
+        },
+        {
+          "id": "sd-lc-time-kv",
+          "title": "Code: Time-Based Key-Value Store (Versioned Log + Binary Search)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+          },
+          "studyNote": "## Mini MVCC / Time-Series Storage Engine\nDirectly mirrors how **PostgreSQL MVCC**, **HBase/Bigtable**, and **Time-Series DBs** store versioned values for a key:\n- Map `key → List<(timestamp, value)>`. Because timestamps arrive monotonically, appends are `O(1)` and naturally sorted!\n- `get(key, ts)`: **Upper-bound binary search** to find the largest timestamp `<= ts` in `O(log V)`!\n- System Design extension: Add compaction to drop versions older than the oldest active transaction snapshot."
+        },
+        {
+          "id": "sd-lc-snapshot-array",
+          "title": "Code: Snapshot Array (Copy-on-Write Version History)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/snapshot-array/"
+          },
+          "studyNote": "## Copy-on-Write Snapshots (ZFS / LMDB / Git / DB Backups)\n- Naive approach copies the entire array on every `snap()` → `O(N)` time & memory (explodes immediately!).\n- **Sparse Delta History**: Store `List<(snapId, val)>` *only* for indices modified in a given snapshot!\n- `snap()` becomes **`O(1)`** (just `snapId++`), `set()` is `O(1)`, and `get(index, snapId)` is `O(log S)` binary search!"
+        },
+        {
+          "id": "sd-lc-trie",
+          "title": "Code: Implement Trie / Prefix Tree (Typeahead Engine Core)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+            "article": "https://www.hellointerview.com/learn/system-design/in-a-hurry/core-concepts"
+          },
+          "studyNote": "## Core Data Structure for Search Autocomplete (Typeahead)\n- Each node stores `children[26]` (or HashMap for Unicode) + `isEnd` + (in System Design!) a precomputed **`top5Suggestions`** list!\n- Precomputing `topK` at every prefix node turns autocomplete queries from traversing thousands of sub-nodes into a pure **`O(prefix_len)` (~5–10 pointer hops)** lookup!\n- Practice implementing Trie cleanly and know how to compress single-child chains into a **Radix Tree / Patricia Trie** to cut RAM by 60%+."
+        },
+        {
+          "id": "sd-lc-seat-manager",
+          "title": "Code: Seat Reservation Manager & Stock Price Fluctuation",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/seat-reservation-manager/",
+            "practice": "https://leetcode.com/problems/stock-price-fluctuation/"
+          },
+          "studyNote": "## Two Essential Heap + Lazy-Deletion System Patterns\n1. **Seat Reservation Manager**: Track monotonic `nextFreshSeat` + a **Min-Heap** of only *unreserved* returned seats → avoids pre-allocating 100k heap entries upfront!\n2. **Stock Price Fluctuation (Out-of-Order Stream Corrections)**:\n   - Maintain `timestampToPrice` map + Max-Heap & Min-Heap storing `(price, ts)`.\n   - On `maximum() / minimum()`, **lazily pop stale heap tops** whose `price != timestampToPrice[ts]`!\n   - Used everywhere in streaming analytics and order-book pricing engines."
+        },
+        {
+          "id": "sd-lc-all-oone",
+          "title": "Code: All O(1) Data Structure (Real-Time Heavy Hitters Engine)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/all-oone-data-structure/"
+          },
+          "studyNote": "## Real-Time Exact Min/Max Frequency Tracking in O(1)\nCombines a **Doubly Linked List of Count-Buckets** (each bucket holds a `HashSet<String>` of keys at that exact count) + `Map<String, BucketNode>`:\n- `inc(key)`: Move key to `bucket.next` (creating `count+1` bucket if absent); delete old bucket if empty.\n- `dec(key)`: Move key to `bucket.prev` (creating `count-1` bucket if absent).\n- `getMaxKey()` / `getMinKey()`: Instant **`O(1)`** peek at `tail.prev` / `head.next`!\nGreat bridge between coding interviews and real-time Top-K leaderboard engines."
+        },
+        {
+          "id": "sd-lc-multithreaded",
+          "title": "Code: Multithreaded Concurrency Drills (FooBar, Zero-Even-Odd, Building H2O)",
+          "difficulty": "Practice",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/print-foobar-alternately/",
+            "practice": "https://leetcode.com/problems/building-h2o/",
+            "article": "https://algomaster.io/learn/concurrency-interview/semaphores"
+          },
+          "studyNote": "## Hands-On Thread Coordination Practice\nActually writing multithreaded synchronization code builds muscle memory that reading alone cannot:\n1. **Print FooBar Alternately** (`#1115`): Ping-pong two **Semaphores** (`fooSem(1)`, `barSem(0)`).\n2. **Print Zero Even Odd** (`#1116`): 3 semaphores (`zero(1), even(0), odd(0)`) orchestrating strict turn-taking.\n3. **Building H2O** (`#1117`): **Semaphore + CyclicBarrier(3)** ensuring exactly 2 Hydrogen threads and 1 Oxygen thread bond together before the next molecule starts!\n- Practice solving at least 2 of these cleanly in Java/C++/Python using semaphores or condition variables."
+        }
+      ]
+    },
+    {
+      "id": "sd-11-hld-infrastructure",
+      "title": "11 · HLD Case Studies: Core Infrastructure Systems",
+      "videoUrl": "https://www.youtube.com/watch?v=iUU4O1sWtJA",
+      "problems": [
+        {
+          "id": "sd-hld-url-shortener",
+          "title": "Design a URL Shortener (Bit.ly / TinyURL)",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=iUU4O1sWtJA",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly",
+            "github": "https://github.com/donnemartin/system-design-primer/tree/master/solutions/system_design/pastebin"
+          },
+          "studyNote": "## Architecture Blueprint: Bit.ly (100:1 Read-Heavy)\n- **API**: `POST /v1/urls { longUrl, alias?, expiresAt? } → { shortCode }`; `GET /{shortCode} → 302 Redirect` *(use **302 Temporary** if tracking click analytics; **301 Permanent** if minimizing server load via browser caching!)*.\n- **Short Code Generation (7 chars Base62 = 3.5T URLs)**:\n  - **Best Approach (Zero Collisions)**: Distributed **Counter Range Allocator** (ZooKeeper/Redis hands each app server a block of 1M IDs like `[1M..2M)`; server increments locally in RAM & Base62-encodes — zero DB round-trip per ID!).\n  - **Alternative**: Random 7-char Base62 + DB `UNIQUE` constraint retry (avoids enumerable sequential URLs).\n- **Storage & Caching**:\n  - ~3 TB over 5 years → DynamoDB / Postgres partitioned by `short_code`.\n  - **Redis Cache-Aside** (LRU + TTL) serves 95%+ hot redirects in **<5 ms**; **Bloom Filter** blocks cache-penetration lookups on bogus short codes.\n- **Analytics**: Push click events async to **Kafka → Flink/ClickHouse** so redirects never block on analytics writes!"
+        },
+        {
+          "id": "sd-hld-rate-limiter",
+          "title": "Design a Distributed Rate Limiter",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=MIJFyUPG4Z4",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter",
+            "doc": "https://www.youtube.com/watch?v=FU4WlwfS3G0"
+          },
+          "studyNote": "## Architecture Blueprint: Distributed Rate Limiter\n- **Placement**: Enforce inside the **API Gateway** (Envoy/Kong middleware) before traffic hits backend services.\n- **Data Flow**:\n  ```text\n  Client ─▶ API Gateway (Rate Limiter Plugin) ─▶ Redis Cluster (Lua Script: Token Bucket / Sliding Window)\n               │ (if allowed)                           └─ Rules cached locally from Config DB (pushed via pub/sub)\n               ▼\n         Backend Microservices (else HTTP 429 + Retry-After header)\n  ```\n- **Solving Distributed Race Conditions**: Two gateway pods checking & decrementing a user's quota simultaneously can both pass if done in 2 Redis calls → pack read + refill + decrement into an **atomic Redis Lua script**!\n- **Resilience & Multi-Region**:\n  - **Fail-Open vs Fail-Closed**: If Redis hiccups, fail-open for general browsing (stay available), fail-closed for login/OTP/payments (stay secure).\n  - **Hot Keys / High Scale**: Batch local gateway token leases (fetch 50 tokens at a time from Redis) to cut Redis QPS by 50× at tiny accuracy trade-off."
+        },
+        {
+          "id": "sd-hld-id-generator",
+          "title": "Design a Distributed Unique ID Generator (Twitter Snowflake)",
+          "difficulty": "Easy",
+          "ddiaRef": "DDIA Ch. 4 & Ch. 8: 64-Bit IDs, Clocks & Time-Sortability",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=5V6Lam8GZo4",
+            "article": "https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know",
+            "github": "https://github.com/ByteByteGoHq/system-design-101"
+          },
+          "studyNote": "## Why Not Auto-Increment or UUIDv4?\n- **DB Auto-Increment**: Single-point bottleneck; breaks under multi-shard writes.\n- **UUIDv4 (128-bit random)**: Twice the index size, **not time-sortable**, causes terrible random B-Tree page splits!\n\n### Twitter Snowflake (64-Bit Time-Sortable ID)\n```text\n| 1 bit (0) | 41 bits: ms since custom epoch (69 yrs) | 5 bits: DC (32) | 5 bits: Machine (32) | 12 bits: Sequence (4096/ms) |\n```\n- **Throughput**: Up to **4,096,000 IDs/sec per machine**, zero network coordination after startup (ZooKeeper assigns unique `machine_id` once on boot)!\n- **Crucial DDIA Follow-Up — NTP Clock Rollback**:\n  - If NTP steps wall clock backward, wait out small drifts (<5 ms) or refuse generation / switch to monotonic clock offset + alert so duplicate IDs are **never** emitted!\n- **Modern Alternative**: **UUIDv7** (128-bit, 48-bit ms timestamp prefix + random bits, B-Tree friendly without needing machine IDs)."
+        },
+        {
+          "id": "sd-hld-kv-store",
+          "title": "Design a Distributed Key-Value Store (Dynamo / Cassandra)",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 3, Ch. 5 & Ch. 6: LSM-Trees, Consistent Hashing, Quorums & Version Vectors",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=rnZmdmlR-2M",
+            "article": "https://www.hellointerview.com/learn/system-design/deep-dives/cassandra",
+            "doc": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+          },
+          "studyNote": "## The Ultimate Synthesis of DDIA Chapters 3, 5, 6 & 8!\n| Problem | Architectural Solution |\n|---|---|\n| **Data Partitioning** | **Consistent Hashing Ring** with **Virtual Nodes** (even load, `1/N` rebalance) |\n| **High Availability & Replication** | Replicate each key to first `N` distinct physical nodes clockwise (across racks/AZs) |\n| **Tunable Consistency** | **Quorums** `W + R > N` (`N=3, W=2, R=2`) |\n| **Conflict Detection** | **Version Vectors** (detect causal history vs concurrent siblings) |\n| **Temporary Node Failure** | **Sloppy Quorum + Hinted Handoff** (replay hints when node returns) |\n| **Permanent Drift / Sync** | **Read Repair** (on read path) + **Merkle-Tree Anti-Entropy** (background) |\n| **Failure Detection** | Decentralized **Gossip Protocol** + Phi Accrual detector |\n| **Local Storage Engine** | **WAL + Memtable + SSTables (LSM-Tree)** + Bloom Filters for high write throughput! |"
+        },
+        {
+          "id": "sd-hld-distributed-cache",
+          "title": "Design a Distributed Cache (Memcached / Redis Cluster)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=iuqZvajTOyA",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-cache",
+            "doc": "https://www.youtube.com/watch?v=Y8StDey3_6Q"
+          },
+          "studyNote": "## Architecture Blueprint: Distributed Cache\n- **Client Routing**: Partition-aware client library hashes key onto **Consistent Hash Ring / 16,384 Hash Slots** (fetched from ZooKeeper/Configuration Service or Gossip) → direct 1-hop TCP call to shard!\n- **Per-Shard Internals**: Hash table + approximated LRU eviction + active/lazy TTL expiration; primary-replica pair per shard for HA failover.\n- **Hard Deep Dives**:\n  1. **Hot Key Overload** (1 celebrity profile hits 500k QPS, saturating 1 cache shard):\n     - Add tiny **L1 In-Process App Cache** (5s TTL) on API servers, OR replicate hot keys across `K` salted copies (`key#1..#K`) and read randomly!\n  2. **Cache Stampede**: Single-flight / lease tokens (Meta's **Memcache Lease** paper!) so only 1 caller recomputes on miss while others wait briefly.\n  3. **Cold Start After Restart**: Warm top-K hot keys from snapshot or throttle DB miss concurrency via circuit breaker."
+        },
+        {
+          "id": "sd-hld-web-crawler",
+          "title": "Design a Distributed Web Crawler",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=krsuaUp__pM",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler",
+            "github": "https://github.com/donnemartin/system-design-primer/tree/master/solutions/system_design/web_crawler"
+          },
+          "studyNote": "## Architecture Blueprint: Distributed Web Crawler (1B Pages / Month)\n```text\nSeed URLs ─▶ URL Frontier (Priority + Per-Host Politeness Queues)\n                 │\n                 ▼\n          Fetcher Workers (DNS Cache + robots.txt Cache + HTTP Client)\n                 │\n                 ▼\n       Content Parser & Dedup (SimHash) ─▶ S3/Blob Store + Extract Links ─▶ URL Dedup (Bloom Filter) ─▶ Frontier\n```\n### 4 Crucial Deep Dives Interviewers Always Probe\n1. **Politeness (Never DDoS a Website!)**: Route all URLs for the same domain (e.g. `wikipedia.org`) to the **same host queue** and enforce a minimum crawl delay (from `robots.txt`, e.g., 1 req/sec per host).\n2. **Prioritization**: Separate **Front Queues** (high PageRank / news sites crawled hourly vs static blogs monthly) feeding **Back Queues** (one per host).\n3. **Deduplication**: **URL Seen** = Bloom Filter + RocksDB/KV store; **Duplicate Content** = **SimHash / MinHash** fingerprints (catches identical pages under different URLs!).\n4. **Crawler Traps**: Cap max URL depth, max pages per domain, and strip infinite calendar/query-param loops; maintain local **DNS cache** (DNS is a huge bottleneck at 10k pages/sec!)."
+        },
+        {
+          "id": "sd-hld-notification",
+          "title": "Design a Scalable Notification Service (Push / SMS / Email)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=bBTPZ9NdSk8",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system",
+            "doc": "https://www.youtube.com/watch?v=IScGMqojqKE"
+          },
+          "studyNote": "## Architecture Blueprint: Multi-Channel Notification Platform\n```text\nProducers ─▶ Notification API ─▶ Validate + User Prefs/Opt-Out + Rate Cap\n                                        │\n                      ┌─────────────────┼─────────────────┐\n                      ▼                 ▼                 ▼\n               [Kafka: High/OTP]  [Kafka: Normal]  [Kafka: Marketing]\n                      │                 │                 │\n                      ▼                 ▼                 ▼\n               Channel Workers (APNs/FCM Push, Twilio SMS, SES Email) ─▶ Retry/DLQ + Delivery Log\n```\n### Key Placement Deep Dives\n- **Priority Isolation**: Put **OTPs / Fraud Alerts** on a dedicated High-Priority Kafka topic + worker pool so a 10M-user Marketing blast NEVER delays OTPs by 5 minutes!\n- **Deduplication (At-Least-Once → Effectively-Once)**: Require caller `notification_id` (idempotency key) checked in Redis/DB so retries don't spam the user 3 times.\n- **User Fatigue & Preferences**: Check per-user opt-outs, quiet hours (timezone-aware), and frequency caps (e.g., ≤3 promo pushes/day) before dispatch.\n- **Multi-Provider Failover**: Abstract SMS/Email behind a Provider Router that switches from Twilio → Vonage automatically if error rate spikes!"
+        },
+        {
+          "id": "sd-hld-job-scheduler",
+          "title": "Design a Distributed Job Scheduler / Cron Service",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=pzDwYHRzEnk",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler",
+            "doc": "https://www.hellointerview.com/learn/system-design/in-the-wild/slack-job-queue"
+          },
+          "studyNote": "## Architecture Blueprint: Distributed Job Scheduler\n- **Schema**: `jobs(job_id, cron_expr, payload, status)` + `executions(exec_id, job_id, run_at, status, leased_until, attempt)` indexed on `(status, run_at)` (sharded by `bucket = floor(run_at / 1min)` or hashed job_id).\n- **Two-Stage Dispatch**:\n  1. **Poller / Coordinator**: Every few seconds, scans due jobs (`run_at <= now + 30s AND status = PENDING`), atomically claims batch via `UPDATE ... RETURNING` (or `SELECT ... FOR UPDATE SKIP LOCKED`) and pushes to **Kafka / SQS**.\n  2. **Worker Pool**: Pulls job, executes **idempotently**, sends periodic **heartbeats** extending `leased_until`, and marks `COMPLETED` (or schedules next cron run).\n- **Fault Tolerance Deep Dives**:\n  - **Crash Recovery**: If a worker dies mid-job, its lease expires → Sweeper resets `status = PENDING` for retry with exponential backoff → DLQ after `max_retries`.\n  - **Preventing Duplicate Execution**: Pass `exec_id` as an **idempotency key** + fencing token to downstream targets (never guarantee strict exactly-once execution without idempotent handlers!)."
+        },
+        {
+          "id": "sd-hld-metrics-monitoring",
+          "title": "Design a Distributed Metrics, Logging & Alerting System (Datadog / Prometheus)",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=p_q-n09B8KA",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/metrics-monitoring",
+            "doc": "https://www.hellointerview.com/learn/system-design/deep-dives/time-series-databases"
+          },
+          "studyNote": "## Architecture Blueprint: Metrics & Alerting (Write-Heavy!)\n- **Scale**: 100k servers × 50 metrics every 10s = **500k writes/sec**!\n- **Pull vs Push Collection**:\n  - **Pull (Prometheus)**: Collectors scrape `/metrics` HTTP endpoints — easy health checks, avoids stampede if agents misbehave.\n  - **Push (StatsD / Datadog Agent)**: Local agent batches & aggregates over UDP/gRPC → works cleanly for short-lived serverless/batch jobs behind NAT!\n- **Storage & Downsampling (Time-Series DB)**:\n  - Buffer ingestion through **Kafka** → **Time-Series DB** (ClickHouse / Gorilla compression / InfluxDB / Prometheus TSDB) partitioned by time blocks.\n  - **Rollups / Retention Tiers**: Keep 10-sec raw data for 7 days → downsample to 1-min averages/histograms for 30 days → 1-hour rollups for 1 year (cuts storage 90%+!).\n- **Alerting Engine**: Stream evaluator (Flink) or periodic query runner evaluates threshold rules, **deduplicates & groups** flapping alerts (state machine `OK → PENDING → FIRING`) before paging PagerDuty/Slack!"
+        }
+      ]
+    },
+    {
+      "id": "sd-12-hld-social-media",
+      "title": "12 · HLD Case Studies: Social, Messaging & Media Platforms",
+      "videoUrl": "https://www.youtube.com/watch?v=cr6p0n0N-VA",
+      "problems": [
+        {
+          "id": "sd-hld-whatsapp",
+          "title": "Design WhatsApp / Real-Time Chat System (1:1 & Group)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=cr6p0n0N-VA",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp",
+            "doc": "https://www.youtube.com/watch?v=vvhC64hQZMk"
+          },
+          "studyNote": "## Architecture Blueprint: WhatsApp (50B Messages/Day)\n```text\nUser A ◀═WS═▶ Chat Gateway 1 ─▶ Chat Service ─▶ Cassandra/ScyllaDB (persist)\n                                      │ (lookup User B's gateway in Redis)\n                                      ├─▶ Online: Kafka/PubSub ─▶ Chat Gateway 2 ◀═WS═▶ User B\n                                      └─▶ Offline: Push Notification Service (FCM/APNs)\n```\n### 5 Must-Hit Deep Dives\n1. **Stateful WebSocket Routing**: Each Gateway holds ~100k persistent sockets; Redis tracks `userId → gatewayId`. Use **L4 Load Balancer** + heartbeat pings for presence (`online / last_seen` with TTL = 30s).\n2. **Message Ordering & IDs**: Generate **Snowflake / per-chat sequence IDs** + client `client_msg_id` for retry deduplication.\n3. **Storage**: **Cassandra / ScyllaDB** with `PRIMARY KEY ((chat_id, time_bucket), message_id)` — handles massive write volume and instant paginated chat history scans!\n4. **Delivery Receipts**: Single tick (server ACKed), double tick (receiver ACKed), blue tick (read event).\n5. **Group Chat Fan-Out**: Cap group size (e.g. 1,024); look up group members (cached), route via per-user inbox queues or group topic. Media files go straight to **S3 via Presigned URLs** (encrypted client-side for E2EE!)."
+        },
+        {
+          "id": "sd-hld-news-feed",
+          "title": "Design Twitter / Facebook News Feed (Hybrid Fan-Out)",
+          "difficulty": "Medium",
+          "ddiaRef": "DDIA Ch. 1: Twitter Home Timeline Fan-Out Architecture",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Qj4-GruzyDU",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed",
+            "github": "https://github.com/donnemartin/system-design-primer/tree/master/solutions/system_design/twitter"
+          },
+          "studyNote": "## Architecture Blueprint: News Feed (Read-Heavy, Hybrid Fan-Out)\n### The Signature Deep Dive (DDIA Ch. 1!)\n- **Approach 1 — Fan-out-on-Read (Pull)**: Query `FOLLOWS ⋈ POSTS` on feed load. Fast writes, **way too slow** at 300k feed reads/sec.\n- **Approach 2 — Fan-out-on-Write (Push)**: On publish, Kafka workers push `post_id` into every follower's **precomputed Redis List/ZSET** (capped at ~500 recent IDs). Feed load = 1 Redis read (<10 ms)! **Breaks on celebrities** (50M followers = 50M Redis writes per tweet!).\n- **Production Solution — Hybrid Fan-Out**:\n  - **Regular users (<10k followers)**: **Push** asynchronously via Kafka into active followers' Redis feed caches (skip inactive users >30 days!).\n  - **Celebrities (>10k followers)**: **Do NOT fan out on write!** At feed-read time, fetch user's precomputed Redis feed + merge top recent posts from the few celebrities they follow (cached in Redis) using a K-way merge + ranking!\n- **Storage**: Store only `(post_id, timestamp)` in Redis feed caches, then hydrate post bodies/counts from a **Post Cache + Media CDN**!"
+        },
+        {
+          "id": "sd-hld-instagram",
+          "title": "Design Instagram (Photo Pipeline, Sharded Metadata & CDN)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=QmX2NPkJTKg",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/instagram",
+            "doc": "https://www.hellointerview.com/learn/system-design/patterns/large-blobs"
+          },
+          "studyNote": "## Architecture Blueprint: Instagram\n- **Upload Flow**:\n  1. Client requests **Presigned S3 URL** → uploads raw photo directly to S3.\n  2. S3 event triggers **Kafka → Image Processing Workers** to strip EXIF metadata, generate multi-resolution WebP thumbnails (150px, 640px, 1080px), and run async moderation.\n  3. Metadata saved to **Sharded Postgres / DynamoDB** (sharded by `user_id` so profile grids hit 1 shard!).\n- **Read / Delivery Flow**: All images served from **Global CDN** (95%+ edge cache hit ratio, immutable hashed URLs).\n- **High-Write Like/View Counters**:\n  - Never run `UPDATE posts SET likes = likes + 1` directly on a viral post (row lock meltdown!).\n  - Buffer increments in **Redis / Kafka → periodic batch flush** (or sharded counter buckets) to DB, while storing exact `(user_id, post_id)` rows to track \"did I like this?\"."
+        },
+        {
+          "id": "sd-hld-youtube-netflix",
+          "title": "Design YouTube / Netflix (Transcoding DAG, Adaptive Bitrate HLS/DASH & CDN)",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=IUrQ5_g3XKs",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/youtube",
+            "doc": "https://www.youtube.com/watch?v=E5Ef_Kne17U"
+          },
+          "studyNote": "## Architecture Blueprint: Video Streaming at Petabyte Scale\n### 1. Upload & Parallel Transcoding Pipeline (DAG)\n```text\nCreator ─▶ Chunked Multipart Upload ─▶ Raw S3 ─▶ Kafka ─▶ GOP Splitter (5s video chunks)\n                                                               │\n                                         Parallel Transcode Workers (360p, 720p, 1080p, 4K; H.264/AV1)\n                                                               │\n                                                               ▼\n                                          Processed S3 + HLS/DASH Manifest (.m3u8) ─▶ Edge CDN\n```\n- Splitting a 1-hour video into **independent 5-second GOP segments** lets 50 workers transcode in parallel (**50× faster publish time!**) and enables instant seeking!\n\n### 2. Adaptive Bitrate Streaming (HLS / DASH)\n- Video player downloads the **manifest file** listing available bitrates/resolutions and dynamically requests the next 4-second chunk at `1080p` on Wi-Fi or drops seamlessly to `480p` in an elevator — **zero buffering pauses!**\n\n### 3. Global Edge Delivery\n- Top ~5% popular videos serve **80%+ of global traffic** → cache hot segments on **Edge CDN PoPs** (Netflix pushes overnight to ISP-embedded **Open Connect** appliances!); cold long-tail videos pull on demand from S3 origin."
+        },
+        {
+          "id": "sd-hld-typeahead",
+          "title": "Design Search Autocomplete / Typeahead (<50ms Global)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=MCKX3n4-UR4",
+            "article": "https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns",
+            "doc": "https://www.youtube.com/watch?v=1moO3rn42uk"
+          },
+          "studyNote": "## Architecture Blueprint: Search Typeahead\n- **Latency Budget (<50 ms)**: Every keystroke triggers a request → use **client debouncing** (100–150 ms) + local browser cache + edge **CDN caching** for short 1–3 letter prefixes!\n- **Read Path (Serving Layer)**:\n  - In-memory **Trie servers** storing **precomputed `top_k = 10` suggestions right on every prefix node** → lookup is `O(prefix_len)` (~1 ms), zero subtree traversal!\n  - **Sharding the Trie**: Don't shard alphabetically `a–z` evenly (`'s'` has 10× more queries than `'z'`) — use a **Range Map / Prefix Shard Table** (`aa–am → Shard 1`, `an–az → Shard 2`) replicated across regions!\n- **Write / Aggregation Path (Async — NEVER update Trie live per keystroke!)**:\n  - Log search queries to **Kafka → Flink/Spark** aggregating weighted frequencies (exponential time decay so trending news rises fast!).\n  - Periodically rebuild immutable Trie snapshots every 15 min / hour and hot-swap on Trie servers (atomic pointer flip!)."
+        },
+        {
+          "id": "sd-hld-dropbox",
+          "title": "Design Dropbox / Google Drive (Chunking, Delta Sync & Deduplication)",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=_UZ1ngy-kOI",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox",
+            "doc": "https://www.youtube.com/watch?v=Qi3Kzq_rlKQ"
+          },
+          "studyNote": "## Architecture Blueprint: Cloud File Sync (Dropbox / Google Drive)\n### 3 Signature Engineering Innovations\n1. **Chunking + Delta Sync**:\n   - Client splits files into **4 MB chunks** (or **Content-Defined Chunking** via Rabin fingerprinting so inserting 1 byte at start doesn't shift every subsequent chunk!).\n   - Editing 1 slide in a 200 MB deck uploads **ONLY the 1 modified 4 MB chunk**!\n2. **Content-Addressable Deduplication**:\n   - Hash every chunk with **SHA-256** (`chunk_id`). Client sends chunk hashes to API first; server responds with ONLY missing hashes → upload directly to **S3 via Presigned URLs**! Saves massive bandwidth & storage.\n3. **Metadata vs Block Separation**:\n   - **Metadata DB (Sharded Postgres)**: `files`, `file_versions`, `file_chunks(file_id, version, chunk_order, sha256)`, `permissions`.\n   - **Sync Notification Service**: Long-polling / SSE / WebSocket pushes lightweight *\"file X updated to v4\"* signals to user's other devices, which then fetch only missing chunk hashes!\n- **Offline Conflict Handling**: Track `base_version`; if server moved to `v5` while offline, save **\"Conflicted Copy\"** so zero user work is ever lost!"
+        },
+        {
+          "id": "sd-hld-google-docs",
+          "title": "Design Google Docs Collaborative Editing (OT vs CRDTs & Presence)",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 5: Automatic Conflict Resolution — CRDTs & Operational Transformation",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Z2rK5ykKNSk",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/google-docs",
+            "doc": "https://www.hellointerview.com/learn/system-design/in-the-wild/figma-multiplayer"
+          },
+          "studyNote": "## Architecture Blueprint: Real-Time Multiplayer Docs\n### The Core Challenge: Concurrent Character Edits\nDoc starts as `\"CAT\"`. Alice inserts `'S'` at index 0 (`\"SCAT\"`); Bob deletes index 2 (`\"CA\"`). Naively applying Bob's `delete(2)` after Alice's insert deletes `'A'` instead of `'T'` → **diverged documents!**\n\n### Two Proven Conflict-Resolution Engines\n1. **Operational Transformation (OT — Google Docs)**:\n   - Central **Document Server** assigns a strict serial order to ops and **transforms** incoming concurrent ops against prior ops (`delete(2)` shifts to `delete(3)`).\n   - *Pro*: Compact memory & mature undo. *Con*: Needs a single authoritative server per active doc.\n2. **CRDTs (Yjs / Automerge / Figma)**:\n   - Every character gets a **globally unique fractional/Lamport ID** (no array indices!). Concurrent insertions/deletions commute mathematically → **peer-to-peer & offline-friendly** without central transform server!\n\n### Scaling Active Documents\n- Pin all users editing `doc_id` to the **same stateful Collaboration Server** (via consistent hash + ZooKeeper lease) so ops stay in RAM (<20 ms broadcast via WebSockets!).\n- Persist operation log to append-only store + periodic compacted snapshots to S3!"
+        },
+        {
+          "id": "sd-hld-leetcode-judge",
+          "title": "Design an Online Judge (LeetCode / Code Execution Sandbox)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=1xHADtekTNg",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/leetcode",
+            "doc": "https://www.youtube.com/watch?v=NPg2iRtCr-I"
+          },
+          "studyNote": "## Architecture Blueprint: LeetCode Online Judge\n### The #1 Challenge: Safely Executing Untrusted Code at Contest Scale!\nNever run user code directly on host servers (fork bombs, `rm -rf /`, reading `/etc/passwd`, crypto mining!):\n```text\nClient ─▶ Submission API ─▶ DB (PENDING) + Kafka/SQS Queue\n                                   │\n                                   ▼\n                 Pre-Warmed Sandbox Worker Pool (Firecracker microVM / gVisor / Locked Docker)\n                    ├─ CPU/RAM cgroups (256MB, 2s TLE), --network=none, seccomp syscall blocklist, read-only FS\n                    └─ Compile + Run Test Cases ─▶ Update DB + Push Result (SSE / Short Poll)\n```\n### Key Interview Deep Dives\n- **Contest Traffic Spikes (50k submissions in 30 sec)**: Queue decouples API from execution; **pre-warmed warm container pools** eliminate cold-start container boot delay (~500 ms → <20 ms!).\n- **Isolation Trade-off**: Raw Docker shares host kernel (container escape risk) → production judges use **gVisor** or **AWS Firecracker microVMs** (dedicated kernel, ~125 ms boot).\n- **Test Case Storage**: Store large test inputs/outputs in **S3** cached on worker NVMe disks!"
+        }
+      ]
+    },
+    {
+      "id": "sd-13-hld-commerce-geo",
+      "title": "13 · HLD Case Studies: Commerce, Geo & Real-Time Analytics",
+      "videoUrl": "https://www.youtube.com/watch?v=fhdPyoO6aXI",
+      "problems": [
+        {
+          "id": "sd-hld-yelp-proximity",
+          "title": "Design Yelp / Proximity Search Service (Geohash vs QuadTree)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=M4lR_Va97cQ",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/yelp",
+            "doc": "https://www.hellointerview.com/learn/system-design/deep-dives/proximity-search"
+          },
+          "studyNote": "## Architecture Blueprint: Proximity Service (Yelp / Google Places)\n- **Workload Profile**: Extremely **read-heavy** (businesses rarely move!), ~50M POIs globally (~50 GB total — fits easily in RAM/Postgres!).\n- **Spatial Search Engine Options**:\n  1. **PostGIS (Postgres R-Tree)** or **Elasticsearch `geo_point`**: Cleanest production choice when combining radius + text/category/rating filters!\n  2. **Geohash + Redis / Sharded KV**: Index `geohash_precision_6 → [business_ids]`; query center cell + **8 neighboring cells** to avoid boundary miss, then exact Haversine distance filter!\n  3. **In-Memory QuadTree**: Adapts density automatically (NYC vs desert); rebuild snapshots asynchronously on rare business edits.\n- **Caching**: Cache `(geohash_cell, radius, category) → sorted business list` in Redis (5-min TTL) + serve business photos via CDN!"
+        },
+        {
+          "id": "sd-hld-uber",
+          "title": "Design Uber / Ride-Hailing (Driver Tracking, Matching & Trip State Machine)",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=lsKU38RKQSo",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber",
+            "doc": "https://www.youtube.com/watch?v=rUAdeHpCPq8"
+          },
+          "studyNote": "## Architecture Blueprint: Uber (High-Write Geo + Matching!)\n### Why Uber Is Fundamentally Harder Than Yelp\nYelp's places are static; Uber has **5M active drivers pinging `(lat, lng)` every 3–5 seconds = ~1M location writes/sec!** (Too write-heavy for disk R-Trees or locking QuadTrees!).\n\n### Core Subsystems\n1. **Location Ingestion Service**:\n   - Adaptive ping interval (every 3s while active/en-route, 15s while idle/stationary).\n   - Store latest driver positions in **sharded in-memory Redis Geo / Geohash/H3 Grid** (TTL 30s auto-evicts offline drivers!) — NEVER write every 3s ping to Postgres! (Stream raw GPS to Kafka → S3 for ETA/pricing/analytics).\n2. **Matching / Dispatch Service**:\n   - Rider requests trip → query Redis Geo for available drivers within 3 km → rank by **Road-Network ETA** (not straight-line distance!) → offer sequentially to top driver with **15-second distributed lock/lease** (prevents offering the same driver to 2 riders simultaneously!).\n3. **Trip State Machine** (Postgres ACID):\n   `REQUESTED → MATCHED → DRIVER_ARRIVED → IN_PROGRESS → COMPLETED` with idempotent state transitions + WebSocket/SSE live driver ETA updates to rider!"
+        },
+        {
+          "id": "sd-hld-ticketmaster",
+          "title": "Design Ticketmaster / Flash Sale (Virtual Queue & Zero Double-Booking)",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 7: Concurrency Control, Locks & Contention",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=fhdPyoO6aXI",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster",
+            "doc": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/flash-sale"
+          },
+          "studyNote": "## Architecture Blueprint: Ticketmaster (Extreme Contention!)\n**The Core Challenge**: Taylor Swift drops 50,000 seats; 10 million fans hit \"Buy\" at 10:00:00 AM!\n\n### 3-Layer Concurrency & Traffic Defense\n1. **Layer 1 — Virtual Waiting Room (Admission Control)**:\n   - Admit only ~5,000 users/min into the active seat-map checkout via a **Redis Queue / Signed Admission Token** so the DB never melts under 10M simultaneous connections!\n2. **Layer 2 — Read/Write Separation for Seat Map**:\n   - Serve event details & seat map layout via **CDN + Redis cache** (updated via CDC/events; slight 1s staleness on gray dots is acceptable — strict enforcement happens on click!).\n3. **Layer 3 — Two-Phase Seat Reservation (10-Min Hold)**:\n   - **Option A (Postgres ACID)**: `UPDATE seats SET status='HELD', user_id=?, hold_expires_at=NOW()+10m WHERE seat_id IN (...) AND (status='AVAILABLE' OR hold_expires_at < NOW())` — **zero double-bookings**, auto-expires abandoned holds even without a cron job!\n   - **Option B (Redis Distributed Lock + DB Confirm)**: Fast `SET seat:{id} {userId} NX EX 600` gates contention before touching Postgres.\n   - Finalize `HELD → BOOKED` atomically on Stripe webhook with **idempotency key**!"
+        },
+        {
+          "id": "sd-hld-payment-system",
+          "title": "Design a Payment System (Stripe / UPI — Ledger, Idempotency & Reconciliation)",
+          "difficulty": "Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=olfaBgJrUBI",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/payment-system",
+            "doc": "https://stripe.com/blog/payment-api-design"
+          },
+          "studyNote": "## Architecture Blueprint: Financial Payments (Zero Penny Lost!)\n- **Golden Rules of Money Systems**:\n  1. Store amounts as **integer minor units** (cents/paise + currency code) — NEVER floating-point!\n  2. **Double-Entry Immutable Ledger** (append-only): Every transfer creates two balanced rows (`DEBIT Buyer -₹500`, `CREDIT Merchant +₹500`) inside one ACID transaction. Never `UPDATE balance` without a ledger trail; reversals are new compensating entries!\n  3. **End-to-End Idempotency**: Client → Payment Service → External PSP (Stripe/NPCI) all share deterministic `idempotency_key` so retries **never double-charge**!\n- **Async Payment Lifecycle**:\n  - Persist `PaymentOrder (NOT_STARTED → EXECUTING → SUCCESS | FAILED)` in Postgres + **Transactional Outbox → Kafka** to call external PSP asynchronously (with exponential backoff + circuit breaker).\n  - External PSP confirms via **signed Webhook** (verify HMAC signature + deduplicate!).\n- **Reconciliation (Critical Real-World Signal!)**: Nightly automated settlement job compares internal Ledger against PSP/Bank settlement files and flags any mismatch immediately!"
+        },
+        {
+          "id": "sd-hld-ecommerce",
+          "title": "Design an E-Commerce Platform (Amazon / Flipkart — Catalog, Cart & Order Saga)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=RuGY_1pap74",
+            "article": "https://www.hellointerview.com/learn/system-design/in-the-wild/shopify-inventory-reservations",
+            "doc": "https://www.youtube.com/watch?v=EpASu_1dUdE"
+          },
+          "studyNote": "## Architecture Blueprint: Amazon / Flipkart\n- **Split by Access Pattern (Microservice Boundaries)**:\n  - **Product Catalog (Read-Heavy 1000:1)**: Document DB / Postgres + **CDN + Redis**; synced via **CDC → Elasticsearch** for faceted search & filters.\n  - **Shopping Cart (High Availability)**: DynamoDB / Redis keyed by `user_id` (merges guest cart on login).\n  - **Inventory & Order Checkout (Strong Consistency!)**:\n    - Never decrement inventory when adding to cart! Reserve stock **at checkout** using atomic conditional update: `UPDATE inventory SET available = available - :qty WHERE sku_id = :id AND available >= :qty`.\n    - Coordinate **Order → Reserve Inventory → Charge Payment → Notify Shipping** using an **Orchestrated Saga** (or Temporal) with idempotent steps and compensating `ReleaseInventory` on payment failure!\n- **Real-World Insight (Shopify)**: Moved flash-sale inventory reservations from Redis back to MySQL with row-level reservations for strict durability and zero oversells."
+        },
+        {
+          "id": "sd-hld-top-k",
+          "title": "Design Real-Time Top-K Heavy Hitters & Global Gaming Leaderboard",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=y-tA2NW4LNY",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k",
+            "doc": "https://www.youtube.com/watch?v=kx-XDoPjoHw"
+          },
+          "studyNote": "## Two Distinct Top-K Architectures (Know Which One Applies!)\n### Case 1: Global Gaming Leaderboard (Exact Scores & User Rank, ~5M–50M players)\n- **Redis Sorted Set (`ZSET`)**:\n  - `ZINCRBY leaderboard 100 user_42` → `O(log N)`\n  - `ZREVRANGE leaderboard 0 9 WITHSCORES` → Top 10 in <1 ms!\n  - `ZREVRANK leaderboard user_42` → Exact rank of any user in `O(log N)`!\n- **Scaling past 1 Redis node**: Shard by **score range** (e.g., `0–1000`, `1001–5000`, `5000+`) OR hash-shard + scatter-gather top-K across shards (merging `S × K` elements!).\n\n### Case 2: Streaming Heavy Hitters (Top-K Trending Videos / Searches in Last Hour, 1M events/sec)\n- **Fast Path (Approximate, Low Latency)**: Kafka → **Flink** tumbling windows using **Count-Min Sketch + Min-Heap(K)** per partition → merge top-K across partitions every 10s into Redis!\n- **Accurate Path (Exact, Billing/Charts)**: Partition Kafka by `video_id`, aggregate exact counts per minute in Flink/ClickHouse, keep global Top-K heap!"
+        },
+        {
+          "id": "sd-hld-ad-click",
+          "title": "Design a Real-Time Ad Click Aggregator (Kafka + Flink + OLAP)",
+          "difficulty": "Hard",
+          "ddiaRef": "DDIA Ch. 10 & Ch. 11: Stream Aggregation, Watermarks, Deduplication & Reconciliation",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Zcv_899yqhI",
+            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator",
+            "doc": "https://www.youtube.com/watch?v=6TroztUV3f8"
+          },
+          "studyNote": "## Architecture Blueprint: Ad Click Aggregator (100k+ Clicks/Sec, Billing-Accurate!)\n```text\nAd Click ─▶ Edge Redirect Service (302 + Emit ClickEvent) ─▶ Kafka (key = ad_id)\n                                                                 │\n                  ┌──────────────────────────────────────────────┴───────────────────┐\n                  ▼ (Real-Time Path: <1 min latency)                                 ▼ (Batch Reconciliation: Exact!)\n       Apache Flink (Dedup + 1-min Event-Time Tumbling Windows)                 S3 Data Lake (Parquet)\n                  │ (Watermark handles late events)                                  │\n                  ▼                                                                  ▼\n         OLAP Store (ClickHouse / Druid / Pinot) ◀── Hourly Spark Exact Recompute ───┘\n```\n### 4 Staff-Level Deep Dives\n1. **Click Fraud & Deduplication**: Embed a signed one-time `impression_id` in the ad URL; Flink deduplicates duplicate clicks within a 10-min state window (backed by RocksDB).\n2. **Hot Ad Skew**: A Super Bowl ad slams 1 Kafka partition → **two-stage aggregation** (Stage 1: salt `ad_id#0..9` and pre-aggregate in parallel; Stage 2: sum the 10 partial counts!).\n3. **Event Time + Watermarks**: Aggregate by click timestamp (not arrival time) so network delays don't corrupt minute buckets.\n4. **Lambda / Reconciliation**: Run hourly Spark batch job over raw S3 click logs to reconcile billing reports with 100% accuracy!"
+        }
+      ]
+    },
+    {
+      "id": "sd-14-production-mocks",
+      "title": "14 · Production Architecture, Security & Timed Mock Drills",
+      "videoUrl": "https://www.youtube.com/watch?v=lTAcCNbJ7KE",
+      "problems": [
+        {
+          "id": "sd-microservices-monolith",
+          "title": "Microservices vs Modular Monolith & Strangler Fig Migration",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=lTAcCNbJ7KE",
+            "article": "https://martinfowler.com/articles/microservices.html",
+            "doc": "https://martinfowler.com/bliki/StranglerFigApplication.html"
+          },
+          "studyNote": "## Never Blindly Propose 20 Microservices on Day One!\n- **Modular Monolith**: Start here for small teams/new products! Clean internal module boundaries, fast local function calls, single ACID database, trivial debugging and deployment.\n- **When Microservices Actually Pay Off**:\n  1. Independent scaling (e.g., GPU video transcoding vs lightweight auth API).\n  2. Large orgs (50+ engineers) needing independent deploy cadences and team ownership.\n  3. Fault isolation (crashing Recommendations won't take down Checkout).\n- **Hidden Costs of Microservices**: Network latency, partial failures, distributed tracing, Saga transactions, versioning, and operational overhead!\n- **Strangler Fig Pattern**: Migrate a legacy monolith incrementally by placing an **API Gateway/Router** in front and peeling off one bounded context (e.g. Notifications → Payments → Catalog) at a time with zero big-bang rewrite!"
+        },
+        {
+          "id": "sd-auth-security",
+          "title": "Auth & Web Security: Sessions vs JWT, OAuth 2.0 / OIDC & Password Hashing",
+          "difficulty": "Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=uj_4vxm9u90",
+            "article": "https://oauth.net/2/",
+            "doc": "https://www.youtube.com/watch?v=zt8Cocdy15c"
+          },
+          "studyNote": "## Auth & Security Essentials for Every System Design Round\n### Stateful Sessions vs Stateless JWT\n- **Session Cookie + Redis**: Easy instant revocation (delete key on logout/breach), small cookie, requires 1 fast Redis lookup per request.\n- **JWT (Signed Header.Payload.Signature)**: Zero DB lookup on verification (great for stateless edge gateways), **hard to revoke before expiry!**\n  - *Best Practice*: Short-lived **Access JWT (15 min)** + revocable **Refresh Token** stored in DB/Redis + `HttpOnly; Secure; SameSite=Lax` cookies!\n\n### OAuth 2.0 (Authorization) & OIDC (Authentication)\n- **Authorization Code + PKCE**: User authenticates with Identity Provider (Google) → redirects back with short-lived `code` → backend exchanges `code + secret` directly for tokens (tokens never leak in browser URL!).\n\n### Security Checklist to Drop Naturally in Interviews\n- **Passwords**: Slow salted hashing (**Argon2id** or **bcrypt**) — NEVER MD5/SHA-256!\n- **Transport & Storage**: TLS 1.3 in transit, KMS-managed AES-256 encryption at rest.\n- **Common Attacks**: Parameterized queries (SQLi), CSP + output escaping (XSS), CSRF tokens / SameSite cookies, Rate Limiting + WAF (DDoS/brute force)."
+        },
+        {
+          "id": "sd-observability",
+          "title": "Observability: Logs, Golden Signals Metrics & Distributed Tracing (OpenTelemetry)",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=x-0gZiR2yqg",
+            "article": "https://opentelemetry.io/docs/concepts/observability-primer/",
+            "doc": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/metrics-monitoring"
+          },
+          "studyNote": "## The 3 Pillars of Production Observability\n1. **Metrics (Aggregated Numbers — \"WHAT is broken?\")**:\n   - **4 Golden Signals (Google SRE)**: **Latency** (`p50/p95/p99`), **Traffic** (QPS), **Errors** (5xx rate), **Saturation** (CPU, RAM, DB pool, Kafka consumer lag).\n2. **Structured Logs (Discrete Events — \"WHY did this request fail?\")**:\n   - Emit JSON logs with `trace_id`, `user_id`, `error_code` (scrub PII/tokens!) → centralized index (ELK / Loki).\n3. **Distributed Tracing (Request Journey — \"WHERE is the latency?\")**:\n   - Inspired by **Google Dapper** / **OpenTelemetry**: Gateway injects a unique `traceparent` (`trace_id`) header propagated across every gRPC/HTTP/Kafka hop; each service emits **Spans** showing exact millisecond waterfall across 10 microservices!\n   - **Sampling**: Trace 100% of errors & slow requests (**tail-based sampling**), and ~1–5% of healthy traffic to keep storage affordable."
+        },
+        {
+          "id": "sd-realworld-architectures",
+          "title": "Real-World Engineering Case Studies: Discord, Slack & Shopify",
+          "difficulty": "Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=CheTuMvFXwc",
+            "article": "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+            "doc": "https://slack.engineering/real-time-messaging/"
+          },
+          "studyNote": "## Citing Real Production Stories Wins Interviews Immediately!\n1. **Discord — Storing Trillions of Messages (MongoDB → Cassandra → ScyllaDB)**:\n   - Partitioned by `(channel_id, 10-day_bucket)` so hot channels don't grow unbounded partitions.\n   - Hit JVM GC pauses + hot-partition read storms on Cassandra → migrated to **ScyllaDB (C++, zero GC)** + added **Rust Request Coalescing Data Services** (deduping 100k concurrent reads of the same announcement into 1 DB query!).\n2. **Shopify — Flash-Sale Inventory Reservations**:\n   - Learned that Redis-only reservations risk overselling on failover/eviction → moved critical inventory reservations to **sharded MySQL** with strict ACID locking and async reconciliation.\n3. **Slack — Real-Time Messaging Architecture**:\n   - Separates stateful **Gateway Servers** (edge WebSocket termination), **Channel Servers** (in-memory room fan-out), and **Admin/Presence Servers** so reconnect storms after an outage don't crush the database."
+        },
+        {
+          "id": "sd-mock-drill-1",
+          "title": "Timed Mock Drill 1 (Placement SDE-1): URL Shortener HLD + Parking Lot LLD",
+          "difficulty": "Practice",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=1zyra7yh0ZE",
+            "article": "https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare"
+          },
+          "studyNote": "## Timed Placement Simulation #1 (Open Pacer AI → \"Run a Mock Interview\"!)\nSimulate a realistic **campus SDE-1 / New-Grad interview** (45 min total):\n\n### Part A — HLD Warm-Up (25 min): Design a Custom URL Shortener\n- **Target**: 50M new URLs/month, 100:1 read/write, custom aliases, expiration, and click analytics.\n- **Self-Check Rubric**:\n  - Did you size QPS, 5-year storage, and Redis RAM cleanly?\n  - Did you compare Counter-Range Base62 vs Hashing + collision handling?\n  - Did you justify `301` vs `302` redirect and async analytics via Kafka?\n\n### Part B — LLD Machine Coding (20 min): Multi-Floor Parking Lot\n- **Self-Check Rubric**: Clean entity separation, Strategy for spot allocation & pricing, and thread-safe spot claiming without locking the entire garage!\n- **Pro Tip**: Click **Ask Pacer** → **Run a Mock Interview** to have Pacer interview you turn-by-turn and score your answers!"
+        },
+        {
+          "id": "sd-mock-drill-2",
+          "title": "Timed Mock Drill 2 (Product Co): WhatsApp HLD + BookMyShow Concurrency LLD",
+          "difficulty": "Practice",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=RuGY_1pap74",
+            "article": "https://www.hellointerview.com/learn/system-design/in-a-hurry/problem-breakdowns"
+          },
+          "studyNote": "## Timed Placement Simulation #2 (Flipkart / Swiggy / Atlassian / Amazon Bar)\n### Part A — HLD (25 min): Design WhatsApp / Real-Time Chat\n- **Probing Follow-Ups to nail**:\n  - How do 2 users on different WebSocket Gateways exchange messages?\n  - How do you guarantee strict per-chat message ordering and handle offline push notifications?\n  - How do you partition Cassandra/ScyllaDB so 5-year-old group chats stay fast?\n\n### Part B — LLD Concurrency (20 min): Design BookMyShow Seat Booking\n- **Probing Follow-Ups to nail**:\n  - Distinguish `Seat` vs `ShowSeat`.\n  - Prevent two users from double-booking seats `[A1, A2]` AND prevent deadlock when User 1 picks `[A1, A2]` and User 2 picks `[A2, A1]`!\n  - Handle 10-minute seat hold expiration cleanly without zombie locks!\n- Launch **Pacer AI → Run a Mock Interview** to get live probing follow-ups and a scored debrief."
+        },
+        {
+          "id": "sd-mock-drill-3",
+          "title": "Timed Mock Drill 3 (FAANG Bar-Raiser): Ticketmaster / Uber + Capacity Math Rapid-Fire",
+          "difficulty": "Practice",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=o8nSXW-B7Rw",
+            "article": "https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery"
+          },
+          "studyNote": "## Timed Placement Simulation #3 (Google / Meta / Uber / Stripe Bar-Raiser)\n### Challenge 1 — Rapid-Fire Estimation (5 min)\nWithout a calculator, estimate QPS, storage, and shard counts for:\n1. 10M DAU uploading 2 photos/day (500 KB each) — 5-year S3 storage & ingress bandwidth?\n2. 5M active drivers pinging 100 bytes every 4 sec — write QPS & Redis RAM?\n\n### Challenge 2 — High-Contention System (40 min): Pick Ticketmaster OR Uber\n- Defend every bottleneck using **DDIA principles**:\n  - Replication lag & consistency models (CP vs AP, Linearizability vs Eventual).\n  - Contention & locking (Virtual waiting room, atomic conditional SQL, fencing tokens).\n  - Failure modes (What happens when a cache shard, Kafka broker, or payment webhook fails?).\n- Launch **Pacer AI → Run a Mock Interview** and ask Pacer to play a tough Staff-level interviewer!"
+        }
+      ]
+    }
+  ]
+}

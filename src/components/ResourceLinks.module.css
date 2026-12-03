@@ -88,3 +88,21 @@
 .practice:hover {
   background: color-mix(in srgb, #3b6ef6 26%, var(--surface-sunken));
 }
+
+.github {
+  background: color-mix(in srgb, var(--text-secondary) 14%, var(--surface-sunken));
+  color: var(--text-primary);
+}
+
+.github:hover {
+  background: color-mix(in srgb, var(--text-secondary) 24%, var(--surface-sunken));
+}
+
+.doc {
+  background: color-mix(in srgb, #14b8a6 16%, var(--surface-sunken));
+  color: #2dd4bf;
+}
+
+.doc:hover {
+  background: color-mix(in srgb, #14b8a6 26%, var(--surface-sunken));
+}

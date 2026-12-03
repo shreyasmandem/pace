@@ -102,7 +102,10 @@ const TOPIC_PRIORITY_ORDER = [
   'math',
 ];
 
-function getTopicScore(topicTitle: string): number {
+function getTopicScore(topicTitle: string, trackId?: TrackId, topicIndex = 0): number {
+  if (trackId === 'sysdesign') {
+    return topicIndex;
+  }
   const lower = topicTitle.toLowerCase();
   for (let i = 0; i < TOPIC_PRIORITY_ORDER.length; i++) {
     if (lower.includes(TOPIC_PRIORITY_ORDER[i])) {
@@ -179,7 +182,7 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
         const aIsFast = a.trackId === 'blind75' ? 2 : a.trackId === 'nc150' ? 1 : 0;
         const bIsFast = b.trackId === 'blind75' ? 2 : b.trackId === 'nc150' ? 1 : 0;
         if (aIsFast !== bIsFast) return bIsFast - aIsFast;
-        return getTopicScore(a.topicTitle) - getTopicScore(b.topicTitle);
+        return getTopicScore(a.topicTitle, a.trackId, a.topicIndex) - getTopicScore(b.topicTitle, b.trackId, b.topicIndex);
       });
       break;
     }
@@ -187,8 +190,8 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
     case 'curriculum_mastery': {
       // Strict pedagogical sequence: topic order, then step index
       prioritizedPool.sort((a, b) => {
-        const scoreA = getTopicScore(a.topicTitle);
-        const scoreB = getTopicScore(b.topicTitle);
+        const scoreA = getTopicScore(a.topicTitle, a.trackId, a.topicIndex);
+        const scoreB = getTopicScore(b.topicTitle, b.trackId, b.topicIndex);
         if (scoreA !== scoreB) return scoreA - scoreB;
         return a.topicIndex - b.topicIndex;
       });
@@ -205,8 +208,8 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
         if (Math.abs(ratioA - ratioB) > 0.05) {
           return ratioA - ratioB;
         }
-        const scoreA = getTopicScore(a.topicTitle);
-        const scoreB = getTopicScore(b.topicTitle);
+        const scoreA = getTopicScore(a.topicTitle, a.trackId, a.topicIndex);
+        const scoreB = getTopicScore(b.topicTitle, b.trackId, b.topicIndex);
         if (scoreA !== scoreB) return scoreB - scoreA;
         return a.topicIndex - b.topicIndex;
       });
@@ -216,7 +219,11 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
     case 'difficulty_balanced':
     default: {
       // Will be balanced during daily allocation
-      prioritizedPool.sort((a, b) => getTopicScore(a.topicTitle) - getTopicScore(b.topicTitle));
+      prioritizedPool.sort(
+        (a, b) =>
+          getTopicScore(a.topicTitle, a.trackId, a.topicIndex) -
+          getTopicScore(b.topicTitle, b.trackId, b.topicIndex)
+      );
       break;
     }
   }

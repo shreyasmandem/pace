@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { a2zNotes, neetcodeNotes } from './topic-notes-source.mjs';
+import { a2zNotes, neetcodeNotes, sysdesignNotes } from './topic-notes-source.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)) + '/..';
 
@@ -21,9 +21,22 @@ function build() {
     console.warn(`[topic-notes] a2z subSteps with no note yet: ${missing.join(', ')}`);
   }
 
-  const out = { a2z: a2zNotes, neetcode: neetcodeNotes };
+  const sysdesign = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/sysdesign.json'), 'utf8'));
+  const validSdIds = new Set(sysdesign.groups.map((g) => g.id));
+  const badSdKeys = Object.keys(sysdesignNotes).filter((id) => !validSdIds.has(id));
+  if (badSdKeys.length) {
+    throw new Error(`[topic-notes] sysdesign note keys not found in sysdesign.json: ${badSdKeys.join(', ')}`);
+  }
+  const missingSd = [...validSdIds].filter((id) => !(id in sysdesignNotes));
+  if (missingSd.length) {
+    throw new Error(`[topic-notes] sysdesign groups missing notes: ${missingSd.join(', ')}`);
+  }
+
+  const out = { a2z: a2zNotes, neetcode: neetcodeNotes, sysdesign: sysdesignNotes };
   fs.writeFileSync(path.join(ROOT, 'src/data/topic-notes.json'), JSON.stringify(out, null, 2) + '\n');
-  console.log(`[topic-notes] ${Object.keys(a2zNotes).length} a2z notes, ${Object.keys(neetcodeNotes).length} neetcode notes`);
+  console.log(
+    `[topic-notes] ${Object.keys(a2zNotes).length} a2z notes, ${Object.keys(neetcodeNotes).length} neetcode notes, ${Object.keys(sysdesignNotes).length} sysdesign notes`
+  );
 }
 
 build();

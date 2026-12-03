@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  BookOpen,
   Bot,
   Check,
   Copy,
@@ -25,6 +26,7 @@ export interface AITutorDrawerProps {
   trackTitle?: string;
   companyName?: string;
   patternTip?: string;
+  mode?: 'dsa' | 'sysdesign';
   problems?: Array<{ id: string; title: string; difficulty: string }>;
   currentProblem?: {
     id: string;
@@ -32,6 +34,8 @@ export interface AITutorDrawerProps {
     difficulty?: string;
     acceptance?: string;
     topics?: string[];
+    studyNote?: string;
+    ddiaRef?: string;
   } | null;
   onClose: () => void;
 }
@@ -44,11 +48,29 @@ export default function AITutorDrawer({
   trackTitle,
   companyName,
   patternTip,
+  mode,
   problems,
   currentProblem,
   onClose,
 }: AITutorDrawerProps) {
-  const [tab, setTab] = useState<'tutor' | 'notes'>('tutor');
+  const effectiveChatKey = currentProblem?.id || topicKey;
+  const hasStudyGuide = Boolean(currentProblem?.studyNote);
+  const isSystemDesign =
+    mode === 'sysdesign' ||
+    Boolean(currentProblem?.id?.startsWith('sd-')) ||
+    Boolean(trackTitle?.toLowerCase().includes('system design'));
+  const isLLDItem = Boolean(
+    currentProblem?.id &&
+      (currentProblem.id.startsWith('sd-lld-') ||
+        currentProblem.id.startsWith('sd-lc-') ||
+        currentProblem.id.startsWith('sd-patterns-') ||
+        currentProblem.id.startsWith('sd-oop-'))
+  );
+
+  const [tab, setTab] = useState<'guide' | 'tutor' | 'notes'>(() => {
+    const existingCount = usePaceStore.getState().tutorChats?.[effectiveChatKey]?.length ?? 0;
+    return hasStudyGuide && existingCount === 0 ? 'guide' : 'tutor';
+  });
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -90,12 +112,19 @@ export default function AITutorDrawer({
       ? 'Rust'
       : 'Neutral';
 
-  const THINKING_MESSAGES = [
-    'Pacer is reading your question…',
-    'Working through a small example…',
-    'Checking the edge cases…',
-    'Writing it up…',
-  ];
+  const THINKING_MESSAGES = isSystemDesign
+    ? [
+        'Pacer is checking the requirements…',
+        'Estimating bottlenecks & scale…',
+        'Weighing architecture trade-offs…',
+        'Writing it up…',
+      ]
+    : [
+        'Pacer is reading your question…',
+        'Working through a small example…',
+        'Checking the edge cases…',
+        'Writing it up…',
+      ];
 
   // Dynamic thinking step rotation
   useEffect(() => {
@@ -242,15 +271,14 @@ export default function AITutorDrawer({
     }
   };
 
-  // Effective chat and note key (tied to current problem if present, or topicKey)
-  const effectiveChatKey = currentProblem?.id || topicKey;
-
-  // Reset input and errors whenever the active problem/topic key changes
+  // Reset input, errors, and default tab whenever the active problem/topic key changes
   useEffect(() => {
     setInput('');
     setError(null);
     setConfirmClear(false);
-  }, [effectiveChatKey]);
+    const existingCount = usePaceStore.getState().tutorChats?.[effectiveChatKey]?.length ?? 0;
+    setTab(hasStudyGuide && existingCount === 0 ? 'guide' : 'tutor');
+  }, [effectiveChatKey, hasStudyGuide]);
 
   // Zustand Store - safe defensive access with stable EMPTY_MESSAGES fallback
   const chatMessages = usePaceStore((s) => s.tutorChats?.[effectiveChatKey] ?? EMPTY_MESSAGES);
@@ -268,7 +296,9 @@ export default function AITutorDrawer({
   };
 
   useEffect(() => {
-    scrollToBottom(false);
+    if (tab === 'tutor') {
+      scrollToBottom(false);
+    }
   }, [chatMessages.length, tab, effectiveChatKey]);
 
   useEffect(() => {
@@ -280,7 +310,7 @@ export default function AITutorDrawer({
   useEffect(() => {
     if (tab === 'tutor') {
       textareaRef.current?.focus();
-    } else {
+    } else if (tab === 'notes') {
       notesTextareaRef.current?.focus();
     }
   }, [tab, effectiveChatKey]);
@@ -294,6 +324,7 @@ export default function AITutorDrawer({
     problems: problems?.map((p) => ({ title: p.title, difficulty: p.difficulty })),
     currentProblem,
     preferredLanguage: tutorLanguage,
+    mode: isSystemDesign ? 'sysdesign' : 'dsa',
   };
 
   const handleSendMessage = async (textToSend?: string, isRetry = false) => {
@@ -431,89 +462,206 @@ export default function AITutorDrawer({
     }
   };
 
-  // Inline formatting helper
+  // Inline formatting helper (with clean Markdown table support)
   const renderInlineMarkdown = (text: string) => {
     const lines = text.split(/\r?\n/);
-    return lines.map((line, lIdx) => {
+    const nodes: React.ReactNode[] = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i];
+
+      // Markdown table: | h1 | h2 | followed by | --- | --- |
+      if (
+        line.trim().startsWith('|') &&
+        line.trim().endsWith('|') &&
+        i + 1 < lines.length &&
+        /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())
+      ) {
+        const parseRow = (r: string) =>
+          r
+            .trim()
+            .slice(1, -1)
+            .split('|')
+            .map((cell) => cell.trim());
+
+        const headers = parseRow(line);
+        const rows: string[][] = [];
+        let j = i + 2;
+        while (j < lines.length && lines[j].trim().startsWith('|') && lines[j].trim().endsWith('|')) {
+          rows.push(parseRow(lines[j]));
+          j++;
+        }
+
+        nodes.push(
+          <div key={`tbl-${i}`} className={styles.tableWrap}>
+            <table className={styles.mdTable}>
+              <thead>
+                <tr>
+                  {headers.map((h, hIdx) => (
+                    <th key={hIdx}>{formatBoldAndCode(h)}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r, rIdx) => (
+                  <tr key={rIdx}>
+                    {r.map((cell, cIdx) => (
+                      <td key={cIdx}>{formatBoldAndCode(cell)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+        i = j;
+        continue;
+      }
+
       // Headers
       if (line.startsWith('### ')) {
-        return <h4 key={lIdx} className={styles.h4}>{formatBoldAndCode(line.slice(4))}</h4>;
-      }
-      if (line.startsWith('## ')) {
-        return <h3 key={lIdx} className={styles.h3}>{formatBoldAndCode(line.slice(3))}</h3>;
-      }
-      if (line.startsWith('# ')) {
-        return <h2 key={lIdx} className={styles.h2}>{formatBoldAndCode(line.slice(2))}</h2>;
-      }
-      // List items
-      if (line.startsWith('- ') || line.startsWith('* ')) {
-        return (
-          <div key={lIdx} className={styles.listItem}>
+        nodes.push(<h4 key={i} className={styles.h4}>{formatBoldAndCode(line.slice(4))}</h4>);
+      } else if (line.startsWith('## ')) {
+        nodes.push(<h3 key={i} className={styles.h3}>{formatBoldAndCode(line.slice(3))}</h3>);
+      } else if (line.startsWith('# ')) {
+        nodes.push(<h2 key={i} className={styles.h2}>{formatBoldAndCode(line.slice(2))}</h2>);
+      } else if (line.startsWith('- ') || line.startsWith('* ')) {
+        nodes.push(
+          <div key={i} className={styles.listItem}>
             <span aria-hidden="true">• </span>
             {formatBoldAndCode(line.slice(2))}
           </div>
         );
-      }
-      const numMatch = line.match(/^(\d+\.)\s+(.*)$/);
-      if (numMatch) {
-        return (
-          <div key={lIdx} className={styles.numberedItem}>
-            <span className={styles.bold}>{numMatch[1]} </span>
-            {formatBoldAndCode(numMatch[2])}
+      } else if (/^\s+-\s+/.test(line)) {
+        const trimmed = line.replace(/^\s+-\s+/, '');
+        nodes.push(
+          <div key={i} className={styles.nestedListItem}>
+            <span aria-hidden="true">◦ </span>
+            {formatBoldAndCode(trimmed)}
           </div>
         );
+      } else {
+        const numMatch = line.match(/^(\d+\.)\s+(.*)$/);
+        if (numMatch) {
+          nodes.push(
+            <div key={i} className={styles.numberedItem}>
+              <span className={styles.bold}>{numMatch[1]} </span>
+              {formatBoldAndCode(numMatch[2])}
+            </div>
+          );
+        } else if (!line.trim()) {
+          nodes.push(<div key={i} className={styles.spacer} />);
+        } else {
+          nodes.push(<p key={i} className={styles.paragraph}>{formatBoldAndCode(line)}</p>);
+        }
       }
-      if (!line.trim()) {
-        return <div key={lIdx} className={styles.spacer} />;
-      }
-      return <p key={lIdx} className={styles.paragraph}>{formatBoldAndCode(line)}</p>;
-    });
+      i++;
+    }
+
+    return nodes;
   };
 
-  const formatBoldAndCode = (str: string) => {
-    const segments = str.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  const formatBoldAndCode = (str: string): React.ReactNode => {
+    const segments = str.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
     return segments.map((seg, i) => {
-      if (seg.startsWith('`') && seg.endsWith('`')) {
+      if (seg.startsWith('`') && seg.endsWith('`') && seg.length > 2) {
         return <code key={i} className={styles.inlineCode}>{seg.slice(1, -1)}</code>;
       }
-      if (seg.startsWith('**') && seg.endsWith('**')) {
-        return <strong key={i} className={styles.bold}>{seg.slice(2, -2)}</strong>;
+      if (seg.startsWith('**') && seg.endsWith('**') && seg.length > 4) {
+        const inner = seg.slice(2, -2);
+        return (
+          <strong key={i} className={styles.bold}>
+            {inner.includes('`') ? formatBoldAndCode(inner) : inner}
+          </strong>
+        );
+      }
+      if (seg.startsWith('*') && seg.endsWith('*') && seg.length > 2) {
+        const inner = seg.slice(1, -1);
+        return <em key={i}>{inner.includes('`') ? formatBoldAndCode(inner) : inner}</em>;
       }
       return seg;
     });
   };
 
-  const starterPrompts = [
-    {
-      title: 'Help me get the idea',
-      prompt: `I don't really get ${topicTitle} yet. How should I think about it before I write any code?`,
-    },
-    ...(currentProblem
+  const targetTitle = currentProblem?.title || topicTitle;
+
+  const starterPrompts = isSystemDesign
+    ? isLLDItem
       ? [
           {
-            title: 'Give me a hint',
-            prompt: `I'm stuck on ${currentProblem.title}. Can you give me a small hint? Don't show me the solution yet.`,
+            title: 'Entities, UML & Design Patterns',
+            prompt: `Break down "${targetTitle}" for a 60-minute placement LLD round: core entities, class relationships, which design patterns fit naturally without over-engineering, and clean interfaces.`,
           },
           {
-            title: 'Walk me through the solution',
-            prompt: `Walk me through the best approach for ${currentProblem.title} with a small example, then show me the code${
+            title: `Interview-Ready Code${tutorLanguage !== 'neutral' ? ` (${langDisplayName})` : ''}`,
+            prompt: `Write a clean, modular, interview-ready implementation for "${targetTitle}"${
               tutorLanguage !== 'neutral' ? ` in ${langDisplayName}` : ''
-            }.`,
+            } following SOLID principles, plus a short runnable driver.`,
+          },
+          {
+            title: 'Concurrency & Edge Cases',
+            prompt: `How do we make "${targetTitle}" thread-safe under high concurrency? Walk through fine-grained locking, deadlock prevention, and the trickiest edge cases interviewers probe.`,
+          },
+          {
+            title: 'Run an LLD Mock Interview',
+            prompt: `Run an interactive LLD mock interview on "${targetTitle}". Act as my placement interviewer: give me the requirements first and wait for my entities and interfaces one step at a time, probing extensibility and thread safety, then grade me when we wrap up.`,
           },
         ]
       : [
           {
-            title: 'Show me a classic problem',
-            prompt: `Pick a classic ${topicTitle} problem and walk me through it with a small example, then show me the code${
-              tutorLanguage !== 'neutral' ? ` in ${langDisplayName}` : ''
-            }.`,
+            title: '45-Min Interview Walkthrough',
+            prompt: `Give me a structured 45-minute placement interview walkthrough for "${targetTitle}": functional and non-functional requirements, back-of-the-envelope scale math, a clean ASCII architecture diagram, API/DB schema, and the top 3 deep dives.`,
           },
-        ]),
-    {
-      title: 'Where do people slip up?',
-      prompt: `Where do people usually slip up with ${topicTitle}? What edge cases should I watch for?`,
-    },
-  ];
+          {
+            title: 'Run a Mock Interview',
+            prompt: `Run an interactive placement system design mock interview on "${targetTitle}". Act as my interviewer: state the problem prompt and wait for my clarifying questions and design one turn at a time. Push back on bottlenecks and score me at the end.`,
+          },
+          {
+            title: 'Capacity & Scale Math',
+            prompt: `Walk through the back-of-the-envelope math (read/write QPS, peak traffic, 5-year storage, bandwidth, and cache RAM) for "${targetTitle}", and show which exact architecture decisions each number forces.`,
+          },
+          {
+            title: 'Trade-Offs & DDIA Failure Modes',
+            prompt: `What are the hardest trade-offs, failure modes (replication lag, hot keys, concurrency races, cache stampedes, network partitions), and interviewer follow-up traps on "${targetTitle}"?`,
+          },
+        ]
+    : [
+        {
+          title: 'Help me get the idea',
+          prompt: `I don't really get ${topicTitle} yet. How should I think about it before I write any code?`,
+        },
+        ...(currentProblem
+          ? [
+              {
+                title: 'Give me a hint',
+                prompt: `I'm stuck on ${currentProblem.title}. Can you give me a small hint? Don't show me the solution yet.`,
+              },
+              {
+                title: 'Walk me through the solution',
+                prompt: `Walk me through the best approach for ${currentProblem.title} with a small example, then show me the code${
+                  tutorLanguage !== 'neutral' ? ` in ${langDisplayName}` : ''
+                }.`,
+              },
+            ]
+          : [
+              {
+                title: 'Show me a classic problem',
+                prompt: `Pick a classic ${topicTitle} problem and walk me through it with a small example, then show me the code${
+                  tutorLanguage !== 'neutral' ? ` in ${langDisplayName}` : ''
+                }.`,
+              },
+            ]),
+        {
+          title: 'Where do people slip up?',
+          prompt: `Where do people usually slip up with ${topicTitle}? What edge cases should I watch for?`,
+        },
+      ];
+
+  const launchPromptFromGuide = (prompt: string) => {
+    setTab('tutor');
+    handleSendMessage(prompt);
+  };
 
   if (typeof document === 'undefined') return null;
 
@@ -548,12 +696,23 @@ export default function AITutorDrawer({
           </div>
 
           <div className={styles.headerControls}>
-            {/* Tab switch between AI Tutor & manual notes */}
+            {/* Tab switch between Study Guide (when available), AI Tutor & manual notes */}
             <div className={styles.tabToggle}>
+              {hasStudyGuide && (
+                <button
+                  className={`${styles.tabBtn} ${tab === 'guide' ? styles.tabActive : ''}`}
+                  onClick={() => setTab('guide')}
+                  title="Study Guide & DDIA Notes"
+                  aria-label="Study Guide"
+                >
+                  <BookOpen size={14} />
+                </button>
+              )}
               <button
                 className={`${styles.tabBtn} ${tab === 'tutor' ? styles.tabActive : ''}`}
                 onClick={() => setTab('tutor')}
                 title="Pacer AI Tutor"
+                aria-label="Pacer AI Tutor"
               >
                 <Bot size={14} />
               </button>
@@ -561,6 +720,7 @@ export default function AITutorDrawer({
                 className={`${styles.tabBtn} ${tab === 'notes' ? styles.tabActive : ''}`}
                 onClick={() => setTab('notes')}
                 title="Personal Notes"
+                aria-label="Personal Notes"
               >
                 <NotebookPen size={14} />
               </button>
@@ -602,7 +762,44 @@ export default function AITutorDrawer({
           </div>
         </div>
 
-        {tab === 'tutor' ? (
+        {tab === 'guide' && currentProblem?.studyNote ? (
+          <div className={styles.guideContainer}>
+            {currentProblem.ddiaRef && (
+              <div className={styles.ddiaBadge}>
+                <BookOpen size={12} />
+                <span>{currentProblem.ddiaRef}</span>
+              </div>
+            )}
+            <div className={styles.guideBody}>
+              {renderFormattedContent(currentProblem.studyNote, `guide-${effectiveChatKey}`)}
+            </div>
+            <div className={styles.guideActions}>
+              <span className={styles.starterLabel}>Practice with Pacer AI</span>
+              <div className={styles.guideActionRow}>
+                <button
+                  type="button"
+                  className={styles.starterChip}
+                  onClick={() => launchPromptFromGuide(starterPrompts[0].prompt)}
+                >
+                  <Sparkles size={13} />
+                  <span>{starterPrompts[0].title}</span>
+                </button>
+                <button
+                  type="button"
+                  className={styles.starterChip}
+                  onClick={() =>
+                    launchPromptFromGuide(
+                      (starterPrompts.find((p) => p.title.toLowerCase().includes('mock')) || starterPrompts[1]).prompt
+                    )
+                  }
+                >
+                  <Bot size={13} />
+                  <span>{isLLDItem ? 'Run LLD Mock Interview' : 'Run Mock Interview'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : tab === 'tutor' ? (
           <>
             {/* Messages Thread */}
             <div className={styles.thread}>
@@ -613,8 +810,18 @@ export default function AITutorDrawer({
                   </div>
                   <h4 className={styles.welcomeTitle}>Meet Pacer</h4>
                   <p className={styles.welcomeDesc}>
-                    Ask about <strong>{topicTitle}</strong>: the idea behind it, a hint when
-                    you're stuck, or why your code isn't passing. Your chat is saved.
+                    {isSystemDesign ? (
+                      <>
+                        Practice <strong>{targetTitle}</strong> like a real placement round: run a
+                        mock interview, drill capacity math, or stress-test trade-offs and failure
+                        modes.
+                      </>
+                    ) : (
+                      <>
+                        Ask about <strong>{topicTitle}</strong>: the idea behind it, a hint when
+                        you're stuck, or why your code isn't passing. Your chat is saved.
+                      </>
+                    )}
                   </p>
 
                   <div className={styles.starterPromptGrid}>
@@ -727,7 +934,11 @@ export default function AITutorDrawer({
               className={styles.notesTextarea}
               value={note}
               onChange={(e) => setNote(noteKey, e.target.value)}
-              placeholder="Record your own insights, tricky edge cases, or your personal solution link..."
+              placeholder={
+                isSystemDesign
+                  ? 'Record your own architecture trade-offs, capacity math, or mock interview takeaways...'
+                  : 'Record your own insights, tricky edge cases, or your personal solution link...'
+              }
             />
             <div className={styles.notesFooter}>
               Saved automatically to this browser.

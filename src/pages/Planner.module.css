@@ -529,6 +529,11 @@
   color: var(--track-blind75);
 }
 
+.trackPill_sysdesign {
+  background: rgba(244, 114, 182, 0.14);
+  color: var(--track-sysdesign);
+}
+
 .diffEasy {
   color: var(--difficulty-easy);
   font-weight: 500;

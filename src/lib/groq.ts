@@ -24,8 +24,11 @@ export interface TutorContext {
     difficulty?: string;
     acceptance?: string;
     topics?: string[];
+    studyNote?: string;
+    ddiaRef?: string;
   } | null;
   preferredLanguage?: string;
+  mode?: 'dsa' | 'sysdesign';
 }
 
 export interface ChatHistoryEntry {
@@ -45,9 +48,15 @@ function toPromptContext(ctx: TutorContext): PromptContext {
       return title ? [{ title, difficulty: contextField(p.difficulty, 20) || 'unrated' }] : [];
     }),
     currentProblem: currentTitle
-      ? { title: currentTitle, difficulty: contextField(ctx.currentProblem?.difficulty, 20) }
+      ? {
+          title: currentTitle,
+          difficulty: contextField(ctx.currentProblem?.difficulty, 20),
+          studyNote: contextField(ctx.currentProblem?.studyNote, 1800),
+          ddiaRef: contextField(ctx.currentProblem?.ddiaRef, 200),
+        }
       : undefined,
     preferredLanguage: contextField(ctx.preferredLanguage, 20),
+    mode: ctx.mode,
   };
 }
 
