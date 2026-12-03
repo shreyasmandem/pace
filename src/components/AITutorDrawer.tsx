@@ -26,7 +26,7 @@ export interface AITutorDrawerProps {
   trackTitle?: string;
   companyName?: string;
   patternTip?: string;
-  mode?: 'dsa' | 'sysdesign';
+  mode?: 'dsa' | 'sysdesign' | 'aiml';
   problems?: Array<{ id: string; title: string; difficulty: string }>;
   currentProblem?: {
     id: string;
@@ -36,6 +36,7 @@ export interface AITutorDrawerProps {
     topics?: string[];
     studyNote?: string;
     ddiaRef?: string;
+    sourceRef?: string;
   } | null;
   onClose: () => void;
 }
@@ -55,16 +56,32 @@ export default function AITutorDrawer({
 }: AITutorDrawerProps) {
   const effectiveChatKey = currentProblem?.id || topicKey;
   const hasStudyGuide = Boolean(currentProblem?.studyNote);
+  const referenceBadge = currentProblem?.sourceRef || currentProblem?.ddiaRef;
+  const isAIML =
+    mode === 'aiml' ||
+    Boolean(currentProblem?.id?.startsWith('ai-')) ||
+    Boolean(trackTitle?.toLowerCase().includes('ai & ml'));
   const isSystemDesign =
-    mode === 'sysdesign' ||
-    Boolean(currentProblem?.id?.startsWith('sd-')) ||
-    Boolean(trackTitle?.toLowerCase().includes('system design'));
+    !isAIML &&
+    (mode === 'sysdesign' ||
+      Boolean(currentProblem?.id?.startsWith('sd-')) ||
+      Boolean(trackTitle?.toLowerCase().includes('system design')));
   const isLLDItem = Boolean(
     currentProblem?.id &&
       (currentProblem.id.startsWith('sd-lld-') ||
         currentProblem.id.startsWith('sd-lc-') ||
         currentProblem.id.startsWith('sd-patterns-') ||
         currentProblem.id.startsWith('sd-oop-'))
+  );
+  const isAICodingOrMath = Boolean(
+    currentProblem?.id &&
+      (currentProblem.id.startsWith('ai-code-') ||
+        currentProblem.id.startsWith('ai-attention') ||
+        currentProblem.id.startsWith('ai-modern-llm') ||
+        currentProblem.id.startsWith('ai-flash-') ||
+        currentProblem.id.startsWith('ai-sparse-moe') ||
+        currentProblem.id.startsWith('ai-backprop') ||
+        currentProblem.id.startsWith('ai-tokenization'))
   );
 
   const [tab, setTab] = useState<'guide' | 'tutor' | 'notes'>(() => {
@@ -112,7 +129,14 @@ export default function AITutorDrawer({
       ? 'Rust'
       : 'Neutral';
 
-  const THINKING_MESSAGES = isSystemDesign
+  const THINKING_MESSAGES = isAIML
+    ? [
+        'Pacer is framing the ML problem…',
+        'Checking GPU, KV-cache & latency math…',
+        'Weighing evals & failure modes…',
+        'Writing it up…',
+      ]
+    : isSystemDesign
     ? [
         'Pacer is checking the requirements…',
         'Estimating bottlenecks & scale…',
@@ -324,7 +348,7 @@ export default function AITutorDrawer({
     problems: problems?.map((p) => ({ title: p.title, difficulty: p.difficulty })),
     currentProblem,
     preferredLanguage: tutorLanguage,
-    mode: isSystemDesign ? 'sysdesign' : 'dsa',
+    mode: isAIML ? 'aiml' : isSystemDesign ? 'sysdesign' : 'dsa',
   };
 
   const handleSendMessage = async (textToSend?: string, isRetry = false) => {
@@ -586,7 +610,45 @@ export default function AITutorDrawer({
 
   const targetTitle = currentProblem?.title || topicTitle;
 
-  const starterPrompts = isSystemDesign
+  const starterPrompts = isAIML
+    ? isAICodingOrMath
+      ? [
+          {
+            title: 'First-Principles Intuition & Math',
+            prompt: `Explain "${targetTitle}" from first principles: exact equations, tensor shapes, why each design choice exists, and what breaks if you get it wrong.`,
+          },
+          {
+            title: 'Implement From Scratch (PyTorch / Python)',
+            prompt: `Write a clean, numerically stable Python/PyTorch implementation for "${targetTitle}" from scratch with explicit tensor shape comments and a quick verification check.`,
+          },
+          {
+            title: 'Frontier Lab Follow-Ups & Traps',
+            prompt: `What follow-up questions do Anthropic, OpenAI, and Google DeepMind interviewers ask on "${targetTitle}" (KV-cache integration, GPU memory/bandwidth bottlenecks, numerical stability)?`,
+          },
+          {
+            title: 'Run an AI Lab Technical Screen Mock',
+            prompt: `Run an interactive AI lab technical screen mock on "${targetTitle}". Start by asking me one concrete math or coding question and wait for my answer before probing deeper, then score me at the end.`,
+          },
+        ]
+      : [
+          {
+            title: '45-Min AI/ML Design Walkthrough',
+            prompt: `Give me a structured 45-minute AI/ML system design walkthrough for "${targetTitle}": business goal & ML framing, offline/online metrics, data/feature pipeline, clean ASCII architecture, GPU/scale math, and evals/guardrails.`,
+          },
+          {
+            title: 'Run a Frontier Lab Mock Interview',
+            prompt: `Run an interactive Anthropic/OpenAI/DeepMind-style AI system design mock interview on "${targetTitle}". State the prompt and constraints first and wait for my clarifying questions and design one turn at a time, probing math, evals, and failure modes before scoring me at the end.`,
+          },
+          {
+            title: 'GPU, KV-Cache & Scale Math',
+            prompt: `Walk through the concrete back-of-the-envelope AI systems math for "${targetTitle}": VRAM, KV-cache sizing, QPS/H100 count, TTFT/TPOT latency budget, and cost optimization levers.`,
+          },
+          {
+            title: 'Evals, Hallucinations & Failure Modes',
+            prompt: `How do we evaluate "${targetTitle}" rigorously (offline CI evals, LLM-as-a-judge, pass@k vs pass^k, online A/B tests) and defend against real production failures (hallucinations, drift, ACL leaks, prompt injection, reward hacking)?`,
+          },
+        ]
+    : isSystemDesign
     ? isLLDItem
       ? [
           {
@@ -702,7 +764,7 @@ export default function AITutorDrawer({
                 <button
                   className={`${styles.tabBtn} ${tab === 'guide' ? styles.tabActive : ''}`}
                   onClick={() => setTab('guide')}
-                  title="Study Guide & DDIA Notes"
+                  title={isAIML ? 'Study Guide & Frontier Notes' : 'Study Guide & DDIA Notes'}
                   aria-label="Study Guide"
                 >
                   <BookOpen size={14} />
@@ -764,10 +826,10 @@ export default function AITutorDrawer({
 
         {tab === 'guide' && currentProblem?.studyNote ? (
           <div className={styles.guideContainer}>
-            {currentProblem.ddiaRef && (
+            {referenceBadge && (
               <div className={styles.ddiaBadge}>
                 <BookOpen size={12} />
-                <span>{currentProblem.ddiaRef}</span>
+                <span>{referenceBadge}</span>
               </div>
             )}
             <div className={styles.guideBody}>
@@ -794,7 +856,15 @@ export default function AITutorDrawer({
                   }
                 >
                   <Bot size={13} />
-                  <span>{isLLDItem ? 'Run LLD Mock Interview' : 'Run Mock Interview'}</span>
+                  <span>
+                    {isAIML
+                      ? isAICodingOrMath
+                        ? 'Run AI Lab Screen Mock'
+                        : 'Run Frontier Lab Mock'
+                      : isLLDItem
+                      ? 'Run LLD Mock Interview'
+                      : 'Run Mock Interview'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -810,7 +880,13 @@ export default function AITutorDrawer({
                   </div>
                   <h4 className={styles.welcomeTitle}>Meet Pacer</h4>
                   <p className={styles.welcomeDesc}>
-                    {isSystemDesign ? (
+                    {isAIML ? (
+                      <>
+                        Practice <strong>{targetTitle}</strong> for placements & frontier AI labs:
+                        run an Anthropic/OpenAI/Gemini mock interview, drill GPU/KV-cache math, or
+                        code ML blocks from scratch.
+                      </>
+                    ) : isSystemDesign ? (
                       <>
                         Practice <strong>{targetTitle}</strong> like a real placement round: run a
                         mock interview, drill capacity math, or stress-test trade-offs and failure
@@ -935,7 +1011,9 @@ export default function AITutorDrawer({
               value={note}
               onChange={(e) => setNote(noteKey, e.target.value)}
               placeholder={
-                isSystemDesign
+                isAIML
+                  ? 'Record your own GPU/KV-cache math, eval rubrics, architecture trade-offs, or mock feedback...'
+                  : isSystemDesign
                   ? 'Record your own architecture trade-offs, capacity math, or mock interview takeaways...'
                   : 'Record your own insights, tricky edge cases, or your personal solution link...'
               }

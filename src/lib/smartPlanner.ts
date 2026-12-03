@@ -103,7 +103,7 @@ const TOPIC_PRIORITY_ORDER = [
 ];
 
 function getTopicScore(topicTitle: string, trackId?: TrackId, topicIndex = 0): number {
-  if (trackId === 'sysdesign') {
+  if (trackId === 'sysdesign' || trackId === 'aiml') {
     return topicIndex;
   }
   const lower = topicTitle.toLowerCase();

@@ -26,9 +26,10 @@ export interface TutorContext {
     topics?: string[];
     studyNote?: string;
     ddiaRef?: string;
+    sourceRef?: string;
   } | null;
   preferredLanguage?: string;
-  mode?: 'dsa' | 'sysdesign';
+  mode?: 'dsa' | 'sysdesign' | 'aiml';
 }
 
 export interface ChatHistoryEntry {
@@ -53,6 +54,7 @@ function toPromptContext(ctx: TutorContext): PromptContext {
           difficulty: contextField(ctx.currentProblem?.difficulty, 20),
           studyNote: contextField(ctx.currentProblem?.studyNote, 1800),
           ddiaRef: contextField(ctx.currentProblem?.ddiaRef, 200),
+          sourceRef: contextField(ctx.currentProblem?.sourceRef, 200),
         }
       : undefined,
     preferredLanguage: contextField(ctx.preferredLanguage, 20),

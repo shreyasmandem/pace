@@ -534,6 +534,11 @@
   color: var(--track-sysdesign);
 }
 
+.trackPill_aiml {
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--track-aiml);
+}
+
 .diffEasy {
   color: var(--difficulty-easy);
   font-weight: 500;
