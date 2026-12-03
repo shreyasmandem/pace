@@ -1,7 +1,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: 85;
+  z-index: 220;
   display: grid;
   place-items: center;
   padding: var(--space-4);
@@ -191,16 +191,18 @@
 }
 
 .pill {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 52px;
-  height: 32px;
-  padding: 0 10px;
+  min-height: 32px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1px solid var(--border-hairline);
   color: var(--text-secondary);
   font-size: 0.8rem;
   font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.12s ease;
   text-align: center;

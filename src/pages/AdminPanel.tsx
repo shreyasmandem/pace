@@ -290,8 +290,10 @@ export default function AdminPanel() {
       const a = document.createElement('a');
       a.href = url;
       a.download = `pace-platform-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       addAuditLog('EXPORT_BACKUP', 'system', 'Full platform database snapshot downloaded', 'success');
       setAuditLogs(getAuditLogs());
       showToast('Full backup snapshot downloaded');
@@ -301,10 +303,14 @@ export default function AdminPanel() {
   };
 
   // Copy UID
-  const copyToClipboard = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedUid(id);
-    setTimeout(() => setCopiedUid(null), 1800);
+  const copyToClipboard = async (text: string, id: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedUid(id);
+      setTimeout(() => setCopiedUid(null), 1800);
+    } catch {
+      showToast('Clipboard permission denied');
+    }
   };
 
   // Active vs Deleted / Suspended user groups
@@ -355,6 +361,11 @@ export default function AdminPanel() {
     () => activeUsers.filter((u) => u.streak > 0).length,
     [activeUsers]
   );
+
+  // Wait for auth resolution before rendering access denial
+  if (authLoading) {
+    return null;
+  }
 
   // Security Check: strictly PC + shreyas0381@gmail.com
   if (!isDesktop || !isAdmin) {
@@ -1046,10 +1057,12 @@ export default function AdminPanel() {
               Curriculum Track Popularity &amp; Enrollments
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
-              {Object.entries(TRACK_META).map(([id, meta]) => {
-                const enrolledCount = users.filter((u) => u.registeredTracks?.includes(id)).length;
-                const percent = users.length > 0 ? Math.round((enrolledCount / users.length) * 100) : 0;
-                return (
+              {Object.entries(TRACK_META)
+                .filter(([, meta]) => !meta.isCustom)
+                .map(([id, meta]) => {
+                  const enrolledCount = activeUsers.filter((u) => u.registeredTracks?.includes(id)).length;
+                  const percent = activeUsers.length > 0 ? Math.round((enrolledCount / activeUsers.length) * 100) : 0;
+                  return (
                   <div
                     key={id}
                     style={{
@@ -1101,7 +1114,7 @@ export default function AdminPanel() {
               Top 5 Platform Leaders
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {users.slice(0, 5).map((u, i) => (
+              {activeUsers.slice(0, 5).map((u, i) => (
                 <div
                   key={u.uid}
                   style={{
@@ -1236,7 +1249,7 @@ service cloud.firestore {
 
     match /system/{docId} {
       allow read: if true;
-      allow write, delete: if request.auth != null;
+      allow write, delete: if isAdmin();
     }
   }
 }`;

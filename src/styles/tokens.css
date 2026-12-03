@@ -8,6 +8,7 @@
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
+  --radius-xl: 24px;
   --radius-full: 999px;
 
   --space-1: 4px;
@@ -29,11 +30,14 @@
   color-scheme: dark;
   --bg: #0b0c0f;
   --bg-raised: #121319;
+  --bg-surface: #171822;
   --surface: #171822;
+  --surface-subtle: rgba(255, 255, 255, 0.04);
   --surface-hover: #1d1f2a;
   --surface-sunken: #0e0f13;
   --border-hairline: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.16);
+  --border-focus: rgba(255, 122, 41, 0.55);
   --text-primary: #f2f1ed;
   --text-secondary: #9c9da8;
   --text-tertiary: #6a6b76;
@@ -58,11 +62,14 @@
   color-scheme: light;
   --bg: #f7f5f0;
   --bg-raised: #ffffff;
+  --bg-surface: #ffffff;
   --surface: #ffffff;
+  --surface-subtle: rgba(20, 20, 24, 0.04);
   --surface-hover: #efebe2;
   --surface-sunken: #f1eee7;
   --border-hairline: rgba(20, 20, 24, 0.1);
   --border-strong: rgba(20, 20, 24, 0.18);
+  --border-focus: rgba(217, 86, 10, 0.55);
   --text-primary: #16171b;
   --text-secondary: #55565f;
   --text-tertiary: #85868f;
@@ -90,11 +97,14 @@
     color-scheme: light;
     --bg: #f7f5f0;
     --bg-raised: #ffffff;
+    --bg-surface: #ffffff;
     --surface: #ffffff;
+    --surface-subtle: rgba(20, 20, 24, 0.04);
     --surface-hover: #efebe2;
     --surface-sunken: #f1eee7;
     --border-hairline: rgba(20, 20, 24, 0.1);
     --border-strong: rgba(20, 20, 24, 0.18);
+    --border-focus: rgba(217, 86, 10, 0.55);
     --text-primary: #16171b;
     --text-secondary: #55565f;
     --text-tertiary: #85868f;

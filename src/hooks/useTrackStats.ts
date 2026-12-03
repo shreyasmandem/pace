@@ -65,6 +65,7 @@ export interface DifficultyBreakdown {
 
 export function useDifficultyBreakdown(trackId: TrackId): DifficultyBreakdown {
   const progress = usePaceStore((s) => s.progress);
+  const customTracks = usePaceStore((s) => s.customTracks);
 
   return useMemo(() => {
     const out: DifficultyBreakdown = {
@@ -80,7 +81,7 @@ export function useDifficultyBreakdown(trackId: TrackId): DifficultyBreakdown {
       if (progress[p.id]) bucket.solved += 1;
     }
     return out;
-  }, [trackId, progress]);
+  }, [trackId, progress, customTracks]);
 }
 
 export function useAggregateStat() {

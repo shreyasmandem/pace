@@ -28,13 +28,19 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const resultRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const navigate = useNavigate();
   const progress = usePaceStore((s) => s.progress);
   const { visibleRegisteredTracks: registeredTracks } = useVisibleTracks();
 
   useEffect(() => {
     inputRef.current?.focus();
-  }, []);
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [onClose]);
 
   const allHits = useMemo<ProblemHit[]>(() => {
     const hits: ProblemHit[] = [];
@@ -80,6 +86,10 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
 
   useEffect(() => setActiveIndex(0), [query]);
 
+  useEffect(() => {
+    resultRefs.current[activeIndex]?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
+
   function go(hit: Hit) {
     if (hit.type === 'company') {
       navigate(`/company/${hit.id}`);
@@ -93,6 +103,7 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
     if (e.key === 'Escape') onClose();
     if (e.key === 'ArrowDown') {
       e.preventDefault();
+      if (results.length === 0) return;
       setActiveIndex((i) => Math.min(i + 1, results.length - 1));
     }
     if (e.key === 'ArrowUp') {
@@ -138,6 +149,9 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
               return (
                 <li key={key}>
                   <button
+                    ref={(el) => {
+                      resultRefs.current[i] = el;
+                    }}
                     className={`${styles.result} ${i === activeIndex ? styles.resultActive : ''}`}
                     onClick={() => go(hit)}
                     onMouseEnter={() => setActiveIndex(i)}
@@ -152,7 +166,9 @@ export default function SearchPalette({ onClose }: { onClose: () => void }) {
                       <>
                         <span className={progress[hit.id] ? styles.solvedDot : styles.openDot} />
                         <span className={styles.resultTitle}>{hit.title}</span>
-                        <span className={styles.resultTrack}>{TRACK_META[hit.trackId].shortLabel}</span>
+                        <span className={styles.resultTrack}>
+                          {TRACK_META[hit.trackId]?.shortLabel || hit.trackId}
+                        </span>
                       </>
                     )}
                     {i === activeIndex && <CornerDownLeft size={13} className={styles.enterHint} />}

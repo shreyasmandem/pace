@@ -115,7 +115,7 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-5);
   border-bottom: 1px solid var(--border-hairline);
-  background: rgba(14, 15, 19, 0.85);
+  background: color-mix(in srgb, var(--bg-raised) 90%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   flex: none;
@@ -424,17 +424,17 @@
 
 .bold {
   font-weight: 600;
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .inlineCode {
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-subtle);
   padding: 2px 5px;
   border-radius: 4px;
   color: var(--accent);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hairline);
 }
 
 .h2, .h3, .h4 {
@@ -608,16 +608,16 @@
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--difficulty-hard) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--difficulty-hard) 35%, transparent);
-  color: #fca5a5;
+  color: var(--difficulty-hard);
   font-size: 0.82rem;
 }
 
 .retryBtn {
   padding: 4px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.12);
-  border: none;
-  color: #fff;
+  background: var(--surface-hover);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
   font-size: 0.74rem;
   font-weight: 500;
   cursor: pointer;
@@ -627,7 +627,7 @@
 .inputArea {
   padding: var(--space-3) var(--space-5) var(--space-4);
   border-top: 1px solid var(--border-hairline);
-  background: rgba(14, 15, 19, 0.9);
+  background: color-mix(in srgb, var(--bg-raised) 92%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   flex: none;

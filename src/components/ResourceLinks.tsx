@@ -18,11 +18,12 @@ const RESOURCES: ResourceDef[] = [
   { key: 'youtube', label: 'Video lecture', icon: SiYoutube, className: styles.youtube },
   { key: 'leetcode', label: 'LeetCode', icon: SiLeetcode, className: styles.leetcode },
   { key: 'gfg', label: 'GeeksforGeeks', icon: SiGeeksforgeeks, className: styles.gfg },
-  { key: 'neetcode', label: 'NeetCode video', monogram: 'N', className: styles.neetcode },
+  { key: 'neetcode', label: 'NeetCode', monogram: 'N', className: styles.neetcode },
   { key: 'codestudio', label: 'Code360', monogram: 'C', className: styles.codestudio },
 ];
 
-export default function ResourceLinks({ links }: { links: ProblemLinks }) {
+export default function ResourceLinks({ links }: { links?: ProblemLinks | null }) {
+  if (!links) return null;
   const active = RESOURCES.filter((r) => links[r.key]);
   if (active.length === 0) return null;
 
@@ -33,7 +34,7 @@ export default function ResourceLinks({ links }: { links: ProblemLinks }) {
           key={r.key}
           href={links[r.key]!}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className={`${styles.link} ${r.className}`}
           title={r.label}
           aria-label={r.label}

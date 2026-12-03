@@ -3,7 +3,7 @@
   margin: 0 auto;
   padding: var(--space-6) var(--space-5) var(--space-8);
   /* Prevent any child from causing horizontal overflow */
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* --- Quick Pills & Company Selector --- */
@@ -450,22 +450,26 @@
 
 .chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 3px;
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--border-hairline);
+  max-width: 100%;
 }
 
 .chip {
-  height: 28px;
-  padding: 0 var(--space-3);
+  min-height: 28px;
+  padding: 4px var(--space-3);
   border-radius: var(--radius-sm);
   font-size: 0.78rem;
   color: var(--text-secondary);
   border: none;
   background: transparent;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

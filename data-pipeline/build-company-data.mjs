@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 // Sources
-const scratchDir = 'C:\\Users\\shrey\\.gemini\\antigravity\\brain\\5e8c5693-cc55-44f5-bd00-23cd7dcbdd95\\scratch';
+const scratchDir = process.env.SCRATCH_DIR || path.join(rootDir, 'data-pipeline', 'scratch');
 const ceetcodeFile = path.join(scratchDir, 'ceetcode_all.json');
 const liquidslrDir = path.join(scratchDir, 'liquidslr_repo');
 const hyntsFile = path.join(scratchDir, 'hynts_questions.json');
@@ -214,7 +214,14 @@ if (fs.existsSync(liquidslrDir)) {
           const title = cols[1];
           const freq = parseFloat(cols[2]) || 0;
           const acceptanceRaw = parseFloat(cols[3]);
-          const acceptance = !isNaN(acceptanceRaw) ? `${(acceptanceRaw * 100).toFixed(1)}%` : null;
+          const acceptancePct = !isNaN(acceptanceRaw)
+            ? acceptanceRaw < 0.015
+              ? acceptanceRaw * 10000
+              : acceptanceRaw <= 1
+              ? acceptanceRaw * 100
+              : acceptanceRaw
+            : NaN;
+          const acceptance = !isNaN(acceptancePct) && acceptancePct > 0 ? `${acceptancePct.toFixed(1)}%` : null;
           const link = cols[4];
           const slug = extractLeetcodeSlug(link) || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           const topics = cols[5] ? cols[5].split(',').map(t => t.trim()).filter(Boolean) : [];

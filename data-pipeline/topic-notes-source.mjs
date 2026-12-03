@@ -5,6 +5,7 @@
 // Blind75 since all three use the identical 18-category taxonomy.
 
 export const a2zNotes = {
+  "a2z-1-0": "Before touching any data structure, get the mental model right: how code turns into instructions, how to break a problem down with flowcharts and pseudocode, and how to dry-run edge cases by hand. Solid debugging habits here save hours later.",
   "a2z-1-1": "The goal here isn't syntax memorization — it's getting comfortable enough with your language that you stop thinking about it while solving problems. If I/O, loops, and functions still take conscious effort, everything after this step will feel harder than it needs to.",
   "a2z-1-2": "Pattern problems exist purely to train nested-loop thinking: figure out how the row and column indices relate to what gets printed. Once that clicks here, spotting the same row/column relationships inside real array and matrix problems gets much easier.",
   "a2z-1-3": "Knowing what your language's standard library already gives you (sorting, sets, maps, heaps) saves you from reinventing them mid-interview. You don't need to memorize every method — just know what exists so you reach for it instead of hand-rolling it.",

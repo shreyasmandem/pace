@@ -1,59 +1,49 @@
-// Builds src/data/blind75.json. The 75 problems + categories were scraped
-// live from neetcode.io's own Blind 75 page (data-pipeline/sources/blind75-raw.json)
-// — not a slice of NeetCode 150, not hand-typed. Links are resolved by exact
-// (normalized) title match against the NeetCode 250 dataset, which uses the
-// identical category taxonomy and is a superset of Blind 75.
+// Builds src/data/blind75.json directly from the live-scraped NeetCode catalog
+// (data-pipeline/sources/neetcode-live.json), preserving stable `blind75-<slug>`
+// IDs and attaching LeetCode, NeetCode, solution article, and YouTube links.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalize, slugify } from './lib/text.mjs';
+import { slugify } from './lib/text.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)) + '/..';
 
 function build() {
-  const raw = JSON.parse(
-    fs.readFileSync(path.join(ROOT, 'data-pipeline/sources/blind75-raw.json'), 'utf8')
-  );
-  const nc250 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/neetcode250.json'), 'utf8'));
-  const nc150 = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/neetcode150.json'), 'utf8'));
+  const live = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'data-pipeline/sources/neetcode-live.json'), 'utf8')
+  ).problems;
 
-  const byTitle = new Map();
-  for (const group of [...nc250.groups, ...nc150.groups]) {
-    for (const p of group.problems) {
-      const key = normalize(p.title);
-      if (!byTitle.has(key)) byTitle.set(key, p);
-    }
+  const byCategory = new Map();
+  let total = 0;
+
+  for (const p of live) {
+    if (!p.blind75) continue;
+    total += 1;
+    if (!byCategory.has(p.pattern)) byCategory.set(p.pattern, []);
+    const lcSlug = p.leetcodeSlug;
+    const ncSlug = p.ncSlug;
+    byCategory.get(p.pattern).push({
+      id: `blind75-${slugify(p.problem)}`,
+      title: p.problem,
+      difficulty: p.difficulty,
+      links: {
+        leetcode: lcSlug ? `https://leetcode.com/problems/${lcSlug}/` : null,
+        neetcode: ncSlug ? `https://neetcode.io/problems/${ncSlug}?list=blind75` : null,
+        article: lcSlug ? `https://neetcode.io/solutions/${lcSlug}` : null,
+        youtube: p.video ? `https://www.youtube.com/watch?v=${p.video}` : null,
+      },
+    });
   }
 
-  let total = 0;
-  let resolved = 0;
-  const unresolved = [];
-
-  const groups = raw.categories.map((cat) => {
-    const problems = cat.problems.map((p) => {
-      total += 1;
-      const match = byTitle.get(normalize(p.title));
-      if (match) resolved += 1;
-      else unresolved.push(p.title);
-      return {
-        id: `blind75-${slugify(p.title)}`,
-        title: p.title,
-        difficulty: p.difficulty,
-        links: {
-          leetcode: match?.links.leetcode || null,
-          neetcode: match?.links.neetcode || null,
-          article: match?.links.article || null,
-        },
-      };
-    });
-    return { id: `blind75-${slugify(cat.title)}`, title: cat.title, problems };
-  });
+  const groups = [...byCategory.entries()].map(([topic, problems]) => ({
+    id: `blind75-${slugify(topic)}`,
+    title: topic,
+    problems,
+  }));
 
   const out = { trackId: 'blind75', title: 'Blind 75', groups };
   fs.writeFileSync(path.join(ROOT, 'src/data/blind75.json'), JSON.stringify(out, null, 2) + '\n');
-
-  console.log(`[blind75] ${total} problems, ${resolved} resolved to links (${total - resolved} unresolved)`);
-  if (unresolved.length) console.log('[blind75] unresolved:', unresolved);
+  console.log(`[blind75] ${total} problems across ${groups.length} groups`);
 }
 
 build();

@@ -5,7 +5,6 @@ import {
   ArrowRight,
   LogOut,
   AlertCircle,
-  Sparkles,
 } from 'lucide-react';
 import { useAuthUser } from '../hooks/useAuth';
 import { publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard';
@@ -15,6 +14,7 @@ import {
   signOut,
   firebaseEnabled,
 } from '../lib/firebase';
+import Avatar from '../components/Avatar';
 import styles from './AuthPage.module.css';
 
 interface AuthPageProps {
@@ -35,7 +35,9 @@ function getFriendlyErrorMessage(err: any): string {
 export default function AuthPage({}: AuthPageProps) {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const redirectTo = searchParams.get('redirect') || '/';
+  const rawRedirect = searchParams.get('redirect') || '/';
+  const redirectTo =
+    rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/';
 
   const { user, loading: authLoading } = useAuthUser();
   const [loading, setLoading] = useState(false);
@@ -53,13 +55,12 @@ export default function AuthPage({}: AuthPageProps) {
           </div>
 
           <div className={styles.signedInCard}>
-            {user.photoURL ? (
-              <img src={user.photoURL} alt="" className={styles.avatarLg} />
-            ) : (
-              <div className={styles.initialLg}>
-                {(user.displayName || user.email || '?')[0].toUpperCase()}
-              </div>
-            )}
+            <Avatar
+              src={user.photoURL}
+              name={user.displayName || user.email}
+              className={styles.avatarLg}
+              fallbackClassName={styles.initialLg}
+            />
             <div>
               <p className={styles.signedInName}>{user.displayName || 'Pace Solver'}</p>
               <p className={styles.signedInEmail}>{user.email}</p>

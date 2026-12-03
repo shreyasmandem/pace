@@ -2,79 +2,79 @@
   {
     "id": "google",
     "name": "Google",
-    "total": 2385,
-    "easy": 622,
-    "medium": 1245,
-    "hard": 518,
+    "total": 2438,
+    "easy": 635,
+    "medium": 1274,
+    "hard": 529,
     "interviewTip": "Focus on backtracking and dynamic programming.",
     "featured": true
   },
   {
     "id": "amazon",
     "name": "Amazon",
-    "total": 2074,
-    "easy": 545,
-    "medium": 1129,
-    "hard": 400,
+    "total": 2144,
+    "easy": 566,
+    "medium": 1165,
+    "hard": 413,
     "interviewTip": "Work on sliding window, heap, and DFS/BFS.",
     "featured": true
   },
   {
     "id": "microsoft",
     "name": "Microsoft",
-    "total": 1448,
-    "easy": 407,
-    "medium": 794,
-    "hard": 247,
+    "total": 1488,
+    "easy": 419,
+    "medium": 813,
+    "hard": 256,
     "interviewTip": "Practice binary search, greedy algorithms.",
     "featured": true
   },
   {
     "id": "meta",
     "name": "Meta",
-    "total": 1399,
-    "easy": 427,
-    "medium": 763,
-    "hard": 209,
+    "total": 1449,
+    "easy": 448,
+    "medium": 786,
+    "hard": 215,
     "interviewTip": null,
     "featured": true
   },
   {
     "id": "bloomberg",
     "name": "Bloomberg",
-    "total": 1268,
-    "easy": 407,
-    "medium": 679,
-    "hard": 182,
+    "total": 1331,
+    "easy": 429,
+    "medium": 705,
+    "hard": 197,
     "interviewTip": "Work on arrays, dynamic programming, and graphs.",
     "featured": true
   },
   {
     "id": "uber",
     "name": "Uber",
-    "total": 512,
+    "total": 518,
     "easy": 72,
-    "medium": 301,
-    "hard": 139,
+    "medium": 304,
+    "hard": 142,
     "interviewTip": "Work on graphs, BFS/DFS, and Dijkstra's algorithm.",
     "featured": true
   },
   {
     "id": "apple",
     "name": "Apple",
-    "total": 474,
-    "easy": 135,
-    "medium": 266,
-    "hard": 73,
+    "total": 482,
+    "easy": 137,
+    "medium": 269,
+    "hard": 76,
     "interviewTip": "Prioritize dynamic programming and divide and conquer.",
     "featured": true
   },
   {
     "id": "oracle",
     "name": "Oracle",
-    "total": 387,
-    "easy": 89,
-    "medium": 236,
+    "total": 391,
+    "easy": 90,
+    "medium": 239,
     "hard": 62,
     "interviewTip": "Focus on matrix traversal and dynamic programming.",
     "featured": true
@@ -82,69 +82,69 @@
   {
     "id": "tiktok",
     "name": "TikTok",
-    "total": 348,
+    "total": 361,
     "easy": 34,
-    "medium": 243,
-    "hard": 71,
+    "medium": 253,
+    "hard": 74,
     "interviewTip": "Prioritize dynamic programming and recursion.",
     "featured": true
   },
   {
     "id": "adobe",
     "name": "Adobe",
-    "total": 309,
-    "easy": 91,
-    "medium": 167,
-    "hard": 51,
+    "total": 315,
+    "easy": 93,
+    "medium": 170,
+    "hard": 52,
     "interviewTip": "Practice sorting and searching techniques.",
-    "featured": true
-  },
-  {
-    "id": "goldman-sachs",
-    "name": "Goldman Sachs",
-    "total": 268,
-    "easy": 46,
-    "medium": 173,
-    "hard": 49,
-    "interviewTip": "Focus on arrays, hashing, and string manipulation.",
     "featured": true
   },
   {
     "id": "tcs",
     "name": "TCS",
-    "total": 268,
-    "easy": 113,
-    "medium": 131,
-    "hard": 24,
+    "total": 292,
+    "easy": 126,
+    "medium": 141,
+    "hard": 25,
+    "interviewTip": null,
+    "featured": true
+  },
+  {
+    "id": "goldman-sachs",
+    "name": "Goldman Sachs",
+    "total": 273,
+    "easy": 46,
+    "medium": 177,
+    "hard": 50,
+    "interviewTip": "Focus on arrays, hashing, and string manipulation.",
+    "featured": true
+  },
+  {
+    "id": "infosys",
+    "name": "Infosys",
+    "total": 273,
+    "easy": 57,
+    "medium": 155,
+    "hard": 61,
     "interviewTip": null,
     "featured": true
   },
   {
     "id": "salesforce",
     "name": "Salesforce",
-    "total": 240,
-    "easy": 34,
-    "medium": 151,
-    "hard": 55,
+    "total": 250,
+    "easy": 35,
+    "medium": 157,
+    "hard": 58,
     "interviewTip": "Work on greedy algorithms and dynamic programming.",
-    "featured": true
-  },
-  {
-    "id": "infosys",
-    "name": "Infosys",
-    "total": 238,
-    "easy": 53,
-    "medium": 134,
-    "hard": 51,
-    "interviewTip": null,
     "featured": true
   },
   {
     "id": "linkedin",
     "name": "LinkedIn",
-    "total": 230,
+    "total": 231,
     "easy": 37,
-    "medium": 153,
+    "medium": 154,
     "hard": 40,
     "interviewTip": "Focus on two-pointer and sliding window techniques.",
     "featured": true
@@ -152,49 +152,49 @@
   {
     "id": "zoho",
     "name": "Zoho",
-    "total": 155,
-    "easy": 55,
-    "medium": 84,
+    "total": 158,
+    "easy": 57,
+    "medium": 85,
     "hard": 16,
     "interviewTip": null,
     "featured": true
   },
   {
+    "id": "walmart-labs",
+    "name": "Walmart",
+    "total": 154,
+    "easy": 23,
+    "medium": 104,
+    "hard": 27,
+    "interviewTip": "Focus on hashing, prefix sums, and arrays.",
+    "featured": true
+  },
+  {
     "id": "paypal",
     "name": "PayPal",
-    "total": 152,
-    "easy": 30,
+    "total": 153,
+    "easy": 31,
     "medium": 101,
     "hard": 21,
     "interviewTip": "Prioritize binary search and sorting problems.",
     "featured": true
   },
   {
-    "id": "walmart-labs",
-    "name": "Walmart",
-    "total": 152,
-    "easy": 23,
-    "medium": 102,
-    "hard": 27,
-    "interviewTip": "Focus on hashing, prefix sums, and arrays.",
-    "featured": true
-  },
-  {
     "id": "nvidia",
     "name": "Nvidia",
-    "total": 143,
-    "easy": 34,
-    "medium": 93,
-    "hard": 16,
+    "total": 148,
+    "easy": 35,
+    "medium": 96,
+    "hard": 17,
     "interviewTip": "Practice bit manipulation and backtracking.",
     "featured": true
   },
   {
     "id": "flipkart",
     "name": "Flipkart",
-    "total": 138,
+    "total": 140,
     "easy": 8,
-    "medium": 98,
+    "medium": 100,
     "hard": 32,
     "interviewTip": null,
     "featured": true
@@ -202,11 +202,21 @@
   {
     "id": "atlassian",
     "name": "Atlassian",
-    "total": 124,
+    "total": 127,
     "easy": 17,
-    "medium": 90,
-    "hard": 17,
+    "medium": 92,
+    "hard": 18,
     "interviewTip": "Focus on graph traversal and dynamic programming.",
+    "featured": true
+  },
+  {
+    "id": "zomato",
+    "name": "Zomato",
+    "total": 74,
+    "easy": 2,
+    "medium": 61,
+    "hard": 11,
+    "interviewTip": null,
     "featured": true
   },
   {
@@ -230,16 +240,6 @@
     "featured": true
   },
   {
-    "id": "zomato",
-    "name": "Zomato",
-    "total": 72,
-    "easy": 2,
-    "medium": 61,
-    "hard": 9,
-    "interviewTip": null,
-    "featured": true
-  },
-  {
     "id": "zepto",
     "name": "Zepto",
     "total": 65,
@@ -252,9 +252,9 @@
   {
     "id": "stripe",
     "name": "Stripe",
-    "total": 59,
+    "total": 60,
     "easy": 1,
-    "medium": 57,
+    "medium": 58,
     "hard": 1,
     "interviewTip": "Practice greedy algorithms and string manipulation.",
     "featured": true
@@ -320,31 +320,31 @@
     "featured": false
   },
   {
-    "id": "visa",
-    "name": "Visa",
-    "total": 176,
-    "easy": 36,
-    "medium": 113,
-    "hard": 27,
-    "interviewTip": null,
+    "id": "ibm",
+    "name": "IBM",
+    "total": 195,
+    "easy": 61,
+    "medium": 114,
+    "hard": 20,
+    "interviewTip": "Master dynamic programming and recursion problems.",
     "featured": false
   },
   {
-    "id": "ibm",
-    "name": "IBM",
-    "total": 175,
-    "easy": 54,
-    "medium": 105,
-    "hard": 16,
-    "interviewTip": "Master dynamic programming and recursion problems.",
+    "id": "visa",
+    "name": "Visa",
+    "total": 188,
+    "easy": 38,
+    "medium": 119,
+    "hard": 31,
+    "interviewTip": null,
     "featured": false
   },
   {
     "id": "de-shaw",
     "name": "D.E. Shaw",
-    "total": 159,
-    "easy": 14,
-    "medium": 114,
+    "total": 161,
+    "easy": 15,
+    "medium": 115,
     "hard": 31,
     "interviewTip": null,
     "featured": false
@@ -352,9 +352,9 @@
   {
     "id": "ebay",
     "name": "eBay",
-    "total": 157,
+    "total": 161,
     "easy": 35,
-    "medium": 98,
+    "medium": 102,
     "hard": 24,
     "interviewTip": null,
     "featured": false
@@ -362,9 +362,9 @@
   {
     "id": "bytedance",
     "name": "ByteDance",
-    "total": 152,
+    "total": 154,
     "easy": 17,
-    "medium": 106,
+    "medium": 108,
     "hard": 29,
     "interviewTip": "Master sorting algorithms and binary search.",
     "featured": false
@@ -372,9 +372,9 @@
   {
     "id": "cisco",
     "name": "Cisco",
-    "total": 144,
+    "total": 145,
     "easy": 38,
-    "medium": 88,
+    "medium": 89,
     "hard": 18,
     "interviewTip": "Focus on linked lists and dynamic programming.",
     "featured": false
@@ -382,19 +382,19 @@
   {
     "id": "accenture",
     "name": "Accenture",
-    "total": 140,
-    "easy": 58,
-    "medium": 71,
-    "hard": 11,
+    "total": 144,
+    "easy": 60,
+    "medium": 72,
+    "hard": 12,
     "interviewTip": null,
     "featured": false
   },
   {
     "id": "yandex",
     "name": "Yandex",
-    "total": 139,
+    "total": 141,
     "easy": 53,
-    "medium": 77,
+    "medium": 79,
     "hard": 9,
     "interviewTip": null,
     "featured": false
@@ -402,10 +402,10 @@
   {
     "id": "phonepe",
     "name": "PhonePe",
-    "total": 127,
+    "total": 131,
     "easy": 3,
-    "medium": 87,
-    "hard": 37,
+    "medium": 88,
+    "hard": 40,
     "interviewTip": null,
     "featured": false
   },
@@ -420,6 +420,16 @@
     "featured": false
   },
   {
+    "id": "servicenow",
+    "name": "ServiceNow",
+    "total": 113,
+    "easy": 15,
+    "medium": 83,
+    "hard": 15,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "goldman",
     "name": "Goldman",
     "total": 112,
@@ -430,21 +440,11 @@
     "featured": false
   },
   {
-    "id": "servicenow",
-    "name": "ServiceNow",
-    "total": 111,
-    "easy": 15,
-    "medium": 82,
-    "hard": 14,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "citadel",
     "name": "Citadel",
-    "total": 110,
+    "total": 111,
     "easy": 13,
-    "medium": 62,
+    "medium": 63,
     "hard": 35,
     "interviewTip": null,
     "featured": false
@@ -460,12 +460,22 @@
     "featured": false
   },
   {
+    "id": "cognizant",
+    "name": "Cognizant",
+    "total": 107,
+    "easy": 32,
+    "medium": 71,
+    "hard": 4,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "intuit",
     "name": "Intuit",
-    "total": 105,
+    "total": 106,
     "easy": 12,
     "medium": 70,
-    "hard": 23,
+    "hard": 24,
     "interviewTip": "Work on backtracking and dynamic programming.",
     "featured": false
   },
@@ -482,29 +492,19 @@
   {
     "id": "snowflake",
     "name": "Snowflake",
-    "total": 101,
-    "easy": 13,
-    "medium": 68,
-    "hard": 20,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "cognizant",
-    "name": "Cognizant",
-    "total": 100,
-    "easy": 30,
-    "medium": 68,
-    "hard": 2,
+    "total": 105,
+    "easy": 15,
+    "medium": 69,
+    "hard": 21,
     "interviewTip": null,
     "featured": false
   },
   {
     "id": "expedia",
     "name": "Expedia",
-    "total": 97,
+    "total": 100,
     "easy": 20,
-    "medium": 65,
+    "medium": 68,
     "hard": 12,
     "interviewTip": "Practice stack-based problems and recursion.",
     "featured": false
@@ -512,20 +512,20 @@
   {
     "id": "morgan-stanley",
     "name": "Morgan Stanley",
-    "total": 96,
-    "easy": 15,
-    "medium": 72,
-    "hard": 9,
+    "total": 99,
+    "easy": 16,
+    "medium": 73,
+    "hard": 10,
     "interviewTip": null,
     "featured": false
   },
   {
     "id": "nutanix",
     "name": "Nutanix",
-    "total": 90,
+    "total": 93,
     "easy": 8,
-    "medium": 61,
-    "hard": 21,
+    "medium": 62,
+    "hard": 23,
     "interviewTip": null,
     "featured": false
   },
@@ -540,6 +540,16 @@
     "featured": false
   },
   {
+    "id": "meesho",
+    "name": "Meesho",
+    "total": 85,
+    "easy": 1,
+    "medium": 66,
+    "hard": 18,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "doordash",
     "name": "DoorDash",
     "total": 84,
@@ -550,13 +560,13 @@
     "featured": false
   },
   {
-    "id": "meesho",
-    "name": "Meesho",
-    "total": 84,
-    "easy": 1,
-    "medium": 65,
-    "hard": 18,
-    "interviewTip": null,
+    "id": "snap",
+    "name": "Snap",
+    "total": 83,
+    "easy": 5,
+    "medium": 49,
+    "hard": 29,
+    "interviewTip": "Focus on graphs and dynamic programming.",
     "featured": false
   },
   {
@@ -570,6 +580,26 @@
     "featured": false
   },
   {
+    "id": "pinterest",
+    "name": "Pinterest",
+    "total": 81,
+    "easy": 4,
+    "medium": 49,
+    "hard": 28,
+    "interviewTip": "Master recursion and divide and conquer techniques.",
+    "featured": false
+  },
+  {
+    "id": "wipro",
+    "name": "Wipro",
+    "total": 81,
+    "easy": 15,
+    "medium": 66,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "hcl",
     "name": "HCL",
     "total": 80,
@@ -580,41 +610,11 @@
     "featured": false
   },
   {
-    "id": "pinterest",
-    "name": "Pinterest",
-    "total": 80,
-    "easy": 4,
-    "medium": 48,
-    "hard": 28,
-    "interviewTip": "Master recursion and divide and conquer techniques.",
-    "featured": false
-  },
-  {
-    "id": "snap",
-    "name": "Snap",
-    "total": 80,
-    "easy": 5,
-    "medium": 46,
-    "hard": 29,
-    "interviewTip": "Focus on graphs and dynamic programming.",
-    "featured": false
-  },
-  {
-    "id": "wipro",
-    "name": "Wipro",
-    "total": 80,
-    "easy": 14,
-    "medium": 66,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "airbnb",
     "name": "Airbnb",
-    "total": 79,
+    "total": 80,
     "easy": 14,
-    "medium": 40,
+    "medium": 41,
     "hard": 25,
     "interviewTip": "Practice graph traversal and backtracking.",
     "featured": false
@@ -622,10 +622,20 @@
   {
     "id": "samsung",
     "name": "Samsung",
-    "total": 72,
+    "total": 75,
     "easy": 15,
-    "medium": 37,
-    "hard": 20,
+    "medium": 39,
+    "hard": 21,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "roblox",
+    "name": "Roblox",
+    "total": 75,
+    "easy": 11,
+    "medium": 46,
+    "hard": 18,
     "interviewTip": null,
     "featured": false
   },
@@ -640,6 +650,16 @@
     "featured": false
   },
   {
+    "id": "sap",
+    "name": "SAP",
+    "total": 70,
+    "easy": 23,
+    "medium": 36,
+    "hard": 11,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "paytm",
     "name": "Paytm",
     "total": 69,
@@ -650,51 +670,31 @@
     "featured": false
   },
   {
-    "id": "sap",
-    "name": "SAP",
-    "total": 69,
-    "easy": 22,
-    "medium": 36,
-    "hard": 11,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "roblox",
-    "name": "Roblox",
-    "total": 68,
-    "easy": 8,
-    "medium": 42,
-    "hard": 18,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "barclays",
     "name": "Barclays",
-    "total": 65,
+    "total": 67,
     "easy": 7,
-    "medium": 54,
-    "hard": 4,
+    "medium": 55,
+    "hard": 5,
     "interviewTip": null,
     "featured": false
   },
   {
     "id": "capital-one",
     "name": "Capital One",
-    "total": 63,
-    "easy": 13,
-    "medium": 40,
-    "hard": 10,
+    "total": 66,
+    "easy": 14,
+    "medium": 41,
+    "hard": 11,
     "interviewTip": null,
     "featured": false
   },
   {
     "id": "lyft",
     "name": "Lyft",
-    "total": 63,
+    "total": 64,
     "easy": 9,
-    "medium": 42,
+    "medium": 43,
     "hard": 12,
     "interviewTip": "Focus on two-pointer and sliding window techniques.",
     "featured": false
@@ -702,9 +702,9 @@
   {
     "id": "capgemini",
     "name": "Capgemini",
-    "total": 62,
-    "easy": 17,
-    "medium": 43,
+    "total": 64,
+    "easy": 18,
+    "medium": 44,
     "hard": 2,
     "interviewTip": null,
     "featured": false
@@ -712,9 +712,9 @@
   {
     "id": "mathworks",
     "name": "MathWorks",
-    "total": 62,
+    "total": 63,
     "easy": 13,
-    "medium": 36,
+    "medium": 37,
     "hard": 13,
     "interviewTip": null,
     "featured": false
@@ -722,20 +722,30 @@
   {
     "id": "mastercard",
     "name": "Mastercard",
-    "total": 60,
+    "total": 62,
     "easy": 5,
-    "medium": 53,
-    "hard": 2,
+    "medium": 54,
+    "hard": 3,
     "interviewTip": null,
     "featured": false
   },
   {
     "id": "qualcomm",
     "name": "Qualcomm",
-    "total": 58,
+    "total": 60,
     "easy": 29,
-    "medium": 22,
+    "medium": 24,
     "hard": 7,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "anduril",
+    "name": "Anduril",
+    "total": 57,
+    "easy": 9,
+    "medium": 40,
+    "hard": 8,
     "interviewTip": null,
     "featured": false
   },
@@ -750,12 +760,12 @@
     "featured": false
   },
   {
-    "id": "anduril",
-    "name": "Anduril",
+    "id": "epam-systems",
+    "name": "EPAM Systems",
     "total": 54,
-    "easy": 9,
-    "medium": 37,
-    "hard": 8,
+    "easy": 17,
+    "medium": 33,
+    "hard": 4,
     "interviewTip": null,
     "featured": false
   },
@@ -782,38 +792,18 @@
   {
     "id": "tesla",
     "name": "Tesla",
-    "total": 50,
+    "total": 51,
     "easy": 14,
-    "medium": 29,
+    "medium": 30,
     "hard": 7,
     "interviewTip": "Work on graph traversal and dynamic programming.",
     "featured": false
   },
   {
-    "id": "jpmorgan-chase",
-    "name": "JPMorgan Chase",
-    "total": 50,
-    "easy": 0,
-    "medium": 50,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "epam-systems",
-    "name": "EPAM Systems",
-    "total": 49,
-    "easy": 16,
-    "medium": 30,
-    "hard": 3,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "palo-alto-networks",
     "name": "Palo Alto Networks",
-    "total": 49,
-    "easy": 12,
+    "total": 51,
+    "easy": 14,
     "medium": 30,
     "hard": 7,
     "interviewTip": null,
@@ -850,6 +840,26 @@
     "featured": false
   },
   {
+    "id": "sprinklr",
+    "name": "Sprinklr",
+    "total": 46,
+    "easy": 1,
+    "medium": 23,
+    "hard": 22,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "agoda",
+    "name": "Agoda",
+    "total": 45,
+    "easy": 15,
+    "medium": 28,
+    "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "deloitte",
     "name": "Deloitte",
     "total": 44,
@@ -860,31 +870,21 @@
     "featured": false
   },
   {
-    "id": "agoda",
-    "name": "Agoda",
-    "total": 43,
-    "easy": 13,
-    "medium": 28,
-    "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "sprinklr",
-    "name": "Sprinklr",
-    "total": 43,
-    "easy": 1,
-    "medium": 21,
-    "hard": 21,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "works",
     "name": "Works",
     "total": 43,
     "easy": 11,
     "medium": 24,
+    "hard": 8,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "docusign",
+    "name": "Docusign",
+    "total": 42,
+    "easy": 6,
+    "medium": 28,
     "hard": 8,
     "interviewTip": null,
     "featured": false
@@ -900,12 +900,12 @@
     "featured": false
   },
   {
-    "id": "docusign",
-    "name": "Docusign",
-    "total": 40,
-    "easy": 5,
-    "medium": 28,
-    "hard": 7,
+    "id": "arista",
+    "name": "Arista Networks",
+    "total": 41,
+    "easy": 10,
+    "medium": 27,
+    "hard": 4,
     "interviewTip": null,
     "featured": false
   },
@@ -920,12 +920,12 @@
     "featured": false
   },
   {
-    "id": "arista-networks",
-    "name": "Arista Networks",
+    "id": "media-net",
+    "name": "Media.net",
     "total": 39,
-    "easy": 10,
-    "medium": 26,
-    "hard": 3,
+    "easy": 5,
+    "medium": 18,
+    "hard": 16,
     "interviewTip": null,
     "featured": false
   },
@@ -940,22 +940,22 @@
     "featured": false
   },
   {
+    "id": "josh-technology",
+    "name": "josh technology",
+    "total": 38,
+    "easy": 8,
+    "medium": 27,
+    "hard": 3,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "quora",
     "name": "Quora",
     "total": 37,
     "easy": 10,
     "medium": 23,
     "hard": 4,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "josh-technology",
-    "name": "josh technology",
-    "total": 36,
-    "easy": 8,
-    "medium": 25,
-    "hard": 3,
     "interviewTip": null,
     "featured": false
   },
@@ -970,32 +970,22 @@
     "featured": false
   },
   {
+    "id": "turing",
+    "name": "Turing",
+    "total": 36,
+    "easy": 7,
+    "medium": 23,
+    "hard": 6,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "alibaba",
     "name": "Alibaba",
     "total": 35,
     "easy": 9,
     "medium": 18,
     "hard": 8,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "media-net",
-    "name": "Media.net",
-    "total": 35,
-    "easy": 4,
-    "medium": 17,
-    "hard": 14,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "turing",
-    "name": "Turing",
-    "total": 35,
-    "easy": 7,
-    "medium": 23,
-    "hard": 5,
     "interviewTip": null,
     "featured": false
   },
@@ -1022,10 +1012,20 @@
   {
     "id": "autodesk",
     "name": "Autodesk",
-    "total": 31,
-    "easy": 8,
+    "total": 33,
+    "easy": 10,
     "medium": 16,
     "hard": 7,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "rippling",
+    "name": "Rippling",
+    "total": 32,
+    "easy": 2,
+    "medium": 21,
+    "hard": 9,
     "interviewTip": null,
     "featured": false
   },
@@ -1050,12 +1050,32 @@
     "featured": false
   },
   {
+    "id": "tekion",
+    "name": "Tekion",
+    "total": 31,
+    "easy": 1,
+    "medium": 21,
+    "hard": 9,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "grammarly",
     "name": "Grammarly",
     "total": 30,
     "easy": 7,
     "medium": 19,
     "hard": 4,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "squarepoint-capital",
+    "name": "Squarepoint Capital",
+    "total": 30,
+    "easy": 2,
+    "medium": 19,
+    "hard": 9,
     "interviewTip": null,
     "featured": false
   },
@@ -1070,22 +1090,32 @@
     "featured": false
   },
   {
-    "id": "rippling",
-    "name": "Rippling",
-    "total": 29,
-    "easy": 1,
-    "medium": 19,
-    "hard": 9,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "waymo",
     "name": "Waymo",
     "total": 29,
     "easy": 1,
     "medium": 16,
     "hard": 12,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "american-express",
+    "name": "American Express",
+    "total": 29,
+    "easy": 8,
+    "medium": 15,
+    "hard": 6,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "total": 29,
+    "easy": 5,
+    "medium": 18,
+    "hard": 6,
     "interviewTip": null,
     "featured": false
   },
@@ -1130,22 +1160,12 @@
     "featured": false
   },
   {
-    "id": "american-express",
-    "name": "American Express",
-    "total": 27,
-    "easy": 8,
-    "medium": 13,
-    "hard": 6,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "tekion",
-    "name": "Tekion",
-    "total": 27,
-    "easy": 1,
-    "medium": 19,
-    "hard": 7,
+    "id": "grab",
+    "name": "Grab",
+    "total": 28,
+    "easy": 5,
+    "medium": 20,
+    "hard": 3,
     "interviewTip": null,
     "featured": false
   },
@@ -1160,33 +1180,13 @@
     "featured": false
   },
   {
-    "id": "grab",
-    "name": "Grab",
-    "total": 26,
-    "easy": 5,
-    "medium": 18,
-    "hard": 3,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "spotify",
     "name": "Spotify",
-    "total": 26,
-    "easy": 10,
+    "total": 27,
+    "easy": 11,
     "medium": 10,
     "hard": 6,
     "interviewTip": "Focus on sorting, searching, and heaps.",
-    "featured": false
-  },
-  {
-    "id": "squarepoint-capital",
-    "name": "Squarepoint Capital",
-    "total": 26,
-    "easy": 2,
-    "medium": 18,
-    "hard": 6,
-    "interviewTip": null,
     "featured": false
   },
   {
@@ -1206,16 +1206,6 @@
     "easy": 10,
     "medium": 14,
     "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "mongodb",
-    "name": "MongoDB",
-    "total": 25,
-    "easy": 4,
-    "medium": 15,
-    "hard": 6,
     "interviewTip": null,
     "featured": false
   },
@@ -1290,6 +1280,36 @@
     "featured": false
   },
   {
+    "id": "siemens",
+    "name": "Siemens",
+    "total": 23,
+    "easy": 6,
+    "medium": 14,
+    "hard": 3,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "okta",
+    "name": "Okta",
+    "total": 23,
+    "easy": 0,
+    "medium": 15,
+    "hard": 8,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "j-p-morgan",
+    "name": "JPMorgan Chase",
+    "total": 22,
+    "easy": 9,
+    "medium": 11,
+    "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "deutsche-bank",
     "name": "Deutsche Bank",
     "total": 22,
@@ -1310,32 +1330,12 @@
     "featured": false
   },
   {
-    "id": "j-p-morgan",
-    "name": "JPMorgan Chase",
-    "total": 22,
-    "easy": 9,
-    "medium": 11,
-    "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "audible",
     "name": "Audible",
     "total": 21,
     "easy": 8,
     "medium": 9,
     "hard": 4,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "siemens",
-    "name": "Siemens",
-    "total": 21,
-    "easy": 6,
-    "medium": 12,
-    "hard": 3,
     "interviewTip": null,
     "featured": false
   },
@@ -1370,10 +1370,10 @@
     "featured": false
   },
   {
-    "id": "booking-com",
+    "id": "booking",
     "name": "Booking.com",
-    "total": 20,
-    "easy": 3,
+    "total": 21,
+    "easy": 4,
     "medium": 12,
     "hard": 5,
     "interviewTip": null,
@@ -1382,10 +1382,40 @@
   {
     "id": "juspay",
     "name": "Juspay",
-    "total": 20,
+    "total": 21,
     "easy": 2,
-    "medium": 13,
+    "medium": 14,
     "hard": 5,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "tinkoff",
+    "name": "Tinkoff",
+    "total": 21,
+    "easy": 8,
+    "medium": 13,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "wells-fargo",
+    "name": "Wells Fargo",
+    "total": 21,
+    "easy": 9,
+    "medium": 10,
+    "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "two-sigma",
+    "name": "Two Sigma",
+    "total": 21,
+    "easy": 3,
+    "medium": 12,
+    "hard": 6,
     "interviewTip": null,
     "featured": false
   },
@@ -1400,22 +1430,12 @@
     "featured": false
   },
   {
-    "id": "tinkoff",
-    "name": "Tinkoff",
+    "id": "bny-mellon",
+    "name": "BNY Mellon",
     "total": 20,
-    "easy": 8,
-    "medium": 12,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "wells-fargo",
-    "name": "Wells Fargo",
-    "total": 20,
-    "easy": 9,
-    "medium": 9,
-    "hard": 2,
+    "easy": 1,
+    "medium": 11,
+    "hard": 8,
     "interviewTip": null,
     "featured": false
   },
@@ -1440,16 +1460,6 @@
     "featured": false
   },
   {
-    "id": "bny-mellon",
-    "name": "BNY Mellon",
-    "total": 19,
-    "easy": 1,
-    "medium": 10,
-    "hard": 8,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "makemytrip",
     "name": "MakeMyTrip",
     "total": 19,
@@ -1466,16 +1476,6 @@
     "easy": 7,
     "medium": 10,
     "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "two-sigma",
-    "name": "Two Sigma",
-    "total": 19,
-    "easy": 3,
-    "medium": 11,
-    "hard": 5,
     "interviewTip": null,
     "featured": false
   },
@@ -1502,10 +1502,30 @@
   {
     "id": "godaddy",
     "name": "GoDaddy",
-    "total": 18,
+    "total": 19,
     "easy": 5,
-    "medium": 10,
+    "medium": 11,
     "hard": 3,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "roku",
+    "name": "Roku",
+    "total": 19,
+    "easy": 2,
+    "medium": 11,
+    "hard": 6,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "amd",
+    "name": "AMD",
+    "total": 19,
+    "easy": 9,
+    "medium": 10,
+    "hard": 0,
     "interviewTip": null,
     "featured": false
   },
@@ -1520,42 +1540,32 @@
     "featured": false
   },
   {
-    "id": "okta",
-    "name": "Okta",
-    "total": 18,
-    "easy": 0,
-    "medium": 13,
-    "hard": 5,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "roku",
-    "name": "Roku",
-    "total": 18,
-    "easy": 2,
-    "medium": 10,
-    "hard": 6,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "akuna-capital",
     "name": "Akuna Capital",
-    "total": 17,
+    "total": 18,
     "easy": 1,
     "medium": 8,
-    "hard": 8,
+    "hard": 9,
     "interviewTip": null,
     "featured": false
   },
   {
-    "id": "amd",
-    "name": "AMD",
-    "total": 17,
-    "easy": 8,
-    "medium": 9,
-    "hard": 0,
+    "id": "openai",
+    "name": "OpenAI",
+    "total": 18,
+    "easy": 1,
+    "medium": 15,
+    "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "inmobi",
+    "name": "InMobi",
+    "total": 18,
+    "easy": 0,
+    "medium": 7,
+    "hard": 11,
     "interviewTip": null,
     "featured": false
   },
@@ -1590,22 +1600,32 @@
     "featured": false
   },
   {
-    "id": "openai",
-    "name": "OpenAI",
-    "total": 17,
-    "easy": 1,
-    "medium": 14,
-    "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "capital",
     "name": "Capital",
     "total": 17,
     "easy": 8,
     "medium": 8,
     "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "zscaler",
+    "name": "ZScaler",
+    "total": 17,
+    "easy": 4,
+    "medium": 7,
+    "hard": 6,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "sigmoid",
+    "name": "Sigmoid",
+    "total": 17,
+    "easy": 4,
+    "medium": 11,
+    "hard": 2,
     "interviewTip": null,
     "featured": false
   },
@@ -1670,12 +1690,12 @@
     "featured": false
   },
   {
-    "id": "zscaler",
-    "name": "ZScaler",
+    "id": "cohesity",
+    "name": "Cohesity",
     "total": 16,
-    "easy": 3,
+    "easy": 2,
     "medium": 7,
-    "hard": 6,
+    "hard": 7,
     "interviewTip": null,
     "featured": false
   },
@@ -1700,16 +1720,6 @@
     "featured": false
   },
   {
-    "id": "cohesity",
-    "name": "Cohesity",
-    "total": 15,
-    "easy": 2,
-    "medium": 7,
-    "hard": 6,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "moloco",
     "name": "Moloco",
     "total": 15,
@@ -1726,16 +1736,6 @@
     "easy": 1,
     "medium": 10,
     "hard": 4,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "sigmoid",
-    "name": "Sigmoid",
-    "total": 15,
-    "easy": 4,
-    "medium": 10,
-    "hard": 1,
     "interviewTip": null,
     "featured": false
   },
@@ -1766,6 +1766,26 @@
     "easy": 2,
     "medium": 11,
     "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "akamai",
+    "name": "Akamai",
+    "total": 15,
+    "easy": 8,
+    "medium": 7,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "general-motors",
+    "name": "General Motors",
+    "total": 15,
+    "easy": 1,
+    "medium": 9,
+    "hard": 5,
     "interviewTip": null,
     "featured": false
   },
@@ -1820,12 +1840,12 @@
     "featured": false
   },
   {
-    "id": "akamai",
-    "name": "Akamai",
-    "total": 13,
-    "easy": 6,
-    "medium": 7,
-    "hard": 0,
+    "id": "arcesium",
+    "name": "Arcesium",
+    "total": 14,
+    "easy": 0,
+    "medium": 8,
+    "hard": 6,
     "interviewTip": null,
     "featured": false
   },
@@ -1846,26 +1866,6 @@
     "easy": 3,
     "medium": 7,
     "hard": 3,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "general-motors",
-    "name": "General Motors",
-    "total": 13,
-    "easy": 1,
-    "medium": 8,
-    "hard": 4,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "inmobi",
-    "name": "InMobi",
-    "total": 13,
-    "easy": 0,
-    "medium": 4,
-    "hard": 9,
     "interviewTip": null,
     "featured": false
   },
@@ -1902,10 +1902,30 @@
   {
     "id": "dp-world",
     "name": "DP world",
-    "total": 12,
+    "total": 13,
     "easy": 0,
     "medium": 9,
-    "hard": 3,
+    "hard": 4,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "netapp",
+    "name": "NetApp",
+    "total": 13,
+    "easy": 4,
+    "medium": 9,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "pornhub",
+    "name": "PornHub",
+    "total": 13,
+    "easy": 2,
+    "medium": 10,
+    "hard": 1,
     "interviewTip": null,
     "featured": false
   },
@@ -1970,6 +1990,56 @@
     "featured": false
   },
   {
+    "id": "coinbase",
+    "name": "Coinbase",
+    "total": 12,
+    "easy": 2,
+    "medium": 9,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "crowdstrike",
+    "name": "CrowdStrike",
+    "total": 12,
+    "easy": 2,
+    "medium": 9,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "disney",
+    "name": "Disney",
+    "total": 12,
+    "easy": 1,
+    "medium": 10,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "ozon",
+    "name": "Ozon",
+    "total": 12,
+    "easy": 6,
+    "medium": 5,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "verily",
+    "name": "Verily",
+    "total": 12,
+    "easy": 1,
+    "medium": 8,
+    "hard": 3,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "applied-intuition",
     "name": "Applied Intuition",
     "total": 11,
@@ -1990,72 +2060,12 @@
     "featured": false
   },
   {
-    "id": "coinbase",
-    "name": "Coinbase",
-    "total": 11,
-    "easy": 2,
-    "medium": 8,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "crowdstrike",
-    "name": "CrowdStrike",
-    "total": 11,
-    "easy": 2,
-    "medium": 8,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "disney",
-    "name": "Disney",
-    "total": 11,
-    "easy": 1,
-    "medium": 9,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "hubspot",
     "name": "Hubspot",
     "total": 11,
     "easy": 3,
     "medium": 6,
     "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "netapp",
-    "name": "NetApp",
-    "total": 11,
-    "easy": 4,
-    "medium": 7,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "ozon",
-    "name": "Ozon",
-    "total": 11,
-    "easy": 6,
-    "medium": 4,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "pornhub",
-    "name": "PornHub",
-    "total": 11,
-    "easy": 2,
-    "medium": 9,
-    "hard": 0,
     "interviewTip": null,
     "featured": false
   },
@@ -2080,16 +2090,6 @@
     "featured": false
   },
   {
-    "id": "verily",
-    "name": "Verily",
-    "total": 11,
-    "easy": 1,
-    "medium": 8,
-    "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "wissen-technology",
     "name": "Wissen Technology",
     "total": 11,
@@ -2100,12 +2100,42 @@
     "featured": false
   },
   {
-    "id": "arcesium",
-    "name": "Arcesium",
-    "total": 10,
-    "easy": 0,
+    "id": "factset",
+    "name": "FactSet",
+    "total": 11,
+    "easy": 5,
     "medium": 6,
-    "hard": 4,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "nokia",
+    "name": "Nokia",
+    "total": 11,
+    "easy": 6,
+    "medium": 3,
+    "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "publicis-sapient",
+    "name": "Publicis Sapient",
+    "total": 11,
+    "easy": 3,
+    "medium": 6,
+    "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "lti",
+    "name": "LTI",
+    "total": 11,
+    "easy": 5,
+    "medium": 5,
+    "hard": 1,
     "interviewTip": null,
     "featured": false
   },
@@ -2190,6 +2220,36 @@
     "featured": false
   },
   {
+    "id": "confluent",
+    "name": "Confluent",
+    "total": 10,
+    "easy": 0,
+    "medium": 7,
+    "hard": 3,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "freshworks",
+    "name": "FreshWorks",
+    "total": 10,
+    "easy": 2,
+    "medium": 7,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "paypay",
+    "name": "PayPay",
+    "total": 10,
+    "easy": 3,
+    "medium": 6,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "appdynamics",
     "name": "AppDynamics",
     "total": 9,
@@ -2230,36 +2290,6 @@
     "featured": false
   },
   {
-    "id": "confluent",
-    "name": "Confluent",
-    "total": 9,
-    "easy": 0,
-    "medium": 7,
-    "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "factset",
-    "name": "FactSet",
-    "total": 9,
-    "easy": 4,
-    "medium": 5,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "freshworks",
-    "name": "FreshWorks",
-    "total": 9,
-    "easy": 1,
-    "medium": 7,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "instacart",
     "name": "Instacart",
     "total": 9,
@@ -2270,32 +2300,12 @@
     "featured": false
   },
   {
-    "id": "nokia",
-    "name": "Nokia",
-    "total": 9,
-    "easy": 5,
-    "medium": 2,
-    "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "opentext",
     "name": "opentext",
     "total": 9,
     "easy": 6,
     "medium": 3,
     "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "publicis-sapient",
-    "name": "Publicis Sapient",
-    "total": 9,
-    "easy": 2,
-    "medium": 5,
-    "hard": 2,
     "interviewTip": null,
     "featured": false
   },
@@ -2340,6 +2350,36 @@
     "featured": false
   },
   {
+    "id": "kla",
+    "name": "KLA",
+    "total": 9,
+    "easy": 1,
+    "medium": 4,
+    "hard": 4,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "oyo",
+    "name": "oyo",
+    "total": 9,
+    "easy": 2,
+    "medium": 6,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "virtu-financial",
+    "name": "Virtu Financial",
+    "total": 9,
+    "easy": 6,
+    "medium": 1,
+    "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "asana",
     "name": "Asana",
     "total": 8,
@@ -2380,26 +2420,6 @@
     "featured": false
   },
   {
-    "id": "kla",
-    "name": "KLA",
-    "total": 8,
-    "easy": 1,
-    "medium": 3,
-    "hard": 4,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "lti",
-    "name": "LTI",
-    "total": 8,
-    "easy": 4,
-    "medium": 3,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "nagarro",
     "name": "Nagarro",
     "total": 8,
@@ -2420,16 +2440,6 @@
     "featured": false
   },
   {
-    "id": "oyo",
-    "name": "oyo",
-    "total": 8,
-    "easy": 1,
-    "medium": 6,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "persistent-systems",
     "name": "persistent systems",
     "total": 8,
@@ -2445,6 +2455,56 @@
     "total": 8,
     "easy": 2,
     "medium": 5,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "groww",
+    "name": "Groww",
+    "total": 8,
+    "easy": 1,
+    "medium": 5,
+    "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "rakuten",
+    "name": "Rakuten",
+    "total": 8,
+    "easy": 1,
+    "medium": 6,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "shopee",
+    "name": "Shopee",
+    "total": 8,
+    "easy": 0,
+    "medium": 7,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "teradata",
+    "name": "Teradata",
+    "total": 8,
+    "easy": 0,
+    "medium": 3,
+    "hard": 5,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "pwc",
+    "name": "Pwc",
+    "total": 8,
+    "easy": 4,
+    "medium": 3,
     "hard": 1,
     "interviewTip": null,
     "featured": false
@@ -2476,16 +2536,6 @@
     "easy": 0,
     "medium": 4,
     "hard": 3,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "groww",
-    "name": "Groww",
-    "total": 7,
-    "easy": 1,
-    "medium": 5,
-    "hard": 1,
     "interviewTip": null,
     "featured": false
   },
@@ -2530,26 +2580,6 @@
     "featured": false
   },
   {
-    "id": "rakuten",
-    "name": "Rakuten",
-    "total": 7,
-    "easy": 1,
-    "medium": 5,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "shopee",
-    "name": "Shopee",
-    "total": 7,
-    "easy": 0,
-    "medium": 6,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "urban-company",
     "name": "Urban Company",
     "total": 7,
@@ -2586,6 +2616,36 @@
     "easy": 3,
     "medium": 3,
     "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "wise",
+    "name": "Wise",
+    "total": 7,
+    "easy": 1,
+    "medium": 6,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "zs-associates",
+    "name": "ZS Associates",
+    "total": 7,
+    "easy": 1,
+    "medium": 5,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "the-trade-desk",
+    "name": "The Trade Desk",
+    "total": 7,
+    "easy": 0,
+    "medium": 5,
+    "hard": 2,
     "interviewTip": null,
     "featured": false
   },
@@ -2720,16 +2780,6 @@
     "featured": false
   },
   {
-    "id": "paypay",
-    "name": "PayPay",
-    "total": 6,
-    "easy": 2,
-    "medium": 3,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "point72",
     "name": "Point72",
     "total": 6,
@@ -2800,31 +2850,11 @@
     "featured": false
   },
   {
-    "id": "virtu-financial",
-    "name": "Virtu Financial",
-    "total": 6,
-    "easy": 5,
-    "medium": 1,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "virtusa",
     "name": "Virtusa",
     "total": 6,
     "easy": 3,
     "medium": 3,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "wise",
-    "name": "Wise",
-    "total": 6,
-    "easy": 1,
-    "medium": 5,
     "hard": 0,
     "interviewTip": null,
     "featured": false
@@ -2850,36 +2880,6 @@
     "featured": false
   },
   {
-    "id": "zs-associates",
-    "name": "ZS Associates",
-    "total": 6,
-    "easy": 1,
-    "medium": 5,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "arista",
-    "name": "Arista Networks",
-    "total": 6,
-    "easy": 3,
-    "medium": 2,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "booking",
-    "name": "Booking.com",
-    "total": 6,
-    "easy": 1,
-    "medium": 4,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "drawbridge",
     "name": "Drawbridge",
     "total": 6,
@@ -2895,6 +2895,56 @@
     "total": 6,
     "easy": 3,
     "medium": 3,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "guidewire",
+    "name": "Guidewire",
+    "total": 6,
+    "easy": 0,
+    "medium": 6,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "nielsen",
+    "name": "Nielsen",
+    "total": 6,
+    "easy": 0,
+    "medium": 5,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "harness",
+    "name": "Harness",
+    "total": 6,
+    "easy": 0,
+    "medium": 3,
+    "hard": 3,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "thoughtspot",
+    "name": "thoughtspot",
+    "total": 6,
+    "easy": 0,
+    "medium": 2,
+    "hard": 4,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "trexquant",
+    "name": "Trexquant",
+    "total": 6,
+    "easy": 1,
+    "medium": 5,
     "hard": 0,
     "interviewTip": null,
     "featured": false
@@ -3010,16 +3060,6 @@
     "featured": false
   },
   {
-    "id": "guidewire",
-    "name": "Guidewire",
-    "total": 5,
-    "easy": 0,
-    "medium": 5,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "gusto",
     "name": "Gusto",
     "total": 5,
@@ -3036,16 +3076,6 @@
     "easy": 3,
     "medium": 2,
     "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "nielsen",
-    "name": "Nielsen",
-    "total": 5,
-    "easy": 0,
-    "medium": 4,
-    "hard": 1,
     "interviewTip": null,
     "featured": false
   },
@@ -3100,26 +3130,6 @@
     "featured": false
   },
   {
-    "id": "teradata",
-    "name": "Teradata",
-    "total": 5,
-    "easy": 0,
-    "medium": 2,
-    "hard": 3,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "the-trade-desk",
-    "name": "The Trade Desk",
-    "total": 5,
-    "easy": 0,
-    "medium": 4,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "toast",
     "name": "Toast",
     "total": 5,
@@ -3170,6 +3180,36 @@
     "featured": false
   },
   {
+    "id": "altimetrik",
+    "name": "Altimetrik",
+    "total": 5,
+    "easy": 4,
+    "medium": 1,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "devrev",
+    "name": "DevRev",
+    "total": 5,
+    "easy": 1,
+    "medium": 2,
+    "hard": 2,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "hpe",
+    "name": "HPE",
+    "total": 5,
+    "easy": 2,
+    "medium": 3,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "acko",
     "name": "Acko",
     "total": 4,
@@ -3185,16 +3225,6 @@
     "total": 4,
     "easy": 2,
     "medium": 2,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "altimetrik",
-    "name": "Altimetrik",
-    "total": 4,
-    "easy": 3,
-    "medium": 1,
     "hard": 0,
     "interviewTip": null,
     "featured": false
@@ -3230,16 +3260,6 @@
     "featured": false
   },
   {
-    "id": "devrev",
-    "name": "DevRev",
-    "total": 4,
-    "easy": 1,
-    "medium": 1,
-    "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "earnin",
     "name": "EarnIn",
     "total": 4,
@@ -3270,28 +3290,8 @@
     "featured": false
   },
   {
-    "id": "harness",
-    "name": "Harness",
-    "total": 4,
-    "easy": 0,
-    "medium": 2,
-    "hard": 2,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "honeywell",
     "name": "Honeywell",
-    "total": 4,
-    "easy": 2,
-    "medium": 2,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "hpe",
-    "name": "HPE",
     "total": 4,
     "easy": 2,
     "medium": 2,
@@ -3380,16 +3380,6 @@
     "featured": false
   },
   {
-    "id": "pwc",
-    "name": "Pwc",
-    "total": 4,
-    "easy": 3,
-    "medium": 0,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "societe-generale",
     "name": "Societe Generale",
     "total": 4,
@@ -3406,26 +3396,6 @@
     "easy": 0,
     "medium": 3,
     "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "thoughtspot",
-    "name": "thoughtspot",
-    "total": 4,
-    "easy": 0,
-    "medium": 1,
-    "hard": 3,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "trexquant",
-    "name": "Trexquant",
-    "total": 4,
-    "easy": 0,
-    "medium": 4,
-    "hard": 0,
     "interviewTip": null,
     "featured": false
   },
@@ -3530,21 +3500,61 @@
     "featured": false
   },
   {
-    "id": "activision",
-    "name": "Activision",
-    "total": 3,
-    "easy": 1,
+    "id": "airwallex",
+    "name": "Airwallex",
+    "total": 4,
+    "easy": 0,
+    "medium": 4,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "carwale",
+    "name": "carwale",
+    "total": 4,
+    "easy": 2,
     "medium": 2,
     "hard": 0,
     "interviewTip": null,
     "featured": false
   },
   {
-    "id": "airwallex",
-    "name": "Airwallex",
-    "total": 3,
+    "id": "thoughtworks",
+    "name": "ThoughtWorks",
+    "total": 4,
+    "easy": 3,
+    "medium": 0,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "tower-research-capital",
+    "name": "Tower Research Capital",
+    "total": 4,
     "easy": 0,
     "medium": 3,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "worldquant",
+    "name": "WorldQuant",
+    "total": 4,
+    "easy": 0,
+    "medium": 1,
+    "hard": 3,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "activision",
+    "name": "Activision",
+    "total": 3,
+    "easy": 1,
+    "medium": 2,
     "hard": 0,
     "interviewTip": null,
     "featured": false
@@ -3575,16 +3585,6 @@
     "total": 3,
     "easy": 0,
     "medium": 3,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "carwale",
-    "name": "carwale",
-    "total": 3,
-    "easy": 2,
-    "medium": 1,
     "hard": 0,
     "interviewTip": null,
     "featured": false
@@ -3810,16 +3810,6 @@
     "featured": false
   },
   {
-    "id": "thoughtworks",
-    "name": "ThoughtWorks",
-    "total": 3,
-    "easy": 2,
-    "medium": 0,
-    "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "thousandeyes",
     "name": "ThousandEyes",
     "total": 3,
@@ -3860,32 +3850,12 @@
     "featured": false
   },
   {
-    "id": "tower-research-capital",
-    "name": "Tower Research Capital",
-    "total": 3,
-    "easy": 0,
-    "medium": 3,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "usaa",
     "name": "USAA",
     "total": 3,
     "easy": 2,
     "medium": 1,
     "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "worldquant",
-    "name": "WorldQuant",
-    "total": 3,
-    "easy": 0,
-    "medium": 1,
-    "hard": 2,
     "interviewTip": null,
     "featured": false
   },
@@ -3940,6 +3910,46 @@
     "featured": false
   },
   {
+    "id": "bank-of-america",
+    "name": "Bank of America",
+    "total": 3,
+    "easy": 3,
+    "medium": 0,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "ey",
+    "name": "EY",
+    "total": 3,
+    "easy": 1,
+    "medium": 2,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "mckinsey",
+    "name": "McKinsey",
+    "total": 3,
+    "easy": 0,
+    "medium": 3,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "stackadapt",
+    "name": "StackAdapt",
+    "total": 3,
+    "easy": 0,
+    "medium": 2,
+    "hard": 1,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "amadeus",
     "name": "Amadeus",
     "total": 2,
@@ -3952,16 +3962,6 @@
   {
     "id": "analytics-quotient",
     "name": "Analytics quotient",
-    "total": 2,
-    "easy": 2,
-    "medium": 0,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "bank-of-america",
-    "name": "Bank of America",
     "total": 2,
     "easy": 2,
     "medium": 0,
@@ -4005,16 +4005,6 @@
     "total": 2,
     "easy": 0,
     "medium": 2,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "ey",
-    "name": "EY",
-    "total": 2,
-    "easy": 1,
-    "medium": 1,
     "hard": 0,
     "interviewTip": null,
     "featured": false
@@ -4140,16 +4130,6 @@
     "featured": false
   },
   {
-    "id": "mckinsey",
-    "name": "McKinsey",
-    "total": 2,
-    "easy": 0,
-    "medium": 2,
-    "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
     "id": "mixpanel",
     "name": "Mixpanel",
     "total": 2,
@@ -4266,16 +4246,6 @@
     "easy": 1,
     "medium": 1,
     "hard": 0,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "stackadapt",
-    "name": "StackAdapt",
-    "total": 2,
-    "easy": 0,
-    "medium": 1,
-    "hard": 1,
     "interviewTip": null,
     "featured": false
   },
@@ -4430,6 +4400,16 @@
     "featured": false
   },
   {
+    "id": "fpt",
+    "name": "FPT",
+    "total": 2,
+    "easy": 1,
+    "medium": 1,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
     "id": "avalara",
     "name": "Avalara",
     "total": 1,
@@ -4546,16 +4526,6 @@
     "easy": 0,
     "medium": 0,
     "hard": 1,
-    "interviewTip": null,
-    "featured": false
-  },
-  {
-    "id": "fpt",
-    "name": "FPT",
-    "total": 1,
-    "easy": 0,
-    "medium": 1,
-    "hard": 0,
     "interviewTip": null,
     "featured": false
   },
@@ -5115,6 +5085,16 @@
     "total": 1,
     "easy": 0,
     "medium": 1,
+    "hard": 0,
+    "interviewTip": null,
+    "featured": false
+  },
+  {
+    "id": "bosch",
+    "name": "Bosch",
+    "total": 1,
+    "easy": 1,
+    "medium": 0,
     "hard": 0,
     "interviewTip": null,
     "featured": false

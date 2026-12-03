@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { acquireBodyScrollLock } from '../lib/bodyScrollLock';
 import styles from './ConfirmDialog.module.css';
 
 interface ConfirmDialogProps {
@@ -14,16 +15,16 @@ export default function ConfirmDialog({ title, body, confirmLabel, onConfirm, on
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
-    if (typeof document === 'undefined') return;
-    const origBodyOverflow = document.body.style.overflow;
-    const origHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = origBodyOverflow;
-      document.documentElement.style.overflow = origHtmlOverflow;
+    const releaseLock = acquireBodyScrollLock();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCancel();
     };
-  }, []);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      releaseLock();
+    };
+  }, [onCancel]);
 
   if (!mounted || typeof document === 'undefined') return null;
 

@@ -1,5 +1,6 @@
-import { ALL_TRACKS, TRACK_META, PUBLIC_TRACK_ORDER, getTrack } from '../data';
-import type { TrackId, Problem, ProblemLinks } from '../types';
+import { TRACK_META, PUBLIC_TRACK_ORDER, getTrack } from '../data';
+import type { TrackId, ProblemLinks } from '../types';
+import { addDaysToKey } from './date';
 
 export type SmartPlanStrategy =
   | 'interview_fast_track'
@@ -129,19 +130,24 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
 
   const validTracks = trackIds.length > 0 ? trackIds : PUBLIC_TRACK_ORDER;
 
-  // 1. Gather all candidates across selected tracks
+  // 1. Gather all candidates across selected tracks + track per-topic completion ratios
   const seenTitles = new Set<string>();
   const candidates: SmartPlanCandidate[] = [];
+  const topicCompletion = new Map<string, { solved: number; total: number }>();
 
   for (const trackId of validTracks) {
     const track = getTrack(trackId);
-    if (!track) continue;
     const meta = TRACK_META[trackId];
+    if (!track || !meta) continue;
 
     track.groups.forEach((group, gIdx) => {
+      const topicStat = topicCompletion.get(group.title) || { solved: 0, total: 0 };
       for (const p of group.problems) {
-        // Skip solved problems
-        if (progress[p.id]) continue;
+        topicStat.total += 1;
+        if (progress[p.id]) {
+          topicStat.solved += 1;
+          continue;
+        }
 
         // Deduplicate common problems across sheets (e.g. Two Sum in A2Z & Blind 75)
         const normTitle = p.title.trim().toLowerCase();
@@ -159,6 +165,7 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
           links: p.links,
         });
       }
+      topicCompletion.set(group.title, topicStat);
     });
   }
 
@@ -189,17 +196,19 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
     }
 
     case 'weakness_focus': {
-      // Group by topic and prioritize topics where user has unsolved items
-      // Interleave topics with low completion
+      // Prioritize topics with the lowest completion ratio; break ties with deeper/high-value topics (Trees, Graphs, DP)
       prioritizedPool.sort((a, b) => {
-        // Prioritize deeper topics like Trees, Graphs, DP that candidates frequently struggle with
+        const statA = topicCompletion.get(a.topicTitle);
+        const statB = topicCompletion.get(b.topicTitle);
+        const ratioA = statA && statA.total > 0 ? statA.solved / statA.total : 0;
+        const ratioB = statB && statB.total > 0 ? statB.solved / statB.total : 0;
+        if (Math.abs(ratioA - ratioB) > 0.05) {
+          return ratioA - ratioB;
+        }
         const scoreA = getTopicScore(a.topicTitle);
         const scoreB = getTopicScore(b.topicTitle);
-        // Reverse so core weak spots come into focus
-        if (Math.abs(scoreA - scoreB) > 4) {
-          return scoreA - scoreB;
-        }
-        return b.topicIndex - a.topicIndex;
+        if (scoreA !== scoreB) return scoreB - scoreA;
+        return a.topicIndex - b.topicIndex;
       });
       break;
     }
@@ -214,7 +223,7 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
 
   // 3. Build Day-by-Day Schedule
   const days: SmartPlanDay[] = [];
-  const startObj = parseFromDateKey(startDate);
+  const scheduledIds = new Set<string>();
 
   let poolIndex = 0;
   const poolEasy = prioritizedPool.filter((p) => p.difficulty.toLowerCase() === 'easy');
@@ -225,9 +234,21 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
   let medIdx = 0;
   let hardIdx = 0;
 
+  const takeNext = (pool: SmartPlanCandidate[], getIdx: () => number, setIdx: (n: number) => void) => {
+    while (getIdx() < pool.length) {
+      const candidate = pool[getIdx()];
+      setIdx(getIdx() + 1);
+      if (!scheduledIds.has(candidate.id)) {
+        scheduledIds.add(candidate.id);
+        return candidate;
+      }
+    }
+    return null;
+  };
+
   for (let d = 0; d < durationDays; d++) {
-    const curDate = new Date(startObj.getTime() + d * 86400000);
-    const dateKey = formatToDateKey(curDate);
+    const dateKey = addDaysToKey(startDate, d);
+    const curDate = parseFromDateKey(dateKey);
     const dayName = curDate.toLocaleDateString(undefined, { weekday: 'short' });
     const displayDate = curDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
@@ -251,30 +272,35 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
 
     if (strategy === 'difficulty_balanced') {
       // 1 Easy warm-up + (N-1) Mediums; occasional Hard every 4 days if problemsPerDay >= 3
-      if (easyIdx < poolEasy.length && problemsPerDay >= 2) {
-        dayProblems.push(poolEasy[easyIdx++]);
+      if (problemsPerDay >= 2) {
+        const easyItem = takeNext(poolEasy, () => easyIdx, (n) => { easyIdx = n; });
+        if (easyItem) dayProblems.push(easyItem);
       }
 
-      const shouldIncludeHard = (d + 1) % 4 === 0 && hardIdx < poolHard.length && problemsPerDay >= 3;
+      const shouldIncludeHard = (d + 1) % 4 === 0 && problemsPerDay >= 3;
       if (shouldIncludeHard) {
-        dayProblems.push(poolHard[hardIdx++]);
+        const hardItem = takeNext(poolHard, () => hardIdx, (n) => { hardIdx = n; });
+        if (hardItem) dayProblems.push(hardItem);
       }
 
-      while (dayProblems.length < problemsPerDay && medIdx < poolMedium.length) {
-        dayProblems.push(poolMedium[medIdx++]);
+      while (dayProblems.length < problemsPerDay) {
+        const medItem = takeNext(poolMedium, () => medIdx, (n) => { medIdx = n; });
+        if (!medItem) break;
+        dayProblems.push(medItem);
       }
 
-      // If medium ran out, fill from general pool
-      while (dayProblems.length < problemsPerDay && poolIndex < prioritizedPool.length) {
-        const candidate = prioritizedPool[poolIndex++];
-        if (!dayProblems.some((p) => p.id === candidate.id)) {
-          dayProblems.push(candidate);
-        }
+      // If medium ran out, fill from remaining unscheduled general pool
+      while (dayProblems.length < problemsPerDay) {
+        const fallback = takeNext(prioritizedPool, () => poolIndex, (n) => { poolIndex = n; });
+        if (!fallback) break;
+        dayProblems.push(fallback);
       }
     } else {
       // Sequential allocation from prioritizedPool
-      while (dayProblems.length < problemsPerDay && poolIndex < prioritizedPool.length) {
-        dayProblems.push(prioritizedPool[poolIndex++]);
+      while (dayProblems.length < problemsPerDay) {
+        const nextItem = takeNext(prioritizedPool, () => poolIndex, (n) => { poolIndex = n; });
+        if (!nextItem) break;
+        dayProblems.push(nextItem);
       }
     }
 

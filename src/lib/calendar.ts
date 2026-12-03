@@ -8,6 +8,18 @@ function toCalendarDateString(date: Date): string {
   return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 }
 
+function escapeIcsText(text: string): string {
+  return String(text || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\r?\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,');
+}
+
+function escapeMdCell(text: string): string {
+  return String(text || '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+}
+
 /**
  * Creates a 1-click Google Calendar Web Intent URL for a planned day.
  */
@@ -69,14 +81,17 @@ export function generateIcsCalendar(
   const start = new Date(year, month - 1, dateNum, startHour, 0, 0);
   const end = new Date(start.getTime() + durationHours * 3600 * 1000);
 
-  const summary =
+  const summary = escapeIcsText(
     items.length === 1
       ? `Pace DSA: ${items[0].title}`
-      : `Pace DSA: ${items.length} Problems (${items[0]?.topicTitle || 'Practice'})`;
+      : `Pace DSA: ${items.length} Problems (${items[0]?.topicTitle || 'Practice'})`
+  );
 
-  const description = items
-    .map((item, idx) => `${idx + 1}. [${item.difficulty || 'DSA'}] ${item.title}`)
-    .join('\\n');
+  const description = escapeIcsText(
+    items
+      .map((item, idx) => `${idx + 1}. [${item.difficulty || 'DSA'}] ${item.title}`)
+      .join('\n')
+  );
 
   const uid = `pace-${day}-${Date.now()}@pace.app`;
 
@@ -122,14 +137,17 @@ export function generateWeekIcsCalendar(
     const start = new Date(year, month - 1, dateNum, startHour, 0, 0);
     const end = new Date(start.getTime() + durationHours * 3600 * 1000);
 
-    const summary =
+    const summary = escapeIcsText(
       items.length === 1
         ? `Pace DSA: ${items[0].title}`
-        : `Pace DSA: ${items.length} Problems (${items[0]?.topicTitle || 'Practice'})`;
+        : `Pace DSA: ${items.length} Problems (${items[0]?.topicTitle || 'Practice'})`
+    );
 
-    const description = items
-      .map((item, idx) => `${idx + 1}. [${item.difficulty || 'DSA'}] ${item.title}`)
-      .join('\\n');
+    const description = escapeIcsText(
+      items
+        .map((item, idx) => `${idx + 1}. [${item.difficulty || 'DSA'}] ${item.title}`)
+        .join('\n')
+    );
 
     const uid = `pace-${day}-${Math.random().toString(36).slice(2, 8)}@pace.app`;
 
@@ -177,7 +195,7 @@ export function downloadIcsFile(filename: string, content: string) {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /**
@@ -206,7 +224,9 @@ export function generateMarkdownPlan(day: string, items: PlanItem[]): string {
       ? `[GFG](${item.links.gfg})`
       : '—';
 
-    lines.push(`| ${status} | ${item.title} | ${item.difficulty || 'DSA'} | ${item.topicTitle} | ${link} |`);
+    lines.push(
+      `| ${status} | ${escapeMdCell(item.title)} | ${escapeMdCell(item.difficulty || 'DSA')} | ${escapeMdCell(item.topicTitle)} | ${link} |`
+    );
   }
 
   lines.push('');

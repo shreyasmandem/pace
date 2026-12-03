@@ -13,7 +13,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/contains-duplicate/",
             "neetcode": "https://neetcode.io/problems/duplicate-integer?list=neetcode150",
-            "article": "https://neetcode.io/solutions/contains-duplicate"
+            "article": "https://neetcode.io/solutions/contains-duplicate",
+            "youtube": "https://www.youtube.com/watch?v=3OamzN90kPg"
           }
         },
         {
@@ -23,7 +24,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/valid-anagram/",
             "neetcode": "https://neetcode.io/problems/is-anagram?list=neetcode150",
-            "article": "https://neetcode.io/solutions/valid-anagram"
+            "article": "https://neetcode.io/solutions/valid-anagram",
+            "youtube": "https://www.youtube.com/watch?v=9UtInBqnCgA"
           }
         },
         {
@@ -33,7 +35,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/two-sum/",
             "neetcode": "https://neetcode.io/problems/two-integer-sum?list=neetcode150",
-            "article": "https://neetcode.io/solutions/two-sum"
+            "article": "https://neetcode.io/solutions/two-sum",
+            "youtube": "https://www.youtube.com/watch?v=KLlXCFG5TnA"
           }
         },
         {
@@ -43,7 +46,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/group-anagrams/",
             "neetcode": "https://neetcode.io/problems/anagram-groups?list=neetcode150",
-            "article": "https://neetcode.io/solutions/group-anagrams"
+            "article": "https://neetcode.io/solutions/group-anagrams",
+            "youtube": "https://www.youtube.com/watch?v=vzdNOK2oB2E"
           }
         },
         {
@@ -53,7 +57,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/",
             "neetcode": "https://neetcode.io/problems/top-k-elements-in-list?list=neetcode150",
-            "article": "https://neetcode.io/solutions/top-k-frequent-elements"
+            "article": "https://neetcode.io/solutions/top-k-frequent-elements",
+            "youtube": "https://www.youtube.com/watch?v=YPTqKIgVk-k"
           }
         },
         {
@@ -63,7 +68,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/",
             "neetcode": "https://neetcode.io/problems/string-encode-and-decode?list=neetcode150",
-            "article": "https://neetcode.io/solutions/encode-and-decode-strings"
+            "article": "https://neetcode.io/solutions/encode-and-decode-strings",
+            "youtube": "https://www.youtube.com/watch?v=B1k_sxOSgv8"
           }
         },
         {
@@ -73,7 +79,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/product-of-array-except-self/",
             "neetcode": "https://neetcode.io/problems/products-of-array-discluding-self?list=neetcode150",
-            "article": "https://neetcode.io/solutions/product-of-array-except-self"
+            "article": "https://neetcode.io/solutions/product-of-array-except-self",
+            "youtube": "https://www.youtube.com/watch?v=bNvIQI2wAjk"
           }
         },
         {
@@ -83,7 +90,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/valid-sudoku/",
             "neetcode": "https://neetcode.io/problems/valid-sudoku?list=neetcode150",
-            "article": "https://neetcode.io/solutions/valid-sudoku"
+            "article": "https://neetcode.io/solutions/valid-sudoku",
+            "youtube": "https://www.youtube.com/watch?v=TjFXEUCMqI8"
           }
         },
         {
@@ -93,7 +101,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-consecutive-sequence/",
             "neetcode": "https://neetcode.io/problems/longest-consecutive-sequence?list=neetcode150",
-            "article": "https://neetcode.io/solutions/longest-consecutive-sequence"
+            "article": "https://neetcode.io/solutions/longest-consecutive-sequence",
+            "youtube": "https://www.youtube.com/watch?v=P6RZZMu_maU"
           }
         }
       ]
@@ -109,7 +118,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/valid-palindrome/",
             "neetcode": "https://neetcode.io/problems/is-palindrome?list=neetcode150",
-            "article": "https://neetcode.io/solutions/valid-palindrome"
+            "article": "https://neetcode.io/solutions/valid-palindrome",
+            "youtube": "https://www.youtube.com/watch?v=jJXJ16kPFWg"
           }
         },
         {
@@ -119,7 +129,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
             "neetcode": "https://neetcode.io/problems/two-integer-sum-ii?list=neetcode150",
-            "article": "https://neetcode.io/solutions/two-sum-ii-input-array-is-sorted"
+            "article": "https://neetcode.io/solutions/two-sum-ii-input-array-is-sorted",
+            "youtube": "https://www.youtube.com/watch?v=cQ1Oz4ckceM"
           }
         },
         {
@@ -129,7 +140,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/3sum/",
             "neetcode": "https://neetcode.io/problems/three-integer-sum?list=neetcode150",
-            "article": "https://neetcode.io/solutions/3sum"
+            "article": "https://neetcode.io/solutions/3sum",
+            "youtube": "https://www.youtube.com/watch?v=jzZsG8n2R9A"
           }
         },
         {
@@ -139,7 +151,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/container-with-most-water/",
             "neetcode": "https://neetcode.io/problems/max-water-container?list=neetcode150",
-            "article": "https://neetcode.io/solutions/container-with-most-water"
+            "article": "https://neetcode.io/solutions/container-with-most-water",
+            "youtube": "https://www.youtube.com/watch?v=UuiTKBwPgAo"
           }
         },
         {
@@ -149,7 +162,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/trapping-rain-water/",
             "neetcode": "https://neetcode.io/problems/trapping-rain-water?list=neetcode150",
-            "article": "https://neetcode.io/solutions/trapping-rain-water"
+            "article": "https://neetcode.io/solutions/trapping-rain-water",
+            "youtube": "https://www.youtube.com/watch?v=ZI2z5pq0TqA"
           }
         }
       ]
@@ -165,7 +179,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
             "neetcode": "https://neetcode.io/problems/buy-and-sell-crypto?list=neetcode150",
-            "article": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock"
+            "article": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock",
+            "youtube": "https://www.youtube.com/watch?v=1pkOgXD63yU"
           }
         },
         {
@@ -175,7 +190,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
             "neetcode": "https://neetcode.io/problems/longest-substring-without-duplicates?list=neetcode150",
-            "article": "https://neetcode.io/solutions/longest-substring-without-repeating-characters"
+            "article": "https://neetcode.io/solutions/longest-substring-without-repeating-characters",
+            "youtube": "https://www.youtube.com/watch?v=wiGpQwVHdE0"
           }
         },
         {
@@ -185,7 +201,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-repeating-character-replacement/",
             "neetcode": "https://neetcode.io/problems/longest-repeating-substring-with-replacement?list=neetcode150",
-            "article": "https://neetcode.io/solutions/longest-repeating-character-replacement"
+            "article": "https://neetcode.io/solutions/longest-repeating-character-replacement",
+            "youtube": "https://www.youtube.com/watch?v=gqXU1UyA8pk"
           }
         },
         {
@@ -195,7 +212,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/permutation-in-string/",
             "neetcode": "https://neetcode.io/problems/permutation-string?list=neetcode150",
-            "article": "https://neetcode.io/solutions/permutation-in-string"
+            "article": "https://neetcode.io/solutions/permutation-in-string",
+            "youtube": "https://www.youtube.com/watch?v=UbyhOgBN834"
           }
         },
         {
@@ -205,7 +223,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/minimum-window-substring/",
             "neetcode": "https://neetcode.io/problems/minimum-window-with-characters?list=neetcode150",
-            "article": "https://neetcode.io/solutions/minimum-window-substring"
+            "article": "https://neetcode.io/solutions/minimum-window-substring",
+            "youtube": "https://www.youtube.com/watch?v=jSto0O4AJbM"
           }
         },
         {
@@ -215,7 +234,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/sliding-window-maximum/",
             "neetcode": "https://neetcode.io/problems/sliding-window-maximum?list=neetcode150",
-            "article": "https://neetcode.io/solutions/sliding-window-maximum"
+            "article": "https://neetcode.io/solutions/sliding-window-maximum",
+            "youtube": "https://www.youtube.com/watch?v=DfljaUwZsOk"
           }
         }
       ]
@@ -231,7 +251,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/valid-parentheses/",
             "neetcode": "https://neetcode.io/problems/validate-parentheses?list=neetcode150",
-            "article": "https://neetcode.io/solutions/valid-parentheses"
+            "article": "https://neetcode.io/solutions/valid-parentheses",
+            "youtube": "https://www.youtube.com/watch?v=WTzjTskDFMg"
           }
         },
         {
@@ -241,7 +262,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/min-stack/",
             "neetcode": "https://neetcode.io/problems/minimum-stack?list=neetcode150",
-            "article": "https://neetcode.io/solutions/min-stack"
+            "article": "https://neetcode.io/solutions/min-stack",
+            "youtube": "https://www.youtube.com/watch?v=qkLl7nAwDPo"
           }
         },
         {
@@ -251,7 +273,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
             "neetcode": "https://neetcode.io/problems/evaluate-reverse-polish-notation?list=neetcode150",
-            "article": "https://neetcode.io/solutions/evaluate-reverse-polish-notation"
+            "article": "https://neetcode.io/solutions/evaluate-reverse-polish-notation",
+            "youtube": "https://www.youtube.com/watch?v=iu0082c4HDE"
           }
         },
         {
@@ -261,7 +284,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/daily-temperatures/",
             "neetcode": "https://neetcode.io/problems/daily-temperatures?list=neetcode150",
-            "article": "https://neetcode.io/solutions/daily-temperatures"
+            "article": "https://neetcode.io/solutions/daily-temperatures",
+            "youtube": "https://www.youtube.com/watch?v=cTBiBSnjO3c"
           }
         },
         {
@@ -271,7 +295,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/car-fleet/",
             "neetcode": "https://neetcode.io/problems/car-fleet?list=neetcode150",
-            "article": "https://neetcode.io/solutions/car-fleet"
+            "article": "https://neetcode.io/solutions/car-fleet",
+            "youtube": "https://www.youtube.com/watch?v=Pr6T-3yB9RM"
           }
         },
         {
@@ -281,7 +306,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
             "neetcode": "https://neetcode.io/problems/largest-rectangle-in-histogram?list=neetcode150",
-            "article": "https://neetcode.io/solutions/largest-rectangle-in-histogram"
+            "article": "https://neetcode.io/solutions/largest-rectangle-in-histogram",
+            "youtube": "https://www.youtube.com/watch?v=zx5Sw9130L0"
           }
         }
       ]
@@ -297,7 +323,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/binary-search/",
             "neetcode": "https://neetcode.io/problems/binary-search?list=neetcode150",
-            "article": "https://neetcode.io/solutions/binary-search"
+            "article": "https://neetcode.io/solutions/binary-search",
+            "youtube": "https://www.youtube.com/watch?v=s4DPM8ct1pI"
           }
         },
         {
@@ -307,7 +334,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/search-a-2d-matrix/",
             "neetcode": "https://neetcode.io/problems/search-2d-matrix?list=neetcode150",
-            "article": "https://neetcode.io/solutions/search-a-2d-matrix"
+            "article": "https://neetcode.io/solutions/search-a-2d-matrix",
+            "youtube": "https://www.youtube.com/watch?v=Ber2pi2C0j0"
           }
         },
         {
@@ -317,7 +345,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/koko-eating-bananas/",
             "neetcode": "https://neetcode.io/problems/eating-bananas?list=neetcode150",
-            "article": "https://neetcode.io/solutions/koko-eating-bananas"
+            "article": "https://neetcode.io/solutions/koko-eating-bananas",
+            "youtube": "https://www.youtube.com/watch?v=U2SozAs9RzA"
           }
         },
         {
@@ -327,7 +356,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
             "neetcode": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array?list=neetcode150",
-            "article": "https://neetcode.io/solutions/find-minimum-in-rotated-sorted-array"
+            "article": "https://neetcode.io/solutions/find-minimum-in-rotated-sorted-array",
+            "youtube": "https://www.youtube.com/watch?v=nIVW4P8b1VA"
           }
         },
         {
@@ -337,7 +367,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
             "neetcode": "https://neetcode.io/problems/find-target-in-rotated-sorted-array?list=neetcode150",
-            "article": "https://neetcode.io/solutions/search-in-rotated-sorted-array"
+            "article": "https://neetcode.io/solutions/search-in-rotated-sorted-array",
+            "youtube": "https://www.youtube.com/watch?v=U8XENwh8Oy8"
           }
         },
         {
@@ -347,7 +378,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/time-based-key-value-store/",
             "neetcode": "https://neetcode.io/problems/time-based-key-value-store?list=neetcode150",
-            "article": "https://neetcode.io/solutions/time-based-key-value-store"
+            "article": "https://neetcode.io/solutions/time-based-key-value-store",
+            "youtube": "https://www.youtube.com/watch?v=fu2cD_6E8Hw"
           }
         },
         {
@@ -357,7 +389,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
             "neetcode": "https://neetcode.io/problems/median-of-two-sorted-arrays?list=neetcode150",
-            "article": "https://neetcode.io/solutions/median-of-two-sorted-arrays"
+            "article": "https://neetcode.io/solutions/median-of-two-sorted-arrays",
+            "youtube": "https://www.youtube.com/watch?v=q6IEA26hvXc"
           }
         }
       ]
@@ -373,7 +406,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/reverse-linked-list/",
             "neetcode": "https://neetcode.io/problems/reverse-a-linked-list?list=neetcode150",
-            "article": "https://neetcode.io/solutions/reverse-linked-list"
+            "article": "https://neetcode.io/solutions/reverse-linked-list",
+            "youtube": "https://www.youtube.com/watch?v=G0_I-ZF0S38"
           }
         },
         {
@@ -383,7 +417,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/merge-two-sorted-lists/",
             "neetcode": "https://neetcode.io/problems/merge-two-sorted-linked-lists?list=neetcode150",
-            "article": "https://neetcode.io/solutions/merge-two-sorted-lists"
+            "article": "https://neetcode.io/solutions/merge-two-sorted-lists",
+            "youtube": "https://www.youtube.com/watch?v=XIdigk956u0"
           }
         },
         {
@@ -393,7 +428,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/linked-list-cycle/",
             "neetcode": "https://neetcode.io/problems/linked-list-cycle-detection?list=neetcode150",
-            "article": "https://neetcode.io/solutions/linked-list-cycle"
+            "article": "https://neetcode.io/solutions/linked-list-cycle",
+            "youtube": "https://www.youtube.com/watch?v=gBTe7lFR3vc"
           }
         },
         {
@@ -403,7 +439,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/reorder-list/",
             "neetcode": "https://neetcode.io/problems/reorder-linked-list?list=neetcode150",
-            "article": "https://neetcode.io/solutions/reorder-list"
+            "article": "https://neetcode.io/solutions/reorder-list",
+            "youtube": "https://www.youtube.com/watch?v=S5bfdUTrKLM"
           }
         },
         {
@@ -413,7 +450,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
             "neetcode": "https://neetcode.io/problems/remove-node-from-end-of-linked-list?list=neetcode150",
-            "article": "https://neetcode.io/solutions/remove-nth-node-from-end-of-list"
+            "article": "https://neetcode.io/solutions/remove-nth-node-from-end-of-list",
+            "youtube": "https://www.youtube.com/watch?v=XVuQxVej6y8"
           }
         },
         {
@@ -423,7 +461,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/copy-list-with-random-pointer/",
             "neetcode": "https://neetcode.io/problems/copy-linked-list-with-random-pointer?list=neetcode150",
-            "article": "https://neetcode.io/solutions/copy-list-with-random-pointer"
+            "article": "https://neetcode.io/solutions/copy-list-with-random-pointer",
+            "youtube": "https://www.youtube.com/watch?v=5Y2EiZST97Y"
           }
         },
         {
@@ -433,7 +472,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/add-two-numbers/",
             "neetcode": "https://neetcode.io/problems/add-two-numbers?list=neetcode150",
-            "article": "https://neetcode.io/solutions/add-two-numbers"
+            "article": "https://neetcode.io/solutions/add-two-numbers",
+            "youtube": "https://www.youtube.com/watch?v=wgFPrzTjm7s"
           }
         },
         {
@@ -443,7 +483,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/find-the-duplicate-number/",
             "neetcode": "https://neetcode.io/problems/find-duplicate-integer?list=neetcode150",
-            "article": "https://neetcode.io/solutions/find-the-duplicate-number"
+            "article": "https://neetcode.io/solutions/find-the-duplicate-number",
+            "youtube": "https://www.youtube.com/watch?v=wjYnzkAhcNk"
           }
         },
         {
@@ -453,7 +494,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/lru-cache/",
             "neetcode": "https://neetcode.io/problems/lru-cache?list=neetcode150",
-            "article": "https://neetcode.io/solutions/lru-cache"
+            "article": "https://neetcode.io/solutions/lru-cache",
+            "youtube": "https://www.youtube.com/watch?v=7ABFKPK2hD4"
           }
         },
         {
@@ -463,7 +505,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/",
             "neetcode": "https://neetcode.io/problems/merge-k-sorted-linked-lists?list=neetcode150",
-            "article": "https://neetcode.io/solutions/merge-k-sorted-lists"
+            "article": "https://neetcode.io/solutions/merge-k-sorted-lists",
+            "youtube": "https://www.youtube.com/watch?v=q5a5OiGbT6Q"
           }
         },
         {
@@ -473,7 +516,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
             "neetcode": "https://neetcode.io/problems/reverse-nodes-in-k-group?list=neetcode150",
-            "article": "https://neetcode.io/solutions/reverse-nodes-in-k-group"
+            "article": "https://neetcode.io/solutions/reverse-nodes-in-k-group",
+            "youtube": "https://www.youtube.com/watch?v=1UOPsfP85V4"
           }
         }
       ]
@@ -489,7 +533,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/invert-binary-tree/",
             "neetcode": "https://neetcode.io/problems/invert-a-binary-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/invert-binary-tree"
+            "article": "https://neetcode.io/solutions/invert-binary-tree",
+            "youtube": "https://www.youtube.com/watch?v=OnSn2XEQ4MY"
           }
         },
         {
@@ -499,7 +544,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
             "neetcode": "https://neetcode.io/problems/depth-of-binary-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/maximum-depth-of-binary-tree"
+            "article": "https://neetcode.io/solutions/maximum-depth-of-binary-tree",
+            "youtube": "https://www.youtube.com/watch?v=hTM3phVI6YQ"
           }
         },
         {
@@ -509,7 +555,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/diameter-of-binary-tree/",
             "neetcode": "https://neetcode.io/problems/binary-tree-diameter?list=neetcode150",
-            "article": "https://neetcode.io/solutions/diameter-of-binary-tree"
+            "article": "https://neetcode.io/solutions/diameter-of-binary-tree",
+            "youtube": "https://www.youtube.com/watch?v=K81C31ytOZE"
           }
         },
         {
@@ -519,7 +566,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/balanced-binary-tree/",
             "neetcode": "https://neetcode.io/problems/balanced-binary-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/balanced-binary-tree"
+            "article": "https://neetcode.io/solutions/balanced-binary-tree",
+            "youtube": "https://www.youtube.com/watch?v=QfJsau0ItOY"
           }
         },
         {
@@ -529,7 +577,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/same-tree/",
             "neetcode": "https://neetcode.io/problems/same-binary-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/same-tree"
+            "article": "https://neetcode.io/solutions/same-tree",
+            "youtube": "https://www.youtube.com/watch?v=vRbbcKXCxOw"
           }
         },
         {
@@ -539,7 +588,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/subtree-of-another-tree/",
             "neetcode": "https://neetcode.io/problems/subtree-of-a-binary-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/subtree-of-another-tree"
+            "article": "https://neetcode.io/solutions/subtree-of-another-tree",
+            "youtube": "https://www.youtube.com/watch?v=E36O5SWp-LE"
           }
         },
         {
@@ -549,7 +599,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
             "neetcode": "https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/lowest-common-ancestor-of-a-binary-search-tree"
+            "article": "https://neetcode.io/solutions/lowest-common-ancestor-of-a-binary-search-tree",
+            "youtube": "https://www.youtube.com/watch?v=gs2LMfuOR9k"
           }
         },
         {
@@ -559,7 +610,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
             "neetcode": "https://neetcode.io/problems/level-order-traversal-of-binary-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/binary-tree-level-order-traversal"
+            "article": "https://neetcode.io/solutions/binary-tree-level-order-traversal",
+            "youtube": "https://www.youtube.com/watch?v=6ZnyEApgFYg"
           }
         },
         {
@@ -569,7 +621,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/binary-tree-right-side-view/",
             "neetcode": "https://neetcode.io/problems/binary-tree-right-side-view?list=neetcode150",
-            "article": "https://neetcode.io/solutions/binary-tree-right-side-view"
+            "article": "https://neetcode.io/solutions/binary-tree-right-side-view",
+            "youtube": "https://www.youtube.com/watch?v=d4zLyf32e3I"
           }
         },
         {
@@ -579,7 +632,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
             "neetcode": "https://neetcode.io/problems/count-good-nodes-in-binary-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/count-good-nodes-in-binary-tree"
+            "article": "https://neetcode.io/solutions/count-good-nodes-in-binary-tree",
+            "youtube": "https://www.youtube.com/watch?v=7cp5imvDzl4"
           }
         },
         {
@@ -589,7 +643,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/validate-binary-search-tree/",
             "neetcode": "https://neetcode.io/problems/valid-binary-search-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/validate-binary-search-tree"
+            "article": "https://neetcode.io/solutions/validate-binary-search-tree",
+            "youtube": "https://www.youtube.com/watch?v=s6ATEkipzow"
           }
         },
         {
@@ -599,7 +654,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
             "neetcode": "https://neetcode.io/problems/kth-smallest-integer-in-bst?list=neetcode150",
-            "article": "https://neetcode.io/solutions/kth-smallest-element-in-a-bst"
+            "article": "https://neetcode.io/solutions/kth-smallest-element-in-a-bst",
+            "youtube": "https://www.youtube.com/watch?v=5LUXSvjmGCw"
           }
         },
         {
@@ -609,7 +665,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
             "neetcode": "https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal?list=neetcode150",
-            "article": "https://neetcode.io/solutions/construct-binary-tree-from-preorder-and-inorder-traversal"
+            "article": "https://neetcode.io/solutions/construct-binary-tree-from-preorder-and-inorder-traversal",
+            "youtube": "https://www.youtube.com/watch?v=ihj4IQGZ2zc"
           }
         },
         {
@@ -619,7 +676,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
             "neetcode": "https://neetcode.io/problems/binary-tree-maximum-path-sum?list=neetcode150",
-            "article": "https://neetcode.io/solutions/binary-tree-maximum-path-sum"
+            "article": "https://neetcode.io/solutions/binary-tree-maximum-path-sum",
+            "youtube": "https://www.youtube.com/watch?v=Hr5cWUld4vU"
           }
         },
         {
@@ -629,7 +687,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
             "neetcode": "https://neetcode.io/problems/serialize-and-deserialize-binary-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/serialize-and-deserialize-binary-tree"
+            "article": "https://neetcode.io/solutions/serialize-and-deserialize-binary-tree",
+            "youtube": "https://www.youtube.com/watch?v=u4JAi2JJhI8"
           }
         }
       ]
@@ -645,7 +704,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
             "neetcode": "https://neetcode.io/problems/kth-largest-integer-in-a-stream?list=neetcode150",
-            "article": "https://neetcode.io/solutions/kth-largest-element-in-a-stream"
+            "article": "https://neetcode.io/solutions/kth-largest-element-in-a-stream",
+            "youtube": "https://www.youtube.com/watch?v=hOjcdrqMoQ8"
           }
         },
         {
@@ -655,7 +715,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/last-stone-weight/",
             "neetcode": "https://neetcode.io/problems/last-stone-weight?list=neetcode150",
-            "article": "https://neetcode.io/solutions/last-stone-weight"
+            "article": "https://neetcode.io/solutions/last-stone-weight",
+            "youtube": "https://www.youtube.com/watch?v=B-QCq79-Vfw"
           }
         },
         {
@@ -665,7 +726,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/k-closest-points-to-origin/",
             "neetcode": "https://neetcode.io/problems/k-closest-points-to-origin?list=neetcode150",
-            "article": "https://neetcode.io/solutions/k-closest-points-to-origin"
+            "article": "https://neetcode.io/solutions/k-closest-points-to-origin",
+            "youtube": "https://www.youtube.com/watch?v=rI2EBUEMfTk"
           }
         },
         {
@@ -675,7 +737,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
             "neetcode": "https://neetcode.io/problems/kth-largest-element-in-an-array?list=neetcode150",
-            "article": "https://neetcode.io/solutions/kth-largest-element-in-an-array"
+            "article": "https://neetcode.io/solutions/kth-largest-element-in-an-array",
+            "youtube": "https://www.youtube.com/watch?v=XEmy13g1Qxc"
           }
         },
         {
@@ -685,7 +748,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/task-scheduler/",
             "neetcode": "https://neetcode.io/problems/task-scheduling?list=neetcode150",
-            "article": "https://neetcode.io/solutions/task-scheduler"
+            "article": "https://neetcode.io/solutions/task-scheduler",
+            "youtube": "https://www.youtube.com/watch?v=s8p8ukTyA2I"
           }
         },
         {
@@ -695,7 +759,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/design-twitter/",
             "neetcode": "https://neetcode.io/problems/design-twitter-feed?list=neetcode150",
-            "article": "https://neetcode.io/solutions/design-twitter"
+            "article": "https://neetcode.io/solutions/design-twitter",
+            "youtube": "https://www.youtube.com/watch?v=pNichitDD2E"
           }
         },
         {
@@ -705,7 +770,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/",
             "neetcode": "https://neetcode.io/problems/find-median-in-a-data-stream?list=neetcode150",
-            "article": "https://neetcode.io/solutions/find-median-from-data-stream"
+            "article": "https://neetcode.io/solutions/find-median-from-data-stream",
+            "youtube": "https://www.youtube.com/watch?v=itmhHWaHupI"
           }
         }
       ]
@@ -721,7 +787,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/subsets/",
             "neetcode": "https://neetcode.io/problems/subsets?list=neetcode150",
-            "article": "https://neetcode.io/solutions/subsets"
+            "article": "https://neetcode.io/solutions/subsets",
+            "youtube": "https://www.youtube.com/watch?v=REOH22Xwdkk"
           }
         },
         {
@@ -731,7 +798,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/combination-sum/",
             "neetcode": "https://neetcode.io/problems/combination-target-sum?list=neetcode150",
-            "article": "https://neetcode.io/solutions/combination-sum"
+            "article": "https://neetcode.io/solutions/combination-sum",
+            "youtube": "https://www.youtube.com/watch?v=GBKI9VSKdGg"
           }
         },
         {
@@ -741,7 +809,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/combination-sum-ii/",
             "neetcode": "https://neetcode.io/problems/combination-target-sum-ii?list=neetcode150",
-            "article": "https://neetcode.io/solutions/combination-sum-ii"
+            "article": "https://neetcode.io/solutions/combination-sum-ii",
+            "youtube": "https://www.youtube.com/watch?v=FOyRpNUSFeA"
           }
         },
         {
@@ -751,7 +820,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/permutations/",
             "neetcode": "https://neetcode.io/problems/permutations?list=neetcode150",
-            "article": "https://neetcode.io/solutions/permutations"
+            "article": "https://neetcode.io/solutions/permutations",
+            "youtube": "https://www.youtube.com/watch?v=FZe0UqISmUw"
           }
         },
         {
@@ -761,7 +831,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/subsets-ii/",
             "neetcode": "https://neetcode.io/problems/subsets-ii?list=neetcode150",
-            "article": "https://neetcode.io/solutions/subsets-ii"
+            "article": "https://neetcode.io/solutions/subsets-ii",
+            "youtube": "https://www.youtube.com/watch?v=Vn2v6ajA7U0"
           }
         },
         {
@@ -771,7 +842,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/generate-parentheses/",
             "neetcode": "https://neetcode.io/problems/generate-parentheses?list=neetcode150",
-            "article": "https://neetcode.io/solutions/generate-parentheses"
+            "article": "https://neetcode.io/solutions/generate-parentheses",
+            "youtube": "https://www.youtube.com/watch?v=s9fokUqJ76A"
           }
         },
         {
@@ -781,7 +853,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/word-search/",
             "neetcode": "https://neetcode.io/problems/search-for-word?list=neetcode150",
-            "article": "https://neetcode.io/solutions/word-search"
+            "article": "https://neetcode.io/solutions/word-search",
+            "youtube": "https://www.youtube.com/watch?v=pfiQ_PS1g8E"
           }
         },
         {
@@ -791,7 +864,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/palindrome-partitioning/",
             "neetcode": "https://neetcode.io/problems/palindrome-partitioning?list=neetcode150",
-            "article": "https://neetcode.io/solutions/palindrome-partitioning"
+            "article": "https://neetcode.io/solutions/palindrome-partitioning",
+            "youtube": "https://www.youtube.com/watch?v=3jvWodd7ht0"
           }
         },
         {
@@ -801,7 +875,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
             "neetcode": "https://neetcode.io/problems/combinations-of-a-phone-number?list=neetcode150",
-            "article": "https://neetcode.io/solutions/letter-combinations-of-a-phone-number"
+            "article": "https://neetcode.io/solutions/letter-combinations-of-a-phone-number",
+            "youtube": "https://www.youtube.com/watch?v=0snEunUacZY"
           }
         },
         {
@@ -811,7 +886,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/n-queens/",
             "neetcode": "https://neetcode.io/problems/n-queens?list=neetcode150",
-            "article": "https://neetcode.io/solutions/n-queens"
+            "article": "https://neetcode.io/solutions/n-queens",
+            "youtube": "https://www.youtube.com/watch?v=Ph95IHmRp5M"
           }
         }
       ]
@@ -827,7 +903,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/",
             "neetcode": "https://neetcode.io/problems/implement-prefix-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/implement-trie-prefix-tree"
+            "article": "https://neetcode.io/solutions/implement-trie-prefix-tree",
+            "youtube": "https://www.youtube.com/watch?v=oobqoCJlHA0"
           }
         },
         {
@@ -837,7 +914,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
             "neetcode": "https://neetcode.io/problems/design-word-search-data-structure?list=neetcode150",
-            "article": "https://neetcode.io/solutions/design-add-and-search-words-data-structure"
+            "article": "https://neetcode.io/solutions/design-add-and-search-words-data-structure",
+            "youtube": "https://www.youtube.com/watch?v=BTf05gs_8iU"
           }
         },
         {
@@ -847,7 +925,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/word-search-ii/",
             "neetcode": "https://neetcode.io/problems/search-for-word-ii?list=neetcode150",
-            "article": "https://neetcode.io/solutions/word-search-ii"
+            "article": "https://neetcode.io/solutions/word-search-ii",
+            "youtube": "https://www.youtube.com/watch?v=asbcE9mZz_U"
           }
         }
       ]
@@ -863,7 +942,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/number-of-islands/",
             "neetcode": "https://neetcode.io/problems/count-number-of-islands?list=neetcode150",
-            "article": "https://neetcode.io/solutions/number-of-islands"
+            "article": "https://neetcode.io/solutions/number-of-islands",
+            "youtube": "https://www.youtube.com/watch?v=pV2kpPD66nE"
           }
         },
         {
@@ -873,7 +953,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/max-area-of-island/",
             "neetcode": "https://neetcode.io/problems/max-area-of-island?list=neetcode150",
-            "article": "https://neetcode.io/solutions/max-area-of-island"
+            "article": "https://neetcode.io/solutions/max-area-of-island",
+            "youtube": "https://www.youtube.com/watch?v=iJGr1OtmH0c"
           }
         },
         {
@@ -883,7 +964,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/clone-graph/",
             "neetcode": "https://neetcode.io/problems/clone-graph?list=neetcode150",
-            "article": "https://neetcode.io/solutions/clone-graph"
+            "article": "https://neetcode.io/solutions/clone-graph",
+            "youtube": "https://www.youtube.com/watch?v=mQeF6bN8hMk"
           }
         },
         {
@@ -893,7 +975,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/walls-and-gates/",
             "neetcode": "https://neetcode.io/problems/islands-and-treasure?list=neetcode150",
-            "article": "https://neetcode.io/solutions/walls-and-gates"
+            "article": "https://neetcode.io/solutions/walls-and-gates",
+            "youtube": "https://www.youtube.com/watch?v=e69C6xhiSQE"
           }
         },
         {
@@ -903,7 +986,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/rotting-oranges/",
             "neetcode": "https://neetcode.io/problems/rotting-fruit?list=neetcode150",
-            "article": "https://neetcode.io/solutions/rotting-oranges"
+            "article": "https://neetcode.io/solutions/rotting-oranges",
+            "youtube": "https://www.youtube.com/watch?v=y704fEOx0s0"
           }
         },
         {
@@ -913,7 +997,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
             "neetcode": "https://neetcode.io/problems/pacific-atlantic-water-flow?list=neetcode150",
-            "article": "https://neetcode.io/solutions/pacific-atlantic-water-flow"
+            "article": "https://neetcode.io/solutions/pacific-atlantic-water-flow",
+            "youtube": "https://www.youtube.com/watch?v=s-VkcjHqkGI"
           }
         },
         {
@@ -923,7 +1008,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/surrounded-regions/",
             "neetcode": "https://neetcode.io/problems/surrounded-regions?list=neetcode150",
-            "article": "https://neetcode.io/solutions/surrounded-regions"
+            "article": "https://neetcode.io/solutions/surrounded-regions",
+            "youtube": "https://www.youtube.com/watch?v=9z2BunfoZ5Y"
           }
         },
         {
@@ -933,7 +1019,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/course-schedule/",
             "neetcode": "https://neetcode.io/problems/course-schedule?list=neetcode150",
-            "article": "https://neetcode.io/solutions/course-schedule"
+            "article": "https://neetcode.io/solutions/course-schedule",
+            "youtube": "https://www.youtube.com/watch?v=EgI5nU9etnU"
           }
         },
         {
@@ -943,7 +1030,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/course-schedule-ii/",
             "neetcode": "https://neetcode.io/problems/course-schedule-ii?list=neetcode150",
-            "article": "https://neetcode.io/solutions/course-schedule-ii"
+            "article": "https://neetcode.io/solutions/course-schedule-ii",
+            "youtube": "https://www.youtube.com/watch?v=Akt3glAwyfY"
           }
         },
         {
@@ -953,7 +1041,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/graph-valid-tree/",
             "neetcode": "https://neetcode.io/problems/valid-tree?list=neetcode150",
-            "article": "https://neetcode.io/solutions/graph-valid-tree"
+            "article": "https://neetcode.io/solutions/graph-valid-tree",
+            "youtube": "https://www.youtube.com/watch?v=bXsUuownnoQ"
           }
         },
         {
@@ -963,7 +1052,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
             "neetcode": "https://neetcode.io/problems/count-connected-components?list=neetcode150",
-            "article": "https://neetcode.io/solutions/number-of-connected-components-in-an-undirected-graph"
+            "article": "https://neetcode.io/solutions/number-of-connected-components-in-an-undirected-graph",
+            "youtube": "https://www.youtube.com/watch?v=8f1XPm4WOUc"
           }
         },
         {
@@ -973,7 +1063,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/redundant-connection/",
             "neetcode": "https://neetcode.io/problems/redundant-connection?list=neetcode150",
-            "article": "https://neetcode.io/solutions/redundant-connection"
+            "article": "https://neetcode.io/solutions/redundant-connection",
+            "youtube": "https://www.youtube.com/watch?v=1lNK80tOTfc"
           }
         },
         {
@@ -983,7 +1074,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/word-ladder/",
             "neetcode": "https://neetcode.io/problems/word-ladder?list=neetcode150",
-            "article": "https://neetcode.io/solutions/word-ladder"
+            "article": "https://neetcode.io/solutions/word-ladder",
+            "youtube": "https://www.youtube.com/watch?v=h9iTnkgv05E"
           }
         }
       ]
@@ -999,7 +1091,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/network-delay-time/",
             "neetcode": "https://neetcode.io/problems/network-delay-time?list=neetcode150",
-            "article": "https://neetcode.io/solutions/network-delay-time"
+            "article": "https://neetcode.io/solutions/network-delay-time",
+            "youtube": "https://www.youtube.com/watch?v=EaphyqKU4PQ"
           }
         },
         {
@@ -1009,7 +1102,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/reconstruct-itinerary/",
             "neetcode": "https://neetcode.io/problems/reconstruct-flight-path?list=neetcode150",
-            "article": "https://neetcode.io/solutions/reconstruct-itinerary"
+            "article": "https://neetcode.io/solutions/reconstruct-itinerary",
+            "youtube": "https://www.youtube.com/watch?v=ZyB_gQ8vqGA"
           }
         },
         {
@@ -1019,7 +1113,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
             "neetcode": "https://neetcode.io/problems/min-cost-to-connect-points?list=neetcode150",
-            "article": "https://neetcode.io/solutions/min-cost-to-connect-all-points"
+            "article": "https://neetcode.io/solutions/min-cost-to-connect-all-points",
+            "youtube": "https://www.youtube.com/watch?v=f7JOBJIC-NA"
           }
         },
         {
@@ -1029,7 +1124,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/swim-in-rising-water/",
             "neetcode": "https://neetcode.io/problems/swim-in-rising-water?list=neetcode150",
-            "article": "https://neetcode.io/solutions/swim-in-rising-water"
+            "article": "https://neetcode.io/solutions/swim-in-rising-water",
+            "youtube": "https://www.youtube.com/watch?v=amvrKlMLuGY"
           }
         },
         {
@@ -1039,7 +1135,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/alien-dictionary/",
             "neetcode": "https://neetcode.io/problems/foreign-dictionary?list=neetcode150",
-            "article": "https://neetcode.io/solutions/alien-dictionary"
+            "article": "https://neetcode.io/solutions/alien-dictionary",
+            "youtube": "https://www.youtube.com/watch?v=6kTZYvNNyps"
           }
         },
         {
@@ -1049,7 +1146,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
             "neetcode": "https://neetcode.io/problems/cheapest-flight-path?list=neetcode150",
-            "article": "https://neetcode.io/solutions/cheapest-flights-within-k-stops"
+            "article": "https://neetcode.io/solutions/cheapest-flights-within-k-stops",
+            "youtube": "https://www.youtube.com/watch?v=5eIK3zUdYmE"
           }
         }
       ]
@@ -1065,7 +1163,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/climbing-stairs/",
             "neetcode": "https://neetcode.io/problems/climbing-stairs?list=neetcode150",
-            "article": "https://neetcode.io/solutions/climbing-stairs"
+            "article": "https://neetcode.io/solutions/climbing-stairs",
+            "youtube": "https://www.youtube.com/watch?v=Y0lT9Fck7qI"
           }
         },
         {
@@ -1075,7 +1174,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/min-cost-climbing-stairs/",
             "neetcode": "https://neetcode.io/problems/min-cost-climbing-stairs?list=neetcode150",
-            "article": "https://neetcode.io/solutions/min-cost-climbing-stairs"
+            "article": "https://neetcode.io/solutions/min-cost-climbing-stairs",
+            "youtube": "https://www.youtube.com/watch?v=ktmzAZWkEZ0"
           }
         },
         {
@@ -1085,7 +1185,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/house-robber/",
             "neetcode": "https://neetcode.io/problems/house-robber?list=neetcode150",
-            "article": "https://neetcode.io/solutions/house-robber"
+            "article": "https://neetcode.io/solutions/house-robber",
+            "youtube": "https://www.youtube.com/watch?v=73r3KWiEvyk"
           }
         },
         {
@@ -1095,7 +1196,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/house-robber-ii/",
             "neetcode": "https://neetcode.io/problems/house-robber-ii?list=neetcode150",
-            "article": "https://neetcode.io/solutions/house-robber-ii"
+            "article": "https://neetcode.io/solutions/house-robber-ii",
+            "youtube": "https://www.youtube.com/watch?v=rWAJCfYYOvM"
           }
         },
         {
@@ -1105,7 +1207,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/",
             "neetcode": "https://neetcode.io/problems/longest-palindromic-substring?list=neetcode150",
-            "article": "https://neetcode.io/solutions/longest-palindromic-substring"
+            "article": "https://neetcode.io/solutions/longest-palindromic-substring",
+            "youtube": "https://www.youtube.com/watch?v=XYQecbcd6_c"
           }
         },
         {
@@ -1115,7 +1218,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/palindromic-substrings/",
             "neetcode": "https://neetcode.io/problems/palindromic-substrings?list=neetcode150",
-            "article": "https://neetcode.io/solutions/palindromic-substrings"
+            "article": "https://neetcode.io/solutions/palindromic-substrings",
+            "youtube": "https://www.youtube.com/watch?v=4RACzI5-du8"
           }
         },
         {
@@ -1125,7 +1229,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/decode-ways/",
             "neetcode": "https://neetcode.io/problems/decode-ways?list=neetcode150",
-            "article": "https://neetcode.io/solutions/decode-ways"
+            "article": "https://neetcode.io/solutions/decode-ways",
+            "youtube": "https://www.youtube.com/watch?v=6aEyTjOwlJU"
           }
         },
         {
@@ -1135,7 +1240,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/coin-change/",
             "neetcode": "https://neetcode.io/problems/coin-change?list=neetcode150",
-            "article": "https://neetcode.io/solutions/coin-change"
+            "article": "https://neetcode.io/solutions/coin-change",
+            "youtube": "https://www.youtube.com/watch?v=H9bfqozjoqs"
           }
         },
         {
@@ -1145,7 +1251,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/maximum-product-subarray/",
             "neetcode": "https://neetcode.io/problems/maximum-product-subarray?list=neetcode150",
-            "article": "https://neetcode.io/solutions/maximum-product-subarray"
+            "article": "https://neetcode.io/solutions/maximum-product-subarray",
+            "youtube": "https://www.youtube.com/watch?v=lXVy6YWFcRM"
           }
         },
         {
@@ -1155,7 +1262,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/word-break/",
             "neetcode": "https://neetcode.io/problems/word-break?list=neetcode150",
-            "article": "https://neetcode.io/solutions/word-break"
+            "article": "https://neetcode.io/solutions/word-break",
+            "youtube": "https://www.youtube.com/watch?v=Sx9NNgInc3A"
           }
         },
         {
@@ -1165,7 +1273,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
             "neetcode": "https://neetcode.io/problems/longest-increasing-subsequence?list=neetcode150",
-            "article": "https://neetcode.io/solutions/longest-increasing-subsequence"
+            "article": "https://neetcode.io/solutions/longest-increasing-subsequence",
+            "youtube": "https://www.youtube.com/watch?v=cjWnW0hdF1Y"
           }
         },
         {
@@ -1175,7 +1284,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/partition-equal-subset-sum/",
             "neetcode": "https://neetcode.io/problems/partition-equal-subset-sum?list=neetcode150",
-            "article": "https://neetcode.io/solutions/partition-equal-subset-sum"
+            "article": "https://neetcode.io/solutions/partition-equal-subset-sum",
+            "youtube": "https://www.youtube.com/watch?v=IsvocB5BJhw"
           }
         }
       ]
@@ -1191,7 +1301,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/unique-paths/",
             "neetcode": "https://neetcode.io/problems/count-paths?list=neetcode150",
-            "article": "https://neetcode.io/solutions/unique-paths"
+            "article": "https://neetcode.io/solutions/unique-paths",
+            "youtube": "https://www.youtube.com/watch?v=IlEsdxuD4lY"
           }
         },
         {
@@ -1201,7 +1312,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-common-subsequence/",
             "neetcode": "https://neetcode.io/problems/longest-common-subsequence?list=neetcode150",
-            "article": "https://neetcode.io/solutions/longest-common-subsequence"
+            "article": "https://neetcode.io/solutions/longest-common-subsequence",
+            "youtube": "https://www.youtube.com/watch?v=Ua0GhsJSlWM"
           }
         },
         {
@@ -1211,7 +1323,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
             "neetcode": "https://neetcode.io/problems/buy-and-sell-crypto-with-cooldown?list=neetcode150",
-            "article": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock-with-cooldown"
+            "article": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock-with-cooldown",
+            "youtube": "https://www.youtube.com/watch?v=I7j0F7AHpb8"
           }
         },
         {
@@ -1221,7 +1334,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/coin-change-ii/",
             "neetcode": "https://neetcode.io/problems/coin-change-ii?list=neetcode150",
-            "article": "https://neetcode.io/solutions/coin-change-ii"
+            "article": "https://neetcode.io/solutions/coin-change-ii",
+            "youtube": "https://www.youtube.com/watch?v=Mjy4hd2xgrs"
           }
         },
         {
@@ -1231,7 +1345,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/target-sum/",
             "neetcode": "https://neetcode.io/problems/target-sum?list=neetcode150",
-            "article": "https://neetcode.io/solutions/target-sum"
+            "article": "https://neetcode.io/solutions/target-sum",
+            "youtube": "https://www.youtube.com/watch?v=dwMOrl85Xes"
           }
         },
         {
@@ -1241,7 +1356,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/interleaving-string/",
             "neetcode": "https://neetcode.io/problems/interleaving-string?list=neetcode150",
-            "article": "https://neetcode.io/solutions/interleaving-string"
+            "article": "https://neetcode.io/solutions/interleaving-string",
+            "youtube": "https://www.youtube.com/watch?v=3Rw3p9LrgvE"
           }
         },
         {
@@ -1251,7 +1367,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
             "neetcode": "https://neetcode.io/problems/longest-increasing-path-in-matrix?list=neetcode150",
-            "article": "https://neetcode.io/solutions/longest-increasing-path-in-a-matrix"
+            "article": "https://neetcode.io/solutions/longest-increasing-path-in-a-matrix",
+            "youtube": "https://www.youtube.com/watch?v=wCc_nd-GiEc"
           }
         },
         {
@@ -1261,7 +1378,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/distinct-subsequences/",
             "neetcode": "https://neetcode.io/problems/count-subsequences?list=neetcode150",
-            "article": "https://neetcode.io/solutions/distinct-subsequences"
+            "article": "https://neetcode.io/solutions/distinct-subsequences",
+            "youtube": "https://www.youtube.com/watch?v=-RDzMJ33nx8"
           }
         },
         {
@@ -1271,7 +1389,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/edit-distance/",
             "neetcode": "https://neetcode.io/problems/edit-distance?list=neetcode150",
-            "article": "https://neetcode.io/solutions/edit-distance"
+            "article": "https://neetcode.io/solutions/edit-distance",
+            "youtube": "https://www.youtube.com/watch?v=XYi2-LPrwm4"
           }
         },
         {
@@ -1281,7 +1400,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/burst-balloons/",
             "neetcode": "https://neetcode.io/problems/burst-balloons?list=neetcode150",
-            "article": "https://neetcode.io/solutions/burst-balloons"
+            "article": "https://neetcode.io/solutions/burst-balloons",
+            "youtube": "https://www.youtube.com/watch?v=VFskby7lUbw"
           }
         },
         {
@@ -1291,7 +1411,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/regular-expression-matching/",
             "neetcode": "https://neetcode.io/problems/regular-expression-matching?list=neetcode150",
-            "article": "https://neetcode.io/solutions/regular-expression-matching"
+            "article": "https://neetcode.io/solutions/regular-expression-matching",
+            "youtube": "https://www.youtube.com/watch?v=HAA8mgxlov8"
           }
         }
       ]
@@ -1307,7 +1428,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/maximum-subarray/",
             "neetcode": "https://neetcode.io/problems/maximum-subarray?list=neetcode150",
-            "article": "https://neetcode.io/solutions/maximum-subarray"
+            "article": "https://neetcode.io/solutions/maximum-subarray",
+            "youtube": "https://www.youtube.com/watch?v=5WZl3MMT0Eg"
           }
         },
         {
@@ -1317,7 +1439,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/jump-game/",
             "neetcode": "https://neetcode.io/problems/jump-game?list=neetcode150",
-            "article": "https://neetcode.io/solutions/jump-game"
+            "article": "https://neetcode.io/solutions/jump-game",
+            "youtube": "https://www.youtube.com/watch?v=Yan0cv2cLy8"
           }
         },
         {
@@ -1327,7 +1450,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/jump-game-ii/",
             "neetcode": "https://neetcode.io/problems/jump-game-ii?list=neetcode150",
-            "article": "https://neetcode.io/solutions/jump-game-ii"
+            "article": "https://neetcode.io/solutions/jump-game-ii",
+            "youtube": "https://www.youtube.com/watch?v=dJ7sWiOoK7g"
           }
         },
         {
@@ -1337,7 +1461,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/gas-station/",
             "neetcode": "https://neetcode.io/problems/gas-station?list=neetcode150",
-            "article": "https://neetcode.io/solutions/gas-station"
+            "article": "https://neetcode.io/solutions/gas-station",
+            "youtube": "https://www.youtube.com/watch?v=lJwbPZGo05A"
           }
         },
         {
@@ -1347,7 +1472,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/hand-of-straights/",
             "neetcode": "https://neetcode.io/problems/hand-of-straights?list=neetcode150",
-            "article": "https://neetcode.io/solutions/hand-of-straights"
+            "article": "https://neetcode.io/solutions/hand-of-straights",
+            "youtube": "https://www.youtube.com/watch?v=amnrMCVd2YI"
           }
         },
         {
@@ -1357,7 +1483,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
             "neetcode": "https://neetcode.io/problems/merge-triplets-to-form-target?list=neetcode150",
-            "article": "https://neetcode.io/solutions/merge-triplets-to-form-target-triplet"
+            "article": "https://neetcode.io/solutions/merge-triplets-to-form-target-triplet",
+            "youtube": "https://www.youtube.com/watch?v=kShkQLQZ9K4"
           }
         },
         {
@@ -1367,7 +1494,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/partition-labels/",
             "neetcode": "https://neetcode.io/problems/partition-labels?list=neetcode150",
-            "article": "https://neetcode.io/solutions/partition-labels"
+            "article": "https://neetcode.io/solutions/partition-labels",
+            "youtube": "https://www.youtube.com/watch?v=B7m8UmZE-vw"
           }
         },
         {
@@ -1377,7 +1505,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/valid-parenthesis-string/",
             "neetcode": "https://neetcode.io/problems/valid-parenthesis-string?list=neetcode150",
-            "article": "https://neetcode.io/solutions/valid-parenthesis-string"
+            "article": "https://neetcode.io/solutions/valid-parenthesis-string",
+            "youtube": "https://www.youtube.com/watch?v=QhPdNS143Qg"
           }
         }
       ]
@@ -1393,7 +1522,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/insert-interval/",
             "neetcode": "https://neetcode.io/problems/insert-new-interval?list=neetcode150",
-            "article": "https://neetcode.io/solutions/insert-interval"
+            "article": "https://neetcode.io/solutions/insert-interval",
+            "youtube": "https://www.youtube.com/watch?v=A8NUOmlwOlM"
           }
         },
         {
@@ -1403,7 +1533,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/merge-intervals/",
             "neetcode": "https://neetcode.io/problems/merge-intervals?list=neetcode150",
-            "article": "https://neetcode.io/solutions/merge-intervals"
+            "article": "https://neetcode.io/solutions/merge-intervals",
+            "youtube": "https://www.youtube.com/watch?v=44H3cEC2fFM"
           }
         },
         {
@@ -1413,7 +1544,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/non-overlapping-intervals/",
             "neetcode": "https://neetcode.io/problems/non-overlapping-intervals?list=neetcode150",
-            "article": "https://neetcode.io/solutions/non-overlapping-intervals"
+            "article": "https://neetcode.io/solutions/non-overlapping-intervals",
+            "youtube": "https://www.youtube.com/watch?v=nONCGxWoUfM"
           }
         },
         {
@@ -1423,7 +1555,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/meeting-rooms/",
             "neetcode": "https://neetcode.io/problems/meeting-schedule?list=neetcode150",
-            "article": "https://neetcode.io/solutions/meeting-rooms"
+            "article": "https://neetcode.io/solutions/meeting-rooms",
+            "youtube": "https://www.youtube.com/watch?v=PaJxqZVPhbg"
           }
         },
         {
@@ -1433,7 +1566,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/",
             "neetcode": "https://neetcode.io/problems/meeting-schedule-ii?list=neetcode150",
-            "article": "https://neetcode.io/solutions/meeting-rooms-ii"
+            "article": "https://neetcode.io/solutions/meeting-rooms-ii",
+            "youtube": "https://www.youtube.com/watch?v=FdzJmTCVyJU"
           }
         },
         {
@@ -1443,7 +1577,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
             "neetcode": "https://neetcode.io/problems/minimum-interval-including-query?list=neetcode150",
-            "article": "https://neetcode.io/solutions/minimum-interval-to-include-each-query"
+            "article": "https://neetcode.io/solutions/minimum-interval-to-include-each-query",
+            "youtube": "https://www.youtube.com/watch?v=5hQ5WWW5awQ"
           }
         }
       ]
@@ -1459,7 +1594,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/rotate-image/",
             "neetcode": "https://neetcode.io/problems/rotate-matrix?list=neetcode150",
-            "article": "https://neetcode.io/solutions/rotate-image"
+            "article": "https://neetcode.io/solutions/rotate-image",
+            "youtube": "https://www.youtube.com/watch?v=fMSJSS7eO1w"
           }
         },
         {
@@ -1469,7 +1605,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/spiral-matrix/",
             "neetcode": "https://neetcode.io/problems/spiral-matrix?list=neetcode150",
-            "article": "https://neetcode.io/solutions/spiral-matrix"
+            "article": "https://neetcode.io/solutions/spiral-matrix",
+            "youtube": "https://www.youtube.com/watch?v=BJnMZNwUk1M"
           }
         },
         {
@@ -1479,7 +1616,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/set-matrix-zeroes/",
             "neetcode": "https://neetcode.io/problems/set-zeroes-in-matrix?list=neetcode150",
-            "article": "https://neetcode.io/solutions/set-matrix-zeroes"
+            "article": "https://neetcode.io/solutions/set-matrix-zeroes",
+            "youtube": "https://www.youtube.com/watch?v=T41rL0L3Pnw"
           }
         },
         {
@@ -1489,7 +1627,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/happy-number/",
             "neetcode": "https://neetcode.io/problems/non-cyclical-number?list=neetcode150",
-            "article": "https://neetcode.io/solutions/happy-number"
+            "article": "https://neetcode.io/solutions/happy-number",
+            "youtube": "https://www.youtube.com/watch?v=ljz85bxOYJ0"
           }
         },
         {
@@ -1499,7 +1638,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/plus-one/",
             "neetcode": "https://neetcode.io/problems/plus-one?list=neetcode150",
-            "article": "https://neetcode.io/solutions/plus-one"
+            "article": "https://neetcode.io/solutions/plus-one",
+            "youtube": "https://www.youtube.com/watch?v=jIaA8boiG1s"
           }
         },
         {
@@ -1509,7 +1649,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/powx-n/",
             "neetcode": "https://neetcode.io/problems/pow-x-n?list=neetcode150",
-            "article": "https://neetcode.io/solutions/powx-n"
+            "article": "https://neetcode.io/solutions/powx-n",
+            "youtube": "https://www.youtube.com/watch?v=g9YQyYi4IQQ"
           }
         },
         {
@@ -1519,7 +1660,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/multiply-strings/",
             "neetcode": "https://neetcode.io/problems/multiply-strings?list=neetcode150",
-            "article": "https://neetcode.io/solutions/multiply-strings"
+            "article": "https://neetcode.io/solutions/multiply-strings",
+            "youtube": "https://www.youtube.com/watch?v=1vZswirL8Y8"
           }
         },
         {
@@ -1529,7 +1671,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/detect-squares/",
             "neetcode": "https://neetcode.io/problems/count-squares?list=neetcode150",
-            "article": "https://neetcode.io/solutions/detect-squares"
+            "article": "https://neetcode.io/solutions/detect-squares",
+            "youtube": "https://www.youtube.com/watch?v=bahebearrDc"
           }
         }
       ]
@@ -1545,7 +1688,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/single-number/",
             "neetcode": "https://neetcode.io/problems/single-number?list=neetcode150",
-            "article": "https://neetcode.io/solutions/single-number"
+            "article": "https://neetcode.io/solutions/single-number",
+            "youtube": "https://www.youtube.com/watch?v=qMPX1AOa83k"
           }
         },
         {
@@ -1555,7 +1699,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/number-of-1-bits/",
             "neetcode": "https://neetcode.io/problems/number-of-one-bits?list=neetcode150",
-            "article": "https://neetcode.io/solutions/number-of-1-bits"
+            "article": "https://neetcode.io/solutions/number-of-1-bits",
+            "youtube": "https://www.youtube.com/watch?v=5Km3utixwZs"
           }
         },
         {
@@ -1565,7 +1710,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/counting-bits/",
             "neetcode": "https://neetcode.io/problems/counting-bits?list=neetcode150",
-            "article": "https://neetcode.io/solutions/counting-bits"
+            "article": "https://neetcode.io/solutions/counting-bits",
+            "youtube": "https://www.youtube.com/watch?v=RyBM56RIWrM"
           }
         },
         {
@@ -1575,7 +1721,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/reverse-bits/",
             "neetcode": "https://neetcode.io/problems/reverse-bits?list=neetcode150",
-            "article": "https://neetcode.io/solutions/reverse-bits"
+            "article": "https://neetcode.io/solutions/reverse-bits",
+            "youtube": "https://www.youtube.com/watch?v=UcoN6UjAI64"
           }
         },
         {
@@ -1585,7 +1732,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/missing-number/",
             "neetcode": "https://neetcode.io/problems/missing-number?list=neetcode150",
-            "article": "https://neetcode.io/solutions/missing-number"
+            "article": "https://neetcode.io/solutions/missing-number",
+            "youtube": "https://www.youtube.com/watch?v=WnPLSRLSANE"
           }
         },
         {
@@ -1595,7 +1743,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/sum-of-two-integers/",
             "neetcode": "https://neetcode.io/problems/sum-of-two-integers?list=neetcode150",
-            "article": "https://neetcode.io/solutions/sum-of-two-integers"
+            "article": "https://neetcode.io/solutions/sum-of-two-integers",
+            "youtube": "https://www.youtube.com/watch?v=gVUrDV4tZfY"
           }
         },
         {
@@ -1605,7 +1754,8 @@
           "links": {
             "leetcode": "https://leetcode.com/problems/reverse-integer/",
             "neetcode": "https://neetcode.io/problems/reverse-integer?list=neetcode150",
-            "article": "https://neetcode.io/solutions/reverse-integer"
+            "article": "https://neetcode.io/solutions/reverse-integer",
+            "youtube": "https://www.youtube.com/watch?v=HAgLH58IgJQ"
           }
         }
       ]

@@ -1,4 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import {
   CalendarDays,
   CalendarPlus,
@@ -23,7 +25,7 @@ import {
   Target,
 } from 'lucide-react';
 import { usePaceStore, currentStreak, type PlanItem } from '../state/store';
-import { ALL_TRACKS, TRACK_META, getA2ZSteps, getTrack } from '../data';
+import { TRACK_META, getA2ZSteps, getTrack } from '../data';
 import { useVisibleTracks } from '../hooks/useTrackStats';
 import type { TrackId, ProblemLinks } from '../types';
 import { generateSmartPlan, type SmartPlanStrategy } from '../lib/smartPlanner';
@@ -35,6 +37,7 @@ import {
   generateMarkdownPlan,
 } from '../lib/calendar';
 import AITutorDrawer from '../components/AITutorDrawer';
+import ConfirmDialog from '../components/ConfirmDialog';
 import styles from './Planner.module.css';
 
 function toDateKey(d: Date): string {
@@ -87,6 +90,7 @@ export default function Planner() {
 
   // Modals state
   const [showAddModal, setShowAddModal] = useState(false);
+  const [confirmClearDay, setConfirmClearDay] = useState(false);
 
   // Store data & actions
   const {
@@ -210,7 +214,18 @@ export default function Planner() {
 
     setShowSmartPlannerModal(false);
     if (previewPlan.days[0]) {
-      setSelectedDate(previewPlan.days[0].date);
+      const firstDate = previewPlan.days[0].date;
+      setSelectedDate(firstDate);
+      // Sync weekOffset so the selected date is visible in the week scrubber
+      const [fy, fm, fd] = firstDate.split('-').map(Number);
+      const target = new Date(fy, fm - 1, fd);
+      const today = new Date();
+      const todayDay = today.getDay();
+      const thisMon = new Date(today.getFullYear(), today.getMonth(), today.getDate() + (todayDay === 0 ? -6 : 1) - todayDay);
+      const targetDay = target.getDay();
+      const targetMon = new Date(target.getFullYear(), target.getMonth(), target.getDate() + (targetDay === 0 ? -6 : 1) - targetDay);
+      const diffWeeks = Math.round((targetMon.getTime() - thisMon.getTime()) / (7 * 86400000));
+      setWeekOffset(diffWeeks);
     }
     showToast(`✨ Pacer AI scheduled ${previewPlan.totalProblems} problems across ${previewPlan.days.length} days!`);
   };
@@ -370,14 +385,22 @@ export default function Planner() {
   };
 
   // Copy Markdown for Notion / Obsidian
-  const handleCopyMarkdown = () => {
+  const handleCopyMarkdown = async () => {
     if (activeDayItems.length === 0) {
       showToast('No problems scheduled to copy.');
       return;
     }
-    const md = generateMarkdownPlan(selectedDate, activeDayItems);
-    navigator.clipboard.writeText(md);
-    showToast('Copied study checklist to clipboard for Notion/Obsidian!');
+    const syncedItems = activeDayItems.map((it) => ({
+      ...it,
+      completed: it.problemId ? Boolean(progress[it.problemId]) : Boolean(it.completed),
+    }));
+    const md = generateMarkdownPlan(selectedDate, syncedItems);
+    try {
+      await navigator.clipboard.writeText(md);
+      showToast('Copied study checklist to clipboard for Notion/Obsidian!');
+    } catch {
+      showToast('Clipboard access denied — please allow clipboard permission.');
+    }
   };
 
   // Add individual problem to current day
@@ -639,7 +662,7 @@ export default function Planner() {
 
                 <button
                   className={styles.subtleBtn}
-                  onClick={() => clearDayPlan(selectedDate)}
+                  onClick={() => setConfirmClearDay(true)}
                   title="Clear all scheduled problems for this day"
                 >
                   <Trash2 size={13} />
@@ -890,12 +913,14 @@ export default function Planner() {
         </div>
       </section>
 
-      {/* Pacer AI Smart Planner Modal */}
-      {showSmartPlannerModal && (
-        <div
-          className={styles.modalOverlay}
-          onClick={() => setShowSmartPlannerModal(false)}
-        >
+      {/* Pacer AI Smart Planner Modal (portaled to document.body) */}
+      {showSmartPlannerModal &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className={styles.modalOverlay}
+            onClick={() => setShowSmartPlannerModal(false)}
+          >
           <div
             className={styles.modalContent}
             onClick={(e) => e.stopPropagation()}
@@ -1237,15 +1262,18 @@ export default function Planner() {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
 
-      {/* Add Problem & Subtopic Modal */}
-      {showAddModal && (
-        <div
-          className={styles.modalOverlay}
-          onClick={() => setShowAddModal(false)}
-        >
+      {/* Add Problem & Subtopic Modal (portaled to document.body) */}
+      {showAddModal &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className={styles.modalOverlay}
+            onClick={() => setShowAddModal(false)}
+          >
           <div
             className={styles.modalContent}
             onClick={(e) => e.stopPropagation()}
@@ -1280,16 +1308,19 @@ export default function Planner() {
                     <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>
                       You haven't registered for any tracks yet. Register for a track to plan problems from its curriculum.
                     </p>
-                    <a
-                      href="/settings"
+                    <Link
+                      to="/settings"
+                      onClick={() => setShowAddModal(false)}
                       style={{ fontSize: '0.82rem', color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}
                     >
                       Go to Settings to Register Tracks →
-                    </a>
+                    </Link>
                   </div>
                 ) : (
                   <div className={styles.radioRow}>
                     {registeredTracks.map((id) => {
+                      const meta = TRACK_META[id];
+                      if (!meta) return null;
                       const active = modalTrack === id;
                       return (
                         <button
@@ -1306,7 +1337,7 @@ export default function Planner() {
                             setProblemSearch('');
                           }}
                         >
-                          {TRACK_META[id].shortLabel}
+                          {meta.shortLabel}
                         </button>
                       );
                     })}
@@ -1507,7 +1538,22 @@ export default function Planner() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+          document.body
+        )}
+
+      {confirmClearDay && (
+        <ConfirmDialog
+          title={`Clear plan for ${headerDetails.title}?`}
+          body={`This removes all ${activeDayItems.length} scheduled item${activeDayItems.length === 1 ? '' : 's'} from ${headerDetails.title}. Your solved progress on problems will not be affected.`}
+          confirmLabel="Clear Day"
+          onConfirm={() => {
+            clearDayPlan(selectedDate);
+            setConfirmClearDay(false);
+            showToast(`Cleared schedule for ${headerDetails.title}.`);
+          }}
+          onCancel={() => setConfirmClearDay(false)}
+        />
       )}
 
       {/* Pacer AI Tutor Drawer */}

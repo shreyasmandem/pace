@@ -12,8 +12,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/contains-duplicate/",
-            "neetcode": "https://neetcode.io/problems/duplicate-integer?list=neetcode250",
-            "article": "https://neetcode.io/solutions/contains-duplicate"
+            "neetcode": "https://neetcode.io/problems/duplicate-integer?list=blind75",
+            "article": "https://neetcode.io/solutions/contains-duplicate",
+            "youtube": "https://www.youtube.com/watch?v=3OamzN90kPg"
           }
         },
         {
@@ -22,8 +23,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/valid-anagram/",
-            "neetcode": "https://neetcode.io/problems/is-anagram?list=neetcode250",
-            "article": "https://neetcode.io/solutions/valid-anagram"
+            "neetcode": "https://neetcode.io/problems/is-anagram?list=blind75",
+            "article": "https://neetcode.io/solutions/valid-anagram",
+            "youtube": "https://www.youtube.com/watch?v=9UtInBqnCgA"
           }
         },
         {
@@ -32,8 +34,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/two-sum/",
-            "neetcode": "https://neetcode.io/problems/two-integer-sum?list=neetcode250",
-            "article": "https://neetcode.io/solutions/two-sum"
+            "neetcode": "https://neetcode.io/problems/two-integer-sum?list=blind75",
+            "article": "https://neetcode.io/solutions/two-sum",
+            "youtube": "https://www.youtube.com/watch?v=KLlXCFG5TnA"
           }
         },
         {
@@ -42,8 +45,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/group-anagrams/",
-            "neetcode": "https://neetcode.io/problems/anagram-groups?list=neetcode250",
-            "article": "https://neetcode.io/solutions/group-anagrams"
+            "neetcode": "https://neetcode.io/problems/anagram-groups?list=blind75",
+            "article": "https://neetcode.io/solutions/group-anagrams",
+            "youtube": "https://www.youtube.com/watch?v=vzdNOK2oB2E"
           }
         },
         {
@@ -52,8 +56,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/",
-            "neetcode": "https://neetcode.io/problems/top-k-elements-in-list?list=neetcode250",
-            "article": "https://neetcode.io/solutions/top-k-frequent-elements"
+            "neetcode": "https://neetcode.io/problems/top-k-elements-in-list?list=blind75",
+            "article": "https://neetcode.io/solutions/top-k-frequent-elements",
+            "youtube": "https://www.youtube.com/watch?v=YPTqKIgVk-k"
           }
         },
         {
@@ -62,8 +67,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/",
-            "neetcode": "https://neetcode.io/problems/string-encode-and-decode?list=neetcode250",
-            "article": "https://neetcode.io/solutions/encode-and-decode-strings"
+            "neetcode": "https://neetcode.io/problems/string-encode-and-decode?list=blind75",
+            "article": "https://neetcode.io/solutions/encode-and-decode-strings",
+            "youtube": "https://www.youtube.com/watch?v=B1k_sxOSgv8"
           }
         },
         {
@@ -72,8 +78,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/product-of-array-except-self/",
-            "neetcode": "https://neetcode.io/problems/products-of-array-discluding-self?list=neetcode250",
-            "article": "https://neetcode.io/solutions/product-of-array-except-self"
+            "neetcode": "https://neetcode.io/problems/products-of-array-discluding-self?list=blind75",
+            "article": "https://neetcode.io/solutions/product-of-array-except-self",
+            "youtube": "https://www.youtube.com/watch?v=bNvIQI2wAjk"
           }
         },
         {
@@ -82,8 +89,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-consecutive-sequence/",
-            "neetcode": "https://neetcode.io/problems/longest-consecutive-sequence?list=neetcode250",
-            "article": "https://neetcode.io/solutions/longest-consecutive-sequence"
+            "neetcode": "https://neetcode.io/problems/longest-consecutive-sequence?list=blind75",
+            "article": "https://neetcode.io/solutions/longest-consecutive-sequence",
+            "youtube": "https://www.youtube.com/watch?v=P6RZZMu_maU"
           }
         }
       ]
@@ -98,8 +106,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/valid-palindrome/",
-            "neetcode": "https://neetcode.io/problems/is-palindrome?list=neetcode250",
-            "article": "https://neetcode.io/solutions/valid-palindrome"
+            "neetcode": "https://neetcode.io/problems/is-palindrome?list=blind75",
+            "article": "https://neetcode.io/solutions/valid-palindrome",
+            "youtube": "https://www.youtube.com/watch?v=jJXJ16kPFWg"
           }
         },
         {
@@ -108,8 +117,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/3sum/",
-            "neetcode": "https://neetcode.io/problems/three-integer-sum?list=neetcode250",
-            "article": "https://neetcode.io/solutions/3sum"
+            "neetcode": "https://neetcode.io/problems/three-integer-sum?list=blind75",
+            "article": "https://neetcode.io/solutions/3sum",
+            "youtube": "https://www.youtube.com/watch?v=jzZsG8n2R9A"
           }
         },
         {
@@ -118,8 +128,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/container-with-most-water/",
-            "neetcode": "https://neetcode.io/problems/max-water-container?list=neetcode250",
-            "article": "https://neetcode.io/solutions/container-with-most-water"
+            "neetcode": "https://neetcode.io/problems/max-water-container?list=blind75",
+            "article": "https://neetcode.io/solutions/container-with-most-water",
+            "youtube": "https://www.youtube.com/watch?v=UuiTKBwPgAo"
           }
         }
       ]
@@ -134,8 +145,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
-            "neetcode": "https://neetcode.io/problems/buy-and-sell-crypto?list=neetcode250",
-            "article": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock"
+            "neetcode": "https://neetcode.io/problems/buy-and-sell-crypto?list=blind75",
+            "article": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock",
+            "youtube": "https://www.youtube.com/watch?v=1pkOgXD63yU"
           }
         },
         {
@@ -144,8 +156,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
-            "neetcode": "https://neetcode.io/problems/longest-substring-without-duplicates?list=neetcode250",
-            "article": "https://neetcode.io/solutions/longest-substring-without-repeating-characters"
+            "neetcode": "https://neetcode.io/problems/longest-substring-without-duplicates?list=blind75",
+            "article": "https://neetcode.io/solutions/longest-substring-without-repeating-characters",
+            "youtube": "https://www.youtube.com/watch?v=wiGpQwVHdE0"
           }
         },
         {
@@ -154,8 +167,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-repeating-character-replacement/",
-            "neetcode": "https://neetcode.io/problems/longest-repeating-substring-with-replacement?list=neetcode250",
-            "article": "https://neetcode.io/solutions/longest-repeating-character-replacement"
+            "neetcode": "https://neetcode.io/problems/longest-repeating-substring-with-replacement?list=blind75",
+            "article": "https://neetcode.io/solutions/longest-repeating-character-replacement",
+            "youtube": "https://www.youtube.com/watch?v=gqXU1UyA8pk"
           }
         },
         {
@@ -164,8 +178,9 @@
           "difficulty": "Hard",
           "links": {
             "leetcode": "https://leetcode.com/problems/minimum-window-substring/",
-            "neetcode": "https://neetcode.io/problems/minimum-window-with-characters?list=neetcode250",
-            "article": "https://neetcode.io/solutions/minimum-window-substring"
+            "neetcode": "https://neetcode.io/problems/minimum-window-with-characters?list=blind75",
+            "article": "https://neetcode.io/solutions/minimum-window-substring",
+            "youtube": "https://www.youtube.com/watch?v=jSto0O4AJbM"
           }
         }
       ]
@@ -180,8 +195,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/valid-parentheses/",
-            "neetcode": "https://neetcode.io/problems/validate-parentheses?list=neetcode250",
-            "article": "https://neetcode.io/solutions/valid-parentheses"
+            "neetcode": "https://neetcode.io/problems/validate-parentheses?list=blind75",
+            "article": "https://neetcode.io/solutions/valid-parentheses",
+            "youtube": "https://www.youtube.com/watch?v=WTzjTskDFMg"
           }
         }
       ]
@@ -196,8 +212,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
-            "neetcode": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array?list=neetcode250",
-            "article": "https://neetcode.io/solutions/find-minimum-in-rotated-sorted-array"
+            "neetcode": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array?list=blind75",
+            "article": "https://neetcode.io/solutions/find-minimum-in-rotated-sorted-array",
+            "youtube": "https://www.youtube.com/watch?v=nIVW4P8b1VA"
           }
         },
         {
@@ -206,8 +223,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
-            "neetcode": "https://neetcode.io/problems/find-target-in-rotated-sorted-array?list=neetcode250",
-            "article": "https://neetcode.io/solutions/search-in-rotated-sorted-array"
+            "neetcode": "https://neetcode.io/problems/find-target-in-rotated-sorted-array?list=blind75",
+            "article": "https://neetcode.io/solutions/search-in-rotated-sorted-array",
+            "youtube": "https://www.youtube.com/watch?v=U8XENwh8Oy8"
           }
         }
       ]
@@ -222,8 +240,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/reverse-linked-list/",
-            "neetcode": "https://neetcode.io/problems/reverse-a-linked-list?list=neetcode250",
-            "article": "https://neetcode.io/solutions/reverse-linked-list"
+            "neetcode": "https://neetcode.io/problems/reverse-a-linked-list?list=blind75",
+            "article": "https://neetcode.io/solutions/reverse-linked-list",
+            "youtube": "https://www.youtube.com/watch?v=G0_I-ZF0S38"
           }
         },
         {
@@ -232,8 +251,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/merge-two-sorted-lists/",
-            "neetcode": "https://neetcode.io/problems/merge-two-sorted-linked-lists?list=neetcode250",
-            "article": "https://neetcode.io/solutions/merge-two-sorted-lists"
+            "neetcode": "https://neetcode.io/problems/merge-two-sorted-linked-lists?list=blind75",
+            "article": "https://neetcode.io/solutions/merge-two-sorted-lists",
+            "youtube": "https://www.youtube.com/watch?v=XIdigk956u0"
           }
         },
         {
@@ -242,8 +262,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/linked-list-cycle/",
-            "neetcode": "https://neetcode.io/problems/linked-list-cycle-detection?list=neetcode250",
-            "article": "https://neetcode.io/solutions/linked-list-cycle"
+            "neetcode": "https://neetcode.io/problems/linked-list-cycle-detection?list=blind75",
+            "article": "https://neetcode.io/solutions/linked-list-cycle",
+            "youtube": "https://www.youtube.com/watch?v=gBTe7lFR3vc"
           }
         },
         {
@@ -252,8 +273,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/reorder-list/",
-            "neetcode": "https://neetcode.io/problems/reorder-linked-list?list=neetcode250",
-            "article": "https://neetcode.io/solutions/reorder-list"
+            "neetcode": "https://neetcode.io/problems/reorder-linked-list?list=blind75",
+            "article": "https://neetcode.io/solutions/reorder-list",
+            "youtube": "https://www.youtube.com/watch?v=S5bfdUTrKLM"
           }
         },
         {
@@ -262,8 +284,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
-            "neetcode": "https://neetcode.io/problems/remove-node-from-end-of-linked-list?list=neetcode250",
-            "article": "https://neetcode.io/solutions/remove-nth-node-from-end-of-list"
+            "neetcode": "https://neetcode.io/problems/remove-node-from-end-of-linked-list?list=blind75",
+            "article": "https://neetcode.io/solutions/remove-nth-node-from-end-of-list",
+            "youtube": "https://www.youtube.com/watch?v=XVuQxVej6y8"
           }
         },
         {
@@ -272,8 +295,9 @@
           "difficulty": "Hard",
           "links": {
             "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/",
-            "neetcode": "https://neetcode.io/problems/merge-k-sorted-linked-lists?list=neetcode250",
-            "article": "https://neetcode.io/solutions/merge-k-sorted-lists"
+            "neetcode": "https://neetcode.io/problems/merge-k-sorted-linked-lists?list=blind75",
+            "article": "https://neetcode.io/solutions/merge-k-sorted-lists",
+            "youtube": "https://www.youtube.com/watch?v=q5a5OiGbT6Q"
           }
         }
       ]
@@ -288,8 +312,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/invert-binary-tree/",
-            "neetcode": "https://neetcode.io/problems/invert-a-binary-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/invert-binary-tree"
+            "neetcode": "https://neetcode.io/problems/invert-a-binary-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/invert-binary-tree",
+            "youtube": "https://www.youtube.com/watch?v=OnSn2XEQ4MY"
           }
         },
         {
@@ -298,8 +323,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
-            "neetcode": "https://neetcode.io/problems/depth-of-binary-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/maximum-depth-of-binary-tree"
+            "neetcode": "https://neetcode.io/problems/depth-of-binary-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/maximum-depth-of-binary-tree",
+            "youtube": "https://www.youtube.com/watch?v=hTM3phVI6YQ"
           }
         },
         {
@@ -308,8 +334,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/same-tree/",
-            "neetcode": "https://neetcode.io/problems/same-binary-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/same-tree"
+            "neetcode": "https://neetcode.io/problems/same-binary-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/same-tree",
+            "youtube": "https://www.youtube.com/watch?v=vRbbcKXCxOw"
           }
         },
         {
@@ -318,8 +345,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/subtree-of-another-tree/",
-            "neetcode": "https://neetcode.io/problems/subtree-of-a-binary-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/subtree-of-another-tree"
+            "neetcode": "https://neetcode.io/problems/subtree-of-a-binary-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/subtree-of-another-tree",
+            "youtube": "https://www.youtube.com/watch?v=E36O5SWp-LE"
           }
         },
         {
@@ -328,8 +356,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
-            "neetcode": "https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/lowest-common-ancestor-of-a-binary-search-tree"
+            "neetcode": "https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/lowest-common-ancestor-of-a-binary-search-tree",
+            "youtube": "https://www.youtube.com/watch?v=gs2LMfuOR9k"
           }
         },
         {
@@ -338,8 +367,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
-            "neetcode": "https://neetcode.io/problems/level-order-traversal-of-binary-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/binary-tree-level-order-traversal"
+            "neetcode": "https://neetcode.io/problems/level-order-traversal-of-binary-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/binary-tree-level-order-traversal",
+            "youtube": "https://www.youtube.com/watch?v=6ZnyEApgFYg"
           }
         },
         {
@@ -348,8 +378,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/validate-binary-search-tree/",
-            "neetcode": "https://neetcode.io/problems/valid-binary-search-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/validate-binary-search-tree"
+            "neetcode": "https://neetcode.io/problems/valid-binary-search-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/validate-binary-search-tree",
+            "youtube": "https://www.youtube.com/watch?v=s6ATEkipzow"
           }
         },
         {
@@ -358,8 +389,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
-            "neetcode": "https://neetcode.io/problems/kth-smallest-integer-in-bst?list=neetcode250",
-            "article": "https://neetcode.io/solutions/kth-smallest-element-in-a-bst"
+            "neetcode": "https://neetcode.io/problems/kth-smallest-integer-in-bst?list=blind75",
+            "article": "https://neetcode.io/solutions/kth-smallest-element-in-a-bst",
+            "youtube": "https://www.youtube.com/watch?v=5LUXSvjmGCw"
           }
         },
         {
@@ -368,8 +400,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
-            "neetcode": "https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal?list=neetcode250",
-            "article": "https://neetcode.io/solutions/construct-binary-tree-from-preorder-and-inorder-traversal"
+            "neetcode": "https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal?list=blind75",
+            "article": "https://neetcode.io/solutions/construct-binary-tree-from-preorder-and-inorder-traversal",
+            "youtube": "https://www.youtube.com/watch?v=ihj4IQGZ2zc"
           }
         },
         {
@@ -378,8 +411,9 @@
           "difficulty": "Hard",
           "links": {
             "leetcode": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
-            "neetcode": "https://neetcode.io/problems/binary-tree-maximum-path-sum?list=neetcode250",
-            "article": "https://neetcode.io/solutions/binary-tree-maximum-path-sum"
+            "neetcode": "https://neetcode.io/problems/binary-tree-maximum-path-sum?list=blind75",
+            "article": "https://neetcode.io/solutions/binary-tree-maximum-path-sum",
+            "youtube": "https://www.youtube.com/watch?v=Hr5cWUld4vU"
           }
         },
         {
@@ -388,8 +422,9 @@
           "difficulty": "Hard",
           "links": {
             "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
-            "neetcode": "https://neetcode.io/problems/serialize-and-deserialize-binary-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/serialize-and-deserialize-binary-tree"
+            "neetcode": "https://neetcode.io/problems/serialize-and-deserialize-binary-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/serialize-and-deserialize-binary-tree",
+            "youtube": "https://www.youtube.com/watch?v=u4JAi2JJhI8"
           }
         }
       ]
@@ -404,8 +439,9 @@
           "difficulty": "Hard",
           "links": {
             "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/",
-            "neetcode": "https://neetcode.io/problems/find-median-in-a-data-stream?list=neetcode250",
-            "article": "https://neetcode.io/solutions/find-median-from-data-stream"
+            "neetcode": "https://neetcode.io/problems/find-median-in-a-data-stream?list=blind75",
+            "article": "https://neetcode.io/solutions/find-median-from-data-stream",
+            "youtube": "https://www.youtube.com/watch?v=itmhHWaHupI"
           }
         }
       ]
@@ -420,8 +456,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/combination-sum/",
-            "neetcode": "https://neetcode.io/problems/combination-target-sum?list=neetcode250",
-            "article": "https://neetcode.io/solutions/combination-sum"
+            "neetcode": "https://neetcode.io/problems/combination-target-sum?list=blind75",
+            "article": "https://neetcode.io/solutions/combination-sum",
+            "youtube": "https://www.youtube.com/watch?v=GBKI9VSKdGg"
           }
         },
         {
@@ -430,8 +467,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/word-search/",
-            "neetcode": "https://neetcode.io/problems/search-for-word?list=neetcode250",
-            "article": "https://neetcode.io/solutions/word-search"
+            "neetcode": "https://neetcode.io/problems/search-for-word?list=blind75",
+            "article": "https://neetcode.io/solutions/word-search",
+            "youtube": "https://www.youtube.com/watch?v=pfiQ_PS1g8E"
           }
         }
       ]
@@ -446,8 +484,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/",
-            "neetcode": "https://neetcode.io/problems/implement-prefix-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/implement-trie-prefix-tree"
+            "neetcode": "https://neetcode.io/problems/implement-prefix-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/implement-trie-prefix-tree",
+            "youtube": "https://www.youtube.com/watch?v=oobqoCJlHA0"
           }
         },
         {
@@ -456,8 +495,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
-            "neetcode": "https://neetcode.io/problems/design-word-search-data-structure?list=neetcode250",
-            "article": "https://neetcode.io/solutions/design-add-and-search-words-data-structure"
+            "neetcode": "https://neetcode.io/problems/design-word-search-data-structure?list=blind75",
+            "article": "https://neetcode.io/solutions/design-add-and-search-words-data-structure",
+            "youtube": "https://www.youtube.com/watch?v=BTf05gs_8iU"
           }
         },
         {
@@ -466,8 +506,9 @@
           "difficulty": "Hard",
           "links": {
             "leetcode": "https://leetcode.com/problems/word-search-ii/",
-            "neetcode": "https://neetcode.io/problems/search-for-word-ii?list=neetcode250",
-            "article": "https://neetcode.io/solutions/word-search-ii"
+            "neetcode": "https://neetcode.io/problems/search-for-word-ii?list=blind75",
+            "article": "https://neetcode.io/solutions/word-search-ii",
+            "youtube": "https://www.youtube.com/watch?v=asbcE9mZz_U"
           }
         }
       ]
@@ -482,8 +523,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/number-of-islands/",
-            "neetcode": "https://neetcode.io/problems/count-number-of-islands?list=neetcode250",
-            "article": "https://neetcode.io/solutions/number-of-islands"
+            "neetcode": "https://neetcode.io/problems/count-number-of-islands?list=blind75",
+            "article": "https://neetcode.io/solutions/number-of-islands",
+            "youtube": "https://www.youtube.com/watch?v=pV2kpPD66nE"
           }
         },
         {
@@ -492,8 +534,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/clone-graph/",
-            "neetcode": "https://neetcode.io/problems/clone-graph?list=neetcode250",
-            "article": "https://neetcode.io/solutions/clone-graph"
+            "neetcode": "https://neetcode.io/problems/clone-graph?list=blind75",
+            "article": "https://neetcode.io/solutions/clone-graph",
+            "youtube": "https://www.youtube.com/watch?v=mQeF6bN8hMk"
           }
         },
         {
@@ -502,8 +545,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
-            "neetcode": "https://neetcode.io/problems/pacific-atlantic-water-flow?list=neetcode250",
-            "article": "https://neetcode.io/solutions/pacific-atlantic-water-flow"
+            "neetcode": "https://neetcode.io/problems/pacific-atlantic-water-flow?list=blind75",
+            "article": "https://neetcode.io/solutions/pacific-atlantic-water-flow",
+            "youtube": "https://www.youtube.com/watch?v=s-VkcjHqkGI"
           }
         },
         {
@@ -512,8 +556,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/course-schedule/",
-            "neetcode": "https://neetcode.io/problems/course-schedule?list=neetcode250",
-            "article": "https://neetcode.io/solutions/course-schedule"
+            "neetcode": "https://neetcode.io/problems/course-schedule?list=blind75",
+            "article": "https://neetcode.io/solutions/course-schedule",
+            "youtube": "https://www.youtube.com/watch?v=EgI5nU9etnU"
           }
         },
         {
@@ -522,8 +567,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/graph-valid-tree/",
-            "neetcode": "https://neetcode.io/problems/valid-tree?list=neetcode250",
-            "article": "https://neetcode.io/solutions/graph-valid-tree"
+            "neetcode": "https://neetcode.io/problems/valid-tree?list=blind75",
+            "article": "https://neetcode.io/solutions/graph-valid-tree",
+            "youtube": "https://www.youtube.com/watch?v=bXsUuownnoQ"
           }
         },
         {
@@ -532,8 +578,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
-            "neetcode": "https://neetcode.io/problems/count-connected-components?list=neetcode250",
-            "article": "https://neetcode.io/solutions/number-of-connected-components-in-an-undirected-graph"
+            "neetcode": "https://neetcode.io/problems/count-connected-components?list=blind75",
+            "article": "https://neetcode.io/solutions/number-of-connected-components-in-an-undirected-graph",
+            "youtube": "https://www.youtube.com/watch?v=8f1XPm4WOUc"
           }
         }
       ]
@@ -548,8 +595,9 @@
           "difficulty": "Hard",
           "links": {
             "leetcode": "https://leetcode.com/problems/alien-dictionary/",
-            "neetcode": "https://neetcode.io/problems/foreign-dictionary?list=neetcode250",
-            "article": "https://neetcode.io/solutions/alien-dictionary"
+            "neetcode": "https://neetcode.io/problems/foreign-dictionary?list=blind75",
+            "article": "https://neetcode.io/solutions/alien-dictionary",
+            "youtube": "https://www.youtube.com/watch?v=6kTZYvNNyps"
           }
         }
       ]
@@ -564,8 +612,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/climbing-stairs/",
-            "neetcode": "https://neetcode.io/problems/climbing-stairs?list=neetcode250",
-            "article": "https://neetcode.io/solutions/climbing-stairs"
+            "neetcode": "https://neetcode.io/problems/climbing-stairs?list=blind75",
+            "article": "https://neetcode.io/solutions/climbing-stairs",
+            "youtube": "https://www.youtube.com/watch?v=Y0lT9Fck7qI"
           }
         },
         {
@@ -574,8 +623,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/house-robber/",
-            "neetcode": "https://neetcode.io/problems/house-robber?list=neetcode250",
-            "article": "https://neetcode.io/solutions/house-robber"
+            "neetcode": "https://neetcode.io/problems/house-robber?list=blind75",
+            "article": "https://neetcode.io/solutions/house-robber",
+            "youtube": "https://www.youtube.com/watch?v=73r3KWiEvyk"
           }
         },
         {
@@ -584,8 +634,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/house-robber-ii/",
-            "neetcode": "https://neetcode.io/problems/house-robber-ii?list=neetcode250",
-            "article": "https://neetcode.io/solutions/house-robber-ii"
+            "neetcode": "https://neetcode.io/problems/house-robber-ii?list=blind75",
+            "article": "https://neetcode.io/solutions/house-robber-ii",
+            "youtube": "https://www.youtube.com/watch?v=rWAJCfYYOvM"
           }
         },
         {
@@ -594,8 +645,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/",
-            "neetcode": "https://neetcode.io/problems/longest-palindromic-substring?list=neetcode250",
-            "article": "https://neetcode.io/solutions/longest-palindromic-substring"
+            "neetcode": "https://neetcode.io/problems/longest-palindromic-substring?list=blind75",
+            "article": "https://neetcode.io/solutions/longest-palindromic-substring",
+            "youtube": "https://www.youtube.com/watch?v=XYQecbcd6_c"
           }
         },
         {
@@ -604,8 +656,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/palindromic-substrings/",
-            "neetcode": "https://neetcode.io/problems/palindromic-substrings?list=neetcode250",
-            "article": "https://neetcode.io/solutions/palindromic-substrings"
+            "neetcode": "https://neetcode.io/problems/palindromic-substrings?list=blind75",
+            "article": "https://neetcode.io/solutions/palindromic-substrings",
+            "youtube": "https://www.youtube.com/watch?v=4RACzI5-du8"
           }
         },
         {
@@ -614,8 +667,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/decode-ways/",
-            "neetcode": "https://neetcode.io/problems/decode-ways?list=neetcode250",
-            "article": "https://neetcode.io/solutions/decode-ways"
+            "neetcode": "https://neetcode.io/problems/decode-ways?list=blind75",
+            "article": "https://neetcode.io/solutions/decode-ways",
+            "youtube": "https://www.youtube.com/watch?v=6aEyTjOwlJU"
           }
         },
         {
@@ -624,8 +678,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/coin-change/",
-            "neetcode": "https://neetcode.io/problems/coin-change?list=neetcode250",
-            "article": "https://neetcode.io/solutions/coin-change"
+            "neetcode": "https://neetcode.io/problems/coin-change?list=blind75",
+            "article": "https://neetcode.io/solutions/coin-change",
+            "youtube": "https://www.youtube.com/watch?v=H9bfqozjoqs"
           }
         },
         {
@@ -634,8 +689,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/maximum-product-subarray/",
-            "neetcode": "https://neetcode.io/problems/maximum-product-subarray?list=neetcode250",
-            "article": "https://neetcode.io/solutions/maximum-product-subarray"
+            "neetcode": "https://neetcode.io/problems/maximum-product-subarray?list=blind75",
+            "article": "https://neetcode.io/solutions/maximum-product-subarray",
+            "youtube": "https://www.youtube.com/watch?v=lXVy6YWFcRM"
           }
         },
         {
@@ -644,8 +700,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/word-break/",
-            "neetcode": "https://neetcode.io/problems/word-break?list=neetcode250",
-            "article": "https://neetcode.io/solutions/word-break"
+            "neetcode": "https://neetcode.io/problems/word-break?list=blind75",
+            "article": "https://neetcode.io/solutions/word-break",
+            "youtube": "https://www.youtube.com/watch?v=Sx9NNgInc3A"
           }
         },
         {
@@ -654,8 +711,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
-            "neetcode": "https://neetcode.io/problems/longest-increasing-subsequence?list=neetcode250",
-            "article": "https://neetcode.io/solutions/longest-increasing-subsequence"
+            "neetcode": "https://neetcode.io/problems/longest-increasing-subsequence?list=blind75",
+            "article": "https://neetcode.io/solutions/longest-increasing-subsequence",
+            "youtube": "https://www.youtube.com/watch?v=cjWnW0hdF1Y"
           }
         }
       ]
@@ -670,8 +728,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/unique-paths/",
-            "neetcode": "https://neetcode.io/problems/count-paths?list=neetcode250",
-            "article": "https://neetcode.io/solutions/unique-paths"
+            "neetcode": "https://neetcode.io/problems/count-paths?list=blind75",
+            "article": "https://neetcode.io/solutions/unique-paths",
+            "youtube": "https://www.youtube.com/watch?v=IlEsdxuD4lY"
           }
         },
         {
@@ -680,8 +739,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/longest-common-subsequence/",
-            "neetcode": "https://neetcode.io/problems/longest-common-subsequence?list=neetcode250",
-            "article": "https://neetcode.io/solutions/longest-common-subsequence"
+            "neetcode": "https://neetcode.io/problems/longest-common-subsequence?list=blind75",
+            "article": "https://neetcode.io/solutions/longest-common-subsequence",
+            "youtube": "https://www.youtube.com/watch?v=Ua0GhsJSlWM"
           }
         }
       ]
@@ -696,8 +756,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/maximum-subarray/",
-            "neetcode": "https://neetcode.io/problems/maximum-subarray?list=neetcode250",
-            "article": "https://neetcode.io/solutions/maximum-subarray"
+            "neetcode": "https://neetcode.io/problems/maximum-subarray?list=blind75",
+            "article": "https://neetcode.io/solutions/maximum-subarray",
+            "youtube": "https://www.youtube.com/watch?v=5WZl3MMT0Eg"
           }
         },
         {
@@ -706,8 +767,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/jump-game/",
-            "neetcode": "https://neetcode.io/problems/jump-game?list=neetcode250",
-            "article": "https://neetcode.io/solutions/jump-game"
+            "neetcode": "https://neetcode.io/problems/jump-game?list=blind75",
+            "article": "https://neetcode.io/solutions/jump-game",
+            "youtube": "https://www.youtube.com/watch?v=Yan0cv2cLy8"
           }
         }
       ]
@@ -722,8 +784,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/insert-interval/",
-            "neetcode": "https://neetcode.io/problems/insert-new-interval?list=neetcode250",
-            "article": "https://neetcode.io/solutions/insert-interval"
+            "neetcode": "https://neetcode.io/problems/insert-new-interval?list=blind75",
+            "article": "https://neetcode.io/solutions/insert-interval",
+            "youtube": "https://www.youtube.com/watch?v=A8NUOmlwOlM"
           }
         },
         {
@@ -732,8 +795,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/merge-intervals/",
-            "neetcode": "https://neetcode.io/problems/merge-intervals?list=neetcode250",
-            "article": "https://neetcode.io/solutions/merge-intervals"
+            "neetcode": "https://neetcode.io/problems/merge-intervals?list=blind75",
+            "article": "https://neetcode.io/solutions/merge-intervals",
+            "youtube": "https://www.youtube.com/watch?v=44H3cEC2fFM"
           }
         },
         {
@@ -742,8 +806,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/non-overlapping-intervals/",
-            "neetcode": "https://neetcode.io/problems/non-overlapping-intervals?list=neetcode250",
-            "article": "https://neetcode.io/solutions/non-overlapping-intervals"
+            "neetcode": "https://neetcode.io/problems/non-overlapping-intervals?list=blind75",
+            "article": "https://neetcode.io/solutions/non-overlapping-intervals",
+            "youtube": "https://www.youtube.com/watch?v=nONCGxWoUfM"
           }
         },
         {
@@ -752,8 +817,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/meeting-rooms/",
-            "neetcode": "https://neetcode.io/problems/meeting-schedule?list=neetcode250",
-            "article": "https://neetcode.io/solutions/meeting-rooms"
+            "neetcode": "https://neetcode.io/problems/meeting-schedule?list=blind75",
+            "article": "https://neetcode.io/solutions/meeting-rooms",
+            "youtube": "https://www.youtube.com/watch?v=PaJxqZVPhbg"
           }
         },
         {
@@ -762,8 +828,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/",
-            "neetcode": "https://neetcode.io/problems/meeting-schedule-ii?list=neetcode250",
-            "article": "https://neetcode.io/solutions/meeting-rooms-ii"
+            "neetcode": "https://neetcode.io/problems/meeting-schedule-ii?list=blind75",
+            "article": "https://neetcode.io/solutions/meeting-rooms-ii",
+            "youtube": "https://www.youtube.com/watch?v=FdzJmTCVyJU"
           }
         }
       ]
@@ -778,8 +845,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/rotate-image/",
-            "neetcode": "https://neetcode.io/problems/rotate-matrix?list=neetcode250",
-            "article": "https://neetcode.io/solutions/rotate-image"
+            "neetcode": "https://neetcode.io/problems/rotate-matrix?list=blind75",
+            "article": "https://neetcode.io/solutions/rotate-image",
+            "youtube": "https://www.youtube.com/watch?v=fMSJSS7eO1w"
           }
         },
         {
@@ -788,8 +856,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/spiral-matrix/",
-            "neetcode": "https://neetcode.io/problems/spiral-matrix?list=neetcode250",
-            "article": "https://neetcode.io/solutions/spiral-matrix"
+            "neetcode": "https://neetcode.io/problems/spiral-matrix?list=blind75",
+            "article": "https://neetcode.io/solutions/spiral-matrix",
+            "youtube": "https://www.youtube.com/watch?v=BJnMZNwUk1M"
           }
         },
         {
@@ -798,8 +867,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/set-matrix-zeroes/",
-            "neetcode": "https://neetcode.io/problems/set-zeroes-in-matrix?list=neetcode250",
-            "article": "https://neetcode.io/solutions/set-matrix-zeroes"
+            "neetcode": "https://neetcode.io/problems/set-zeroes-in-matrix?list=blind75",
+            "article": "https://neetcode.io/solutions/set-matrix-zeroes",
+            "youtube": "https://www.youtube.com/watch?v=T41rL0L3Pnw"
           }
         }
       ]
@@ -814,8 +884,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/number-of-1-bits/",
-            "neetcode": "https://neetcode.io/problems/number-of-one-bits?list=neetcode250",
-            "article": "https://neetcode.io/solutions/number-of-1-bits"
+            "neetcode": "https://neetcode.io/problems/number-of-one-bits?list=blind75",
+            "article": "https://neetcode.io/solutions/number-of-1-bits",
+            "youtube": "https://www.youtube.com/watch?v=5Km3utixwZs"
           }
         },
         {
@@ -824,8 +895,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/counting-bits/",
-            "neetcode": "https://neetcode.io/problems/counting-bits?list=neetcode250",
-            "article": "https://neetcode.io/solutions/counting-bits"
+            "neetcode": "https://neetcode.io/problems/counting-bits?list=blind75",
+            "article": "https://neetcode.io/solutions/counting-bits",
+            "youtube": "https://www.youtube.com/watch?v=RyBM56RIWrM"
           }
         },
         {
@@ -834,8 +906,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/reverse-bits/",
-            "neetcode": "https://neetcode.io/problems/reverse-bits?list=neetcode250",
-            "article": "https://neetcode.io/solutions/reverse-bits"
+            "neetcode": "https://neetcode.io/problems/reverse-bits?list=blind75",
+            "article": "https://neetcode.io/solutions/reverse-bits",
+            "youtube": "https://www.youtube.com/watch?v=UcoN6UjAI64"
           }
         },
         {
@@ -844,8 +917,9 @@
           "difficulty": "Easy",
           "links": {
             "leetcode": "https://leetcode.com/problems/missing-number/",
-            "neetcode": "https://neetcode.io/problems/missing-number?list=neetcode250",
-            "article": "https://neetcode.io/solutions/missing-number"
+            "neetcode": "https://neetcode.io/problems/missing-number?list=blind75",
+            "article": "https://neetcode.io/solutions/missing-number",
+            "youtube": "https://www.youtube.com/watch?v=WnPLSRLSANE"
           }
         },
         {
@@ -854,8 +928,9 @@
           "difficulty": "Medium",
           "links": {
             "leetcode": "https://leetcode.com/problems/sum-of-two-integers/",
-            "neetcode": "https://neetcode.io/problems/sum-of-two-integers?list=neetcode250",
-            "article": "https://neetcode.io/solutions/sum-of-two-integers"
+            "neetcode": "https://neetcode.io/problems/sum-of-two-integers?list=blind75",
+            "article": "https://neetcode.io/solutions/sum-of-two-integers",
+            "youtube": "https://www.youtube.com/watch?v=gVUrDV4tZfY"
           }
         }
       ]

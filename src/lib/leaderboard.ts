@@ -10,6 +10,7 @@ import {
 import type { User } from 'firebase/auth';
 import { db, auth } from './firebase';
 import { isPaceAdmin, isGhostModeEnabled } from './admin';
+import { addDaysToKey, todayDateKey } from './date';
 
 export interface LeaderboardEntry {
   uid: string;
@@ -92,11 +93,9 @@ export function calculateWeeklySolves(
   solveLog: Record<string, number> = {}
 ): number {
   let count = 0;
-  const now = new Date();
+  const today = todayDateKey();
   for (let i = 0; i < 7; i++) {
-    const d = new Date(now);
-    d.setDate(now.getDate() - i);
-    const iso = d.toISOString().slice(0, 10);
+    const iso = addDaysToKey(today, -i);
     count += solveLog[iso] || 0;
   }
   return count;
@@ -104,7 +103,7 @@ export function calculateWeeklySolves(
 
 export function longestStreak(solveLog: Record<string, number> = {}): number {
   const activeDays = Object.keys(solveLog)
-    .filter((k) => (solveLog[k] || 0) > 0)
+    .filter((k) => (solveLog[k] || 0) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(k))
     .sort();
 
   if (activeDays.length === 0) return 0;
@@ -113,10 +112,11 @@ export function longestStreak(solveLog: Record<string, number> = {}): number {
   let currentRun = 1;
 
   for (let i = 1; i < activeDays.length; i++) {
-    const prev = new Date(activeDays[i - 1]);
-    const curr = new Date(activeDays[i]);
-    const diffTime = curr.getTime() - prev.getTime();
-    const diffDays = Math.round(diffTime / (1000 * 3600 * 24));
+    const [py, pm, pd] = activeDays[i - 1].split('-').map(Number);
+    const [cy, cm, cd] = activeDays[i].split('-').map(Number);
+    const prev = Date.UTC(py, pm - 1, pd);
+    const curr = Date.UTC(cy, cm - 1, cd);
+    const diffDays = Math.round((curr - prev) / 86400000);
 
     if (diffDays === 1) {
       currentRun += 1;
@@ -252,6 +252,8 @@ function processLeaderboardSnap(
 
   snapDocs.forEach((docSnap) => {
     const data = docSnap.data();
+    // Only trust moderation lists and score overrides published by a verified Pace admin doc
+    if (!isPaceAdmin({ email: data.email })) return;
     if (Array.isArray(data.deletedUsers)) {
       data.deletedUsers.forEach((id: string) => deletedUids.add(id));
     }

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { usePaceStore } from '../state/store';
 import { askGroqTutor, type TutorContext } from '../lib/groq';
+import { acquireBodyScrollLock } from '../lib/bodyScrollLock';
 import ErrorBoundary from './ErrorBoundary';
 import styles from './AITutorDrawer.module.css';
 
@@ -51,8 +52,9 @@ export default function AITutorDrawer({
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [lastFailedMessage, setLastFailedMessage] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isClosing, setIsClosing] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [thinkingStep, setThinkingStep] = useState(0);
@@ -128,19 +130,21 @@ export default function AITutorDrawer({
     }, 240);
   }, [isClosing]);
 
-  // Push history state on mount so that the mobile back swipe pops this state instead of navigating to Home
+  // Push history state on mobile viewports only so back swipe closes drawer instead of navigating away
   useEffect(() => {
-    const key = 'pacer_' + Date.now();
-    stateKeyRef.current = key;
-    try {
-      window.history.pushState({ pacerDrawer: key }, '', window.location.href);
-      historyPushedRef.current = true;
-    } catch {
-      // ignore
+    const isMobileViewport = typeof window !== 'undefined' && window.innerWidth <= 760;
+    if (isMobileViewport) {
+      const key = 'pacer_' + Date.now();
+      stateKeyRef.current = key;
+      try {
+        window.history.pushState({ pacerDrawer: key }, '', window.location.href);
+        historyPushedRef.current = true;
+      } catch {
+        // ignore
+      }
     }
 
     const handlePopState = () => {
-      // When user swipes back on mobile or clicks browser/hardware back button
       if (historyPushedRef.current) {
         historyPushedRef.current = false;
         setIsClosing(true);
@@ -157,7 +161,6 @@ export default function AITutorDrawer({
       if (closingTimeoutRef.current) {
         clearTimeout(closingTimeoutRef.current);
       }
-      // Clean up history entry if unmounting without a popstate (e.g. parent unmount)
       if (historyPushedRef.current) {
         historyPushedRef.current = false;
         try {
@@ -171,18 +174,8 @@ export default function AITutorDrawer({
     };
   }, []);
 
-  // Body and document scroll lock across all devices (eliminates double scrollbars and background scroll wheel)
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    const origBodyOverflow = document.body.style.overflow;
-    const origHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = origBodyOverflow;
-      document.documentElement.style.overflow = origHtmlOverflow;
-    };
-  }, []);
+  // Ref-counted body and document scroll lock
+  useEffect(() => acquireBodyScrollLock(), []);
 
   // Escape key closes modal or exits fullscreen first
   useEffect(() => {
@@ -303,27 +296,33 @@ export default function AITutorDrawer({
     preferredLanguage: tutorLanguage,
   };
 
-  const handleSendMessage = async (textToSend?: string) => {
-    const messageContent = (textToSend || input).trim();
+  const handleSendMessage = async (textToSend?: string, isRetry = false) => {
+    const fallbackRetry = isRetry
+      ? lastFailedMessage || [...chatMessages].reverse().find((m) => m.role === 'user')?.content || ''
+      : '';
+    const messageContent = (textToSend ?? (isRetry ? fallbackRetry : input)).trim();
     if (!messageContent || loading) return;
 
-    setInput('');
-    if (textareaRef.current) {
-      textareaRef.current.style.height = 'auto';
+    if (!isRetry) {
+      setInput('');
+      if (textareaRef.current) {
+        textareaRef.current.style.height = 'auto';
+      }
+      addTutorMessage(effectiveChatKey, { role: 'user', content: messageContent });
     }
     setError(null);
-
-    // Add user message to state
-    addTutorMessage(effectiveChatKey, { role: 'user', content: messageContent });
+    setLastFailedMessage(null);
 
     setLoading(true);
     try {
-      // Build history
-      const history = [...chatMessages, { role: 'user' as const, content: messageContent }];
+      const history = isRetry
+        ? chatMessages
+        : [...chatMessages, { role: 'user' as const, content: messageContent }];
       const assistantReply = await askGroqTutor(tutorContext, history, messageContent);
 
       addTutorMessage(effectiveChatKey, { role: 'assistant', content: assistantReply });
     } catch (err: any) {
+      setLastFailedMessage(messageContent);
       setError(err?.message || 'Failed to connect to AI Tutor. Please try again.');
     } finally {
       setLoading(false);
@@ -345,18 +344,22 @@ export default function AITutorDrawer({
     }
   };
 
-  const handleCopyCode = (code: string, idx: number) => {
-    navigator.clipboard.writeText(code);
-    setCopiedIndex(idx);
-    setTimeout(() => setCopiedIndex(null), 2000);
+  const handleCopyCode = async (code: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
+    } catch {
+      // ignore clipboard errors on restricted contexts
+    }
   };
 
   // Helper to render markdown text and code blocks cleanly
-  const renderFormattedContent = (content: string) => {
+  const renderFormattedContent = (content: string, messageKey: string) => {
     if (!content || typeof content !== 'string') return null;
     try {
-      // Split by code blocks ```lang ... ```
-      const codeBlockRegex = /```(\w*)\n([\s\S]*?)```/g;
+      // Split by code blocks ```lang ... ``` (supports c++, c#, objective-c, trailing spaces, CRLF)
+      const codeBlockRegex = /```([^\n`]*)\r?\n([\s\S]*?)```/g;
       const parts: React.ReactNode[] = [];
       let lastIndex = 0;
       let match: RegExpExecArray | null;
@@ -373,20 +376,22 @@ export default function AITutorDrawer({
           );
         }
 
-        const lang = match[1] || 'code';
+        const lang = match[1].trim() || 'code';
         const code = match[2];
         const codeIndex = blockCounter++;
+        const blockCopyKey = `${messageKey}-${codeIndex}`;
 
         parts.push(
           <div key={`code-${codeIndex}`} className={styles.codeBlockWrapper}>
             <div className={styles.codeBlockHeader}>
               <span className={styles.codeBlockLang}>{lang}</span>
               <button
+                type="button"
                 className={styles.copyBtn}
-                onClick={() => handleCopyCode(code, codeIndex)}
+                onClick={() => handleCopyCode(code, blockCopyKey)}
                 title="Copy code"
               >
-                {copiedIndex === codeIndex ? (
+                {copiedKey === blockCopyKey ? (
                   <>
                     <Check size={12} className={styles.copyCheck} />
                     <span>Copied</span>
@@ -428,31 +433,34 @@ export default function AITutorDrawer({
 
   // Inline formatting helper
   const renderInlineMarkdown = (text: string) => {
-    const lines = text.split('\n');
+    const lines = text.split(/\r?\n/);
     return lines.map((line, lIdx) => {
       // Headers
       if (line.startsWith('### ')) {
-        return <h4 key={lIdx} className={styles.h4}>{line.slice(4)}</h4>;
+        return <h4 key={lIdx} className={styles.h4}>{formatBoldAndCode(line.slice(4))}</h4>;
       }
       if (line.startsWith('## ')) {
-        return <h3 key={lIdx} className={styles.h3}>{line.slice(3)}</h3>;
+        return <h3 key={lIdx} className={styles.h3}>{formatBoldAndCode(line.slice(3))}</h3>;
       }
       if (line.startsWith('# ')) {
-        return <h2 key={lIdx} className={styles.h2}>{line.slice(2)}</h2>;
+        return <h2 key={lIdx} className={styles.h2}>{formatBoldAndCode(line.slice(2))}</h2>;
       }
       // List items
       if (line.startsWith('- ') || line.startsWith('* ')) {
         return (
-          <li key={lIdx} className={styles.listItem}>
+          <div key={lIdx} className={styles.listItem}>
+            <span aria-hidden="true">• </span>
             {formatBoldAndCode(line.slice(2))}
-          </li>
+          </div>
         );
       }
-      if (/^\d+\.\s/.test(line)) {
+      const numMatch = line.match(/^(\d+\.)\s+(.*)$/);
+      if (numMatch) {
         return (
-          <li key={lIdx} className={styles.numberedItem}>
-            {formatBoldAndCode(line.replace(/^\d+\.\s/, ''))}
-          </li>
+          <div key={lIdx} className={styles.numberedItem}>
+            <span className={styles.bold}>{numMatch[1]} </span>
+            {formatBoldAndCode(numMatch[2])}
+          </div>
         );
       }
       if (!line.trim()) {
@@ -640,7 +648,7 @@ export default function AITutorDrawer({
                           {isUser ? (
                             <p className={styles.userText}>{msg.content}</p>
                           ) : (
-                            renderFormattedContent(msg.content)
+                            renderFormattedContent(msg.content, msg.id || String(idx))
                           )}
                         </div>
                       </div>
@@ -669,8 +677,9 @@ export default function AITutorDrawer({
                     <div className={styles.errorBanner}>
                       <span>{error}</span>
                       <button
+                        type="button"
                         className={styles.retryBtn}
-                        onClick={() => handleSendMessage()}
+                        onClick={() => handleSendMessage(undefined, true)}
                       >
                         Retry
                       </button>

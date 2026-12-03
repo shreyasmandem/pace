@@ -1,9 +1,14 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { TrackId, CustomTrack } from '../types';
-import { getTrack, isAdminOnlyTrack, syncCustomTracksRegistry } from '../data';
-import { auth } from '../lib/firebase';
-import { isPaceAdmin } from '../lib/admin';
+import {
+  BASE_TRACK_ORDER,
+  getAllProblems,
+  getTrack,
+  syncCustomTracksRegistry,
+  TRACK_META,
+} from '../data';
+import { addDaysToKey, todayDateKey } from '../lib/date';
 
 export type Theme = 'light' | 'dark' | 'system';
 
@@ -18,7 +23,30 @@ export type TutorLanguage =
   | 'neutral';
 
 function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
+  return todayDateKey();
+}
+
+function isPlainObject(v: unknown): v is Record<string, any> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function sanitizeRegisteredTracks(
+  list: unknown,
+  customTracks?: Record<string, CustomTrack>
+): TrackId[] {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set<TrackId>();
+  const out: TrackId[] = [];
+  for (const raw of list) {
+    if (typeof raw !== 'string') continue;
+    const isBuiltIn = (BASE_TRACK_ORDER as string[]).includes(raw);
+    const isValidCustom = raw.startsWith('oa_') && Boolean(customTracks?.[raw]);
+    if ((isBuiltIn || isValidCustom) && !seen.has(raw as TrackId)) {
+      seen.add(raw as TrackId);
+      out.push(raw as TrackId);
+    }
+  }
+  return out;
 }
 
 export interface ChatMessage {
@@ -135,9 +163,7 @@ export const usePaceStore = create<PaceState>()(
       registeredTracks: [],
       registerTrack: (trackId) =>
         set((state) => {
-          if (isAdminOnlyTrack(trackId) && !isPaceAdmin(auth?.currentUser ?? null)) {
-            return state;
-          }
+          if (!(trackId in TRACK_META)) return state;
           const current = state.registeredTracks || [];
           if (current.includes(trackId)) return state;
           return { registeredTracks: [...current, trackId] };
@@ -147,6 +173,7 @@ export const usePaceStore = create<PaceState>()(
           const current = state.registeredTracks || [];
           const nextRegistered = current.filter((id) => id !== trackId);
 
+          const isCustom = trackId.startsWith('oa_');
           const track = getTrack(trackId);
           const trackProblemIds = new Set<string>();
           if (track) {
@@ -157,11 +184,23 @@ export const usePaceStore = create<PaceState>()(
             }
           }
 
+          // Protect problem IDs that still belong to other registered tracks (or built-in tracks when removing a custom OA track)
+          const protectedIds = new Set<string>();
+          const tracksToProtect = isCustom
+            ? [...BASE_TRACK_ORDER, ...nextRegistered]
+            : nextRegistered;
+          for (const otherId of tracksToProtect) {
+            for (const p of getAllProblems(otherId)) {
+              protectedIds.add(p.id);
+            }
+          }
+
           const progress = { ...state.progress };
           const notes = { ...state.notes };
           const bookmarks = { ...state.bookmarks };
 
           for (const id of trackProblemIds) {
+            if (protectedIds.has(id)) continue;
             delete progress[id];
             delete notes[id];
             delete bookmarks[id];
@@ -169,14 +208,18 @@ export const usePaceStore = create<PaceState>()(
 
           const planner = { ...state.planner };
           for (const [day, items] of Object.entries(planner)) {
-            planner[day] = items.filter(
-              (it) => it.trackId !== trackId && (!it.problemId || !trackProblemIds.has(it.problemId))
+            const filtered = items.filter(
+              (it) =>
+                it.trackId !== trackId &&
+                (!it.problemId || !trackProblemIds.has(it.problemId) || protectedIds.has(it.problemId))
             );
+            if (filtered.length > 0) planner[day] = filtered;
+            else delete planner[day];
           }
 
           // If this is a custom OA track, also remove it from customTracks
           const customTracks = { ...(state.customTracks || {}) };
-          if (trackId.startsWith('oa_') && customTracks[trackId]) {
+          if (isCustom && customTracks[trackId]) {
             delete customTracks[trackId];
             syncCustomTracksRegistry(customTracks);
           }
@@ -217,9 +260,16 @@ export const usePaceStore = create<PaceState>()(
           delete customTracks[trackId];
           syncCustomTracksRegistry(customTracks);
           const nextRegistered = (state.registeredTracks || []).filter((id) => id !== trackId);
+          const planner = { ...(state.planner || {}) };
+          for (const [day, items] of Object.entries(planner)) {
+            const filtered = items.filter((it) => it.trackId !== trackId);
+            if (filtered.length > 0) planner[day] = filtered;
+            else delete planner[day];
+          }
           return {
             customTracks,
             registeredTracks: nextRegistered,
+            planner,
           };
         }),
       renameCustomTrack: (trackId, newTitle) =>
@@ -368,20 +418,24 @@ export const usePaceStore = create<PaceState>()(
           const target = list.find((it) => it.id === itemId);
           if (!target) return state;
 
-          const nextCompleted = !target.completed;
+          const currentCompleted = target.problemId
+            ? Boolean(state.progress[target.problemId])
+            : Boolean(target.completed);
+          const nextCompleted = !currentCompleted;
           planner[date] = list.map((it) =>
             it.id === itemId ? { ...it, completed: nextCompleted } : it
           );
 
           if (target.problemId) {
+            const wasSolved = Boolean(state.progress[target.problemId]);
             const progress = { ...state.progress };
             const log = { ...state.solveLog };
             const day = todayISO();
 
-            if (nextCompleted) {
+            if (nextCompleted && !wasSolved) {
               progress[target.problemId] = true;
               log[day] = (log[day] || 0) + 1;
-            } else {
+            } else if (!nextCompleted && wasSolved) {
               delete progress[target.problemId];
               log[day] = (log[day] || 0) - 1;
               if (log[day] <= 0) delete log[day];
@@ -429,15 +483,12 @@ export const usePaceStore = create<PaceState>()(
           }
 
           const planner = { ...(state.planner || {}) };
-          const [y, m, d] = startDate.split('-').map(Number);
-          const cursor = new Date(y, m - 1, d);
 
           let index = 0;
           for (let dayOffset = 0; dayOffset < daysCount; dayOffset++) {
             if (index >= unsolved.length) break;
 
-            const dayDate = new Date(cursor.getTime() + dayOffset * 86400000);
-            const dayIso = dayDate.toISOString().slice(0, 10);
+            const dayIso = addDaysToKey(startDate, dayOffset);
 
             const dailyBatch = unsolved.slice(index, index + problemsPerDay);
             index += dailyBatch.length;
@@ -530,19 +581,27 @@ export const usePaceStore = create<PaceState>()(
       importSnapshot: (json) => {
         try {
           const parsed = JSON.parse(json);
-          if (typeof parsed !== 'object' || parsed === null) return false;
-          const importedCustomTracks = parsed.customTracks && typeof parsed.customTracks === 'object' ? parsed.customTracks : {};
+          if (!isPlainObject(parsed)) return false;
+          const importedCustomTracks = isPlainObject(parsed.customTracks)
+            ? (parsed.customTracks as Record<string, CustomTrack>)
+            : {};
           syncCustomTracksRegistry(importedCustomTracks);
           set({
-            progress: parsed.progress ?? {},
-            notes: parsed.notes ?? {},
-            bookmarks: parsed.bookmarks ?? {},
-            solveLog: parsed.solveLog ?? {},
-            tutorChats: parsed.tutorChats ?? {},
-            planner: parsed.planner ?? {},
-            registeredTracks: Array.isArray(parsed.registeredTracks) ? parsed.registeredTracks : [],
+            progress: isPlainObject(parsed.progress) ? parsed.progress : {},
+            notes: isPlainObject(parsed.notes) ? parsed.notes : {},
+            bookmarks: isPlainObject(parsed.bookmarks) ? parsed.bookmarks : {},
+            solveLog: isPlainObject(parsed.solveLog) ? parsed.solveLog : {},
+            tutorChats: isPlainObject(parsed.tutorChats) ? parsed.tutorChats : {},
+            planner: isPlainObject(parsed.planner) ? parsed.planner : {},
+            registeredTracks: sanitizeRegisteredTracks(
+              parsed.registeredTracks,
+              importedCustomTracks
+            ),
             customTracks: importedCustomTracks,
-            tutorLanguage: parsed.tutorLanguage ?? 'python',
+            tutorLanguage:
+              typeof parsed.tutorLanguage === 'string'
+                ? (parsed.tutorLanguage as TutorLanguage)
+                : 'python',
           });
           return true;
         } catch {
@@ -555,6 +614,7 @@ export const usePaceStore = create<PaceState>()(
       partialize: (state) => ({
         theme: state.theme,
         tutorLanguage: state.tutorLanguage || 'python',
+        sidebarCollapsed: Boolean(state.sidebarCollapsed),
         progress: state.progress,
         notes: state.notes,
         tutorChats: state.tutorChats || {},
@@ -564,42 +624,45 @@ export const usePaceStore = create<PaceState>()(
         registeredTracks: state.registeredTracks || [],
         customTracks: state.customTracks || {},
       }),
-      merge: (persistedState: any, currentState: PaceState) => {
-        const customTracks =
-          persistedState?.customTracks && typeof persistedState.customTracks === 'object'
-            ? persistedState.customTracks
-            : {};
-        syncCustomTracksRegistry(customTracks);
-
+      merge: (persistedState: any, currentState: PaceState): PaceState => {
         if (shouldResetProgressOnLoad) {
+          syncCustomTracksRegistry({});
           return {
             ...currentState,
             theme: persistedState?.theme ?? currentState.theme,
             tutorLanguage: persistedState?.tutorLanguage ?? 'python',
+            sidebarCollapsed: Boolean(persistedState?.sidebarCollapsed),
             progress: {},
-            notes: persistedState?.notes ?? {},
-            tutorChats: persistedState?.tutorChats ?? {},
-            bookmarks: persistedState?.bookmarks ?? {},
+            notes: isPlainObject(persistedState?.notes) ? persistedState.notes : {},
+            tutorChats: isPlainObject(persistedState?.tutorChats) ? persistedState.tutorChats : {},
+            bookmarks: isPlainObject(persistedState?.bookmarks) ? persistedState.bookmarks : {},
             solveLog: {},
-            planner: persistedState?.planner ?? {},
+            planner: isPlainObject(persistedState?.planner) ? persistedState.planner : {},
             registeredTracks: [],
             customTracks: {},
           };
         }
+
+        const customTracks = isPlainObject(persistedState?.customTracks)
+          ? (persistedState.customTracks as Record<string, CustomTrack>)
+          : {};
+        syncCustomTracksRegistry(customTracks);
+
         return {
           ...currentState,
-          ...(persistedState || {}),
+          ...(isPlainObject(persistedState) ? persistedState : {}),
           tutorLanguage: persistedState?.tutorLanguage ?? 'python',
-          progress: persistedState?.progress ?? {},
-          notes: persistedState?.notes ?? {},
-          tutorChats: persistedState?.tutorChats ?? {},
-          bookmarks: persistedState?.bookmarks ?? {},
-          solveLog: persistedState?.solveLog ?? {},
-          planner: persistedState?.planner ?? {},
+          progress: isPlainObject(persistedState?.progress) ? persistedState.progress : {},
+          notes: isPlainObject(persistedState?.notes) ? persistedState.notes : {},
+          tutorChats: isPlainObject(persistedState?.tutorChats) ? persistedState.tutorChats : {},
+          bookmarks: isPlainObject(persistedState?.bookmarks) ? persistedState.bookmarks : {},
+          solveLog: isPlainObject(persistedState?.solveLog) ? persistedState.solveLog : {},
+          planner: isPlainObject(persistedState?.planner) ? persistedState.planner : {},
           sidebarCollapsed: Boolean(persistedState?.sidebarCollapsed),
-          registeredTracks: Array.isArray(persistedState?.registeredTracks)
-            ? persistedState.registeredTracks
-            : [],
+          registeredTracks: sanitizeRegisteredTracks(
+            persistedState?.registeredTracks,
+            customTracks
+          ),
           customTracks,
         };
       },
@@ -615,15 +678,13 @@ export function trackProgressCount(progress: Record<string, boolean>, problemIds
 
 export function currentStreak(solveLog: Record<string, number>): number {
   let streak = 0;
-  const cursor = new Date();
-  for (;;) {
-    const iso = cursor.toISOString().slice(0, 10);
+  const today = todayISO();
+  for (let offset = 0; ; offset += 1) {
+    const iso = addDaysToKey(today, -offset);
     if (solveLog[iso]) {
       streak += 1;
-      cursor.setDate(cursor.getDate() - 1);
-    } else if (streak === 0 && iso === todayISO()) {
+    } else if (streak === 0 && offset === 0) {
       // Today not solved yet doesn't break a streak that started yesterday.
-      cursor.setDate(cursor.getDate() - 1);
       continue;
     } else {
       break;

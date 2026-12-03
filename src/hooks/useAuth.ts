@@ -21,12 +21,14 @@ export function notifyProfileUpdated() {
 
 export function useAuthUser() {
   const [user, setUser] = useState<User | null>(() => (auth?.currentUser as User) ?? (getCachedUser() as User) ?? null);
+  const [, setProfileVersion] = useState(0);
   const [loading, setLoading] = useState(Boolean(auth && !auth.currentUser && !getCachedUser()));
 
   useEffect(() => {
     const handleProfileUpdate = () => {
       const currentUser = (auth?.currentUser as User) ?? (getCachedUser() as User) ?? null;
-      setUser(currentUser ? { ...currentUser } : null);
+      setUser(currentUser);
+      setProfileVersion((v) => v + 1);
     };
     profileListeners.add(handleProfileUpdate);
     return () => {

@@ -14,12 +14,13 @@ import {
 import {
   initializeFirestore,
   persistentLocalCache,
-  persistentSingleTabManager,
+  persistentMultipleTabManager,
   doc,
   getDoc,
   setDoc,
 } from 'firebase/firestore';
 import { usePaceStore } from '../state/store';
+import { notifyProfileUpdated } from '../hooks/useAuth';
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -46,7 +47,7 @@ if (auth) {
 // Persistent local cache = Firestore queues writes made while offline in IndexedDB
 export const db = app
   ? initializeFirestore(app, {
-      localCache: persistentLocalCache({ tabManager: persistentSingleTabManager({}) }),
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
     })
   : null;
 
@@ -175,6 +176,7 @@ export async function signUpWithEmail(email: string, pass: string, displayName?:
   const cred = await createUserWithEmailAndPassword(auth, email, pass);
   if (displayName && cred.user) {
     await updateProfile(cred.user, { displayName });
+    notifyProfileUpdated();
   }
   return cred;
 }

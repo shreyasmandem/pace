@@ -38,12 +38,12 @@ export interface A2ZData {
 }
 
 export interface GroupedTrackData {
-  trackId: 'nc150' | 'nc250' | 'blind75' | 'stripe-amazon';
+  trackId: 'nc150' | 'nc250' | 'blind75';
   title: string;
   groups: TopicGroup[];
 }
 
-export type BuiltInTrackId = 'a2z' | 'nc150' | 'nc250' | 'blind75' | 'stripe-amazon';
+export type BuiltInTrackId = 'a2z' | 'nc150' | 'nc250' | 'blind75';
 export type TrackId = BuiltInTrackId | `oa_${string}`;
 
 export type OAFocusMode = 'high_frequency' | 'balanced' | 'weakness_focus' | 'crash_course';
@@ -98,7 +98,6 @@ export interface NormalizedTrack {
 export interface TopicNotes {
   a2z: Record<string, string>;
   neetcode: Record<string, string>;
-  stripeAmazon: Record<string, string>;
 }
 
 export interface CompanyMeta {

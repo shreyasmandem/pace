@@ -2,7 +2,6 @@ import a2zRaw from './a2z.json';
 import nc150Raw from './neetcode150.json';
 import nc250Raw from './neetcode250.json';
 import blind75Raw from './blind75.json';
-import stripeAmazonRaw from './stripe-amazon.json';
 import topicNotesRaw from './topic-notes.json';
 import companiesRaw from './companies.json';
 import type {
@@ -23,7 +22,6 @@ const a2z = a2zRaw as A2ZData;
 const nc150 = nc150Raw as GroupedTrackData;
 const nc250 = nc250Raw as GroupedTrackData;
 const blind75 = blind75Raw as GroupedTrackData;
-const stripeAmazon = stripeAmazonRaw as GroupedTrackData;
 
 export const topicNotes = topicNotesRaw as TopicNotes;
 
@@ -34,7 +32,7 @@ export const TRACK_META: Record<TrackId, TrackMeta> = {
     shortLabel: 'A2Z',
     subtitle: 'Every data structure and algorithm, from the ground up.',
     source: 'take U forward',
-    sourceUrl: 'https://takeuforward.org/',
+    sourceUrl: 'https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet',
     accent: 'var(--track-a2z)',
   },
   nc150: {
@@ -43,7 +41,7 @@ export const TRACK_META: Record<TrackId, TrackMeta> = {
     shortLabel: 'NC 150',
     subtitle: 'The modern interview core, curated pattern by pattern.',
     source: 'NeetCode',
-    sourceUrl: 'https://neetcode.io/',
+    sourceUrl: 'https://neetcode.io/practice/practice/neetcode150',
     accent: 'var(--track-nc150)',
   },
   nc250: {
@@ -52,7 +50,7 @@ export const TRACK_META: Record<TrackId, TrackMeta> = {
     shortLabel: 'NC 250',
     subtitle: 'NeetCode 150, deepened with 100 more problems.',
     source: 'NeetCode',
-    sourceUrl: 'https://neetcode.io/',
+    sourceUrl: 'https://neetcode.io/practice/practice/neetcode250',
     accent: 'var(--track-nc250)',
   },
   blind75: {
@@ -64,22 +62,11 @@ export const TRACK_META: Record<TrackId, TrackMeta> = {
     sourceUrl: 'https://neetcode.io/practice/practice/blind75',
     accent: 'var(--track-blind75)',
   },
-  'stripe-amazon': {
-    id: 'stripe-amazon',
-    label: 'Stripe × Amazon Sprint',
-    shortLabel: 'Stripe × Amazon',
-    subtitle:
-      'Oct 7 → Oct 30: DSA, Stripe practical coding, Amazon Applied Scientist ML and Leadership Principles, day by day.',
-    source: 'Stripe & Amazon interview write-ups',
-    sourceUrl:
-      'https://medium.com/nybles/amazon-applied-scientist-intern-interview-experience-ml-challenge-2025-5092441d0b2e',
-    accent: 'var(--difficulty-medium)',
-  },
 } as Record<TrackId, TrackMeta>;
 
-export const ADMIN_ONLY_TRACKS: TrackId[] = ['stripe-amazon'];
+export const ADMIN_ONLY_TRACKS: TrackId[] = [];
 
-export const BASE_TRACK_ORDER: TrackId[] = ['stripe-amazon', 'a2z', 'nc150', 'nc250', 'blind75'];
+export const BASE_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75'];
 export const BASE_PUBLIC_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75'];
 
 export const TRACK_ORDER: TrackId[] = [...BASE_TRACK_ORDER];
@@ -107,7 +94,6 @@ const NORMALIZED: Record<TrackId, NormalizedTrack> = {
   nc150: normalizeGrouped(nc150),
   nc250: normalizeGrouped(nc250),
   blind75: normalizeGrouped(blind75),
-  'stripe-amazon': normalizeGrouped(stripeAmazon),
 } as Record<TrackId, NormalizedTrack>;
 
 const customTracksRegistry: Record<string, CustomTrack> = {};
@@ -219,7 +205,6 @@ export function getTopicNote(trackId: TrackId, groupId: string, groupTitle: stri
     return customTracksRegistry[trackId]?.sectionMeta?.[groupId]?.reasoning ?? null;
   }
   if (trackId === 'a2z') return topicNotes.a2z[groupId] ?? null;
-  if (trackId === 'stripe-amazon') return topicNotes.stripeAmazon[groupId] ?? null;
   return topicNotes.neetcode[groupTitle] ?? null;
 }
 

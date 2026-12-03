@@ -7,6 +7,7 @@ import { TRACK_META, getTrack } from '../data';
 import { useVisibleTracks } from '../hooks/useTrackStats';
 import ConfirmDialog from '../components/ConfirmDialog';
 import MobileAdminSection from '../components/MobileAdminSection';
+import Avatar from '../components/Avatar';
 import { doc, setDoc } from 'firebase/firestore';
 import { useAuthUser, useSyncStatus, notifyProfileUpdated } from '../hooks/useAuth';
 import { signInWithGoogle, signOut, firebaseEnabled, updateUserDisplayName, db } from '../lib/firebase';
@@ -202,8 +203,10 @@ export default function Settings() {
     const a = document.createElement('a');
     a.href = url;
     a.download = `pace-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function handleImportFile(e: React.ChangeEvent<HTMLInputElement>) {
@@ -238,6 +241,7 @@ export default function Settings() {
               parsed.state.solveLog = {};
               parsed.state.planner = {};
               parsed.state.registeredTracks = [];
+              parsed.state.customTracks = {};
               localStorage.setItem('pace-store', JSON.stringify(parsed));
             }
           }
@@ -273,10 +277,24 @@ export default function Settings() {
               planner: {},
               tutorChats: {},
               registeredTracks: [],
+              customTracks: {},
               resetVersion: 2,
               updatedAt: Date.now(),
             },
-            { merge: true }
+            {
+              mergeFields: [
+                'progress',
+                'notes',
+                'bookmarks',
+                'solveLog',
+                'planner',
+                'tutorChats',
+                'registeredTracks',
+                'customTracks',
+                'resetVersion',
+                'updatedAt',
+              ],
+            }
           );
         } catch (err) {
           console.warn('Failed clearing Firestore user doc on resetAll:', err);
@@ -311,13 +329,12 @@ export default function Settings() {
           {user ? (
             <>
               <div className={styles.accountRow}>
-                {user.photoURL ? (
-                  <img src={user.photoURL} alt="" className={styles.accountAvatar} />
-                ) : (
-                  <span className={styles.accountInitial}>
-                    {(user.displayName || user.email || '?')[0].toUpperCase()}
-                  </span>
-                )}
+                <Avatar
+                  src={user.photoURL}
+                  name={user.displayName || user.email}
+                  className={styles.accountAvatar}
+                  fallbackClassName={styles.accountInitial}
+                />
                 <div>
                   <p className={styles.accountName}>{user.displayName || user.email}</p>
                   <p className={styles.accountSyncStatus}>
@@ -524,6 +541,7 @@ export default function Settings() {
         <div className={styles.trackEnrollmentList}>
           {TRACK_ORDER.map((id) => {
             const meta = TRACK_META[id];
+            if (!meta) return null;
             const track = getTrack(id);
             const total = track.groups.reduce((acc, g) => acc + g.problems.length, 0);
             const enrolled = registeredTracks.includes(id);
@@ -627,11 +645,15 @@ export default function Settings() {
         />
       )}
 
-      {unregisteringTrackId && (
+      {unregisteringTrackId && TRACK_META[unregisteringTrackId] && (
         <ConfirmDialog
           title={`Unregister from ${TRACK_META[unregisteringTrackId].label}?`}
-          body={`Warning: All your solved progress, bookmarks, and personal notes in ${TRACK_META[unregisteringTrackId].label} will be permanently deleted and reset to 0. Are you sure you want to unregister?`}
-          confirmLabel="Unregister & Delete Progress"
+          body={
+            unregisteringTrackId.startsWith('oa_')
+              ? `This removes your personalized "${TRACK_META[unregisteringTrackId].label}" OA Ready track. Your solved progress in built-in tracks stays intact.`
+              : `Warning: All your solved progress, bookmarks, and personal notes in ${TRACK_META[unregisteringTrackId].label} will be permanently deleted and reset to 0. Are you sure you want to unregister?`
+          }
+          confirmLabel={unregisteringTrackId.startsWith('oa_') ? 'Remove Track' : 'Unregister & Delete Progress'}
           onConfirm={() => {
             unregisterTrack(unregisteringTrackId);
             setUnregisteringTrackId(null);

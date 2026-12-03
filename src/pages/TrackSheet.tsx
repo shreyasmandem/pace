@@ -1,7 +1,7 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams, Navigate, Link, useNavigate } from 'react-router-dom';
 import { Check, Lock, Search, Sparkles, Trash2 } from 'lucide-react';
-import { getTopicNote, getTrack, TRACK_META, isAdminOnlyTrack, getCustomTrack } from '../data';
+import { getTopicNote, getTrack, TRACK_META, getCustomTrack } from '../data';
 import { useDifficultyBreakdown, useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore } from '../state/store';
 import type { TrackId, Problem } from '../types';
@@ -11,7 +11,7 @@ import AITutorDrawer from '../components/AITutorDrawer';
 import ConfirmDialog from '../components/ConfirmDialog';
 import styles from './TrackSheet.module.css';
 
-const DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'];
+const BASE_DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'];
 const STATUSES = ['All', 'Solved', 'Unsolved'];
 
 interface TutorSessionState {
@@ -34,6 +34,13 @@ export default function TrackSheet() {
   const [tutorSession, setTutorSession] = useState<TutorSessionState | null>(null);
   const [confirmDeleteCustom, setConfirmDeleteCustom] = useState(false);
 
+  // Reset filters when switching tracks
+  useEffect(() => {
+    setQuery('');
+    setDifficulty('All');
+    setStatus('All');
+  }, [trackId]);
+
   const handleCloseTutor = useCallback(() => {
     setTutorSession(null);
   }, []);
@@ -41,25 +48,19 @@ export default function TrackSheet() {
   const progress = usePaceStore((s) => s.progress);
   const customTracks = usePaceStore((s) => s.customTracks);
   const deleteCustomTrack = usePaceStore((s) => s.deleteCustomTrack);
-  const {
-    isAdmin,
-    authLoading,
-    visibleRegisteredTracks: registeredTracks,
-  } = useVisibleTracks();
+  const { visibleRegisteredTracks: registeredTracks } = useVisibleTracks();
   const registerTrack = usePaceStore((s) => s.registerTrack);
   const stats = useTrackStats();
-  const safeId = (trackId && trackId in TRACK_META ? trackId : 'a2z') as TrackId;
+  const isValidTrack = Boolean(trackId && trackId in TRACK_META);
+  const safeId = (isValidTrack ? trackId : 'a2z') as TrackId;
   const breakdown = useDifficultyBreakdown(safeId);
+  const track = getTrack(safeId);
 
-  if (!trackId || !(trackId in TRACK_META)) {
-    return <Navigate to="/" replace />;
-  }
-  const id = trackId as TrackId;
-  const meta = TRACK_META[id];
-  const track = getTrack(id);
-  const stat = stats[id] || { solved: 0, total: 0, percent: 0 };
-  const isEnrolled = registeredTracks.includes(id);
-  const customTrack = customTracks?.[id] || getCustomTrack(id);
+  const hasPractice = useMemo(
+    () => track.groups.some((g) => g.problems.some((p) => p.difficulty === 'Practice')),
+    [track.groups]
+  );
+  const difficulties = hasPractice ? [...BASE_DIFFICULTIES, 'Practice'] : BASE_DIFFICULTIES;
 
   const filteredGroups = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -78,10 +79,15 @@ export default function TrackSheet() {
       .filter((g) => g.problems.length > 0);
   }, [track.groups, query, difficulty, status, progress]);
 
-  if (isAdminOnlyTrack(id)) {
-    if (authLoading) return null;
-    if (!isAdmin) return <Navigate to="/" replace />;
+  if (!isValidTrack) {
+    return <Navigate to="/" replace />;
   }
+
+  const id = safeId;
+  const meta = TRACK_META[id];
+  const stat = stats[id] || { solved: 0, total: 0, percent: 0 };
+  const isEnrolled = registeredTracks.includes(id);
+  const customTrack = customTracks?.[id] || getCustomTrack(id);
 
   if (!isEnrolled) {
     return (
@@ -207,7 +213,7 @@ export default function TrackSheet() {
           />
         </label>
         <div className={styles.chips}>
-          {DIFFICULTIES.map((d) => (
+          {difficulties.map((d) => (
             <button
               key={d}
               className={`${styles.chip} ${difficulty === d ? styles.chipActive : ''}`}
@@ -242,6 +248,7 @@ export default function TrackSheet() {
             accent={meta.accent}
             note={getTopicNote(id, group.id, group.title)}
             defaultOpen={i === 0 && !query && difficulty === 'All' && status === 'All'}
+            forceOpen={Boolean(query.trim())}
             highlightId={highlightId}
             onOpenTutor={(session) => {
               setTutorSession({

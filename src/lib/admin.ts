@@ -271,14 +271,16 @@ export async function fetchAdminUsers(): Promise<AdminUser[]> {
 
     lbSnap.forEach((d) => {
       const data = d.data();
-      if (Array.isArray(data.deletedUsers)) {
-        data.deletedUsers.forEach((id: string) => deletedSet.add(id));
-      }
-      if (Array.isArray(data.bannedUsers)) {
-        data.bannedUsers.forEach((id: string) => bannedSet.add(id));
-      }
-      if (data.userOverrides && typeof data.userOverrides === 'object') {
-        Object.assign(userOverrides, data.userOverrides);
+      if (isPaceAdmin({ email: data.email })) {
+        if (Array.isArray(data.deletedUsers)) {
+          data.deletedUsers.forEach((id: string) => deletedSet.add(id));
+        }
+        if (Array.isArray(data.bannedUsers)) {
+          data.bannedUsers.forEach((id: string) => bannedSet.add(id));
+        }
+        if (data.userOverrides && typeof data.userOverrides === 'object') {
+          Object.assign(userOverrides, data.userOverrides);
+        }
       }
       if (data.deleted === true) {
         deletedSet.add(d.id);
@@ -768,15 +770,10 @@ export async function adminUpdateUser(
       }
 
       try {
-        await setDoc(
-          doc(db, 'users', uid),
-          {
-            displayName: updates.displayName,
-            email: updates.email,
-            updatedAt: Date.now(),
-          },
-          { merge: true }
-        );
+        const userPatch: Record<string, any> = { updatedAt: Date.now() };
+        if (updates.displayName !== undefined) userPatch.displayName = updates.displayName;
+        if (updates.email !== undefined) userPatch.email = updates.email;
+        await setDoc(doc(db, 'users', uid), userPatch, { merge: true });
       } catch {
         // expected if rules only allow self-writes
       }
@@ -806,7 +803,7 @@ export async function adminResetUserProgress(
         tutorChats: {},
         updatedAt: Date.now(),
       },
-      { merge: true }
+      { mergeFields: ['progress', 'solveLog', 'planner', 'tutorChats', 'updatedAt'] }
     );
 
     await setDoc(
@@ -1176,11 +1173,25 @@ export function subscribeBroadcast(
 
   const unsubs: (() => void)[] = [];
 
-  // 3. Real-Time Firestore Listeners:
+  // 3. Real-Time Firestore Listeners (reconcile both channels so one empty channel never clobbers the other)
   const firestore = db;
   if (firestore) {
-    // Channel A: Community Leaderboard collection
-    // (100% accessible to every user, phone, and unauthenticated visitor without permission errors)
+    let lbAnn: BroadcastAnnouncement | null = null;
+    let sysAnn: BroadcastAnnouncement | null = null;
+    let lbLoaded = false;
+    let sysLoaded = false;
+
+    const reconcile = () => {
+      const candidates = [lbAnn, sysAnn].filter(Boolean) as BroadcastAnnouncement[];
+      if (candidates.length > 0) {
+        candidates.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        applyBroadcast(candidates[0]);
+      } else if (lbLoaded || sysLoaded) {
+        clearBroadcast();
+      }
+    };
+
+    // Channel A: Community Leaderboard collection (only trust admin's doc)
     try {
       const unsubLeaderboard = onSnapshot(
         collection(firestore, 'leaderboard'),
@@ -1188,6 +1199,7 @@ export function subscribeBroadcast(
           let foundAnnouncement: BroadcastAnnouncement | null = null;
           snap.forEach((d) => {
             const data = d.data();
+            if (!isPaceAdmin({ email: data?.email })) return;
             const ann = data?.systemAnnouncement;
             if (
               ann &&
@@ -1201,12 +1213,9 @@ export function subscribeBroadcast(
               }
             }
           });
-
-          if (foundAnnouncement) {
-            applyBroadcast(foundAnnouncement);
-          } else {
-            clearBroadcast();
-          }
+          lbLoaded = true;
+          lbAnn = foundAnnouncement;
+          reconcile();
         },
         (err) => {
           console.warn('Leaderboard announcement listener warning:', err);
@@ -1217,16 +1226,19 @@ export function subscribeBroadcast(
       console.warn('Failed subscribing to leaderboard announcements:', err);
     }
 
-    // Channel B: system/announcement document (for installations where /system rules are enabled)
+    // Channel B: system/announcement document (admin-only write in firestore.rules)
     try {
       const unsubSystem = onSnapshot(
         doc(firestore, 'system', 'announcement'),
         (snap) => {
+          sysLoaded = true;
           if (!snap.exists()) {
+            sysAnn = null;
+            reconcile();
             return;
           }
 
-          const data = snap.data() as (BroadcastAnnouncement & { deleted?: boolean });
+          const data = snap.data() as BroadcastAnnouncement & { deleted?: boolean };
           if (
             data &&
             data.active === true &&
@@ -1234,10 +1246,11 @@ export function subscribeBroadcast(
             data.message.trim() &&
             !data.deleted
           ) {
-            applyBroadcast(data);
-          } else if (data && (data.deleted || !data.active)) {
-            clearBroadcast();
+            sysAnn = data;
+          } else {
+            sysAnn = null;
           }
+          reconcile();
         },
         () => {
           // Rule permission error on system/announcement is expected if rules aren't deployed, Channel A covers it

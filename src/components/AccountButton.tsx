@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { CloudOff, LogIn, RefreshCw, Cloud } from 'lucide-react';
 import { useAuthUser, useSyncStatus } from '../hooks/useAuth';
+import Avatar from './Avatar';
 import styles from './AccountButton.module.css';
 
 export default function AccountButton() {
@@ -21,11 +22,12 @@ export default function AccountButton() {
 
   return (
     <NavLink to="/settings" className={styles.button} aria-label={`Account — ${label}`} title={label}>
-      {user.photoURL ? (
-        <img src={user.photoURL} alt="" className={styles.avatar} />
-      ) : (
-        <span className={styles.initial}>{(user.displayName || user.email || '?')[0].toUpperCase()}</span>
-      )}
+      <Avatar
+        src={user.photoURL}
+        name={user.displayName || user.email}
+        className={styles.avatar}
+        fallbackClassName={styles.initial}
+      />
       <StatusIcon size={11} className={`${styles.statusIcon} ${styles[status]}`} />
     </NavLink>
   );

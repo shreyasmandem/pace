@@ -104,7 +104,7 @@ function build() {
 
       return {
         id: `a2z-${step.stepNo}-${sub.subStepNo}`,
-        title: sub.subStepTitle,
+        title: sub.subStepTitle.replace(/\s+/g, ' ').trim(),
         videoUrl: topicVideoId ? `https://www.youtube.com/watch?v=${topicVideoId}` : null,
         problems,
       };

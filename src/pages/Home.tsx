@@ -19,6 +19,7 @@ import { publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard'
 import PaceRing from '../components/PaceRing';
 import CountUp from '../components/CountUp';
 import Lane from '../components/Lane';
+import Avatar from '../components/Avatar';
 import styles from './Home.module.css';
 
 export default function Home() {
@@ -137,18 +138,23 @@ export default function Home() {
             <CalendarDays size={13} />
             <span>{dateFormatted}</span>
             <span className={styles.badgeDot}>•</span>
-            <span className={styles.badgeDay}>Day {dayOfYear} of 365</span>
+            <span className={styles.badgeDay}>
+              Day {dayOfYear} of{' '}
+              {(() => {
+                const y = new Date().getFullYear();
+                return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365;
+              })()}
+            </span>
           </span>
 
           {user && (
             <Link to="/settings" className={styles.userStatusPill} title="Account & Display Name Settings">
-              {user.photoURL ? (
-                <img src={user.photoURL} alt="" className={styles.userStatusAvatar} />
-              ) : (
-                <span className={styles.userStatusInitial}>
-                  {(user.displayName || user.email || '?')[0].toUpperCase()}
-                </span>
-              )}
+              <Avatar
+                src={user.photoURL}
+                name={user.displayName || user.email}
+                className={styles.userStatusAvatar}
+                fallbackClassName={styles.userStatusInitial}
+              />
               <span className={styles.userStatusName}>{user.displayName || user.email}</span>
             </Link>
           )}
@@ -335,6 +341,7 @@ export default function Home() {
             {registeredTracks.map((id) => {
               const meta = TRACK_META[id];
               const stat = trackStats[id];
+              if (!meta || !stat) return null;
               const started = stat.solved > 0;
               return (
                 <Link key={id} to={`/track/${id}`} className={styles.trackRow}>
@@ -395,6 +402,7 @@ export default function Home() {
             {TRACK_ORDER.filter((id) => !registeredTracks.includes(id)).map((id) => {
               const meta = TRACK_META[id];
               const stat = trackStats[id];
+              if (!meta || !stat) return null;
               return (
                 <div key={id} className={styles.unregisteredCard}>
                   <div className={styles.unregisteredInfo}>

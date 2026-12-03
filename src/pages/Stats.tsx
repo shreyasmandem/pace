@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   Flame,
@@ -20,11 +21,9 @@ import { TRACK_META, ALL_TRACKS } from '../data';
 import { useAggregateStat, useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore, currentStreak } from '../state/store';
 import { useAuthUser } from '../hooks/useAuth';
-import { signInWithGoogle, db } from '../lib/firebase';
+import { signInWithGoogle } from '../lib/firebase';
 import {
-  fetchLeaderboardEntries,
   subscribeLeaderboard,
-  publishToLeaderboard,
   longestStreak,
   calculateWeeklySolves,
   calculateTier,
@@ -36,6 +35,7 @@ import Lane from '../components/Lane';
 import InteractiveHeatmap from '../components/InteractiveHeatmap';
 import AchievementBadges from '../components/AchievementBadges';
 import CountUp from '../components/CountUp';
+import Avatar from '../components/Avatar';
 import styles from './Stats.module.css';
 
 export default function Stats() {
@@ -134,7 +134,12 @@ export default function Stats() {
     };
   }, [progress, registeredTracks]);
 
-  // Current user object for leaderboard
+  const totalSolvedAll = useMemo(
+    () => Object.values(progress).filter(Boolean).length,
+    [progress]
+  );
+
+  // Current user object for leaderboard (standardized across sync.ts, Home, Settings, Stats)
   const currentUserObj = useMemo(() => {
     if (!user) return undefined;
     const isGhost = isPaceAdmin(user) && ghostMode;
@@ -143,25 +148,12 @@ export default function Stats() {
       displayName:
         user.displayName || (user.email ? user.email.split('@')[0] : 'You'),
       photoURL: user.photoURL || undefined,
-      solvedCount: isGhost ? 0 : aggregate.solved,
+      solvedCount: isGhost ? 0 : totalSolvedAll,
       streak: isGhost ? 0 : streak,
       weeklyCount: isGhost ? 0 : weeklySolves,
       activeDays: isGhost ? 0 : activeDaysCount,
     };
-  }, [user, aggregate.solved, streak, weeklySolves, activeDaysCount, ghostMode]);
-
-  // Auto-sync signed-in user's live score to Firestore leaderboard
-  useEffect(() => {
-    if (user && db) {
-      const isGhost = isPaceAdmin(user) && ghostMode;
-      publishToLeaderboard(user.uid, user, {
-        solvedCount: isGhost ? 0 : aggregate.solved,
-        streak: isGhost ? 0 : streak,
-        weeklyCount: isGhost ? 0 : weeklySolves,
-        activeDays: isGhost ? 0 : activeDaysCount,
-      });
-    }
-  }, [user, aggregate.solved, streak, weeklySolves, activeDaysCount, ghostMode]);
+  }, [user, totalSolvedAll, streak, weeklySolves, activeDaysCount, ghostMode]);
 
   // Subscribe to real-time leaderboard entries from Firestore
   useEffect(() => {
@@ -344,7 +336,11 @@ export default function Stats() {
                 {nextTargetEntry ? (
                   <span>
                     <strong>
-                      {nextTargetEntry.solvedCount - aggregate.solved + 1} more problems
+                      {leaderboardTab === 'streak'
+                        ? `${Math.max(1, nextTargetEntry.streak - streak + 1)} more days in a row`
+                        : leaderboardTab === 'weeklyCount'
+                        ? `${Math.max(1, nextTargetEntry.weeklyCount - weeklySolves + 1)} more this week`
+                        : `${Math.max(1, nextTargetEntry.solvedCount - totalSolvedAll + 1)} more problems`}
                     </strong>{' '}
                     and you pass {nextTargetEntry.displayName} (#{nextTargetEntry.rank}).
                   </span>
@@ -491,15 +487,11 @@ service cloud.firestore {
               >
                 <div className={styles.podiumCrown}>🥈</div>
                 <div className={styles.avatarWrap}>
-                  {podiumTop3[1].photoURL ? (
-                    <img
-                      src={podiumTop3[1].photoURL}
-                      alt=""
-                      className={styles.avatarImg}
-                    />
-                  ) : (
-                    <span>{podiumTop3[1].displayName[0]?.toUpperCase() || '?'}</span>
-                  )}
+                  <Avatar
+                    src={podiumTop3[1].photoURL}
+                    name={podiumTop3[1].displayName}
+                    className={styles.avatarImg}
+                  />
                 </div>
                 <span className={styles.podiumName}>
                   {podiumTop3[1].displayName}
@@ -532,15 +524,11 @@ service cloud.firestore {
               >
                 <div className={styles.podiumCrown}>👑</div>
                 <div className={styles.avatarWrap}>
-                  {podiumTop3[0].photoURL ? (
-                    <img
-                      src={podiumTop3[0].photoURL}
-                      alt=""
-                      className={styles.avatarImg}
-                    />
-                  ) : (
-                    <span>{podiumTop3[0].displayName[0]?.toUpperCase() || '?'}</span>
-                  )}
+                  <Avatar
+                    src={podiumTop3[0].photoURL}
+                    name={podiumTop3[0].displayName}
+                    className={styles.avatarImg}
+                  />
                 </div>
                 <span className={styles.podiumName}>
                   {podiumTop3[0].displayName}
@@ -573,15 +561,11 @@ service cloud.firestore {
               >
                 <div className={styles.podiumCrown}>🥉</div>
                 <div className={styles.avatarWrap}>
-                  {podiumTop3[2].photoURL ? (
-                    <img
-                      src={podiumTop3[2].photoURL}
-                      alt=""
-                      className={styles.avatarImg}
-                    />
-                  ) : (
-                    <span>{podiumTop3[2].displayName[0]?.toUpperCase() || '?'}</span>
-                  )}
+                  <Avatar
+                    src={podiumTop3[2].photoURL}
+                    name={podiumTop3[2].displayName}
+                    className={styles.avatarImg}
+                  />
                 </div>
                 <span className={styles.podiumName}>
                   {podiumTop3[2].displayName}
@@ -673,15 +657,11 @@ service cloud.firestore {
 
                   <div className={styles.solverCell}>
                     <div className={styles.userAvatarSm}>
-                      {entry.photoURL ? (
-                        <img
-                          src={entry.photoURL}
-                          alt=""
-                          className={styles.avatarImg}
-                        />
-                      ) : (
-                        <span>{entry.displayName[0]?.toUpperCase() || '?'}</span>
-                      )}
+                      <Avatar
+                        src={entry.photoURL}
+                        name={entry.displayName}
+                        className={styles.avatarImg}
+                      />
                     </div>
                     <div className={styles.solverInfo}>
                       <span className={styles.solverName}>
@@ -757,10 +737,10 @@ service cloud.firestore {
                       <span>
                         <strong>
                           {leaderboardTab === 'streak'
-                            ? nextTargetEntry.streak - streak + 1
-                            : nextTargetEntry.solvedCount - aggregate.solved + 1}{' '}
-                          more{' '}
-                          {leaderboardTab === 'streak' ? 'days in a row' : 'problems'}
+                            ? `${Math.max(1, nextTargetEntry.streak - streak + 1)} more days in a row`
+                            : leaderboardTab === 'weeklyCount'
+                            ? `${Math.max(1, nextTargetEntry.weeklyCount - weeklySolves + 1)} more this week`
+                            : `${Math.max(1, nextTargetEntry.solvedCount - totalSolvedAll + 1)} more problems`}
                         </strong>{' '}
                         and you pass {nextTargetEntry.displayName} (#{nextTargetEntry.rank}).
                       </span>
@@ -912,6 +892,7 @@ service cloud.firestore {
               {registeredTracks.map((id) => {
                 const meta = TRACK_META[id];
                 const stat = trackStats[id];
+                if (!meta || !stat) return null;
                 return (
                   <Link
                     key={id}
@@ -939,39 +920,37 @@ service cloud.firestore {
         </section>
       )}
 
-      {/* Competitor Comparison Modal */}
-      {inspectEntry && (
-        <div
-          className={styles.modalOverlay}
-          onClick={() => setInspectEntry(null)}
-        >
+      {/* Competitor Comparison Modal (portaled to document.body above MobileNav/Sidebar) */}
+      {inspectEntry &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className={styles.modalContent}
-            onClick={(e) => e.stopPropagation()}
+            className={styles.modalOverlay}
+            onClick={() => setInspectEntry(null)}
           >
-            <div className={styles.modalHeader}>
-              <h3 className={styles.modalTitle}>Competitor Profile</h3>
-              <button
-                className={styles.modalCloseBtn}
-                onClick={() => setInspectEntry(null)}
-              >
-                <X size={18} />
-              </button>
-            </div>
+            <div
+              className={styles.modalContent}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className={styles.modalHeader}>
+                <h3 className={styles.modalTitle}>Competitor Profile</h3>
+                <button
+                  className={styles.modalCloseBtn}
+                  onClick={() => setInspectEntry(null)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
 
-            <div className={styles.modalBody}>
-              <div className={styles.compareProfileTop}>
-                <div className={styles.compareAvatar}>
-                  {inspectEntry.photoURL ? (
-                    <img
+              <div className={styles.modalBody}>
+                <div className={styles.compareProfileTop}>
+                  <div className={styles.compareAvatar}>
+                    <Avatar
                       src={inspectEntry.photoURL}
-                      alt=""
+                      name={inspectEntry.displayName}
                       className={styles.avatarImg}
                     />
-                  ) : (
-                    <span>{inspectEntry.displayName[0]?.toUpperCase() || '?'}</span>
-                  )}
-                </div>
+                  </div>
                 <div className={styles.compareDetails}>
                   <span className={styles.compareName}>
                     {inspectEntry.displayName}
@@ -1024,20 +1003,20 @@ service cloud.firestore {
               <div className={styles.compareNudgeBox}>
                 {inspectEntry.isCurrentUser ? (
                   <span>This is you. A solve a day keeps you climbing.</span>
-                ) : aggregate.solved >= inspectEntry.solvedCount ? (
+                ) : totalSolvedAll >= inspectEntry.solvedCount ? (
                   <span>
                     You're ahead of {inspectEntry.displayName} by{' '}
                     <strong>
-                      {aggregate.solved - inspectEntry.solvedCount}{' '}
-                      {aggregate.solved - inspectEntry.solvedCount === 1 ? 'problem' : 'problems'}
+                      {totalSolvedAll - inspectEntry.solvedCount}{' '}
+                      {totalSolvedAll - inspectEntry.solvedCount === 1 ? 'problem' : 'problems'}
                     </strong>
                     .
                   </span>
                 ) : (
                   <span>
                     <strong>
-                      {inspectEntry.solvedCount - aggregate.solved} more{' '}
-                      {inspectEntry.solvedCount - aggregate.solved === 1 ? 'solve' : 'solves'}
+                      {inspectEntry.solvedCount - totalSolvedAll} more{' '}
+                      {inspectEntry.solvedCount - totalSolvedAll === 1 ? 'solve' : 'solves'}
                     </strong>{' '}
                     and you catch {inspectEntry.displayName}.
                   </span>
@@ -1045,8 +1024,9 @@ service cloud.firestore {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </div>
   );
 }

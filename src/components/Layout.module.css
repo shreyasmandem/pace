@@ -9,7 +9,7 @@
   flex: 1;
   min-width: 0;
   margin-left: 248px;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: margin-left 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
@@ -40,7 +40,6 @@
 
 .pageTransition {
   animation: pageFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: opacity;
   flex: 1;
 }
 
@@ -102,6 +101,45 @@
   background: rgba(16, 185, 129, 0.15);
   border-color: rgba(16, 185, 129, 0.3);
   color: #6ee7b7;
+}
+
+:global(:root[data-theme='light']) .broadcastInfo {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+:global(:root[data-theme='light']) .broadcastWarning {
+  background: rgba(217, 119, 6, 0.14);
+  color: #92400e;
+}
+
+:global(:root[data-theme='light']) .broadcastAlert {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+}
+
+:global(:root[data-theme='light']) .broadcastSuccess {
+  background: rgba(5, 150, 105, 0.12);
+  color: #065f46;
+}
+
+@media (prefers-color-scheme: light) {
+  :global(:root:not([data-theme='dark']):not([data-theme='light'])) .broadcastInfo {
+    background: rgba(37, 99, 235, 0.12);
+    color: #1d4ed8;
+  }
+  :global(:root:not([data-theme='dark']):not([data-theme='light'])) .broadcastWarning {
+    background: rgba(217, 119, 6, 0.14);
+    color: #92400e;
+  }
+  :global(:root:not([data-theme='dark']):not([data-theme='light'])) .broadcastAlert {
+    background: rgba(220, 38, 38, 0.12);
+    color: #b91c1c;
+  }
+  :global(:root:not([data-theme='dark']):not([data-theme='light'])) .broadcastSuccess {
+    background: rgba(5, 150, 105, 0.12);
+    color: #065f46;
+  }
 }
 
 .broadcastContent {

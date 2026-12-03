@@ -90,10 +90,7 @@ function cleanCustomTracksMap(map: Record<string, CustomTrack> | undefined): Rec
 
 function cleanRegisteredTracks(list: any, customTracks?: Record<string, CustomTrack>): TrackId[] {
   if (!Array.isArray(list)) return [];
-  const isAdmin = isPaceAdmin(auth?.currentUser ?? null);
-  const validBuiltIn: string[] = isAdmin
-    ? ['a2z', 'nc150', 'nc250', 'blind75', 'stripe-amazon']
-    : ['a2z', 'nc150', 'nc250', 'blind75'];
+  const validBuiltIn: string[] = ['a2z', 'nc150', 'nc250', 'blind75'];
   return list.filter((id) => {
     if (typeof id !== 'string') return false;
     if (validBuiltIn.includes(id)) return true;
@@ -136,18 +133,23 @@ function mergeSolveLog(a: Record<string, number> | undefined, b: Record<string, 
   return merged;
 }
 
-function mapsEqual(a: Record<string, unknown> | undefined, b: Record<string, unknown> | undefined): boolean {
-  if (!a && !b) return true;
-  if (!a || !b) return false;
-  const aKeys = Object.keys(a);
-  const bKeys = Object.keys(b);
-  if (aKeys.length !== bKeys.length) return false;
-  return aKeys.every((k) => {
-    if (typeof a[k] === 'object' && a[k] !== null && typeof b[k] === 'object' && b[k] !== null) {
-      return JSON.stringify(a[k]) === JSON.stringify(b[k]);
-    }
-    return a[k] === b[k];
-  });
+function valuesEqual(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (a == null || b == null) return false;
+  if (typeof a !== typeof b) return false;
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    return a.every((v, i) => valuesEqual(v, b[i]));
+  }
+  if (typeof a === 'object' && typeof b === 'object') {
+    const aObj = a as Record<string, unknown>;
+    const bObj = b as Record<string, unknown>;
+    const aKeys = Object.keys(aObj);
+    const bKeys = Object.keys(bObj);
+    if (aKeys.length !== bKeys.length) return false;
+    return aKeys.every((k) => k in bObj && valuesEqual(aObj[k], bObj[k]));
+  }
+  return false;
 }
 
 let unsubscribeSnapshot: Unsubscribe | null = null;
@@ -158,6 +160,7 @@ let pushTimer: ReturnType<typeof setTimeout> | null = null;
 let currentUid: string | null = null;
 let lastPushedAt = 0;
 let isInitialLoad = true;
+let hasSeenRemoteDoc = false;
 
 const listeners = new Set<(status: SyncStatus) => void>();
 let status: SyncStatus = 'signed-out';
@@ -235,6 +238,7 @@ function stopListening() {
   currentUid = null;
   lastPushedAt = 0;
   isInitialLoad = true;
+  hasSeenRemoteDoc = false;
 }
 
 function pushToFirestore(uid: string) {
@@ -245,7 +249,6 @@ function pushToFirestore(uid: string) {
   }
   const state = usePaceStore.getState();
   const payload = pickSyncable(state);
-  const tutorChats = state.tutorChats || {};
   const now = Date.now();
   lastPushedAt = now;
 
@@ -261,14 +264,31 @@ function pushToFirestore(uid: string) {
       planner: payload.planner,
       registeredTracks: payload.registeredTracks,
       customTracks: payload.customTracks,
-      tutorChats,
+      tutorLanguage: payload.tutorLanguage || 'python',
+      tutorChats: payload.tutorChats || {},
       ghostMode,
       resetVersion: 2,
       updatedAt: now,
     },
-    { mergeFields: ['progress', 'notes', 'bookmarks', 'solveLog', 'planner', 'registeredTracks', 'customTracks', 'tutorChats', 'ghostMode', 'resetVersion', 'updatedAt'] }
+    {
+      mergeFields: [
+        'progress',
+        'notes',
+        'bookmarks',
+        'solveLog',
+        'planner',
+        'registeredTracks',
+        'customTracks',
+        'tutorLanguage',
+        'tutorChats',
+        'ghostMode',
+        'resetVersion',
+        'updatedAt',
+      ],
+    }
   )
     .then(() => {
+      hasSeenRemoteDoc = true;
       setStatus('synced');
       publishToLeaderboard(uid, auth?.currentUser ?? null, {
         solvedCount: Object.keys(payload.progress).length,
@@ -370,17 +390,20 @@ async function startSyncing(user: User) {
       }
 
       if (!snap.exists()) {
-        // If not initial load, or user is in deleted list, user was deleted in Firestore
-        if (!isInitialLoad || getLocalDeletedUsers().includes(user.uid)) {
+        // Only treat missing doc as purged if we previously observed the remote doc existing, or user is explicitly in deleted list
+        if (hasSeenRemoteDoc || getLocalDeletedUsers().includes(user.uid)) {
           handleAccountPurged();
           return;
         }
         // First sign-in on this account: seed remote doc from local
-        isInitialLoad = false;
-        pushToFirestore(user.uid);
+        if (isInitialLoad) {
+          isInitialLoad = false;
+          pushToFirestore(user.uid);
+        }
         return;
       }
 
+      hasSeenRemoteDoc = true;
       const remoteUpdatedAt = remoteData?.updatedAt || 0;
 
       // Check if remote data needs the global v2 reset
@@ -414,8 +437,8 @@ async function startSyncing(user: User) {
         activeDays: Object.keys(remoteLog).length,
       });
 
-      // If this snapshot is just the echo of our own recent write, do not revert or re-apply
-      if (!isInitialLoad && remoteUpdatedAt <= lastPushedAt) {
+      // If this snapshot is just the echo of our own write, do not revert or re-apply
+      if (!isInitialLoad && lastPushedAt > 0 && remoteUpdatedAt === lastPushedAt) {
         setStatus(snap.metadata.fromCache ? 'offline' : 'synced');
         return;
       }
@@ -429,6 +452,7 @@ async function startSyncing(user: User) {
           Object.keys(local.bookmarks).length > 0 ||
           Object.keys(local.notes).length > 0 ||
           Object.keys(local.planner).length > 0 ||
+          local.registeredTracks.length > 0 ||
           Object.keys(local.customTracks || {}).length > 0 ||
           Object.keys(local.tutorChats || {}).length > 0;
 
@@ -500,7 +524,7 @@ async function startSyncing(user: User) {
         tutorChats: cleanTutorChatsMap(remoteData.tutorChats),
       };
 
-      const hasDiff = SYNC_FIELDS.some((k) => !mapsEqual(local[k] as any, cleanRemote[k] as any));
+      const hasDiff = SYNC_FIELDS.some((k) => !valuesEqual(local[k], cleanRemote[k]));
       if (hasDiff) {
         applyingRemoteUpdate = true;
         usePaceStore.setState(cleanRemote);
@@ -532,5 +556,8 @@ export function initSync() {
     if (user) startSyncing(user);
     else setStatus('signed-out');
   });
-  return unsubscribeAuth;
+  return () => {
+    unsubscribeAuth();
+    stopListening();
+  };
 }

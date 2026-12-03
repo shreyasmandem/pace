@@ -228,13 +228,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: var(--space-3);
 }
 
 .plannerTitleRow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
 }
 
 .plannerTitle {
@@ -250,12 +254,16 @@
   border-radius: var(--radius-full);
   background: rgba(255, 122, 41, 0.12);
   color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .plannerLink {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent);

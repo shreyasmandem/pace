@@ -810,13 +810,17 @@ export default function MobileAdminSection() {
                 <div className={styles.stack}>
                   <div className={styles.subCard}>
                     <h3 className={styles.subCardTitle}>Track Enrollments</h3>
-                    {Object.entries(TRACK_META).map(([id, meta]) => {
-                      const enrolledCount = users.filter((u) =>
-                        u.registeredTracks?.includes(id)
-                      ).length;
-                      const percent =
-                        users.length > 0 ? Math.round((enrolledCount / users.length) * 100) : 0;
-                      return (
+                    {Object.entries(TRACK_META)
+                      .filter(([, meta]) => !meta.isCustom)
+                      .map(([id, meta]) => {
+                        const enrolledCount = activeUsers.filter((u) =>
+                          u.registeredTracks?.includes(id)
+                        ).length;
+                        const percent =
+                          activeUsers.length > 0
+                            ? Math.round((enrolledCount / activeUsers.length) * 100)
+                            : 0;
+                        return (
                         <div key={id} className={styles.trackStatRow}>
                           <div className={styles.trackStatTop}>
                             <span style={{ fontWeight: 600, color: meta.accent }}>
@@ -974,7 +978,7 @@ service cloud.firestore {
 
     match /system/{docId} {
       allow read: if true;
-      allow write, delete: if request.auth != null;
+      allow write, delete: if isAdmin();
     }
   }
 }`;

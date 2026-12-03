@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePaceStore } from '../state/store';
 
 export function useThemeEffect() {
@@ -13,7 +13,21 @@ export function useThemeEffect() {
 
 export function useResolvedTheme(): 'light' | 'dark' {
   const theme = usePaceStore((s) => s.theme);
+  const [systemLight, setSystemLight] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-color-scheme: light)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onChange = (e: MediaQueryListEvent) => setSystemLight(e.matches);
+    setSystemLight(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   if (theme !== 'system') return theme;
-  if (typeof window === 'undefined') return 'dark';
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return systemLight ? 'light' : 'dark';
 }

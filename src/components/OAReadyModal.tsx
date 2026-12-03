@@ -14,6 +14,7 @@ import { COMPANIES, getCompanyMeta } from '../data';
 import { usePaceStore } from '../state/store';
 import type { CustomTrack, OAFocusMode, Problem } from '../types';
 import { buildOAReadyTrack } from '../lib/oaReady';
+import { acquireBodyScrollLock } from '../lib/bodyScrollLock';
 import TopicSection from './TopicSection';
 import ConfirmDialog from './ConfirmDialog';
 import styles from './OAReadyModal.module.css';
@@ -84,7 +85,10 @@ export default function OAReadyModal({
   const [isBuilding, setIsBuilding] = useState(false);
   const [revealedCount, setRevealedCount] = useState<number>(0);
   const [builtTrack, setBuiltTrack] = useState<CustomTrack | null>(null);
+  const [buildError, setBuildError] = useState<string | null>(null);
   const [isSaved, setIsSaved] = useState(false);
+  const isSavedRef = useRef(false);
+  isSavedRef.current = isSaved;
   const [deleteTargetTrack, setDeleteTargetTrack] = useState<CustomTrack | null>(null);
 
   const buildCancelRef = useRef<number>(0);
@@ -96,17 +100,8 @@ export default function OAReadyModal({
     }
   }, [selectedCompanyMeta.name, days, userEditedName]);
 
-  // Lock background scroll
-  useEffect(() => {
-    const origBody = document.body.style.overflow;
-    const origHtml = document.documentElement.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = origBody;
-      document.documentElement.style.overflow = origHtml;
-    };
-  }, []);
+  // Ref-counted scroll lock
+  useEffect(() => acquireBodyScrollLock(), []);
 
   // Close on Escape
   useEffect(() => {
@@ -120,8 +115,8 @@ export default function OAReadyModal({
   const totalHours = Math.max(1, Math.round(days * hoursPerDay * 10) / 10);
   const estimatedProblems = useMemo(() => {
     const mins = totalHours * 60;
-    const avg = focusMode === 'crash_course' ? 24 : 30;
-    return Math.max(5, Math.min(85, Math.round(mins / avg)));
+    const avg = focusMode === 'crash_course' ? 25 : 30;
+    return Math.max(5, Math.min(120, Math.round(mins / avg)));
   }, [totalHours, focusMode]);
 
   const savedTracksList = useMemo(() => {
@@ -134,6 +129,8 @@ export default function OAReadyModal({
     const runId = ++buildCancelRef.current;
     setView('builder');
     setIsBuilding(true);
+    setBuildError(null);
+    setBuiltTrack(null);
     setRevealedCount(0);
     setIsSaved(false);
 
@@ -179,19 +176,26 @@ export default function OAReadyModal({
       const aiRes = await aiPromise;
       if (buildCancelRef.current !== runId) return;
 
-      setBuiltTrack((prev) =>
-        prev
+      setBuiltTrack((prev) => {
+        const merged = prev
           ? {
               ...prev,
               overallReasoning: aiRes.track.overallReasoning,
               sectionMeta: aiRes.track.sectionMeta,
             }
-          : aiRes.track
-      );
+          : aiRes.track;
+        if (isSavedRef.current && merged) {
+          saveCustomTrack(merged);
+        }
+        return merged;
+      });
       setIsBuilding(false);
-    } catch (err) {
+    } catch (err: any) {
       console.error('OA Ready build error:', err);
-      setIsBuilding(false);
+      if (buildCancelRef.current === runId) {
+        setBuildError(err?.message || `Failed to load ${selectedCompanyMeta.name} problem set. Please try again.`);
+        setIsBuilding(false);
+      }
     }
   };
 
@@ -213,8 +217,14 @@ export default function OAReadyModal({
   const handleTrackNameEdit = (val: string) => {
     setTrackName(val);
     setUserEditedName(true);
-    if (isSaved && builtTrack) {
-      renameCustomTrack(builtTrack.id, val);
+    if (builtTrack) {
+      const trimmed = val.trim();
+      if (trimmed) {
+        setBuiltTrack((prev) => (prev ? { ...prev, title: trimmed } : prev));
+      }
+      if (isSaved && trimmed) {
+        renameCustomTrack(builtTrack.id, trimmed);
+      }
     }
   };
 
@@ -442,6 +452,15 @@ export default function OAReadyModal({
                 </div>
               )}
             </>
+          )}
+
+          {view === 'builder' && !builtTrack && buildError && (
+            <div className={styles.resultContainer} style={{ padding: '24px 0', textAlign: 'center' }}>
+              <p style={{ color: 'var(--difficulty-hard)', marginBottom: '12px' }}>{buildError}</p>
+              <button type="button" className={styles.primaryBtn} onClick={handleStartBuild}>
+                Try Again
+              </button>
+            </div>
           )}
 
           {view === 'builder' && builtTrack && (

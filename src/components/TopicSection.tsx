@@ -12,6 +12,7 @@ interface TopicSectionProps {
   note: string | null;
   accent: string;
   defaultOpen?: boolean;
+  forceOpen?: boolean;
   highlightId?: string | null;
   onOpenNotes?: (problemId: string) => void;
   onOpenTutor?: (session: {
@@ -28,11 +29,15 @@ export default function TopicSection({
   note,
   accent,
   defaultOpen = false,
+  forceOpen = false,
   highlightId,
   onOpenNotes,
   onOpenTutor,
 }: TopicSectionProps) {
-  const [open, setOpen] = useState(defaultOpen || !!highlightId);
+  const [open, setOpen] = useState(
+    () => defaultOpen || forceOpen || Boolean(highlightId && group.problems.some((p) => p.id === highlightId))
+  );
+  const effectiveOpen = open || forceOpen;
   const progress = usePaceStore((s) => s.progress);
   const setManyProblems = usePaceStore((s) => s.setManyProblems);
   const highlightRef = useRef<HTMLDivElement>(null);
@@ -84,18 +89,18 @@ export default function TopicSection({
             setOpen((o) => !o);
           }
         }}
-        aria-expanded={open}
+        aria-expanded={effectiveOpen}
       >
-        <ChevronRight size={16} className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} />
+        <ChevronRight size={16} className={`${styles.chevron} ${effectiveOpen ? styles.chevronOpen : ''}`} />
         <span className={styles.topicIndex}>{String(index + 1).padStart(2, '0')}</span>
         <span className={styles.titleBlock}>
           <span className={styles.title}>{group.title}</span>
           {note && (
-            <span className={`${styles.note} ${open ? styles.noteVisible : ''}`}>{note}</span>
+            <span className={`${styles.note} ${effectiveOpen ? styles.noteVisible : ''}`}>{note}</span>
           )}
         </span>
         <div className={styles.headerMeta}>
-          {open && (
+          {effectiveOpen && (
             <button
               type="button"
               className={`${styles.checkAllBtn} ${complete ? styles.checkAllBtnComplete : partial ? styles.checkAllBtnPartial : ''}`}
@@ -127,7 +132,7 @@ export default function TopicSection({
       </div>
       <Lane percent={percent} color={accent} size="sm" />
 
-      <div className={`${styles.accordionWrapper} ${open ? styles.accordionWrapperOpen : ''}`}>
+      <div className={`${styles.accordionWrapper} ${effectiveOpen ? styles.accordionWrapperOpen : ''}`}>
         <div className={styles.accordionContent}>
           <div className={styles.problems}>
             <div className={styles.table}>

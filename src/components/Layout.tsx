@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
-import { Info, AlertTriangle, CheckCircle, Bell, X } from 'lucide-react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Info, AlertTriangle, CheckCircle, X } from 'lucide-react';
 import Sidebar from './Sidebar';
 import MobileNav from './MobileNav';
 import SearchPalette from './SearchPalette';
@@ -91,7 +91,7 @@ export default function Layout() {
     function onKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setSearchOpen(true);
+        setSearchOpen((prev) => !prev);
       }
     }
     window.addEventListener('keydown', onKeyDown);
@@ -141,16 +141,21 @@ export default function Layout() {
                 <Info size={15} />
               )}
               <span>{broadcast.message}</span>
-              {broadcast.link && (
-                <a
-                  href={broadcast.link}
-                  target={broadcast.link.startsWith('http') ? '_blank' : '_self'}
-                  rel="noreferrer"
-                  className={styles.broadcastLink}
-                >
-                  {broadcast.linkText || 'Learn more →'}
-                </a>
-              )}
+              {broadcast.link &&
+                (broadcast.link.startsWith('/') && !broadcast.link.startsWith('//') ? (
+                  <Link to={broadcast.link} className={styles.broadcastLink}>
+                    {broadcast.linkText || 'Learn more →'}
+                  </Link>
+                ) : /^https?:\/\//i.test(broadcast.link) ? (
+                  <a
+                    href={broadcast.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.broadcastLink}
+                  >
+                    {broadcast.linkText || 'Learn more →'}
+                  </a>
+                ) : null)}
             </div>
             <button
               type="button"

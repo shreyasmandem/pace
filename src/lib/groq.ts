@@ -66,11 +66,14 @@ export async function askGroqTutor(
   ];
 
   for (const model of CANDIDATE_MODELS) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 25000);
     try {
       const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${getGroqApiKey()}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ model, messages, temperature: 0.6, max_completion_tokens: 3000 }),
+        signal: controller.signal,
       });
       if (!response.ok) {
         console.warn(`[Pacer] ${model} failed with HTTP ${response.status}`);
@@ -84,6 +87,8 @@ export async function askGroqTutor(
       if (reply) return reply;
     } catch (err) {
       console.warn(`[Pacer] ${model} failed:`, err instanceof Error ? err.message : err);
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 

@@ -55,6 +55,8 @@ export default function CompanySheet() {
 
   const [problems, setProblems] = useState<CompanyProblem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
   const [query, setQuery] = useState('');
   const [difficulty, setDifficulty] = useState('All');
   const [status, setStatus] = useState('All');
@@ -89,6 +91,8 @@ export default function CompanySheet() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setFetchError(null);
+    setProblems([]);
     setDisplayLimit(PAGE_SIZE);
     setQuery('');
     setDifficulty('All');
@@ -104,25 +108,37 @@ export default function CompanySheet() {
       })
       .catch((err) => {
         console.error(err);
-        if (active) setLoading(false);
+        if (active) {
+          setProblems([]);
+          setFetchError(`Could not load ${companyMeta.name} problems. Please check your connection and retry.`);
+          setLoading(false);
+        }
       });
 
     return () => {
       active = false;
     };
-  }, [currentCompanyId]);
+  }, [currentCompanyId, retryToken, companyMeta.name]);
 
-  // Close dropdown on outside click
+  // Close dropdown on outside click or Escape key
   useEffect(() => {
+    if (!dropdownOpen) return;
     function handleClickOutside(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setDropdownOpen(false);
       }
     }
-    if (dropdownOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setDropdownOpen(false);
+      }
     }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [dropdownOpen]);
 
   // Available timeframes for this company
@@ -407,7 +423,12 @@ export default function CompanySheet() {
         )}
 
         {/* Reset Track Button */}
-        <button className={styles.resetButton} onClick={() => setConfirmingReset(true)}>
+        <button
+          className={styles.resetButton}
+          onClick={() => setConfirmingReset(true)}
+          disabled={loading || stats.solved === 0}
+          style={loading || stats.solved === 0 ? { opacity: 0.45, cursor: 'not-allowed' } : undefined}
+        >
           <RotateCcw size={14} />
           Reset company
         </button>
@@ -427,6 +448,17 @@ export default function CompanySheet() {
 
         {loading ? (
           <div className={styles.loading}>Loading {companyMeta.name} problems...</div>
+        ) : fetchError ? (
+          <div className={styles.empty}>
+            <p style={{ marginBottom: '12px', color: 'var(--difficulty-hard)' }}>{fetchError}</p>
+            <button
+              type="button"
+              className={styles.loadMoreBtn}
+              onClick={() => setRetryToken((t) => t + 1)}
+            >
+              Retry
+            </button>
+          </div>
         ) : filteredProblems.length === 0 ? (
           <div className={styles.empty}>No problems match the selected filters.</div>
         ) : (
@@ -469,7 +501,7 @@ export default function CompanySheet() {
                   <a
                     href={p.links.leetcode || `https://leetcode.com/problems/${p.slug}/`}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className={`${styles.titleLink} ${solved ? styles.titleSolved : ''}`}
                     title={p.title}
                   >

@@ -38,9 +38,19 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
 
   const isDesktop = useIsDesktop(1080);
 
-  // Keyboard shortcut Ctrl+B or Cmd+B to toggle sidebar on desktop
+  // Keyboard shortcut Ctrl+B or Cmd+B to toggle sidebar on desktop (ignore when typing in inputs)
   useEffect(() => {
+    if (!isDesktop) return;
     function onKeyDown(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
         e.preventDefault();
         toggleSidebar();
@@ -48,7 +58,7 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [toggleSidebar]);
+  }, [toggleSidebar, isDesktop]);
 
   const isCompanyActive = location.pathname.startsWith('/compan');
   const isAdminActive = location.pathname.startsWith('/admin');
@@ -179,6 +189,7 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
             {registeredTracks.map((id) => {
               const meta = TRACK_META[id];
               const stat = stats[id];
+              if (!meta || !stat) return null;
               const titleTooltip = `${meta.label}: ${stat.solved}/${stat.total} solved (${Math.round(stat.percent)}%)`;
 
               if (isCollapsed) {

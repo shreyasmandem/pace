@@ -5,6 +5,7 @@ import { X, Check, Compass, ArrowRight, Trash2 } from 'lucide-react';
 import { TRACK_META, getTrack, getAllProblems } from '../data';
 import { useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore } from '../state/store';
+import { acquireBodyScrollLock } from '../lib/bodyScrollLock';
 import type { TrackId } from '../types';
 import ConfirmDialog from './ConfirmDialog';
 import Lane from './Lane';
@@ -31,17 +32,10 @@ export default function TrackEnrollModal({ isOpen, onClose }: TrackEnrollModalPr
     setMounted(true);
   }, []);
 
-  // Body and document scroll lock when modal is open
+  // Ref-counted body scroll lock when modal is open
   useEffect(() => {
-    if (!isOpen || typeof document === 'undefined') return;
-    const origBodyOverflow = document.body.style.overflow;
-    const origHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = origBodyOverflow;
-      document.documentElement.style.overflow = origHtmlOverflow;
-    };
+    if (!isOpen) return;
+    return acquireBodyScrollLock();
   }, [isOpen]);
 
   // Close on Escape key press
@@ -97,6 +91,7 @@ export default function TrackEnrollModal({ isOpen, onClose }: TrackEnrollModalPr
         <div className={styles.trackList}>
           {TRACK_ORDER.map((id) => {
             const meta = TRACK_META[id];
+            if (!meta) return null;
             const track = getTrack(id);
             const total = track.groups.reduce((acc, g) => acc + g.problems.length, 0);
             const isEnrolled = registeredTracks.includes(id);
@@ -117,9 +112,9 @@ export default function TrackEnrollModal({ isOpen, onClose }: TrackEnrollModalPr
                       <span
                         className={styles.trackTag}
                         style={{
-                          background: `${meta.accent}20`,
+                          background: `color-mix(in srgb, ${meta.accent} 14%, transparent)`,
                           color: meta.accent,
-                          border: `1px solid ${meta.accent}50`,
+                          border: `1px solid color-mix(in srgb, ${meta.accent} 34%, transparent)`,
                         }}
                       >
                         {meta.shortLabel}
