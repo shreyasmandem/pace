@@ -201,7 +201,7 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
       </span>
 
       <div className={styles.actions}>
-        <ResourceLinks links={problem.links} />
+        <ResourceLinks links={problem.links} problemId={problem.id} />
 
         <button
           className={`${styles.iconButton} ${styles.tutorBtn} ${hasChat || hasNote ? styles.tutorActive : ''}`}

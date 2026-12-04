@@ -73,6 +73,37 @@
   margin-top: 2px;
 }
 
+.courseraPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, #0056d2 14%, var(--surface-sunken));
+  border: 1px solid color-mix(in srgb, #0056d2 36%, transparent);
+  color: #3b82f6;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.courseraPill svg {
+  flex: none;
+}
+
+.courseraPill strong {
+  font-weight: 600;
+}
+
+.courseraPill:hover {
+  background: color-mix(in srgb, #0056d2 24%, var(--surface-sunken));
+  transform: translateY(-0.5px);
+}
+
 .headerMeta {
   display: flex;
   align-items: center;

@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronRight, Flag, Minus } from 'lucide-react';
+import { SiCoursera } from 'react-icons/si';
 import type { Problem, TopicGroup } from '../types';
 import { usePaceStore } from '../state/store';
+import { useCourseraMode } from '../hooks/useCourseraMode';
+import { getAdminCourseraForGroup } from '../data/adminCoursera';
 import ProblemRow from './ProblemRow';
 import Lane from './Lane';
 import styles from './TopicSection.module.css';
@@ -40,6 +43,9 @@ export default function TopicSection({
   const effectiveOpen = open || forceOpen;
   const progress = usePaceStore((s) => s.progress);
   const setManyProblems = usePaceStore((s) => s.setManyProblems);
+  const courseraMode = useCourseraMode();
+  const groupCoursera =
+    courseraMode !== 'off' ? getAdminCourseraForGroup(group.id, group.title) : null;
   const highlightRef = useRef<HTMLDivElement>(null);
 
   const solved = group.problems.reduce((n, p) => n + (progress[p.id] ? 1 : 0), 0);
@@ -97,6 +103,21 @@ export default function TopicSection({
           <span className={styles.title}>{group.title}</span>
           {note && (
             <span className={`${styles.note} ${effectiveOpen ? styles.noteVisible : ''}`}>{note}</span>
+          )}
+          {effectiveOpen && groupCoursera && (
+            <a
+              href={groupCoursera.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.courseraPill}
+              onClick={(e) => e.stopPropagation()}
+              title={`Admin Coursera Plus: ${groupCoursera.provider} — ${groupCoursera.course} (${groupCoursera.note})`}
+            >
+              <SiCoursera size={12} />
+              <span>
+                Coursera · <strong>{groupCoursera.course}</strong> ({groupCoursera.provider}) ↗
+              </span>
+            </a>
           )}
         </span>
         <div className={styles.headerMeta}>

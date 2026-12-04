@@ -106,3 +106,13 @@
 .doc:hover {
   background: color-mix(in srgb, #14b8a6 26%, var(--surface-sunken));
 }
+
+.coursera {
+  background: color-mix(in srgb, #0056d2 18%, var(--surface-sunken));
+  color: #3b82f6;
+}
+
+.coursera:hover {
+  background: color-mix(in srgb, #0056d2 30%, var(--surface-sunken));
+  color: #60a5fa;
+}

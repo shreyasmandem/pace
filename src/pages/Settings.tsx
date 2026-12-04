@@ -19,7 +19,15 @@ import { doc, setDoc } from 'firebase/firestore';
 import { useAuthUser, useSyncStatus, notifyProfileUpdated } from '../hooks/useAuth';
 import { signInWithGoogle, signOut, firebaseEnabled, updateUserDisplayName, db, getFriendlyAuthError } from '../lib/firebase';
 import { updateLeaderboardDisplayName, publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard';
-import { isPaceAdmin, isGhostModeEnabled, setAdminGhostMode } from '../lib/admin';
+import {
+  isPaceAdmin,
+  isGhostModeEnabled,
+  setAdminGhostMode,
+  getCourseraVideoMode,
+  setCourseraVideoMode,
+  type CourseraVideoMode,
+} from '../lib/admin';
+import { SiCoursera } from 'react-icons/si';
 import styles from './Settings.module.css';
 
 const THEME_OPTIONS: { value: Theme; label: string; icon: typeof Sun }[] = [
@@ -116,6 +124,7 @@ export default function Settings() {
   const [ghostMode, setGhostMode] = useState<boolean>(() => isGhostModeEnabled());
   const [isTogglingGhost, setIsTogglingGhost] = useState<boolean>(false);
   const [ghostFeedback, setGhostFeedback] = useState<string | null>(null);
+  const [courseraMode, setCourseraModeState] = useState<CourseraVideoMode>(() => getCourseraVideoMode());
 
   useEffect(() => {
     function handleGhostChange(e: Event) {
@@ -506,6 +515,52 @@ export default function Settings() {
               <span>{ghostFeedback}</span>
             </div>
           )}
+        </section>
+      )}
+
+      {isAdmin && (
+        <section className={styles.block}>
+          <div className={styles.ghostHeader}>
+            <div className={styles.ghostTitleRow}>
+              <SiCoursera size={16} color="#3b82f6" />
+              <h2 className={styles.blockTitle} style={{ margin: 0 }}>Coursera Plus Videos</h2>
+              <span className={courseraMode !== 'off' ? styles.ghostBadgeActive : styles.ghostBadgeInactive}>
+                {courseraMode === 'smart' ? 'Smart Mix' : courseraMode === 'add' ? 'Add Alongside' : 'Off'}
+              </span>
+            </div>
+          </div>
+          <p className={styles.blockText}>
+            Admin-only Coursera Plus integration (invisible to all other users). Automatically attaches 51 verified DeepLearning.AI, Stanford, UIUC, UAlberta, Princeton, Meta &amp; IBM Coursera courses to matching modules and topics.
+          </p>
+          <div className={styles.themeOptions} style={{ flexWrap: 'wrap' }}>
+            {(
+              [
+                { value: 'smart', label: 'Smart Mix' },
+                { value: 'add', label: 'Add Alongside YT' },
+                { value: 'off', label: 'Off' },
+              ] as Array<{ value: CourseraVideoMode; label: string }>
+            ).map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                className={`${styles.themeOption} ${courseraMode === opt.value ? styles.themeOptionActive : ''}`}
+                onClick={() => {
+                  setCourseraVideoMode(opt.value);
+                  setCourseraModeState(opt.value);
+                }}
+                aria-pressed={courseraMode === opt.value}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+          <p className={styles.selectHelperText}>
+            {courseraMode === 'smart'
+              ? 'Replaces default YouTube links where a Coursera university/DeepLearning.AI course is deeper, and adds Coursera alongside irreplaceable YouTube lectures (3Blue1Brown, Karpathy, Umar Jamil, StatQuest, Hello Interview).'
+              : courseraMode === 'add'
+              ? 'Keeps every YouTube video link untouched and adds the Coursera Plus course icon right beside it.'
+              : 'Coursera Plus links hidden — showing standard free YouTube links only.'}
+          </p>
         </section>
       )}
 
