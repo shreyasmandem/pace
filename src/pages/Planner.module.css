@@ -878,9 +878,10 @@
 }
 
 .radioBtn {
-  flex: 1;
-  min-width: 50px;
-  padding: 8px 10px;
+  flex: 1 0 auto;
+  min-width: fit-content;
+  white-space: nowrap;
+  padding: 8px 12px;
   background: var(--surface-sunken);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);

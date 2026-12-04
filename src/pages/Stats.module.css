@@ -1237,3 +1237,236 @@
   color: var(--text-secondary);
   line-height: 1.5;
 }
+
+/* Interview Readiness Score & Weakness Radar */
+.radarBlock {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.weaknessPlanBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+
+.weaknessPlanBtn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.radarHeroCard {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: var(--space-5);
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.scoreGaugeWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scoreGauge {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.scoreGaugeInner {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scoreNum {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.scoreOutOf {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.scoreLabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pillarGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pillarRow {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pillarTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.pillarName {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.pillarName small {
+  color: var(--text-tertiary);
+}
+
+.pillarVal {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pillarFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  transition: width 0.3s var(--easing);
+}
+
+.radarCols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.radarCol {
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radarColHead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.radarEmpty {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  line-height: 1.45;
+}
+
+.radarTopicList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.radarTopicRow {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.radarTopicRow:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.radarTopicTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.radarTopicName {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.radarScoreStrong {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--difficulty-easy);
+  flex: none;
+}
+
+.radarScoreWeak {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--difficulty-hard);
+  flex: none;
+}
+
+.radarTopicSub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.71rem;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 760px) {
+  .radarHeroCard {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .radarCols {
+    grid-template-columns: 1fr;
+  }
+}

@@ -323,10 +323,20 @@ When pretraining data saturates, a second scaling axis takes over: **spend more 
         studyNote: `## The Single Most Important Mental Model in AI Infrastructure Interviews!
 Every LLM request runs in **two completely opposite physical regimes**:
 
+\`\`\`mermaid
+flowchart LR
+  Req["User Prompt"] --> Router["Prefix-Aware Router"]
+  Router --> Pre["Prefill Pool (Compute-Bound · TTFT)"]
+  Pre -->|"KV Cache Transfer (NVLink / RDMA)"| Dec["Decode Pool (HBM-BW-Bound · TPOT)"]
+  Dec --> Stream["Token Stream (SSE)"]
+\`\`\`
+
 | Phase | What Happens | Hardware Bottleneck | User-Facing Metric | How to Optimize |
 |---|---|---|---|---|
-| **1. Prefill** | Processes all \`L\` prompt tokens **in parallel** (1 big GEMM) to build initial KV cache | **Compute-Bound** (saturated Tensor Cores!) | **TTFT** (Time to First Token) | Prefix caching, FlashAttention, TP, FP8, prompt compression |
+| **1. Prefill** | Processes all $L$ prompt tokens **in parallel** (1 big GEMM) to build initial KV cache | **Compute-Bound** (saturated Tensor Cores!) | **TTFT** (Time to First Token) | Prefix caching, FlashAttention, TP, FP8, prompt compression |
 | **2. Decode** | Generates 1 token at a time autoregressively, loading **ALL weights + KV cache** from HBM every single step! | **Memory-Bandwidth-Bound** (low arithmetic intensity!) | **TPOT** (Time Per Output Token) / Tokens-per-sec | **Larger batch size**, Quantization (FP8/INT4), GQA/MLA, Speculative Decoding! |
+
+$$\\text{KV Cache Bytes / Token} = 2 \\times n_{\\text{layers}} \\times n_{\\text{kv\\_heads}} \\times d_{\\text{head}} \\times \\text{bytes\\_per\\_param}$$
 
 ### Why Batching Saves Decode Throughput
 Loading 140 GB of weights from HBM once to generate 1 token for 1 user OR 1 token for **64 batched users simultaneously** takes nearly the **EXACT SAME wall-clock time** until batch size hits the H100 compute ridge point (~200–250)!`,

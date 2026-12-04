@@ -37,13 +37,14 @@ export const SYSDESIGN_PART4 = [
         },
         studyNote: `## Architecture Blueprint: Distributed Rate Limiter
 - **Placement**: Enforce inside the **API Gateway** (Envoy/Kong middleware) before traffic hits backend services.
-- **Data Flow**:
-  \`\`\`text
-  Client ─▶ API Gateway (Rate Limiter Plugin) ─▶ Redis Cluster (Lua Script: Token Bucket / Sliding Window)
-               │ (if allowed)                           └─ Rules cached locally from Config DB (pushed via pub/sub)
-               ▼
-         Backend Microservices (else HTTP 429 + Retry-After header)
-  \`\`\`
+\`\`\`mermaid
+flowchart LR
+  C["Client"] --> GW["API Gateway (Rate Limiter)"]
+  GW <-->|"Atomic Lua Script"| R["Redis Cluster (Token Bucket)"]
+  CFG["Config DB / PubSub"] -.->|"Local Rules Cache"| GW
+  GW -->|"Allowed"| BE["Backend Microservices"]
+  GW -->|"Throttled"| ERR["HTTP 429 + Retry-After"]
+\`\`\`
 - **Solving Distributed Race Conditions**: Two gateway pods checking & decrementing a user's quota simultaneously can both pass if done in 2 Redis calls → pack read + refill + decrement into an **atomic Redis Lua script**!
 - **Resilience & Multi-Region**:
   - **Fail-Open vs Fail-Closed**: If Redis hiccups, fail-open for general browsing (stay available), fail-closed for login/OTP/payments (stay secure).

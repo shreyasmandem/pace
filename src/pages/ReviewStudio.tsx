@@ -5,10 +5,12 @@ import {
   ArrowRight,
   Bookmark,
   CheckCircle2,
+  Download,
   Eye,
   Flame,
   Layers,
   Play,
+  Printer,
   RotateCcw,
   Shuffle,
   Sparkles,
@@ -17,6 +19,11 @@ import {
   Zap,
 } from 'lucide-react';
 import { usePaceStore } from '../state/store';
+import {
+  downloadRevisionMarkdown,
+  printRevisionPdf,
+  type CheatSheetScope,
+} from '../lib/exportCheatSheet';
 import {
   buildAllFlashcardPools,
   shuffleCards,
@@ -321,6 +328,43 @@ export default function ReviewStudio() {
           <Shuffle size={13} />
           <span>Shuffle</span>
         </button>
+
+        <div className={styles.exportBtns}>
+          <button
+            type="button"
+            className={styles.shuffleBtn}
+            onClick={() => {
+              const scope: CheatSheetScope =
+                deckId === 'mlcore' || deckId === 'aiml' || deckId === 'sysdesign'
+                  ? deckId
+                  : deckId === 'due'
+                  ? 'due_weak'
+                  : 'bookmarks_notes';
+              downloadRevisionMarkdown(scope, { bookmarks, notes, reviews });
+            }}
+            title="Download Markdown cheat sheet for this deck"
+          >
+            <Download size={13} />
+            <span>.md</span>
+          </button>
+          <button
+            type="button"
+            className={styles.shuffleBtn}
+            onClick={() => {
+              const scope: CheatSheetScope =
+                deckId === 'mlcore' || deckId === 'aiml' || deckId === 'sysdesign'
+                  ? deckId
+                  : deckId === 'due'
+                  ? 'due_weak'
+                  : 'bookmarks_notes';
+              printRevisionPdf(scope, { bookmarks, notes, reviews });
+            }}
+            title="Print / Save PDF revision sheet"
+          >
+            <Printer size={13} />
+            <span>PDF</span>
+          </button>
+        </div>
       </section>
 
       {/* 5-Minute Rapid-Fire Sprint Banner / Launcher */}

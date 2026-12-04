@@ -19,11 +19,15 @@ import {
   Award,
   RotateCw,
   Trash2,
+  Target,
+  TrendingUp,
+  Sparkles,
 } from 'lucide-react';
 import { TRACK_META, ALL_TRACKS } from '../data';
 import { useAggregateStat, useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore, currentStreak } from '../state/store';
 import { getDueReviewIds } from '../lib/spacedRepetition';
+import { computeReadinessReport } from '../lib/readiness';
 import { useAuthUser } from '../hooks/useAuth';
 import { signInWithGoogle } from '../lib/firebase';
 import {
@@ -62,7 +66,20 @@ export default function Stats() {
     ).length;
     return Math.round((hires / mockHistory.length) * 100);
   }, [mockHistory]);
+
   const streak = currentStreak(solveLog);
+  const readiness = useMemo(
+    () =>
+      computeReadinessReport({
+        registeredTracks,
+        progress,
+        reviews,
+        solveLog,
+        mockHistory,
+        streak,
+      }),
+    [registeredTracks, progress, reviews, solveLog, mockHistory, streak]
+  );
   const maxStreak = longestStreak(solveLog);
   const solvedToday = (solveLog[new Date().toISOString().slice(0, 10)] || 0) > 0;
   const weeklySolves = calculateWeeklySolves(solveLog);
@@ -883,6 +900,145 @@ service cloud.firestore {
           solveLog={solveLog}
           userRank={userRank}
         />
+      )}
+
+      {/* Weakness Radar & Interview Readiness Score */}
+      {(viewMode === 'progress' || viewMode === 'both') && (
+        <section className={styles.radarBlock}>
+          <div className={styles.readinessHeader}>
+            <div className={styles.readinessTitleRow}>
+              <Target size={17} color="var(--accent)" />
+              <h2 className={styles.blockTitle} style={{ margin: 0 }}>
+                Interview Readiness &amp; Weakness Radar
+              </h2>
+            </div>
+            <Link to="/planner?smart=weakness" className={styles.weaknessPlanBtn}>
+              <Sparkles size={13} />
+              <span>Auto-Plan Weak Topics →</span>
+            </Link>
+          </div>
+
+          <div className={styles.radarHeroCard}>
+            <div className={styles.scoreGaugeWrap}>
+              <div
+                className={styles.scoreGauge}
+                style={{
+                  background: `conic-gradient(var(--accent) ${readiness.overallScore * 3.6}deg, var(--surface-hover) 0deg)`,
+                }}
+              >
+                <div className={styles.scoreGaugeInner}>
+                  <span className={`${styles.scoreNum} numeric`}>{readiness.overallScore}</span>
+                  <span className={styles.scoreOutOf}>/ 100</span>
+                </div>
+              </div>
+              <span className={styles.scoreLabel}>{readiness.label}</span>
+            </div>
+
+            <div className={styles.pillarGrid}>
+              {[
+                { label: 'Curriculum Coverage', val: readiness.pillars.coverage, weight: '45%' },
+                { label: 'SM-2 Retention Health', val: readiness.pillars.retention, weight: '25%' },
+                { label: '14-Day Consistency', val: readiness.pillars.consistency, weight: '15%' },
+                { label: 'Mock Calibration', val: readiness.pillars.mocks, weight: '15%' },
+              ].map((p) => (
+                <div key={p.label} className={styles.pillarRow}>
+                  <div className={styles.pillarTop}>
+                    <span className={styles.pillarName}>
+                      {p.label} <small>({p.weight})</small>
+                    </span>
+                    <span className={`${styles.pillarVal} mono`}>{p.val}%</span>
+                  </div>
+                  <div className={styles.diffBarTrack}>
+                    <div
+                      className={styles.pillarFill}
+                      style={{ width: `${p.val}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {registeredTracks.length > 0 && (
+            <div className={styles.radarCols}>
+              <div className={styles.radarCol}>
+                <div className={styles.radarColHead}>
+                  <TrendingUp size={14} color="var(--difficulty-easy)" />
+                  <span>Strongest Topics</span>
+                </div>
+                {readiness.strongest.length === 0 ? (
+                  <p className={styles.radarEmpty}>
+                    Solve and rate items to see your strongest areas light up here.
+                  </p>
+                ) : (
+                  <div className={styles.radarTopicList}>
+                    {readiness.strongest.map((t) => (
+                      <Link
+                        key={t.key}
+                        to={`/track/${t.trackId}`}
+                        className={styles.radarTopicRow}
+                      >
+                        <div className={styles.radarTopicTop}>
+                          <span className={styles.radarTopicName} title={t.topicTitle}>
+                            {t.shortTitle}
+                          </span>
+                          <span className={`${styles.radarScoreStrong} mono`}>
+                            {t.masteryScore}%
+                          </span>
+                        </div>
+                        <div className={styles.radarTopicSub}>
+                          <span style={{ color: t.accent }}>{t.trackShortLabel}</span>
+                          <span className="mono">
+                            {t.solved}/{t.total} solved
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className={styles.radarCol}>
+                <div className={styles.radarColHead}>
+                  <Target size={14} color="var(--difficulty-hard)" />
+                  <span>Focus Next (Weakest &amp; Due)</span>
+                </div>
+                {readiness.weakest.length === 0 ? (
+                  <p className={styles.radarEmpty}>
+                    Every enrolled topic is at 100% with zero shaky reviews!
+                  </p>
+                ) : (
+                  <div className={styles.radarTopicList}>
+                    {readiness.weakest.map((t) => (
+                      <Link
+                        key={t.key}
+                        to={`/track/${t.trackId}`}
+                        className={styles.radarTopicRow}
+                      >
+                        <div className={styles.radarTopicTop}>
+                          <span className={styles.radarTopicName} title={t.topicTitle}>
+                            {t.shortTitle}
+                          </span>
+                          <span className={`${styles.radarScoreWeak} mono`}>
+                            {t.masteryScore}%
+                          </span>
+                        </div>
+                        <div className={styles.radarTopicSub}>
+                          <span style={{ color: t.accent }}>{t.trackShortLabel}</span>
+                          <span className="mono">
+                            {t.solved}/{t.total}
+                            {t.dueCount > 0 ? ` · ${t.dueCount} due` : ''}
+                            {t.shakyCount > 0 ? ` · ${t.shakyCount} shaky` : ''}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </section>
       )}
 
       {/* Spaced Repetition & Mock Interview Scorecards */}

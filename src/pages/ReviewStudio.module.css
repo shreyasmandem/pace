@@ -150,6 +150,12 @@
   border-color: var(--border-strong);
 }
 
+.exportBtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Sprint Launcher & Summary */
 .sprintLauncher,
 .sprintSummary,

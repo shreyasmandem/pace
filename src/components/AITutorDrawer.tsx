@@ -18,11 +18,12 @@ import {
   RotateCcw,
   Send,
   Sparkles,
+  Square,
   Timer,
   X,
 } from 'lucide-react';
 import { usePaceStore } from '../state/store';
-import { askGroqTutor, type TutorContext } from '../lib/groq';
+import { streamGroqTutor, type TutorContext } from '../lib/groq';
 import { acquireBodyScrollLock } from '../lib/bodyScrollLock';
 import {
   CONFIDENCE_OPTIONS,
@@ -144,8 +145,10 @@ export default function AITutorDrawer({
   });
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [streamingContent, setStreamingContent] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [lastFailedMessage, setLastFailedMessage] = useState<string | null>(null);
+  const streamAbortRef = useRef<AbortController | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -272,7 +275,10 @@ export default function AITutorDrawer({
     setIsListening(false);
   }, []);
 
-  useEffect(() => () => stopVoice(), [stopVoice]);
+  useEffect(() => () => {
+    stopVoice();
+    streamAbortRef.current?.abort();
+  }, [stopVoice]);
 
   const toggleVoiceInput = () => {
     setVoiceError(null);
@@ -329,6 +335,7 @@ export default function AITutorDrawer({
   const handleClose = useCallback(() => {
     if (isClosing) return;
     stopVoice();
+    streamAbortRef.current?.abort();
     setIsClosing(true);
 
     if (historyPushedRef.current) {
@@ -458,6 +465,8 @@ export default function AITutorDrawer({
   // Reset input, errors, mock timer, and default tab whenever the active problem/topic key changes
   useEffect(() => {
     stopVoice();
+    streamAbortRef.current?.abort();
+    setStreamingContent('');
     setInput('');
     setError(null);
     setConfirmClear(false);
@@ -496,9 +505,9 @@ export default function AITutorDrawer({
 
   useEffect(() => {
     if (loading) {
-      scrollToBottom(true);
+      scrollToBottom(false);
     }
-  }, [loading, thinkingStep]);
+  }, [loading, thinkingStep, streamingContent]);
 
   useEffect(() => {
     if (tab === 'tutor') {
@@ -542,35 +551,54 @@ export default function AITutorDrawer({
     }
     setError(null);
     setLastFailedMessage(null);
+    setStreamingContent('');
+
+    const abortController = new AbortController();
+    streamAbortRef.current = abortController;
 
     setLoading(true);
     try {
       const history = isRetry
         ? chatMessages
         : [...chatMessages, { role: 'user' as const, content: messageContent }];
-      const assistantReply = await askGroqTutor(tutorContext, history, messageContent);
+      const assistantReply = await streamGroqTutor(tutorContext, history, messageContent, {
+        signal: abortController.signal,
+        onToken: (visibleText) => {
+          setStreamingContent(visibleText);
+        },
+      });
 
-      addTutorMessage(effectiveChatKey, { role: 'assistant', content: assistantReply });
+      if (assistantReply) {
+        addTutorMessage(effectiveChatKey, { role: 'assistant', content: assistantReply });
 
-      if (options?.parseScorecard || mockStudioOpen) {
-        const parsed = parseScorecardFromReply(assistantReply, {
-          topicKey: effectiveChatKey,
-          title: targetTitle,
-          mode: effectiveMode,
-          durationSec: Math.max(60, mockElapsedSec),
-          plannedMinutes: mockPlannedMins,
-        });
-        if (parsed) {
-          setPendingScorecard(parsed);
-          setSavedScorecardId(null);
+        if (options?.parseScorecard || mockStudioOpen) {
+          const parsed = parseScorecardFromReply(assistantReply, {
+            topicKey: effectiveChatKey,
+            title: targetTitle,
+            mode: effectiveMode,
+            durationSec: Math.max(60, mockElapsedSec),
+            plannedMinutes: mockPlannedMins,
+          });
+          if (parsed) {
+            setPendingScorecard(parsed);
+            setSavedScorecardId(null);
+          }
         }
       }
     } catch (err: any) {
       setLastFailedMessage(messageContent);
       setError(err?.message || 'Failed to connect to AI Tutor. Please try again.');
     } finally {
+      if (streamAbortRef.current === abortController) {
+        streamAbortRef.current = null;
+      }
+      setStreamingContent('');
       setLoading(false);
     }
+  };
+
+  const handleStopStreaming = () => {
+    streamAbortRef.current?.abort();
   };
 
   const handleStartTimedMock = () => {
@@ -1246,16 +1274,23 @@ export default function AITutorDrawer({
                       <div className={styles.messageAvatar} title="Pacer">
                         <Sparkles size={14} className={styles.pulsingIcon} />
                       </div>
-                      <div className={styles.thinkingBubble}>
-                        <div className={styles.dotsWave}>
-                          <span className={styles.dot} />
-                          <span className={styles.dot} />
-                          <span className={styles.dot} />
+                      {streamingContent ? (
+                        <div className={`${styles.messageBubble} ${styles.streamingBubble}`}>
+                          <MarkdownView content={streamingContent} idPrefix="streaming" isStreaming />
+                          <span className={styles.streamCursor} aria-hidden="true" />
                         </div>
-                        <span className={styles.thinkingText}>
-                          {THINKING_MESSAGES[thinkingStep]}
-                        </span>
-                      </div>
+                      ) : (
+                        <div className={styles.thinkingBubble}>
+                          <div className={styles.dotsWave}>
+                            <span className={styles.dot} />
+                            <span className={styles.dot} />
+                            <span className={styles.dot} />
+                          </div>
+                          <span className={styles.thinkingText}>
+                            {THINKING_MESSAGES[thinkingStep]}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -1311,14 +1346,26 @@ export default function AITutorDrawer({
                 >
                   {isListening ? <MicOff size={15} /> : <Mic size={15} />}
                 </button>
-                <button
-                  className={`${styles.sendBtn} ${input.trim() && !loading ? styles.sendBtnActive : ''}`}
-                  onClick={() => handleSendMessage()}
-                  disabled={!input.trim() || loading}
-                  aria-label="Send message"
-                >
-                  <Send size={15} />
-                </button>
+                {loading ? (
+                  <button
+                    type="button"
+                    className={`${styles.sendBtn} ${styles.stopBtn}`}
+                    onClick={handleStopStreaming}
+                    title="Stop generating"
+                    aria-label="Stop generating"
+                  >
+                    <Square size={12} fill="currentColor" />
+                  </button>
+                ) : (
+                  <button
+                    className={`${styles.sendBtn} ${input.trim() ? styles.sendBtnActive : ''}`}
+                    onClick={() => handleSendMessage()}
+                    disabled={!input.trim()}
+                    aria-label="Send message"
+                  >
+                    <Send size={15} />
+                  </button>
+                )}
               </div>
             </div>
           </>

@@ -18,18 +18,23 @@ export const AIML_PART3 = [
           github: 'https://github.com/anthropics/anthropic-cookbook',
         },
         studyNote: `## End-to-End Production RAG Pipeline
-\`\`\`text
-Offline Ingestion:
-  Docs/PDFs/HTML ─▶ Layout-Aware Parser (Tables/Code!) ─▶ Structure-Aware Chunking (300–600 tok + 10–15% overlap)
-                 ─▶ Metadata Extraction (ACL, date, doc_id, section) ─▶ Dual Index (BM25 + Dense Vectors)
-
-Online Query Path:
-  Query ─▶ Query Rewrite / Expansion ─▶ Hybrid Retrieval (Top-50) ─▶ Cross-Encoder Rerank (Top-5..8)
-        ─▶ Prompt Assembly + Citations ─▶ LLM Generation ─▶ Groundedness Verification
+\`\`\`mermaid
+flowchart LR
+  Q["User Query"] --> RW["Query Rewrite"]
+  RW --> BM["BM25 Keyword"]
+  RW --> VEC["Dense Vector ANN"]
+  BM --> RRF["RRF Fusion (Top-50)"]
+  VEC --> RRF
+  RRF --> RR["Cross-Encoder Rerank (Top-6)"]
+  RR --> LLM["Grounded LLM + Citations"]
 \`\`\`
+
+$$\\text{RRF}(d) = \\sum_{r \\in \\{\\text{BM25},\\,\\text{Dense}\\}} \\frac{1}{k + \\text{rank}_r(d)}, \\quad k = 60$$
+
 ### Why Naive RAG Breaks in Real Companies
 - **Garbage Parsing**: Blind \`pdftotext\` scrambles multi-column layouts and financial tables — use vision/layout parsers!
-- **Chunk Size Trade-Off**: Tiny chunks (100 tok) lose context; huge chunks (2K tok) dilute embedding similarity! Use **Small-to-Big (Parent Document) Retrieval**: embed small child chunks for sharp matching, return the enclosing parent section to the LLM!`,
+- **Chunk Size Trade-Off**: Tiny chunks (100 tok) lose context; huge chunks (2K tok) dilute embedding similarity! Use **Small-to-Big (Parent Document) Retrieval**: embed small child chunks for sharp matching, return the enclosing parent section to the LLM!
+- **ACL Filtering Before Vector Search**: Enforce tenant/user permissions at index filter time, never after generation!`,
       },
       {
         id: 'ai-hybrid-reranking',

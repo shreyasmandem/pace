@@ -1,10 +1,17 @@
-import { useRef, useState, useEffect } from 'react';
-import { Download, Moon, Sun, Upload, Monitor, LogOut, Cloud, CloudOff, RefreshCw, Check, AlertCircle, Ghost } from 'lucide-react';
+import { useRef, useState, useEffect, useMemo } from 'react';
+import { Download, Moon, Sun, Upload, Monitor, LogOut, Cloud, CloudOff, RefreshCw, Check, AlertCircle, Ghost, FileText, Printer } from 'lucide-react';
 import { usePaceStore, currentStreak } from '../state/store';
 import type { Theme, TutorLanguage } from '../state/store';
 import type { TrackId } from '../types';
 import { TRACK_META, getTrack } from '../data';
 import { useVisibleTracks } from '../hooks/useTrackStats';
+import {
+  CHEAT_SHEET_SCOPES,
+  collectRevisionItems,
+  downloadRevisionMarkdown,
+  printRevisionPdf,
+  type CheatSheetScope,
+} from '../lib/exportCheatSheet';
 import ConfirmDialog from '../components/ConfirmDialog';
 import MobileAdminSection from '../components/MobileAdminSection';
 import Avatar from '../components/Avatar';
@@ -78,6 +85,16 @@ export default function Settings() {
   const exportSnapshot = usePaceStore((s) => s.exportSnapshot);
   const importSnapshot = usePaceStore((s) => s.importSnapshot);
   const resetAll = usePaceStore((s) => s.resetAll);
+  const bookmarks = usePaceStore((s) => s.bookmarks || {});
+  const notes = usePaceStore((s) => s.notes || {});
+  const reviews = usePaceStore((s) => s.reviews || {});
+
+  const [revisionScope, setRevisionScope] = useState<CheatSheetScope>('bookmarks_notes');
+  const [revisionMsg, setRevisionMsg] = useState<string | null>(null);
+  const revisionCount = useMemo(
+    () => collectRevisionItems(revisionScope, { bookmarks, notes, reviews }).length,
+    [revisionScope, bookmarks, notes, reviews]
+  );
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [importMessage, setImportMessage] = useState<string | null>(null);
@@ -587,6 +604,56 @@ export default function Settings() {
             );
           })}
         </div>
+      </section>
+
+      <section className={styles.block}>
+        <h2 className={styles.blockTitle}>Interview-Eve Revision Sheet</h2>
+        <p className={styles.blockText}>
+          Export your bookmarked Study Guides, personal notes, weak SM-2 items, or a full curriculum guide as clean Markdown (Notion/Obsidian) or a printable PDF cheat sheet.
+        </p>
+        <div className={styles.selectContainer}>
+          <select
+            className={styles.languageSelect}
+            value={revisionScope}
+            onChange={(e) => {
+              setRevisionScope(e.target.value as CheatSheetScope);
+              setRevisionMsg(null);
+            }}
+            aria-label="Revision sheet export scope"
+          >
+            {CHEAT_SHEET_SCOPES.map((sc) => (
+              <option key={sc.id} value={sc.id}>
+                {sc.label} — {sc.desc}
+              </option>
+            ))}
+          </select>
+        </div>
+        <p className={styles.selectHelperText}>
+          Ready to export: <strong>{revisionCount} item{revisionCount === 1 ? '' : 's'}</strong> in this scope.
+        </p>
+        <div className={styles.buttonRow} style={{ marginTop: '12px' }}>
+          <button
+            className={styles.actionButton}
+            onClick={() => {
+              const n = downloadRevisionMarkdown(revisionScope, { bookmarks, notes, reviews });
+              setRevisionMsg(`Downloaded Markdown cheat sheet (${n} item${n === 1 ? '' : 's'}).`);
+            }}
+          >
+            <FileText size={15} />
+            Download Markdown (.md)
+          </button>
+          <button
+            className={styles.actionButton}
+            onClick={() => {
+              const n = printRevisionPdf(revisionScope, { bookmarks, notes, reviews });
+              setRevisionMsg(`Opened printable PDF revision sheet (${n} item${n === 1 ? '' : 's'}).`);
+            }}
+          >
+            <Printer size={15} />
+            Print / Save PDF
+          </button>
+        </div>
+        {revisionMsg && <p className={styles.importMessage}>{revisionMsg}</p>}
       </section>
 
       <section className={styles.block}>

@@ -116,14 +116,14 @@ Taking multiple gradient steps on one batch of rollouts pushes \`π_θ\` too far
         },
         studyNote: `## The 4-Line Proof That Took Over Alignment Interviews!
 1. The KL-regularized RLHF objective has an **exact closed-form optimal policy**:
-   \`π*(y|x) = (1 / Z(x)) · π_ref(y|x) · exp( r(x, y) / β )\`
-2. Solve algebraically for the reward \`r(x, y)\` in terms of \`π*\`:
-   \`r(x, y) = β · log( π*(y|x) / π_ref(y|x) ) + β · log Z(x)\`
-3. Substitute into Bradley-Terry \`r(x, y_w) - r(x, y_l)\` — the intractable partition function **\`β log Z(x)\` CANCELS OUT IDENTICALLY!!**
+   $$\\pi^*(y|x) = \\frac{1}{Z(x)}\\,\\pi_{\\text{ref}}(y|x)\\exp\\!\\left(\\frac{r(x, y)}{\\beta}\\right)$$
+2. Solve algebraically for the reward $r(x, y)$ in terms of $\\pi^*$:
+   $$r(x, y) = \\beta \\log \\frac{\\pi^*(y|x)}{\\pi_{\\text{ref}}(y|x)} + \\beta \\log Z(x)$$
+3. Substitute into Bradley-Terry $r(x, y_w) - r(x, y_l)$ — the intractable partition function **$\\beta \\log Z(x)$ CANCELS OUT IDENTICALLY!!**
 4. **Resulting DPO Loss**:
-   \`L_DPO = -log σ( β log(π_θ(y_w)/π_ref(y_w)) - β log(π_θ(y_l)/π_ref(y_l)) )\`
-- **Gradient Intuition**: Weights each pair dynamically by **how badly the current policy mis-ranks it** (\`σ(r̂_l - r̂_w)\`), pushing \`π_θ(y_w)\` up and \`π_θ(y_l)\` down!
-- **Known Pitfall**: Can sometimes lower **both** \`log π(y_w)\` and \`log π(y_l)\` (just lowering \`y_l\` faster!) → mitigated by adding small SFT NLL anchor term or using online rollouts!`,
+   $$\\mathcal{L}_{\\text{DPO}}(\\pi_\\theta; \\pi_{\\text{ref}}) = -\\mathbb{E}\\!\\left[\\log \\sigma\\!\\left(\\beta \\log \\frac{\\pi_\\theta(y_w|x)}{\\pi_{\\text{ref}}(y_w|x)} - \\beta \\log \\frac{\\pi_\\theta(y_l|x)}{\\pi_{\\text{ref}}(y_l|x)}\\right)\\right]$$
+- **Gradient Intuition**: Weights each pair dynamically by **how badly the current policy mis-ranks it** ($\\sigma(\\hat{r}_l - \\hat{r}_w)$), pushing $\\pi_\\theta(y_w)$ up and $\\pi_\\theta(y_l)$ down!
+- **Known Pitfall**: Can sometimes lower **both** $\\log \\pi(y_w)$ and $\\log \\pi(y_l)$ (just lowering $y_l$ faster!) → mitigated by adding a small SFT NLL anchor term or using online rollouts!`,
       },
       {
         id: 'ml-grpo-rlvr-math',
@@ -181,15 +181,22 @@ Taking multiple gradient steps on one batch of rollouts pushes \`π_θ\` too far
           doc: 'https://arxiv.org/abs/1312.6114',
         },
         studyNote: `## Exact ELBO Derivation (Top Research Interview Proof!)
-Goal: Maximize intractable marginal log-likelihood \`log P(x) = log ∫ P(x|z) P(z) dz\`. Multiply & divide by encoder \`q_φ(z|x)\` and apply **Jensen's Inequality**:
-\`\`\`text
-log P(x) ≥ E_{z ~ q_φ(z|x)}[ log P_θ(x | z) ]  -  KL( q_φ(z | x) || P(z) )   = ELBO!
-             (Reconstruction Fidelity)             (Latent Regularity toward N(0,I))
+Goal: Maximize intractable marginal log-likelihood $\\log p(x) = \\log \\int p(x|z)p(z)\\,dz$. Multiply & divide by encoder $q_\\phi(z|x)$ and apply **Jensen's Inequality**:
+$$\\log p_\\theta(x) \\ge \\underbrace{\\mathbb{E}_{z \\sim q_\\phi(z|x)}[\\log p_\\theta(x|z)]}_{\\text{Reconstruction Fidelity}} - \\underbrace{D_{\\mathrm{KL}}\\!\\left(q_\\phi(z|x)\\,\\|\\,p(z)\\right)}_{\\text{Latent Regularity}} = \\text{ELBO}$$
+
+\`\`\`mermaid
+flowchart LR
+  X["Input x"] --> Enc["Encoder q_phi(z|x)"]
+  Enc --> Mu["mu(x), sigma(x)"]
+  Eps["Noise eps ~ N(0, I)"] --> Rep["z = mu + sigma * eps"]
+  Mu --> Rep
+  Rep --> Dec["Decoder p_theta(x|z)"]
+  Dec --> Xhat["Reconstruction x_hat"]
 \`\`\`
 ### Why the Reparameterization Trick Is Mandatory
-Sampling \`z ~ N(μ_φ, σ_φ^2)\` is a **non-differentiable random node** — backprop cannot flow through \`μ_φ, σ_φ\`!
-- **Fix**: Isolate randomness into parameter-free \`ε ~ N(0, I)\` and write **\`z = μ_φ(x) + σ_φ(x) ⊙ ε\`** → deterministic & cleanly differentiable wrt \`φ\`!
-- **Posterior Collapse**: If decoder is too strong (e.g., autoregressive), it ignores \`z\` and drives \`KL → 0\` (mitigated by KL warmup / β-VAE). Today VAEs are the **exact latent compressors powering Stable Diffusion, Flux & Sora!**`,
+Sampling $z \\sim \\mathcal{N}(\\mu_\\phi, \\sigma_\\phi^2)$ is a **non-differentiable random node** — backprop cannot flow through $\\mu_\\phi, \\sigma_\\phi$!
+- **Fix**: Isolate randomness into parameter-free $\\epsilon \\sim \\mathcal{N}(0, I)$ and write **$z = \\mu_\\phi(x) + \\sigma_\\phi(x) \\odot \\epsilon$** → deterministic & cleanly differentiable wrt $\\phi$!
+- **Posterior Collapse**: If decoder is too strong (e.g., autoregressive), it ignores $z$ and drives $D_{\\mathrm{KL}} \\to 0$ (mitigated by KL warmup / $\\beta$-VAE). Today VAEs are the **exact latent compressors powering Stable Diffusion, Flux & Sora!**`,
       },
       {
         id: 'ml-gan-minimax',

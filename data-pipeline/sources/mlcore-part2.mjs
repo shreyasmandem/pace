@@ -281,17 +281,23 @@ Output Gate: o_t = σ(W_o [h_{t-1}, x_t]);   h_t = o_t ⊙ tanh(c_t)
           article: 'https://jalammar.github.io/illustrated-transformer/',
         },
         studyNote: `## Exact Derivation Interviewers Ask on the Whiteboard
-\`\`\`text
-S = (Q · K^T) / sqrt(d_k)   [shape: (B, H, T_q, T_k)]
-A = softmax(S + M, dim=-1)  [rows sum to 1]
-O = A · V                   [shape: (B, H, T_q, d_v)]
+$$\\text{Attention}(Q, K, V) = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}} + M_{\\text{causal}}\\right) V$$
+
+\`\`\`mermaid
+flowchart LR
+  Q["Q: (B, H, T_q, d_k)"] --> Dot["MatMul QK^T / sqrt(d_k)"]
+  K["K: (B, H, T_k, d_k)"] --> Dot
+  Dot --> Mask["+ Causal Mask M"]
+  Mask --> SM["Softmax (dim=-1)"]
+  SM --> Out["MatMul A · V -> (B, H, T_q, d_v)"]
+  V["V: (B, H, T_k, d_v)"] --> Out
 \`\`\`
-1. **Exact Variance Proof for \`1 / sqrt(d_k)\`**:
-   Assume \`q_i, k_i\` are i.i.d. with mean \`0\` and variance \`1\`:
-   \`Var(q · k) = Σ_{i=1..d_k} Var(q_i k_i) = Σ_{i=1..d_k} (E[q_i^2]E[k_i^2] - 0) = d_k\`.
-   Standard deviation grows as \`sqrt(d_k)\` → unscaled dot products hit \`±30\`, pushing softmax to near one-hot where **softmax Jacobian \`diag(a) - a a^T ≈ 0\`** (dead gradients!). Dividing by \`sqrt(d_k)\` restores variance = \`1\`!
+1. **Exact Variance Proof for $1 / \\sqrt{d_k}$**:
+   Assume $q_i, k_i$ are i.i.d. with mean $0$ and variance $1$:
+   $$\\mathrm{Var}(q \\cdot k) = \\sum_{i=1}^{d_k} \\mathrm{Var}(q_i k_i) = \\sum_{i=1}^{d_k} \\mathbb{E}[q_i^2]\\mathbb{E}[k_i^2] = d_k$$
+   Standard deviation grows as $\\sqrt{d_k}$ → unscaled dot products hit \`±30\`, pushing softmax to near one-hot where **softmax Jacobian $\\mathrm{diag}(a) - aa^\\top \\approx 0$** (dead gradients!). Dividing by $\\sqrt{d_k}$ restores unit variance!
 2. **Softmax Backward Pass (Classic Coding Follow-Up!)**:
-   Given upstream \`dA\`, \`dS_i = A_i · (dA_i - Σ_j A_j dA_j)\` — clean 1-line vectorized formula!`,
+   Given upstream $dA$, $dS_i = A_i \\cdot \\left(dA_i - \\sum_j A_j dA_j\\right)$ — clean 1-line vectorized formula!`,
       },
       {
         id: 'ml-mha-tensor-flow',

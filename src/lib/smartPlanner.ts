@@ -1,6 +1,7 @@
 import { TRACK_META, PUBLIC_TRACK_ORDER, getTrack } from '../data';
-import type { TrackId, ProblemLinks } from '../types';
+import type { TrackId, ProblemLinks, ReviewState } from '../types';
 import { addDaysToKey } from './date';
+import { isReviewDue } from './spacedRepetition';
 
 export type SmartPlanStrategy =
   | 'interview_fast_track'
@@ -27,6 +28,7 @@ export interface SmartPlanConfig {
   startDate: string; // YYYY-MM-DD
   includeRestDays?: boolean;
   progress: Record<string, boolean>;
+  reviews?: Record<string, ReviewState>;
 }
 
 export interface SmartPlanDay {
@@ -129,14 +131,15 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
     startDate,
     includeRestDays = false,
     progress,
+    reviews = {},
   } = config;
 
   const validTracks = trackIds.length > 0 ? trackIds : PUBLIC_TRACK_ORDER;
 
-  // 1. Gather all candidates across selected tracks + track per-topic completion ratios
+  // 1. Gather all candidates across selected tracks + track per-topic completion & SM-2 weakness ratios
   const seenTitles = new Set<string>();
   const candidates: SmartPlanCandidate[] = [];
-  const topicCompletion = new Map<string, { solved: number; total: number }>();
+  const topicCompletion = new Map<string, { solved: number; total: number; weakReviews: number }>();
 
   for (const trackId of validTracks) {
     const track = getTrack(trackId);
@@ -144,12 +147,21 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
     if (!track || !meta) continue;
 
     track.groups.forEach((group, gIdx) => {
-      const topicStat = topicCompletion.get(group.title) || { solved: 0, total: 0 };
+      const topicStat = topicCompletion.get(group.title) || { solved: 0, total: 0, weakReviews: 0 };
       for (const p of group.problems) {
         topicStat.total += 1;
+        const rev = reviews[p.id];
+        const isWeakOrDue =
+          Boolean(rev) && (isReviewDue(rev) || rev.rating === 'again' || rev.rating === 'hard');
+        if (isWeakOrDue) {
+          topicStat.weakReviews += 1;
+        }
         if (progress[p.id]) {
           topicStat.solved += 1;
-          continue;
+          // In weakness_focus mode, re-include due/shaky solved items so the plan actively repairs retention!
+          if (!(strategy === 'weakness_focus' && isWeakOrDue)) {
+            continue;
+          }
         }
 
         // Deduplicate common problems across sheets (e.g. Two Sum in A2Z & Blind 75)
@@ -199,10 +211,20 @@ export function generateSmartPlan(config: SmartPlanConfig): SmartPlanResult {
     }
 
     case 'weakness_focus': {
-      // Prioritize topics with the lowest completion ratio; break ties with deeper/high-value topics (Trees, Graphs, DP)
+      // Prioritize SM-2 shaky/due items and weakest topics first, then deeper topics
       prioritizedPool.sort((a, b) => {
+        const revA = reviews[a.id];
+        const revB = reviews[b.id];
+        const urgentA = revA && (isReviewDue(revA) || revA.rating === 'again' || revA.rating === 'hard') ? 1 : 0;
+        const urgentB = revB && (isReviewDue(revB) || revB.rating === 'again' || revB.rating === 'hard') ? 1 : 0;
+        if (urgentA !== urgentB) return urgentB - urgentA;
+
         const statA = topicCompletion.get(a.topicTitle);
         const statB = topicCompletion.get(b.topicTitle);
+        const weakTopicsA = statA?.weakReviews || 0;
+        const weakTopicsB = statB?.weakReviews || 0;
+        if (weakTopicsA !== weakTopicsB) return weakTopicsB - weakTopicsA;
+
         const ratioA = statA && statA.total > 0 ? statA.solved / statA.total : 0;
         const ratioB = statB && statB.total > 0 ? statB.solved / statB.total : 0;
         if (Math.abs(ratioA - ratioB) > 0.05) {

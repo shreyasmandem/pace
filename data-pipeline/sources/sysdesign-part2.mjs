@@ -444,6 +444,15 @@ Suppose Checkout writes to **PostgreSQL** AND publishes \`OrderCreated\` to **Ka
 - **Crash between calls**: DB commits, app crashes before Kafka publish → Inventory never reserves!
 - **Concurrent reordering**: Tx1 & Tx2 commit in order \`1 → 2\` in DB, but arrive at Search as \`2 → 1\` → permanent index corruption!
 
+\`\`\`mermaid
+flowchart LR
+  Svc["Checkout Service"] -->|"1 Single ACID Tx"| DB["PostgreSQL (orders + outbox)"]
+  DB -->|"WAL / Binlog"| CDC["Debezium CDC"]
+  CDC -->|"Exact Commit Order"| K["Kafka Topic"]
+  K --> ES["Elasticsearch"]
+  K --> INV["Inventory Service (Idempotent)"]
+\`\`\`
+
 ### Solution 1: Transactional Outbox Pattern
 1. Inside the **same local DB ACID transaction**, write to \`orders\` AND insert the event row into an \`outbox\` table.
 2. A background relay (or CDC connector) reads unpublished rows from \`outbox\`, pushes to Kafka, and marks published. *(Consumers must be idempotent since relay is at-least-once!)*

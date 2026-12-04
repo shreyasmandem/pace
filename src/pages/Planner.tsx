@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   CalendarDays,
   CalendarPlus,
@@ -9,6 +9,8 @@ import {
   Sparkles,
   Plus,
   ExternalLink,
+  FileText,
+  Github,
   Bot,
   Trash2,
   Check,
@@ -89,6 +91,7 @@ function formatDayHeader(dateStr: string): { title: string; subtitle: string } {
 }
 
 export default function Planner() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const todayStr = useMemo(() => toDateKey(new Date()), []);
   const [selectedDate, setSelectedDate] = useState<string>(todayStr);
   const [weekOffset, setWeekOffset] = useState<number>(0);
@@ -194,6 +197,19 @@ export default function Planner() {
   const [smartRestDays, setSmartRestDays] = useState<boolean>(false);
   const [smartScheduleMode, setSmartScheduleMode] = useState<'replace' | 'append'>('replace');
 
+  // Auto-open Smart Planner on Weakness Focus when navigated from Stats Weakness Radar (?smart=weakness)
+  useEffect(() => {
+    if (searchParams.get('smart') === 'weakness') {
+      setSmartStrategy('weakness_focus');
+      setShowSmartPlannerModal(true);
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('smart');
+        return next;
+      }, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
+
   // Compute live smart plan preview
   const previewPlan = useMemo(() => {
     const base = new Date();
@@ -216,6 +232,7 @@ export default function Planner() {
       startDate: startIso,
       includeRestDays: smartRestDays,
       progress,
+      reviews,
     });
   }, [
     smartTrack,
@@ -225,6 +242,7 @@ export default function Planner() {
     smartStartOffset,
     smartRestDays,
     progress,
+    reviews,
     registeredTracks,
   ]);
 
@@ -848,7 +866,11 @@ export default function Planner() {
                 item.links?.leetcode ||
                 item.links?.gfg ||
                 item.links?.codestudio ||
-                item.links?.practice;
+                item.links?.practice ||
+                item.links?.article ||
+                item.links?.youtube;
+              const githubLink = item.links?.github || null;
+              const docLink = item.links?.doc || null;
 
               const diffClass =
                 item.difficulty?.toLowerCase() === 'easy'
@@ -924,9 +946,35 @@ export default function Planner() {
                         target="_blank"
                         rel="noreferrer"
                         className={styles.actionIconBtn}
-                        title="Open problem in LeetCode / GeeksforGeeks"
+                        title="Open primary resource"
                       >
                         <ExternalLink size={14} />
+                      </a>
+                    )}
+
+                    {githubLink && (
+                      <a
+                        href={githubLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.actionIconBtn}
+                        title="Open GitHub repository"
+                        aria-label="GitHub repository"
+                      >
+                        <Github size={14} />
+                      </a>
+                    )}
+
+                    {docLink && (
+                      <a
+                        href={docLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.actionIconBtn}
+                        title="Open paper / documentation"
+                        aria-label="Paper or documentation"
+                      >
+                        <FileText size={14} />
                       </a>
                     )}
 
@@ -1052,6 +1100,9 @@ export default function Planner() {
             className={styles.modalContent}
             onClick={(e) => e.stopPropagation()}
             style={{ maxWidth: '680px' }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Pacer AI Smart Planner"
           >
             <div className={styles.modalHeader}>
               <div>
@@ -1684,26 +1735,44 @@ export default function Planner() {
       )}
 
       {/* Pacer AI Tutor Drawer */}
-      {tutorSession && (
-        <AITutorDrawer
-          topicKey={tutorSession.topicKey}
-          topicTitle={tutorSession.topicTitle}
-          trackTitle={tutorSession.trackTitle}
-          problems={[
-            {
-              id: tutorSession.item.problemId || tutorSession.item.id,
-              title: tutorSession.item.title,
-              difficulty: tutorSession.item.difficulty || 'Medium',
-            },
-          ]}
-          currentProblem={{
-            id: tutorSession.item.problemId || tutorSession.item.id,
-            title: tutorSession.item.title,
-            difficulty: tutorSession.item.difficulty,
-          }}
-          onClose={() => setTutorSession(null)}
-        />
-      )}
+      {tutorSession && (() => {
+        const resolved = tutorSession.item.problemId
+          ? findProblemById(tutorSession.item.problemId)
+          : null;
+        const resolvedMode =
+          tutorSession.item.trackId === 'sysdesign'
+            ? 'sysdesign'
+            : tutorSession.item.trackId === 'aiml'
+            ? 'aiml'
+            : tutorSession.item.trackId === 'mlcore'
+            ? 'mlcore'
+            : 'dsa';
+        return (
+          <AITutorDrawer
+            topicKey={tutorSession.topicKey}
+            topicTitle={tutorSession.topicTitle}
+            trackTitle={tutorSession.trackTitle}
+            mode={resolvedMode}
+            problems={[
+              {
+                id: tutorSession.item.problemId || tutorSession.item.id,
+                title: tutorSession.item.title,
+                difficulty: tutorSession.item.difficulty || 'Medium',
+              },
+            ]}
+            currentProblem={
+              resolved
+                ? resolved.problem
+                : {
+                    id: tutorSession.item.problemId || tutorSession.item.id,
+                    title: tutorSession.item.title,
+                    difficulty: tutorSession.item.difficulty,
+                  }
+            }
+            onClose={() => setTutorSession(null)}
+          />
+        );
+      })()}
     </div>
   );
 }

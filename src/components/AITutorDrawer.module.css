@@ -413,6 +413,8 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .paragraph {
@@ -465,6 +467,8 @@
 
 .tableWrap {
   margin: 8px 0;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
@@ -501,7 +505,10 @@
 /* Study Guide Tab view */
 .guideContainer {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: var(--space-4) var(--space-5);
   display: flex;
   flex-direction: column;
@@ -515,6 +522,7 @@
   align-items: center;
   gap: 7px;
   align-self: flex-start;
+  max-width: 100%;
   padding: 5px 10px;
   border-radius: var(--radius-sm);
   background: var(--surface-subtle);
@@ -531,6 +539,8 @@
 }
 
 .guideBody {
+  min-width: 0;
+  max-width: 100%;
   font-size: 0.88rem;
   line-height: 1.6;
   color: var(--text-primary);
@@ -562,6 +572,8 @@
 /* Code block */
 .codeBlockWrapper {
   margin: 10px 0;
+  max-width: 100%;
+  min-width: 0;
   border-radius: var(--radius-md);
   background: #090a0d;
   border: 1px solid var(--border-strong);
@@ -1314,6 +1326,120 @@
   margin-bottom: 6px;
   font-size: 0.72rem;
   color: var(--difficulty-medium);
+}
+
+/* Streaming bubble + Stop button */
+.streamingBubble {
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.streamCursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: streamBlink 0.9s steps(2, start) infinite;
+}
+
+@keyframes streamBlink {
+  to {
+    opacity: 0;
+  }
+}
+
+.stopBtn {
+  background: color-mix(in srgb, var(--difficulty-hard) 18%, transparent);
+  border-color: color-mix(in srgb, var(--difficulty-hard) 48%, transparent);
+  color: var(--difficulty-hard);
+  cursor: pointer;
+}
+
+.stopBtn:hover {
+  background: var(--difficulty-hard);
+  color: #fff;
+}
+
+/* KaTeX Math & Mermaid Diagrams */
+.mathBlock {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.mathBlock :global(.katex-display) {
+  margin: 0.25em 0;
+  width: max-content;
+  min-width: 100%;
+  text-align: center;
+}
+
+.inlineMath {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.mermaidWrapper {
+  margin: 10px 0;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.mermaidWrapper .codePre {
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.mermaidHeaderBtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mermaidCanvas {
+  padding: 14px;
+  max-width: 100%;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  background: var(--surface);
+}
+
+.mermaidCanvas svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaidLoading {
+  padding: 16px;
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 760px) {
+  .mathBlock {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
 }
 
 @media (max-width: 760px) {
