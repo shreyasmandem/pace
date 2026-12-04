@@ -52,7 +52,9 @@ export default function ResourceLinks({
   if (active.length === 0 && !coursera) return null;
 
   const courseraTitle = coursera
-    ? `${replaceYoutube ? 'Coursera Plus (Upgraded Video)' : 'Coursera Plus'}: ${coursera.provider} — ${coursera.course} (${coursera.note})`
+    ? coursera.lecture
+      ? `${replaceYoutube ? 'Coursera Plus (Upgraded Video)' : 'Coursera Plus'}: "${coursera.lecture}" — ${coursera.provider} · ${coursera.course} (${coursera.note})`
+      : `${replaceYoutube ? 'Coursera Plus (Upgraded Video)' : 'Coursera Plus'}: ${coursera.provider} — ${coursera.course} (${coursera.note})`
     : '';
 
   // Place Coursera right beside (or in place of) YouTube

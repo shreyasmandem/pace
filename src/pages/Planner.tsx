@@ -27,7 +27,10 @@ import {
   Target,
   RotateCw,
 } from 'lucide-react';
+import { SiCoursera } from 'react-icons/si';
 import { usePaceStore, currentStreak, type PlanItem } from '../state/store';
+import { useCourseraMode } from '../hooks/useCourseraMode';
+import { getAdminCourseraForProblem } from '../data/adminCoursera';
 import { TRACK_META, getA2ZSteps, getTrack, findProblemById } from '../data';
 import { useVisibleTracks } from '../hooks/useTrackStats';
 import type { TrackId, ProblemLinks, ConfidenceRating } from '../types';
@@ -112,6 +115,7 @@ export default function Planner() {
   const rateProblemReview = usePaceStore((s) => s.rateProblemReview);
   const solveLog = usePaceStore((s) => s.solveLog || {});
   const streak = currentStreak(solveLog);
+  const courseraMode = useCourseraMode();
 
   const dueReviewEntries = useMemo(() => {
     const ids = getDueReviewIds(reviews, todayStr);
@@ -862,13 +866,21 @@ export default function Planner() {
               const trackMeta = item.trackId
                 ? TRACK_META[item.trackId as TrackId]
                 : null;
+              const coursera =
+                courseraMode !== 'off'
+                  ? getAdminCourseraForProblem(item.problemId)
+                  : null;
+              const replaceYoutube = Boolean(
+                coursera && courseraMode === 'smart' && coursera.action === 'replace'
+              );
               const primaryLink =
                 item.links?.leetcode ||
                 item.links?.gfg ||
                 item.links?.codestudio ||
                 item.links?.practice ||
                 item.links?.article ||
-                item.links?.youtube;
+                (replaceYoutube ? coursera?.url : item.links?.youtube) ||
+                coursera?.url;
               const githubLink = item.links?.github || null;
               const docLink = item.links?.doc || null;
 
@@ -939,6 +951,20 @@ export default function Planner() {
                       <Bot size={13} />
                       <span>Ask Pacer</span>
                     </button>
+
+                    {coursera && (
+                      <a
+                        href={coursera.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={styles.actionIconBtn}
+                        style={{ color: '#0056D2' }}
+                        title={`Coursera Plus${replaceYoutube ? ' (Upgraded Video)' : ''}: ${coursera.lecture ? `"${coursera.lecture}" — ` : ''}${coursera.provider} · ${coursera.course}`}
+                        aria-label="Open Coursera Plus lecture"
+                      >
+                        <SiCoursera size={14} />
+                      </a>
+                    )}
 
                     {primaryLink && (
                       <a

@@ -10,6 +10,8 @@ import {
   isReviewDue,
   previewNextInterval,
 } from '../lib/spacedRepetition';
+import { useCourseraMode } from '../hooks/useCourseraMode';
+import { getAdminCourseraForProblem } from '../data/adminCoursera';
 import ResourceLinks from './ResourceLinks';
 import styles from './ProblemRow.module.css';
 
@@ -118,6 +120,12 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
     }
   };
 
+  const courseraMode = useCourseraMode();
+  const coursera = courseraMode !== 'off' ? getAdminCourseraForProblem(problem.id) : null;
+  const replaceYoutube = Boolean(
+    coursera && courseraMode === 'smart' && coursera.action === 'replace'
+  );
+
   const primaryLink =
     problem.links?.leetcode ||
     problem.links?.practice ||
@@ -126,7 +134,8 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
     problem.links?.article ||
     problem.links?.github ||
     problem.links?.doc ||
-    problem.links?.youtube;
+    (replaceYoutube ? coursera?.url : problem.links?.youtube) ||
+    coursera?.url;
 
   const confLabel = review
     ? due
