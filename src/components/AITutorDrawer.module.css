@@ -1385,10 +1385,8 @@
 }
 
 .inlineMath {
-  display: inline-block;
-  vertical-align: middle;
-  max-width: 100%;
-  overflow-x: auto;
+  display: inline;
+  white-space: nowrap;
 }
 
 .mermaidWrapper {

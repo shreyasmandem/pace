@@ -1,6 +1,6 @@
 import type { HiringSignal, MockScorecard } from '../types';
 
-export type MockMode = 'dsa' | 'sysdesign' | 'aiml' | 'mlcore';
+export type MockMode = 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
 
 export interface MockPhase {
   id: string;
@@ -32,6 +32,12 @@ export const MOCK_PHASES: Record<MockMode, MockPhase[]> = {
     { id: 'code', label: 'Shapes & Code', shortLabel: 'Shapes/Code', startFrac: 0.52, endFrac: 0.82, tip: 'Vectorized NumPy/PyTorch with explicit tensor shapes' },
     { id: 'traps', label: 'Stability & Traps', shortLabel: 'Edge Cases', startFrac: 0.82, endFrac: 1, tip: 'Overflow/underflow, broadcasting, complexity, failure modes' },
   ],
+  csfund: [
+    { id: 'os', label: 'OS & Concurrency', shortLabel: 'OS/Locks', startFrac: 0, endFrac: 0.25, tip: 'Processes/threads, virtual memory/TLB, deadlocks & atomics' },
+    { id: 'dbms', label: 'DBMS & Live SQL', shortLabel: 'DBMS/SQL', startFrac: 0.25, endFrac: 0.55, tip: 'Normalization, B+ trees, MVCC/ACID, window functions & joins' },
+    { id: 'cn', label: 'Networks & Security', shortLabel: 'Net/Sec', startFrac: 0.55, endFrac: 0.8, tip: 'TCP lifecycle, CIDR, DNS, HTTP/3, TLS 1.3 & OWASP' },
+    { id: 'arch', label: 'OOP, Arch & Debug', shortLabel: 'OOP/Linux', startFrac: 0.8, endFrac: 1, tip: 'vtables, GC/GIL, CPU caches, Linux debugging & edge traps' },
+  ],
   dsa: [
     { id: 'clarify', label: 'Clarify & Examples', shortLabel: 'Clarify', startFrac: 0, endFrac: 0.15, tip: 'Constraints, edge inputs, expected return shape' },
     { id: 'approach', label: 'Approach & Big-O', shortLabel: 'Approach', startFrac: 0.15, endFrac: 0.4, tip: 'Brute force -> bottleneck -> optimal complexity' },
@@ -44,6 +50,7 @@ export const RUBRIC_DIMENSIONS: Record<MockMode, string[]> = {
   sysdesign: ['Requirements & Math', 'Architecture Depth', 'Scaling & Failure Modes', 'Communication'],
   aiml: ['Problem Framing & Metrics', 'Modeling & Architecture', 'GPU & Serving Math', 'Evals & Safety'],
   mlcore: ['Mathematical Rigor', 'Tensor & Code Fluency', 'Debugging & Intuition', 'Frontier Depth'],
+  csfund: ['OS & Concurrency', 'DBMS & SQL Fluency', 'Networking & Security', 'Architecture & Debugging'],
   dsa: ['Problem Solving', 'Code Quality', 'Complexity Analysis', 'Edge Cases & Testing'],
 };
 
@@ -63,6 +70,9 @@ export function formatCountdown(remainingSec: number): string {
 }
 
 export function buildMockStartPrompt(title: string, mode: MockMode, plannedMinutes: number): string {
+  if (mode === 'csfund') {
+    return `Start a timed ${plannedMinutes}-minute CS Fundamentals placement/systems mock interview on "${title}". Ask me ONLY ONE sharp opening question (OS, DBMS/SQL, Networking, OOP, or Linux debugging) and wait for my answer before probing follow-up traps. Do not reveal the answer yet.`;
+  }
   if (mode === 'mlcore') {
     return `Start a timed ${plannedMinutes}-minute Core ML & LLM technical mock interview on "${title}". Give me ONLY ONE concrete opening prompt (derivation, tensor-shape debugging, or from-scratch coding requirement) and wait for my response before probing deeper. Do not reveal the solution yet.`;
   }

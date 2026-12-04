@@ -1772,6 +1772,8 @@ export default function Planner() {
             ? 'aiml'
             : tutorSession.item.trackId === 'mlcore'
             ? 'mlcore'
+            : tutorSession.item.trackId === 'csfund'
+            ? 'csfund'
             : 'dsa';
         return (
           <AITutorDrawer

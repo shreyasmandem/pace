@@ -27,6 +27,7 @@ export default defineConfig({
           if (id.includes('/src/data/sysdesign.json')) return 'data-sysdesign';
           if (id.includes('/src/data/aiml.json')) return 'data-aiml';
           if (id.includes('/src/data/mlcore.json')) return 'data-mlcore';
+          if (id.includes('/src/data/csfund.json')) return 'data-csfund';
           if (
             id.includes('/src/data/a2z.json') ||
             id.includes('/src/data/neetcode150.json') ||

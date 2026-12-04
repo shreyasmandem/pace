@@ -5,6 +5,7 @@ import blind75Raw from './blind75.json';
 import sysdesignRaw from './sysdesign.json';
 import aimlRaw from './aiml.json';
 import mlcoreRaw from './mlcore.json';
+import csfundRaw from './csfund.json';
 import topicNotesRaw from './topic-notes.json';
 import companiesRaw from './companies.json';
 import type {
@@ -28,6 +29,7 @@ const blind75 = blind75Raw as GroupedTrackData;
 const sysdesign = sysdesignRaw as GroupedTrackData;
 const aiml = aimlRaw as GroupedTrackData;
 const mlcore = mlcoreRaw as GroupedTrackData;
+const csfund = csfundRaw as GroupedTrackData;
 
 export const topicNotes = topicNotesRaw as TopicNotes;
 
@@ -95,12 +97,21 @@ export const TRACK_META: Record<TrackId, TrackMeta> = {
     sourceUrl: 'https://cs229.stanford.edu/main_notes.pdf',
     accent: 'var(--track-mlcore)',
   },
+  csfund: {
+    id: 'csfund',
+    label: 'CS Fundamentals Mastery',
+    shortLabel: 'CS Core',
+    subtitle: 'OS, DBMS, SQL, Networks, OOP, Architecture, Linux, Security & drills.',
+    source: 'OSTEP · CMU 15-445 · Kurose',
+    sourceUrl: 'https://pages.cs.wisc.edu/~remzi/OSTEP/',
+    accent: 'var(--track-csfund)',
+  },
 } as Record<TrackId, TrackMeta>;
 
 export const ADMIN_ONLY_TRACKS: TrackId[] = [];
 
-export const BASE_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'sysdesign', 'aiml', 'mlcore'];
-export const BASE_PUBLIC_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'sysdesign', 'aiml', 'mlcore'];
+export const BASE_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'csfund', 'sysdesign', 'aiml', 'mlcore'];
+export const BASE_PUBLIC_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'csfund', 'sysdesign', 'aiml', 'mlcore'];
 
 export const TRACK_ORDER: TrackId[] = [...BASE_TRACK_ORDER];
 export const PUBLIC_TRACK_ORDER: TrackId[] = [...BASE_PUBLIC_TRACK_ORDER];
@@ -130,6 +141,7 @@ const NORMALIZED: Record<TrackId, NormalizedTrack> = {
   sysdesign: normalizeGrouped(sysdesign),
   aiml: normalizeGrouped(aiml),
   mlcore: normalizeGrouped(mlcore),
+  csfund: normalizeGrouped(csfund),
 } as Record<TrackId, NormalizedTrack>;
 
 const customTracksRegistry: Record<string, CustomTrack> = {};
@@ -244,6 +256,7 @@ export function getTopicNote(trackId: TrackId, groupId: string, groupTitle: stri
   if (trackId === 'sysdesign') return topicNotes.sysdesign?.[groupId] ?? null;
   if (trackId === 'aiml') return topicNotes.aiml?.[groupId] ?? null;
   if (trackId === 'mlcore') return topicNotes.mlcore?.[groupId] ?? null;
+  if (trackId === 'csfund') return topicNotes.csfund?.[groupId] ?? null;
   return topicNotes.neetcode[groupTitle] ?? null;
 }
 

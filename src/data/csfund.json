@@ -1,0 +1,1247 @@
+{
+  "trackId": "csfund",
+  "title": "CS Fundamentals Mastery",
+  "groups": [
+    {
+      "id": "cs-01-os-processes-scheduling",
+      "title": "01 · Operating Systems I: Kernel, Processes, Threads, IPC & CPU Scheduling",
+      "videoUrl": "https://www.youtube.com/watch?v=H4SDPLiUnv4",
+      "problems": [
+        {
+          "id": "cs-os-kernel-syscalls",
+          "title": "OS Kernel Architecture: User vs Kernel Mode, System Calls, Traps & Interrupts",
+          "difficulty": "Easy",
+          "sourceRef": "OSTEP Ch. 6 (Limited Direct Execution) · Core Dumped",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=H4SDPLiUnv4",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+            "article": "https://www.youtube.com/watch?v=lhToWeuWWfw"
+          },
+          "studyNote": "## Dual-Mode Execution & Limited Direct Execution (LDE)\nModern CPUs enforce isolation using hardware privilege rings (**Ring 0 = Kernel Mode**, **Ring 3 = User Mode** via a single CPU mode bit!).\n- **Why User Mode exists**: User programs cannot directly touch disk controllers, page table base register (`CR3`), or other processes' RAM. Any privileged instruction in Ring 3 triggers a hardware **General Protection Fault**.\n- **System Call Flow** (`read()`, `write()`, `fork()`, `open()`, `mmap()`):\n  1. User code invokes libc wrapper (e.g., `read()`) which places syscall number in a register (`rax` on x86-64) and executes `syscall` / software trap.\n  2. CPU switches mode bit to **Ring 0**, switches to the kernel stack, saves user registers, and jumps into the **Interrupt Descriptor Table (IDT)** / syscall table handler.\n  3. Kernel validates pointers/permissions, performs the I/O or allocation, restores registers, and executes `sysret` back to **Ring 3**.\n\n| Signal / Event | Synchronous? | Triggered By | Examples |\n| :--- | :--- | :--- | :--- |\n| **Hardware Interrupt** | Async | External device | Timer tick (preemption!), NIC packet, disk DMA complete |\n| **Trap (Syscall)** | Sync | Intentional user instruction | `syscall`, `int 0x80`, debugger breakpoint |\n| **Exception / Fault** | Sync | Faulty instruction | Page fault (recoverable!), divide-by-zero, segfault |\n\n- **Kernel Architectures**:\n  - **Monolithic (Linux)**: Scheduler, VFS, networking, drivers all in Ring 0 → fast (direct function calls), but a buggy driver can panic the kernel.\n  - **Microkernel (seL4, QNX)**: Only IPC, scheduling, basic VM in Ring 0; drivers/FS run in user space → fault-isolated, but pays IPC overhead.\n  - **Hybrid (Windows NT, macOS XNU)**: Modular design with core subsystems kept in kernel space for speed.\n- **Interview Trap**: Why is a system call ~10–50× slower than a regular function call? Mode switch + kernel stack switch + security mitigations (KPTI/Spectre) + cache/TLB disruption — NOT just jumping to another function!"
+        },
+        {
+          "id": "cs-os-process-pcb-states",
+          "title": "Process Internals: Memory Layout (Text/Data/BSS/Heap/Stack), PCB & Lifecycle States",
+          "difficulty": "Easy",
+          "sourceRef": "OSTEP Ch. 4 (The Abstraction: The Process) · Core Dumped",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7ge7u5VUSbE",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf"
+          },
+          "studyNote": "## Program (Passive File on Disk) vs Process (Active Execution Instance)\nEvery process gets its own **Virtual Address Space** and a **Process Control Block (PCB / `task_struct` in Linux)** storing PID, state, program counter, CPU registers, open file descriptor table, page table pointer (`CR3`), and scheduling metadata.\n\n```mermaid\nstateDiagram-v2\n    [*] --> New\n    New --> Ready: Admitted\n    Ready --> Running: Scheduler Dispatch\n    Running --> Ready: Timer Interrupt / Preempt\n    Running --> Waiting: I/O or Lock Wait\n    Waiting --> Ready: I/O Complete / Signal\n    Running --> Terminated: exit()\n    Terminated --> [*]\n```\n\n### Virtual Memory Layout of a Process (Low → High Addresses)\n1. **Text (Code)**: Read-only executable machine instructions (shared across identical processes!).\n2. **Initialized Data**: Global & `static` variables initialized to non-zero values.\n3. **BSS (Block Started by Symbol)**: Zero-initialized globals/statics (takes **0 bytes** in the binary file on disk!).\n4. **Heap** *(grows upward)*: Dynamic allocations (`malloc`/`new`), extended via `brk()` / `sbrk()` or `mmap()`.\n5. **Memory-Mapped Segment**: Shared libraries (`.so`/`.dll`), `mmap`'d files.\n6. **Stack** *(grows downward)*: Function call frames (return address, local variables, saved registers); overflow triggers `SIGSEGV`.\n\n- **Context Switch Cost**: Direct cost (~1–5 μs saving/restoring registers + switching `CR3`) PLUS **indirect cost** (cold L1/L2 caches and TLB misses after switching address spaces — often 10–100× larger!).\n- **7-State Model**: Adds **Ready-Suspended** and **Blocked-Suspended** when the medium-term scheduler swaps entire processes out to disk under extreme memory pressure."
+        },
+        {
+          "id": "cs-os-fork-cow-zombies",
+          "title": "Process Creation (`fork`/`exec`/`wait`), Copy-on-Write (COW), Signals, Zombies & Orphans",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 5 (Process API) · Core Dumped",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=SwIPOf2YAgI",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf"
+          },
+          "studyNote": "## Why Unix Splits `fork()` + `exec()` (And Why `fork()` Is Fast!)\n- **`fork()`**: Clones the calling process. Returns `0` inside the child, `child_pid` inside the parent.\n  - **Why separate from `exec()`?** Between `fork()` and `exec()`, the shell can redirect `stdin`/`stdout` (`dup2`), set up pipes, or change environment variables without modifying the target program!\n- **Copy-on-Write (COW)**: `fork()` does **NOT** eagerly copy gigabytes of RAM! Instead, parent & child page tables point to the **same physical frames** marked **read-only**. The instant either writes to a page, the CPU triggers a page fault → kernel copies **only that single 4 KB page** and marks it writable. (Redis `BGSAVE` snapshots rely directly on `fork()` COW!)\n- **`exec()`**: Replaces the current process image (Text/Data/Heap/Stack) with a new binary while keeping the **same PID** and open non-`CLOEXEC` file descriptors.\n\n| Process Type | How It Happens | Why It Matters / Fix |\n| :--- | :--- | :--- |\n| **Zombie (`Z`)** | Child exits, but parent has **not** called `wait()`/`waitpid()` yet | RAM is freed, but its **PID & exit status remain in the process table**! Thousands of zombies exhaust PIDs. **Cannot be killed with `kill -9`** (already dead!) — must reap via parent or kill parent so PID 1 reaps it. |\n| **Orphan** | Parent exits before child finishes | Kernel immediately reparents child to **PID 1 (`init`/`systemd`)**, which automatically calls `wait()`. Harmless! |\n| **Daemon** | Detached background process (`setsid()`, no controlling terminal) | Runs system services (`sshd`, `nginx`, `dockerd`). |\n\n- **Signals**: `SIGTERM` (15) asks politely so the app can flush buffers/close DB connections; `SIGKILL` (9) and `SIGSTOP` (19) **cannot be caught, blocked, or ignored** by user code."
+        },
+        {
+          "id": "cs-os-threads-models",
+          "title": "Threads vs Processes: TCB, Kernel vs User Threads (1:1, N:1, M:N) & Coroutines",
+          "difficulty": "Easy",
+          "sourceRef": "OSTEP Ch. 26 (Concurrency & Threads) · Core Dumped",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=M9HHWFp84f0",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+          },
+          "studyNote": "## Threads: Shared Address Space, Independent Execution Streams\n- **Shared across threads in the same process**: Code (Text), Global/Static Data, **Heap**, Open File Descriptors, Signal Handlers, PID.\n- **Private to each thread (stored in TCB)**: **Stack** (local vars + call frames), **Program Counter (PC)**, **CPU Registers**, Thread ID (TID), `errno`.\n- **Why thread context switch is faster than process switch**: Same virtual address space → **`CR3` (page table) does NOT change → NO TLB flush!**\n\n### Threading Models\n| Model | Mapping | Pros & Cons | Real-World Examples |\n| :--- | :--- | :--- | :--- |\n| **N:1 (User-Level / Green)** | Many user threads → 1 kernel thread | Ultra-fast user-space switch, **no syscall**; BUT **one blocking syscall blocks ALL threads** and cannot use multiple CPU cores! | Early Java green threads, JS event loop |\n| **1:1 (Kernel-Level)** | 1 user thread → 1 kernel thread | True multicore parallelism; blocking syscall only blocks that thread; higher creation/stack cost (~1–8 MB stack). | Linux `pthreads` (NPTL), Java platform threads, C++ `std::thread` |\n| **M:N (Hybrid)** | M lightweight fibers → N kernel threads | Millions of tiny (~2 KB growable stack) tasks multiplexed onto CPU cores with non-blocking I/O! | **Go Goroutines (GMP scheduler)**, Java 21 Virtual Threads, Tokio/Rust async |\n\n- **Classic Interview Question**: *\"Why use threads even on a single-core CPU?\"* Overlap **I/O wait** with CPU work, keep UI responsive while background tasks run, and avoid duplicating memory across heavy processes."
+        },
+        {
+          "id": "cs-os-ipc-mechanisms",
+          "title": "Inter-Process Communication (IPC): Pipes, FIFOs, Shared Memory, Message Queues & Sockets",
+          "difficulty": "Medium",
+          "sourceRef": "Core Dumped · Neso Academy IPC · Linux Programmer Manual",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Y2mDwW2pMv4",
+            "article": "https://www.youtube.com/watch?v=dJuYKfR8vec",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf"
+          },
+          "studyNote": "## Shared Memory vs Message Passing (The Two Fundamental IPC Paradigms)\nBecause processes have isolated virtual address spaces, they cannot read each other's RAM unless the OS mediates:\n\n| IPC Mechanism | Scope | Speed | Synchronization & Notes |\n| :--- | :--- | :--- | :--- |\n| **Anonymous Pipe (`pipe()`)** | Parent ↔ Child (related) | Fast (kernel buffer) | Unidirectional byte stream; blocks when 64 KB buffer is full/empty. |\n| **Named Pipe (FIFO, `mkfifo`)** | Unrelated local processes | Fast (kernel buffer) | Appears as a filesystem path, data still lives purely in kernel RAM. |\n| **Shared Memory (`shm_open` + `mmap`)** | Unrelated local processes | **Fastest (Zero-Copy!)** | Maps the **same physical frames** into both processes' page tables. Zero kernel copies after setup, but **requires explicit mutex/semaphore sync**! |\n| **Message Queue (`mq_open`)** | Unrelated local processes | Moderate (2 copies) | Structured discrete messages with **priorities**; kernel manages sync. |\n| **Unix Domain Socket (`AF_UNIX`)** | Local processes | Very fast | Bidirectional, skips TCP/IP stack, can even **pass open file descriptors** (`SCM_RIGHTS`)! |\n| **Network Socket (`AF_INET`)** | Across machines | Network RTT | TCP/UDP over IP stack. |\n\n- **Interview Trap**: *\"Why is Shared Memory faster than Pipes/Sockets?\"* Pipes require **2 copies + 2 syscalls** (Process A → Kernel buffer → Process B). Shared memory requires **1 setup syscall**, after which reads/writes happen at raw RAM speed with **0 copies and 0 syscalls**!"
+        },
+        {
+          "id": "cs-os-cpu-scheduling-classic",
+          "title": "CPU Scheduling Algorithms: FCFS, SJF, SRTF, Priority, Round Robin & Convoy Effect",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 7 (CPU Scheduling) · Neso Academy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=QlCmgBOMjlI",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
+          },
+          "studyNote": "## Scheduling Metrics (Memorize Every Formula!)\n$$\\text{Turnaround Time (TAT)} = \\text{Completion} - \\text{Arrival}$$\n$$\\text{Waiting Time (WT)} = \\text{TAT} - \\text{Burst Time}$$\n$$\\text{Response Time (RT)} = \\text{First CPU Run} - \\text{Arrival}$$\n\n| Algorithm | Preemptive? | Optimality & Core Trade-Off | Classic Pitfall |\n| :--- | :--- | :--- | :--- |\n| **FCFS** | No | Simple FIFO queue, zero starvation | **Convoy Effect**: one long CPU-bound job blocks 10 short jobs behind it! |\n| **SJF** | No | **Provably optimal average waiting time** (among non-preemptive) | Requires knowing future burst time; **starves long jobs**! |\n| **SRTF** | Yes | **Provably optimal average waiting time overall** (preemptive SJF) | High preemption overhead + starvation of long jobs. |\n| **Priority** | Either | Important real-time tasks run first | **Starvation** (fix: **Aging**) & **Priority Inversion** (fix: **Priority Inheritance**!). |\n| **Round Robin (RR)** | Yes (quantum $q$) | Best **Response Time** & fairness for interactive systems | $q$ too small → context-switch thrashing; $q$ too large → degenerates into FCFS! |\n\n- **Predicting Burst Time in Practice**: Exponential averaging $\\tau_{n+1} = \\alpha t_n + (1 - \\alpha)\\tau_n$ (usually $\\alpha = 0.5$).\n- **Priority Inversion (Famous Mars Pathfinder Bug)**: Low-priority task $L$ holds a mutex needed by High-priority task $H$, while Medium-priority task $M$ preempts $L$ → $H$ starves! **Fix**: **Priority Inheritance** temporarily boosts $L$ to $H$'s priority until $L$ releases the lock."
+        },
+        {
+          "id": "cs-os-mlfq-cfs-schedulers",
+          "title": "Production Schedulers: MLFQ, Linux CFS (Red-Black Tree / EEVDF) & Multicore Affinity",
+          "difficulty": "Hard",
+          "sourceRef": "OSTEP Ch. 8–10 (MLFQ, Proportional Share, Multiprocessor) · Core Dumped",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=O2tV9q6784k",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf",
+            "article": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf"
+          },
+          "studyNote": "## How Real Operating Systems Schedule Without Knowing Future Burst Times\n### 1. Multi-Level Feedback Queue (MLFQ — Windows, macOS, BSD)\nLearns from **past behavior** to optimize both Turnaround Time AND Response Time:\n1. Multiple priority queues; higher-priority queues run first (RR within same queue).\n2. Every new job enters the **highest-priority queue** (assuming it might be short/interactive).\n3. If a job uses up its entire time allotment at level $i$, **demote** it to level $i+1$ (CPU-bound jobs sink; I/O-bound interactive jobs yield before allotment expires and stay high!).\n4. **Priority Boost**: Every period $S$, move ALL jobs back to the top queue → **eliminates starvation** and handles phase changes (CPU-bound job becoming interactive).\n5. **Anti-Gaming Rule**: Track *cumulative* CPU time at each level, not just single-slice time, so a job can't issue a 1 ms I/O right before quantum expiry to stay at top priority forever!\n\n### 2. Linux CFS (Completely Fair Scheduler) & EEVDF (Linux 6.6+)\n- Tracks each task's **`vruntime`** (virtual runtime, weighted by `nice` priority $-20$ to $+19$).\n- Stores runnable tasks in a **Red-Black Tree** keyed by `vruntime`.\n- Always picks the **leftmost node** (smallest `vruntime`) in $O(1)$ cached / $O(\\log N)$ update!\n- **EEVDF** (Earliest Eligible Virtual Deadline First, Linux 6.6+) improves latency by assigning virtual deadlines to latency-sensitive tasks.\n\n### 3. Multicore & Cache Affinity\n- Migrating a thread between cores invalidates its warm L1/L2 cache! Linux uses **per-CPU run queues (MQMS)** with **work stealing** for load balancing while preserving **cache affinity** and **NUMA locality**."
+        }
+      ]
+    },
+    {
+      "id": "cs-02-os-concurrency-deadlocks",
+      "title": "02 · Operating Systems II: Concurrency, Locks, Semaphores, Deadlocks & Async I/O",
+      "videoUrl": "https://www.youtube.com/watch?v=IMceN4_rieo",
+      "problems": [
+        {
+          "id": "cs-os-race-atomics",
+          "title": "Race Conditions, Critical Section Problem, Hardware Atomics (CAS/TAS) & Memory Barriers",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 28 (Locks) · Core Dumped",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=IMceN4_rieo",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf"
+          },
+          "studyNote": "## Why `counter++` Breaks Under Concurrency\n`counter++` compiles to **3 non-atomic machine instructions**: `LOAD reg, [addr]` → `ADD reg, 1` → `STORE [addr], reg`. If two threads interleave between LOAD and STORE, one increment is **silently lost**!\n\n### 3 Requirements of Any Valid Critical Section Solution\n1. **Mutual Exclusion**: At most 1 thread inside the critical section at a time.\n2. **Progress**: If no thread is inside and some want to enter, selection cannot be postponed indefinitely.\n3. **Bounded Waiting**: There is a finite bound on how many times other threads can enter before a waiting thread gets its turn (no starvation).\n\n### Hardware Atomic Instructions (How Real Locks & Lock-Free Structures Work)\n- **Test-and-Set (TAS)**: Atomically writes `1` to memory and returns the old value.\n- **Compare-and-Swap (CAS — `cmpxchg` on x86)**: `CAS(addr, expected, new_val)` atomically updates `*addr = new_val` **iff** `*addr == expected`. Foundation of lock-free stacks/queues & Java `AtomicInteger`!\n  - **ABA Problem**: Thread 1 reads `A`, sleeps; Thread 2 changes `A → B → A`; Thread 1's CAS succeeds thinking nothing changed! **Fix**: Tagged pointers / version counters (`AtomicStampedReference`).\n- **Load-Linked / Store-Conditional (LL/SC on ARM/RISC-V)**: `SC` succeeds only if no other core wrote to that cache line since `LL`.\n- **Memory Barriers & `volatile` Trap**:\n  - Compilers and out-of-order CPUs reorder loads/stores! **Memory fences** (`acquire`/`release`/`seq_cst`) enforce cross-core visibility.\n  - **C++ `volatile` is NOT thread-safe** (only prevents compiler caching for MMIO — use `std::atomic`). **Java `volatile`** guarantees visibility + happens-before ordering, but STILL does **not** make `x++` atomic!"
+        },
+        {
+          "id": "cs-os-locks-futex-cv",
+          "title": "Locks & Primitives: Spinlocks, Mutexes, Linux Futexes & Condition Variables (Spurious Wakeups)",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 28 & Ch. 30 (Condition Variables) · Jacob Sorber",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=9axu8CUvOKY",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+            "article": "https://www.youtube.com/watch?v=P6Z5K8zmEmc"
+          },
+          "studyNote": "## Spinlock vs Sleeping Mutex vs Hybrid Futex\n- **Spinlock**: Loops on atomic CAS/TAS burning 100% CPU until lock frees.\n  - **Use when**: Critical section is ultra-short (nanoseconds, < 2× context-switch cost) on a **multicore** system (e.g. Linux kernel interrupt handlers where sleeping is illegal!).\n  - **Disastrous on single-core**: Spinning thread burns its entire time slice preventing the lock holder from running!\n- **Sleeping Mutex**: Puts blocked thread into a kernel wait queue (state → `Waiting`), freeing CPU for other work.\n- **Linux `futex` (Fast Userspace Mutex — powers `pthread_mutex_t` & Go/Rust locks)**:\n  - **Uncontended fast path**: Single atomic CAS in **user space — ZERO syscalls!**\n  - **Contended slow path**: Only invokes `futex(FUTEX_WAIT)` syscall to sleep in kernel when another thread already holds the lock.\n\n### Condition Variables — The 3 Golden Rules (Every Concurrency Interview Checks These!)\n```c\npthread_mutex_lock(&mtx);\nwhile (!condition_is_ready) {          // ALWAYS while, NEVER if!\n    pthread_cond_wait(&cv, &mtx);      // Atomically releases mtx + sleeps; re-acquires mtx on wakeup!\n}\n// ... proceed safely ...\npthread_mutex_unlock(&mtx);\n```\n1. **ALWAYS hold the mutex** when checking state, calling `wait()`, and modifying state (prevents **lost wakeup** race!).\n2. **ALWAYS use `while`, NEVER `if`**: Under **Mesa semantics** (POSIX/Java/C++/Python), another thread can steal the resource between `signal()` and waking up, PLUS OS kernels allow **spurious wakeups**.\n3. Use `broadcast()` (not `signal()`) if multiple waiters have different wake conditions (or use two separate CVs like `not_full` and `not_empty`!)."
+        },
+        {
+          "id": "cs-os-semaphores-monitors-rwlock",
+          "title": "Semaphores (Binary & Counting), Monitors & Read-Write Locks (Writer Starvation)",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 31 (Semaphores) · Neso Academy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=XDIOC2EY5JE",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf",
+            "article": "https://www.youtube.com/watch?v=ufdQ0GR855M"
+          },
+          "studyNote": "## Dijkstra's Semaphore: One Primitive for Both Locks & Signaling\nAn integer counter `S` with two atomic operations:\n- **`wait(S)` / `P(S)` / `sem_wait`**: Decrement `S`; if `S < 0`, sleep in queue.\n- **`signal(S)` / `V(S)` / `sem_post`**: Increment `S`; if `S <= 0`, wake one waiting thread.\n\n### Mutex vs Binary Semaphore (Top Placement Question!)\n| Property | Mutex | Binary Semaphore (`S = 1`) |\n| :--- | :--- | :--- |\n| **Ownership** | **Strict**: ONLY the locking thread can unlock it | **None**: Thread A can `wait()`, Thread B can `signal()`! |\n| **Primary Use** | Mutual exclusion (protecting shared data) | **Signaling / Ordering** (Thread B tells Thread A \"event done\") |\n| **Priority Inheritance** | Supported by OS (prevents priority inversion) | Cannot inherit priority (no single owner!) |\n\n- **Counting Semaphore (`S = K`)**: Limits concurrent access to `K` identical resources (DB connection pool of size 10, bounded buffer empty/full slot counts).\n- **Monitor**: High-level language construct bundling shared data + implicit mutex + condition variables (e.g., Java `synchronized` + `wait()`/`notifyAll()`).\n- **Read-Write Lock (`RWLock`)**: Allows **multiple concurrent readers** OR **1 exclusive writer**.\n  - **Writer Starvation Trap**: If readers keep arriving continuously, a waiting writer never gets the lock! **Fix**: Fair / Writer-preferring RWLock (block new readers as soon as a writer is queued)."
+        },
+        {
+          "id": "cs-os-classic-sync-problems",
+          "title": "Classical Synchronization Problems: Producer-Consumer, Readers-Writers & Dining Philosophers",
+          "difficulty": "Hard",
+          "sourceRef": "OSTEP Ch. 31 · Neso Academy Synchronization Series",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=FYUi-u7UWgw",
+            "article": "https://www.youtube.com/watch?v=Qx3P2wazwI0",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
+          },
+          "studyNote": "## The 3 Synchronization Classics You Must Write Cold\n### 1. Bounded-Buffer Producer-Consumer (Semaphores: `empty = N`, `full = 0`, `mutex = 1`)\n```text\nProducer:                     Consumer:\n  wait(empty)   // FIRST!       wait(full)    // FIRST!\n  wait(mutex)                   wait(mutex)\n  put(item)                     item = get()\n  signal(mutex)                 signal(mutex)\n  signal(full)                  signal(empty)\n```\n- **Fatal Deadlock Trap**: Swapping `wait(mutex)` BEFORE `wait(empty)`! If buffer is full, Producer holds `mutex` while sleeping on `empty`, so Consumer can NEVER acquire `mutex` to drain the buffer → instant deadlock!\n\n### 2. Readers-Writers (First Readers-Preference)\n- Keep `read_count = 0`, `rc_mutex = 1`, `rw_lock = 1`.\n- First reader (`read_count == 1`) acquires `rw_lock` (blocks writers); subsequent readers enter immediately; last reader (`read_count == 0`) releases `rw_lock`.\n- Add a `turnstile` semaphore to prevent writer starvation!\n\n### 3. Dining Philosophers (5 Philosophers, 5 Forks)\n- Naive solution (\"pick left fork, then right fork\") deadlocks if all 5 grab left simultaneously!\n- **3 Clean Deadlock-Free Fixes**:\n  1. **Resource Ordering (Asymmetry — Best!)**: Always acquire `min(left, right)` fork first, then `max(left, right)` → **breaks Circular Wait!**\n  2. **Room Semaphore**: Allow at most `N - 1` (4) philosophers to sit at once → by Pigeonhole Principle, at least 1 gets both forks.\n  3. **Atomic Pick-Both**: Use a Monitor/Mutex to check & pick both forks atomically."
+        },
+        {
+          "id": "cs-os-deadlocks-coffman",
+          "title": "Deadlocks: 4 Coffman Conditions, Resource Allocation Graphs, Livelock & Prevention",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 32 (Concurrency Bugs) · Gate Smashers",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=rWFH6PLOIEI",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
+          },
+          "studyNote": "## All 4 Coffman Conditions Must Hold Simultaneously for Deadlock\nBreak **ANY ONE** condition → deadlock is mathematically impossible!\n\n| # | Coffman Condition | Prevention Strategy | Real-World Trade-Off |\n| :--- | :--- | :--- | :--- |\n| 1 | **Mutual Exclusion** | Make resources shareable or **lock-free (CAS)** | Often impossible (e.g., mutating a bank balance or printer). |\n| 2 | **Hold and Wait** | Acquire ALL needed locks atomically at once (or release held locks on failure) | Poor concurrency & must know all locks upfront. |\n| 3 | **No Preemption** | Use `trylock()`: if Lock B is busy, release Lock A, backoff & retry | Risks **Livelock** (add randomized jitter backoff!). |\n| 4 | **Circular Wait** | **Global Total Lock Ordering** (always lock lower ID/address first!) | **#1 production strategy** (Linux kernel, DB engines, bank transfers: lock `min(acc1, acc2)` then `max(acc1, acc2)`!). |\n\n### Resource Allocation Graph (RAG) Rules (OA Favorite!)\n- **Single instance per resource type**: Cycle in RAG ⇔ **Necessary AND Sufficient** for deadlock!\n- **Multiple instances per resource type**: Cycle in RAG is **Necessary, NOT Sufficient** (another process outside the cycle might release an instance!).\n\n### Deadlock vs Livelock vs Starvation\n- **Deadlock**: Threads blocked permanently waiting on each other (CPU = 0%).\n- **Livelock**: Threads keep changing state/retrying in response to each other without making progress (CPU = 100%, e.g., two people stepping side-to-side in a hallway!).\n- **Starvation**: One thread is perpetually denied resources while others make progress."
+        },
+        {
+          "id": "cs-os-bankers-detection",
+          "title": "Banker's Algorithm, Deadlock Detection & Recovery (Wait-For Graphs & Ostrich Algorithm)",
+          "difficulty": "Medium",
+          "sourceRef": "Gate Smashers · GeeksforGeeks OS · Silberschatz Ch. 8",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7gMLNiEz3nw",
+            "article": "https://www.geeksforgeeks.org/operating-systems/bankers-algorithm-in-operating-system-2/",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
+          },
+          "studyNote": "## Deadlock Avoidance: Dijkstra's Banker's Algorithm\nBefore granting a resource request, pretend to grant it and check whether a **Safe Sequence** exists where every process can finish!\n\n### Exact Formula & Step-by-Step Safety Check ($n$ processes, $m$ resource types)\n$$\\text{Need}[i][j] = \\text{Max}[i][j] - \\text{Allocation}[i][j]$$\n1. Initialize `Work = Available`, `Finish[0..n-1] = false`.\n2. Find an unfinished process $P_i$ such that $\\text{Need}[i] \\le \\text{Work}$ (element-wise across all $m$ resource types).\n3. If found: pretend $P_i$ finishes and releases its resources → `Work = Work + Allocation[i]`, `Finish[i] = true`. Repeat!\n4. If all `Finish[i] == true` → **SAFE STATE** (grant request). Otherwise → **UNSAFE** (deny & make process wait).\n- **Complexity**: $O(n^2 \\cdot m)$.\n- **Key Distinction**: **Unsafe state $\\neq$ Deadlock!** Every deadlocked state is unsafe, but an unsafe state only means deadlock *might* occur depending on future requests.\n\n### Why Linux & Windows Don't Run Banker's Algorithm\nReal programs don't know their `Max` future resource claims upfront, and $O(n^2 m)$ on every `malloc`/lock is too slow!\n- **OS Choice**: **Ostrich Algorithm** (ignore rare deadlocks; let devs fix lock ordering).\n- **Database Choice (PostgreSQL / MySQL InnoDB)**: **Detection & Recovery**! Maintain a **Wait-For Graph** (edges $T_i \\to T_j$ if $T_i$ waits for lock held by $T_j$); run DFS cycle detection periodically and abort the cheapest victim transaction (rollback)!"
+        },
+        {
+          "id": "cs-os-async-io-epoll",
+          "title": "Async I/O & Event Loops: Blocking vs Non-Blocking, `select`/`poll`/`epoll`/`kqueue` & `io_uring`",
+          "difficulty": "Hard",
+          "sourceRef": "OSTEP Ch. 33 (Event-Based Concurrency) · Hussein Nasser",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=rn8r1RdhEUQ",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-events.pdf",
+            "article": "https://www.youtube.com/watch?v=dEHZb9JsmOU"
+          },
+          "studyNote": "## Solving the C10K / C1M Problem (How Nginx, Redis, Node.js & Netty Scale!)\nSpawning 1 OS thread per connection for 100,000 connections wastes ~100 GB in stacks + crushes the CPU in context switches! Instead, use **I/O Multiplexing** on a tiny pool of non-blocking event-loop threads:\n\n| Mechanism | Complexity per Wait | FD Limit | How It Works |\n| :--- | :--- | :--- | :--- |\n| **`select()`** | $O(N)$ kernel + user scan | **1024** (`FD_SETSIZE`) | Copies entire bitmask user↔kernel every call; scans all FDs up to `max_fd`. |\n| **`poll()`** | $O(N)$ kernel + user scan | Unlimited | Dynamic array, still copies & scans EVERY FD even if only 2 are ready! |\n| **`epoll` (Linux) / `kqueue` (BSD/macOS)** | **$O(k)$ ready FDs!** | Millions | Registers FDs once in a kernel **Red-Black Tree**; NIC interrupts append ready FDs to a **Ready List** → `epoll_wait()` returns ONLY ready FDs! |\n| **`io_uring` (Linux 5.1+)** | **Zero-syscall batching!** | Millions | Shared user-kernel **Submission Queue (SQ)** & **Completion Queue (CQ)** ring buffers → true async disk + network I/O without per-op syscalls! |\n\n- **Level-Triggered (LT — default)** vs **Edge-Triggered (ET — `EPOLLET`)**:\n  - **LT**: Keeps notifying you as long as data remains in the socket buffer (safer).\n  - **ET**: Notifies ONLY on state transition (empty → data arrived) → you **must** loop `read()` in non-blocking mode until `EAGAIN`/`EWOULDBLOCK`, or remaining bytes stall forever!"
+        }
+      ]
+    },
+    {
+      "id": "cs-03-os-memory-filesystems",
+      "title": "03 · Operating Systems III: Virtual Memory, Paging, TLB, Page Replacement, RAID & File Systems",
+      "videoUrl": "https://www.youtube.com/watch?v=Zmtxl7LZwjQ",
+      "problems": [
+        {
+          "id": "cs-os-memory-fragmentation",
+          "title": "Memory Management: Contiguous Allocation, Fragmentation, Buddy & Linux Slab Allocators",
+          "difficulty": "Easy",
+          "sourceRef": "OSTEP Ch. 17 (Free-Space Management) · Core Dumped",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=ioJkA7Mw2-U",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf"
+          },
+          "studyNote": "## Internal vs External Fragmentation (Asked in Every Single Placement Round!)\n- **Internal Fragmentation**: Wasted space **inside** an allocated block because allocation granularity is fixed (e.g., process asks for 5 KB, paging allocates two 4 KB pages = 8 KB → **3 KB wasted internally**!). Happens in **Fixed Partitioning & Paging**.\n- **External Fragmentation**: Enough *total* free RAM exists, but it is shattered into tiny non-contiguous holes so a large contiguous request fails! Happens in **Variable Partitioning, Segmentation, and `malloc` heaps**.\n  - **Fixes**: **Compaction** (expensive copying!), **Coalescing** adjacent free blocks on `free()`, or **Paging** (completely eliminates external fragmentation!).\n\n### Free-List Allocation Strategies\n- **First Fit**: First hole big enough — fast, clusters small fragments at the front.\n- **Best Fit**: Smallest hole big enough — searches whole list, leaves tiny unusable slivers!\n- **Worst Fit**: Largest hole — tries to leave usable leftovers, poor in practice.\n- **Next Fit**: First Fit starting from last allocation pointer.\n\n### Real Kernel & User Allocators\n- **Buddy Allocator** (Linux page frame allocator): Splits memory into power-of-2 blocks ($2^k$); freeing checks if its XOR \"buddy\" address is free to coalesce in $O(1)$!\n- **Slab / SLUB Allocator** (Linux kernel objects): Pre-allocated caches of fixed-size structs (`task_struct`, `inode`, `dentry`) → **0 internal fragmentation, instant $O(1)$ alloc/free**, warm CPU caches!"
+        },
+        {
+          "id": "cs-os-paging-multilevel",
+          "title": "Paging Mechanics: Virtual-to-Physical Translation, Page Tables & Multi-Level Radix Trees",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 18 & Ch. 20 (Paging & Smaller Tables) · Core Dumped",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Zmtxl7LZwjQ",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf",
+            "article": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf"
+          },
+          "studyNote": "## Virtual Memory & Exact Address Translation Math\nEvery virtual address splits into **VPN (Virtual Page Number)** + **Page Offset**:\n$$\\text{Offset bits} = \\log_2(\\text{Page Size}), \\quad \\text{VPN bits} = \\text{VA bits} - \\text{Offset bits}$$\n- Example: 32-bit VA, 4 KB ($2^{12}$ B) page size → **12 offset bits**, **20 VPN bits** ($2^{20} = 1\\text{M}$ pages). With 4-byte PTEs, a single-level table costs $2^{20} \\times 4\\text{ B} = 4\\text{ MB}$ **per process**!\n\n### Why 64-Bit Systems MUST Use Multi-Level Page Tables\nA flat page table for a 48-bit x86-64 virtual address space with 4 KB pages ($2^{36}$ pages × 8 B PTE) would take **512 GB per process**!\n- **x86-64 4-Level Page Table** splits 48-bit VA into: `9 (PML4) + 9 (PDPT) + 9 (PD) + 9 (PT) + 12 (Offset) = 48 bits`.\n- Each table holds $2^9 = 512$ entries × 8 B = **exactly 4 KB (1 page!)**.\n- Empty regions of the address space allocate **ZERO lower-level tables** → a small process only uses ~16–32 KB of page tables instead of 512 GB!\n- **Trade-Off**: A TLB miss now costs **4 memory reads** (page table walk) before reading the actual data!\n- **PTE Flags**: Present/Valid bit, Read/Write bit, User/Supervisor bit, **Dirty (Modified) bit** (must write back to disk before eviction!), **Accessed/Reference bit** (used by Clock/LRU!).\n- **Inverted Page Table**: One global table sized to *physical* RAM frames (indexed by hash of `PID + VPN`) — tiny RAM footprint, slower lookup."
+        },
+        {
+          "id": "cs-os-tlb-eat-hugepages",
+          "title": "TLB (Translation Lookaside Buffer), Effective Access Time (EAT) & Huge Pages",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 19 (TLBs) · David Black-Schaffer",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=95QpHJX55bM",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf"
+          },
+          "studyNote": "## Why Paging Isn't 5× Slower: The MMU's TLB Cache\nWithout a TLB, every single memory load would require walking the page table in RAM! The **TLB** is a tiny, ultra-fast hardware fully/set-associative cache inside the MMU mapping `VPN → PFN` (typically 64–1536 entries, ~99% hit rate via spatial & temporal locality).\n\n```mermaid\nflowchart LR\n    CPU[\"CPU emits (VPN, Offset)\"] --> TLB{\"TLB Lookup (~1ns)\"}\n    TLB -- \"Hit (99%)\" --> PA[\"Physical Addr (PFN + Offset)\"]\n    TLB -- \"Miss (1%)\" --> PT[\"Hardware Page Walk (RAM)\"]\n    PT --> Fill[\"Update TLB\"] --> PA\n    PA --> RAM[\"Cache / RAM Access\"]\n```\n\n### Effective Access Time (EAT) Formula (Guaranteed OA Numerical!)\nLet $h$ = TLB hit ratio, $t_{\\text{TLB}}$ = TLB lookup time, $t_{\\text{mem}}$ = RAM access time, $k$ = page table levels:\n$$\\text{EAT} = h \\cdot (t_{\\text{TLB}} + t_{\\text{mem}}) + (1 - h) \\cdot (t_{\\text{TLB}} + (k + 1) \\cdot t_{\\text{mem}})$$\n- *Example*: $h = 0.9$, $t_{\\text{TLB}} = 10\\text{ ns}$, $t_{\\text{mem}} = 100\\text{ ns}$, $k = 1$:\n  $\\text{EAT} = 0.9(110) + 0.1(210) = 99 + 21 = 120\\text{ ns}$ (vs $200\\text{ ns}$ without TLB!).\n- **Context Switch & ASID/PCID**: Older CPUs flushed the entire TLB on every context switch (different processes reuse the same VPNs!). Modern x86-64/ARM tag TLB entries with an **ASID / PCID (Process Context ID)** so multiple processes coexist safely in the TLB!\n- **Huge Pages (2 MB / 1 GB)**: Standard 4 KB pages mean 1,024 TLB entries only cover 4 MB of RAM (**TLB Reach**). Using **2 MB Huge Pages** expands TLB reach to **2 GB** — critical for PostgreSQL, Redis, JVMs, and LLM inference!"
+        },
+        {
+          "id": "cs-os-demand-paging-mmap",
+          "title": "Demand Paging, Page Fault Handling, Copy-on-Write & Memory-Mapped Files (`mmap`)",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 21 (Beyond Physical Memory: Mechanisms)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8HZGh7S1lJo",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf"
+          },
+          "studyNote": "## Demand Paging: Load Pages Lazily Only When Touched\nA 10 GB binary starts in milliseconds because the OS loads **zero** pages upfront — all PTEs start marked `Present = 0`.\n\n### Exact 6-Step Page Fault Walk (Memorize!)\n1. CPU accesses virtual address → MMU sees PTE `Present = 0` → raises **Page Fault Exception** (traps to Ring 0).\n2. Kernel checks VMAs (Virtual Memory Areas): Is this address legally mapped? If **no** → kill process with **`SIGSEGV` (Segmentation Fault)**!\n3. If valid, distinguish fault type:\n   - **Minor (Soft) Page Fault**: Page is already in RAM (e.g., Linux Page Cache, shared lib, or COW zero-page) → just update PTE! (~1 μs)\n   - **Major (Hard) Page Fault**: Must fetch page from disk/swap → pick a free/victim frame (write victim back if `Dirty = 1`), schedule disk I/O (process goes to `Waiting` state!). (~100 μs SSD – 10 ms HDD)\n4. Disk interrupt arrives → kernel updates PTE (`PFN`, `Present = 1`).\n5. Kernel restarts the **exact faulting instruction** (unlike syscalls which resume at the *next* instruction!).\n\n### Memory-Mapped Files (`mmap`) & Zero-Copy I/O\n- `mmap()` maps a file directly into your virtual address space backed by the OS **Page Cache** → eliminates copying data between kernel buffer and user buffer!\n- **`sendfile()`** (used by Kafka & Nginx): Transfers bytes directly from Page Cache → NIC DMA buffer with **zero user-space crossings**!"
+        },
+        {
+          "id": "cs-os-page-replacement",
+          "title": "Page Replacement Algorithms: Optimal (Belady), FIFO, LRU, Clock (Second-Chance) & LFU",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 22 (Beyond Physical Memory: Policies) · Gate Smashers",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=dYIoWkCvd6A",
+            "article": "https://www.youtube.com/watch?v=q2BpMvPhhrY",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
+          },
+          "studyNote": "## Page Replacement Policies & Belady's Anomaly\n| Algorithm | Evicts Which Page? | Belady's Anomaly? | Practicality |\n| :--- | :--- | :--- | :--- |\n| **Optimal (MIN / Belady)** | Used **furthest in the future** | **No** (Stack algo) | Impossible online (needs oracle); used as theoretical benchmark. |\n| **FIFO** | Oldest loaded page | **YES!** | Simple, ignores locality (evicts hot pages!). |\n| **LRU** | Least recently used | **No** (Stack algo) | Great locality, **too expensive in hardware** (updating timestamp/DLL on every single memory load!). |\n| **Clock (Second-Chance)** | Circular scan using hardware **Reference bit (`R`)** | No | **Used in real OSes!** If `R == 1`, clear to `0` & advance; if `R == 0`, evict! Enhanced Clock also prefers clean (`D == 0`) pages over dirty (`D == 1`) pages! |\n| **LFU** | Lowest access frequency | No | Suffers from **cache pollution** (old once-popular page stays forever without aging). |\n\n### Belady's Anomaly (Classic Interview Trap!)\nGiving **MORE** physical frames can sometimes cause **MORE** page faults under **FIFO**!\n- Famous reference string: `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`\n  - **3 frames (FIFO)** → **9 page faults**\n  - **4 frames (FIFO)** → **10 page faults!**\n- **Why LRU & Optimal NEVER suffer Belady's Anomaly**: They satisfy the **Inclusion / Stack Property** — the set of pages in RAM with $k$ frames is always a subset of the pages in RAM with $k+1$ frames!"
+        },
+        {
+          "id": "cs-os-thrashing-oom",
+          "title": "Thrashing, Working Set Model, Page Fault Frequency & Linux OOM Killer",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 22 · Silberschatz Virtual Memory",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=B6tJxvYBNrU",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
+          },
+          "studyNote": "## Thrashing: When the OS Spends More Time Swapping Than Computing\n- **How it cascades**:\n  1. Too many processes run → each gets fewer frames than its active **Working Set**.\n  2. Page fault rate spikes → processes block waiting for disk I/O → **CPU utilization plummets**!\n  3. Naive OS sees low CPU utilization and **admits EVEN MORE processes** → fewer frames per process → total system freeze!\n- **Locality & Working Set Model (Denning)**:\n  - $WS(t, \\Delta)$ = set of distinct pages referenced in the last $\\Delta$ memory accesses.\n  - Total demand $D = \\sum WS_i$. If $D > \\text{Total Physical Frames}$ → **Thrashing is guaranteed!**\n  - **Fix 1**: Suspend/swap out whole processes so remaining processes fit their working sets in RAM.\n  - **Fix 2 (Page Fault Frequency — PFF)**: Set upper & lower fault-rate bounds; give more frames if above upper bound, reclaim frames if below lower bound.\n- **Linux Overcommit & OOM Killer**:\n  - Linux allows `malloc()` to succeed even beyond physical RAM (assuming lazy touch / sparse usage).\n  - If actual touched pages exhaust RAM + Swap, the kernel invokes the **OOM Killer**, which kills the process with the highest `oom_score` (based on RAM usage + `oom_score_adj`, e.g., sending `SIGKILL` / exit code **137** in Docker/Kubernetes!)."
+        },
+        {
+          "id": "cs-os-disk-ssd-raid",
+          "title": "Storage Systems: Disk Scheduling, SSD/NVMe Internals (FTL/TRIM) & RAID (0, 1, 5, 6, 10)",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 37, 38 & 44 (Disks, RAID & Flash SSDs) · PowerCert",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=U-OCdTeZLac",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf",
+            "article": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
+          },
+          "studyNote": "## RAID Comparison Table (Every Capacity, Fault-Tolerance & Speed Trade-Off!)\nAssuming $N$ disks of size $C$ each:\n\n| RAID Level | Technique | Min Disks | Usable Capacity | Disk Failures Survived | Best For |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **RAID 0** | Striping only | 2 | $N \\cdot C$ | **0** (1 failure loses ALL!) | Scratch speed, non-critical cache |\n| **RAID 1** | Mirroring | 2 | $C$ (50% for 2) | $N - 1$ | High reliability, fast reads |\n| **RAID 5** | Striping + distributed XOR parity | 3 | $(N - 1) \\cdot C$ | **1** | Read-heavy storage (slow small writes: 4 I/Os read-modify-write!) |\n| **RAID 6** | Striping + dual parity (P+Q) | 4 | $(N - 2) \\cdot C$ | **2** | Large arrays (survives 2nd failure during rebuild!) |\n| **RAID 10 (1+0)** | Striped Mirrors | 4 | $(N / 2) \\cdot C$ | 1 per mirror pair | **Databases (OLTP)** — fast random writes + fast rebuild! |\n\n### HDD vs Flash SSD / NVMe Internals\n- **HDD**: Dominated by mechanical seek + rotational latency (~5–10 ms). Disk schedulers: **SSTF** (starves edges), **SCAN (Elevator)**, **C-SCAN** (uniform wait), **LOOK/C-LOOK**.\n- **Flash SSD**: No moving parts (~50–100 μs random read), **CANNOT overwrite in place!**\n  - Reads/writes happen at **Page** level (4–16 KB), but **Erases** happen ONLY at **Block** level (128–512 pages)!\n  - **FTL (Flash Translation Layer)**: Maps logical LBAs to physical pages (out-of-place log-structured writes!), runs **Garbage Collection** (**Write Amplification**!), and **Wear Leveling** (flash cells wear out after ~1K–10K P/E cycles).\n  - **`TRIM`**: OS tells SSD which blocks were deleted so GC doesn't waste writes copying dead files!"
+        },
+        {
+          "id": "cs-os-filesystems-inodes",
+          "title": "File Systems Internals: VFS, Inodes, Dentries, Hard vs Soft Links, Journaling & CoW FS",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 39–42 (Files, FS Implementation, Crash Consistency) · ByteByteGo",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=bbmWOjuFmgA",
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf",
+            "article": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf"
+          },
+          "studyNote": "## How Linux Stores Files: VFS, Inodes & Directories\n- **VFS (Virtual File System)**: Unified kernel abstraction (`open/read/write/close`) so user code works identically across ext4, XFS, Btrfs, NFS, and `/proc`.\n- **Inode (Index Node)**: Metadata struct storing file size, owner, permissions, timestamps, **link count**, and **pointers to data blocks** (direct, single/double/triple indirect or extents in ext4).\n  - **CRITICAL FACT**: An inode does **NOT** store the filename! Filenames live in **Directory entries (dentries)** which simply map `filename → inode_number`!\n- **Why Deleting an Open File Doesn't Free Disk Space Immediately**: `rm` calls `unlink()`, decrementing the inode's link count. Disk blocks are ONLY freed when **BOTH `link_count == 0` AND `open_fd_count == 0`**! (Classic production debugging question: `df` shows 100% full, `du` shows 40% → find deleted open log files with `lsof +L1`!)\n\n### Hard Link vs Symbolic (Soft) Link\n| Feature | Hard Link (`ln a b`) | Soft / Symlink (`ln -s a b`) |\n| :--- | :--- | :--- |\n| **Inode Number** | **Same** inode (another directory entry pointing to it) | **Own** separate inode storing the target path string |\n| **Delete Original** | File data **survives** while link count > 0 | Becomes a **dangling / broken link** |\n| **Cross Filesystems / Dirs** | No (same partition, files only — prevents directory cycles!) | **Yes** (works across mounts & directories) |\n\n### Crash Consistency: Journaling (ext4) vs Copy-on-Write (ZFS / Btrfs)\n- Creating a file updates 3 things: inode bitmap, inode, data block. A power crash halfway corrupts the FS!\n- **Journaling (Write-Ahead Logging)**: Write transaction + commit record to the journal FIRST, then checkpoint to final locations; on reboot, replay committed journal entries in seconds (no 1-hour `fsck`!).\n- **`fsync()`**: Forces dirty pages from OS Page Cache onto non-volatile disk (mandatory for DB ACID Durability!)."
+        }
+      ]
+    },
+    {
+      "id": "cs-04-dbms-modeling-normalization",
+      "title": "04 · DBMS Internals I: 3-Schema Architecture, ER Modeling, Relational Algebra & Normalization",
+      "videoUrl": "https://www.youtube.com/watch?v=GFQaEYEc8_8",
+      "problems": [
+        {
+          "id": "cs-db-3schema-keys",
+          "title": "DBMS 3-Schema Architecture, Data Independence & Relational Keys / Integrity Constraints",
+          "difficulty": "Easy",
+          "sourceRef": "Gate Smashers DBMS · Elmasri & Navathe Ch. 2–3",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=5fs1ldO6B5c",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/01-relationalmodel.pdf"
+          },
+          "studyNote": "## ANSI/SPARC 3-Schema Architecture & Data Independence\n1. **External (View) Level**: User/app-specific views hiding irrelevant columns/tables (security + simplicity).\n2. **Conceptual (Logical) Level**: Complete logical schema — tables, data types, relationships, constraints.\n3. **Internal (Physical) Level**: How bytes sit on disk — B+ trees, slotted pages, compression, partitions.\n- **Physical Data Independence**: Change indexes, storage engine, or file layout (Internal) **without changing** the Conceptual schema or SQL queries!\n- **Logical Data Independence**: Add columns or split tables (Conceptual) **without breaking** External views/apps (harder to achieve).\n\n### Complete Taxonomy of Keys (Zero Confusion!)\n- **Super Key**: Any attribute set that uniquely identifies a tuple (may contain extra redundant columns).\n- **Candidate Key**: **Minimal** super key (removing any attribute destroys uniqueness). A table can have multiple!\n- **Primary Key**: One chosen candidate key; **NOT NULL + UNIQUE**.\n- **Alternate Key**: Candidate keys NOT chosen as Primary Key.\n- **Foreign Key**: Attribute referencing a Primary/Unique key in another (or same) table — enforces **Referential Integrity** (`ON DELETE CASCADE / RESTRICT / SET NULL / NO ACTION`).\n- **Surrogate vs Natural Key**: Surrogate (UUID/auto-increment `user_id`) never changes; Natural (`email`, `SSN`) can mutate and cascade painfully across foreign keys!\n- **Unique Key vs Primary Key**: A table has at most 1 Primary Key (no NULLs); can have multiple Unique Keys (standard SQL allows multiple NULLs because `NULL != NULL`!)."
+        },
+        {
+          "id": "cs-db-er-mapping",
+          "title": "ER / EER Diagrams to Relational Schema Mapping (1:1, 1:N, M:N, Weak Entities & ISA)",
+          "difficulty": "Easy",
+          "sourceRef": "Database Star ERD · GeeksforGeeks ER-to-Relational",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=RBZtPhZkUZM",
+            "article": "https://www.geeksforgeeks.org/dbms/mapping-from-er-model-to-relational-model/"
+          },
+          "studyNote": "## Exact Rules for Converting an ER Diagram to Tables (Classic OA & Design Question!)\n- **Strong Entity**: 1 table with all simple attributes; Primary Key = entity's key.\n- **Weak Entity** (no own PK, e.g., `Dependent` belonging to `Employee`): 1 table whose PK = **Owner's PK + Weak Entity's Partial Key (Discriminator)**, with `ON DELETE CASCADE`.\n- **Multi-Valued Attribute** (e.g., `phone_numbers`): Separate table `(Entity_PK, phone_number)` with composite PK.\n- **Derived Attribute** (e.g., `age` from `dob`): Do NOT store (compute at query time unless intentionally denormalized).\n\n### Relationship Mapping Rules (Minimizing Tables & NULLs!)\n| Cardinality | Mapping Rule |\n| :--- | :--- |\n| **1 : 1** | Merge into one table if both sides have **total participation**; otherwise put the FK on the **total-participation side** (minimizes NULLs!). |\n| **1 : N** | Put the **\"1\"-side's PK as a Foreign Key inside the \"N\"-side table** (e.g., `Department.id` goes inside `Employee`, NEVER vice versa!). |\n| **M : N** | **MUST create a new Junction / Bridge Table** with composite PK = `(PK_A, PK_B)` + any relationship attributes (e.g., `Enrollments(student_id, course_id, grade)`). |\n\n- **EER Inheritance (ISA — e.g., `Vehicle → Car, Truck`)**:\n  1. **Single-Table Inheritance**: 1 table with `type` discriminator + nullable subclass columns (fast, no joins, many NULLs).\n  2. **Class-Table Inheritance**: Base table + subclass tables sharing PK as FK (clean 3NF, requires joins).\n  3. **Concrete-Table Inheritance**: Separate full table per subclass (no joins, hard cross-subclass queries)."
+        },
+        {
+          "id": "cs-db-relational-algebra",
+          "title": "Relational Algebra & Tuple Relational Calculus (Selection, Projection, Joins & Division)",
+          "difficulty": "Medium",
+          "sourceRef": "CMU 15-445 Lecture 01 (Andy Pavlo) · GFG Relational Algebra",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=APqWIjtzNGE",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/01-relationalmodel.pdf",
+            "article": "https://www.geeksforgeeks.org/dbms/introduction-of-relational-algebra-in-dbms/"
+          },
+          "studyNote": "## The Mathematical Engine Under Every SQL Query Optimizer\nSQL is **declarative** (says *what* you want); the DB compiles it into a **Relational Algebra tree** (procedural: *how* to execute it) and rewrites it via algebraic equivalences!\n\n| Operator | Symbol | SQL Equivalent | Notes |\n| :--- | :--- | :--- | :--- |\n| **Selection** | $\\sigma_{\\text{cond}}(R)$ | `WHERE cond` | Filters **rows**; push down early to shrink intermediate results! |\n| **Projection** | $\\pi_{\\text{cols}}(R)$ | `SELECT DISTINCT cols` | Picks **columns**; pure Relational Algebra uses **sets** (auto-dedups), SQL uses **bags/multisets**! |\n| **Cartesian Product** | $R \\times S$ | `CROSS JOIN` | $|R| \\cdot |S|$ rows |\n| **Natural / Theta Join** | $R \\bowtie S$, $R \\bowtie_\\theta S$ | `INNER JOIN` | Equivalent to $\\sigma_\\theta(R \\times S)$ |\n| **Set Ops** | $\\cup, \\cap, -$ | `UNION`, `INTERSECT`, `EXCEPT` | Require **union-compatibility** (same schema/types) |\n| **Rename** | $\\rho_{S}(R)$ | `AS alias` | Needed for self-joins! |\n| **Division** | $R \\div S$ | Double `NOT EXISTS` / `GROUP BY HAVING COUNT` | **\"Find students who took ALL required courses!\"** |\n\n### Relational Division Formula (Famous GATE/Interview Favorite!)\n$$R(A, B) \\div S(B) = \\pi_A(R) - \\pi_A\\big( (\\pi_A(R) \\times S) - R \\big)$$\nIntuition: Take every possible $(A, B)$ pair that *should* exist, subtract pairs that *do* exist in $R$ → remaining $A$'s are the **disqualified** ones; subtract those from all $A$'s!"
+        },
+        {
+          "id": "cs-db-fd-candidate-keys",
+          "title": "Functional Dependencies, Armstrong's Axioms, Attribute Closure & Candidate Key Algorithm",
+          "difficulty": "Medium",
+          "sourceRef": "Gate Smashers DBMS · GFG Functional Dependencies",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=bSdvM_0hzgc",
+            "article": "https://www.geeksforgeeks.org/dbms/functional-dependency-and-attribute-closure/"
+          },
+          "studyNote": "## Functional Dependencies & Finding EVERY Candidate Key With Zero Mistakes\nA **Functional Dependency** $X \\to Y$ means whenever two rows agree on $X$, they MUST agree on $Y$.\n\n### Armstrong's Axioms (Sound & Complete!)\n1. **Reflexivity**: If $Y \\subseteq X$, then $X \\to Y$ (trivial FD).\n2. **Augmentation**: If $X \\to Y$, then $XZ \\to YZ$.\n3. **Transitivity**: If $X \\to Y$ and $Y \\to Z$, then $X \\to Z$.\n*(Derived rules: Union, Decomposition, Pseudotransitivity.)*\n\n### Exact 3-Step Algorithm to Find ALL Candidate Keys of $R$\n1. **Essential Attributes ($E$)**: Any attribute that **NEVER appears on the RHS** of any FD **MUST** be in EVERY candidate key!\n2. Compute the **Attribute Closure** $E^+$ (start with $E$; repeatedly add RHS of any FD whose LHS $\\subseteq$ current set).\n   - If $E^+ = R$ (all attributes) → **$E$ is the ONLY candidate key!** Done!\n3. Otherwise, try adding 1 attribute at a time from **Middle Attributes** (appear on both LHS and RHS; skip attributes that appear ONLY on RHS unless already forced!) and check if $(E \\cup \\{A\\})^+ = R$. Never extend a set that is already a superkey!\n\n- **Prime Attribute**: Belongs to **at least one** candidate key.\n- **Non-Prime Attribute**: Belongs to **no** candidate key.\n- **Canonical (Minimal) Cover**: (1) Split RHS into single attributes, (2) Remove extraneous attributes from LHS, (3) Remove redundant FDs whose RHS is still derivable without that FD."
+        },
+        {
+          "id": "cs-db-normalization",
+          "title": "Database Normalization Mastery: 1NF, 2NF, 3NF, BCNF, 4NF (MVD) & 5NF (Join Dependencies)",
+          "difficulty": "Medium",
+          "sourceRef": "Decomplexify Normalization · GeeksforGeeks Normal Forms",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=GFQaEYEc8_8",
+            "article": "https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/"
+          },
+          "studyNote": "## Why Normalize? Eliminate Insertion, Update & Deletion Anomalies!\n> Mnemonic for 1NF → 3NF/BCNF: **\"Every non-key attribute must provide a fact about the key (1NF), the whole key (2NF), and nothing but the key (3NF/BCNF)!\"**\n\n| Normal Form | Exact Formal Condition | What It Eliminates |\n| :--- | :--- | :--- |\n| **1NF** | Every column holds **atomic (indivisible)** values; no repeating groups/arrays. | Nested lists inside one cell |\n| **2NF** | 1NF + **No Partial Dependency** (no *proper subset* of any candidate key determines a non-prime attribute). *(Auto-satisfied if all CKs are single-column!)* | Redundancy tied to half of a composite PK |\n| **3NF** | 2NF + For every non-trivial $X \\to A$: **$X$ is a Superkey OR $A$ is a Prime attribute**. | **Transitive Dependencies** ($\\text{PK} \\to \\text{NonKey} \\to \\text{NonKey}$) |\n| **BCNF (3.5NF)** | For every non-trivial $X \\to A$: **$X$ MUST be a Superkey!** (Removes the \"$A$ is prime\" loophole!) | Overlapping composite candidate keys where a non-superkey determines a prime attribute! |\n| **4NF** | BCNF + **No non-trivial Multi-Valued Dependencies** ($X \\twoheadrightarrow Y$ unless $X$ is a superkey). | Cartesian product of 2 independent multi-valued facts (e.g. `(Student, Course, Hobby)`!) |\n| **5NF (PJNF)** | 4NF + **No Join Dependencies** not implied by candidate keys. | Subtle 3-way cyclic redundancies that break if split into 2 tables |\n\n- **3NF vs BCNF Classic Interview Question**: *\"Is BCNF always better than 3NF?\"* **NO!** Every schema has a **lossless AND dependency-preserving 3NF** decomposition, whereas **BCNF guarantees lossless join but may sacrifice dependency preservation** (forcing expensive cross-table joins just to validate constraints!)."
+        },
+        {
+          "id": "cs-db-lossless-denormalization",
+          "title": "Lossless-Join & Dependency-Preserving Decomposition + Strategic Denormalization",
+          "difficulty": "Medium",
+          "sourceRef": "Gate Smashers DBMS · GeeksforGeeks Decomposition",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Sabwow_e2-M",
+            "article": "https://www.geeksforgeeks.org/dbms/lossless-join-and-dependency-preserving-decomposition/"
+          },
+          "studyNote": "## Verifying a Decomposition $R \\to (R_1, R_2)$\n### 1. Lossless-Join Test (Zero Spurious Tuples on Natural Join!)\nA binary decomposition $R_1, R_2$ is **Lossless** iff:\n1. $R_1 \\cup R_2 = R$ (no lost attributes), AND\n2. $R_1 \\cap R_2 \\neq \\emptyset$, AND\n3. **$(R_1 \\cap R_2) \\to R_1$ OR $(R_1 \\cap R_2) \\to R_2$** (the common attributes MUST be a superkey of at least one sub-table!).\n*(For $k > 2$ tables, use the **Chase / Tableau algorithm**.)*\n\n### 2. Dependency Preservation Test\nLet $F_i$ be the FDs in $F^+$ whose attributes all lie inside $R_i$. Decomposition is dependency-preserving iff $(F_1 \\cup F_2 \\cup \\dots \\cup F_k)^+ = F^+$.\n- **Why it matters**: If an FD spans two tables, validating every `INSERT`/`UPDATE` requires an expensive distributed or multi-table `JOIN`!\n\n### 3. When Production Systems Intentionally Denormalize\n- **Read-heavy OLTP** (e.g., storing `like_count` or `author_name` directly on `posts` instead of joining/counting 10M rows every render).\n- **OLAP / Analytics (Star & Snowflake Schemas)**: Fact table + denormalized Dimension tables for blazing-fast aggregations.\n- **Cost of Denormalization**: Slower writes, larger storage, and risk of **data inconsistency** (must keep copies in sync via transactions, triggers, or async CDC!)."
+        }
+      ]
+    },
+    {
+      "id": "cs-05-dbms-internals-transactions",
+      "title": "05 · DBMS Internals II: Storage, Buffer Pools, B+ Trees, Query Plans, ACID, 2PL, MVCC & ARIES",
+      "videoUrl": "https://www.youtube.com/watch?v=scUtG_6M_lU",
+      "problems": [
+        {
+          "id": "cs-db-storage-bufferpool",
+          "title": "Database Storage Internals: Slotted Pages, Buffer Pool Manager (LRU-K) & OS Page Cache",
+          "difficulty": "Hard",
+          "sourceRef": "CMU 15-445 Lectures 03 & 06 (Andy Pavlo)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=aoewwZwVmv4",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/06-bufferpool.pdf",
+            "article": "https://15445.courses.cs.cmu.edu/fall2024/notes/03-storage1.pdf"
+          },
+          "studyNote": "## How a Real Relational Database Organizes Bytes on Disk & RAM\n### 1. Slotted Page Architecture (4 KB – 16 KB Pages; Postgres = 8 KB, InnoDB = 16 KB)\n- Header + **Slot Array** grows **downward** from the top; actual **Tuples (rows)** grow **upward** from the bottom!\n- Each tuple is addressed by **`RecordID = (page_id, slot_num)`**.\n- **Why indirection via Slot Array?** Compaction or moving a variable-length tuple inside the page ONLY updates its 2-byte offset in the slot array — **indexes pointing to `(page_id, slot_num)` never break!**\n\n### 2. Buffer Pool Manager (Why DBs Bypass OS Page Cache with `O_DIRECT`)\n- Maintains an in-memory array of **Frames** + a **Page Table** (hash map of `page_id → frame_id`, `pin_count`, `dirty_flag`).\n- **Why not rely on OS `mmap` / LRU?**\n  1. **Sequential Scan Flooding**: Scanning a 100 GB table once under plain LRU flushes every single hot index page out of RAM! **Fix**: **LRU-K** (tracks timestamps of last $K$ accesses — a page accessed only once during a table scan gets evicted first!).\n  2. **WAL Ordering Control**: The DB MUST flush log records to disk *before* flushing dirty data pages — OS `mmap` can flush dirty pages silently whenever it wants, corrupting durability!"
+        },
+        {
+          "id": "cs-db-indexing-deep",
+          "title": "Indexing Deep Dive: Clustered vs Non-Clustered, Dense vs Sparse, Composite & Covering Indexes",
+          "difficulty": "Medium",
+          "sourceRef": "Use The Index, Luke! · Hussein Nasser · PostgreSQL Docs",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=BHCSL_ZifI0",
+            "doc": "https://use-the-index-luke.com/sql/anatomy",
+            "article": "https://www.postgresql.org/docs/current/indexes-types.html"
+          },
+          "studyNote": "## Everything Interviewers Ask About Database Indexes\n- **Clustered Index** (e.g., MySQL InnoDB Primary Key): The table's actual rows are **physically stored sorted inside the leaf pages** of the index → **at most ONE clustered index per table!** Range scans on PK are blazingly fast (sequential I/O).\n- **Non-Clustered (Secondary) Index**: Separate B+ tree whose leaves store `(key → RowID / PK)`.\n  - In **MySQL InnoDB**, secondary indexes point to the **Primary Key** (requiring a 2nd lookup in the PK B+ tree!).\n  - In **PostgreSQL**, all tables are **Heap Tables** and all indexes point directly to physical tuple IDs (**`ctid`**).\n- **Dense Index**: Index entry for **every** search key value (required for unsorted/secondary indexes).\n- **Sparse Index**: Index entry for only **one key per data block** (smaller, ONLY works on physically sorted data!).\n\n### Composite Index — The Leftmost Prefix Rule (Guaranteed Interview Question!)\nIndex on `(a, b, c)` sorts by `a`, then `b`, then `c`:\n- `WHERE a = 1 AND b = 2` → **Uses index!**\n- `WHERE a = 1 AND b > 5 AND c = 3` → Uses `a` and `b`, **STOPS at range `>`** (cannot seek `c` directly!).\n- `WHERE b = 2 AND c = 3` → **FULL TABLE SCAN** (skips leftmost column `a`!).\n- **Order Rule**: Put **Equality (`=`) columns FIRST**, **Range (`>`, `<`, `BETWEEN`) column LAST**!\n- **Covering Index (Index-Only Scan)**: All columns in `SELECT` + `WHERE` live inside the index (`INCLUDE (...)` in Postgres) → **ZERO heap table lookups!**\n- **Downside of Over-Indexing**: Every `INSERT`/`UPDATE`/`DELETE` must update EVERY index (write amplification + extra RAM/disk)!"
+        },
+        {
+          "id": "cs-db-bplustree-math",
+          "title": "B-Trees vs B+ Trees vs Hash vs Bitmap vs Inverted Indexes (Fanout & Height Math)",
+          "difficulty": "Hard",
+          "sourceRef": "CMU 15-445 Lectures 08–09 (Andy Pavlo) · Hussein Nasser",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=scUtG_6M_lU",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/08-indexes1.pdf",
+            "article": "https://www.youtube.com/watch?v=foMMYyycRgk"
+          },
+          "studyNote": "## Why Every Relational Database Uses B+ Trees (NOT B-Trees or Red-Black Trees!)\n1. **Why NOT Red-Black / AVL Trees?** Binary trees have branching factor 2 → 1 billion rows = $\\log_2(10^9) \\approx 30$ random disk I/Os (~300 ms!).\n2. **Why B+ Tree beats B-Tree**:\n   - **B-Tree** stores data pointers/rows in **internal nodes** too → drastically shrinks branching factor (fanout $B$), making the tree taller!\n   - **B+ Tree** stores **ONLY keys + child pointers in internal nodes** and puts **ALL data pointers in leaf nodes**, linked in a **doubly-linked list**!\n   - Result: **Huge fanout ($B \\approx 500\\text{–}1000$)** + **$O(1)$ sequential range scans** (`BETWEEN`, `ORDER BY`) along the leaf linked list without ever climbing back up the tree!\n\n### Exact B+ Tree Fanout & Height Calculation (OA & Design Math!)\n- Page size = **8 KB** (8,192 B); Key = **8 B** (`BIGINT`); Child pointer = **8 B** → 16 B per entry.\n- Max internal fanout $B \\approx 8192 / 16 = 512$ children per node!\n- Tree height for **1 Billion ($10^9$) rows**:\n  - Level 1 (Root): 1 page (always pinned in RAM!)\n  - Level 2: $512$ pages (~4 MB, stays in RAM!)\n  - Level 3: $512^2 = 262{,}144$ pages\n  - Level 4 (Leaves): $512^3 \\approx 134\\text{M}$ leaf pages (each holding ~100 rows = **13+ Billion rows in just 3–4 hops!**).\n\n### Other Index Types (Know When to Name Each!)\n- **Hash Index**: $O(1)$ exact equality (`=`) ONLY — **cannot** do range queries (`<`, `>`), `LIKE 'abc%'`, or sorting!\n- **Bitmap Index**: Bit vector per distinct value — ideal for **low-cardinality read-mostly OLAP** columns (e.g., `gender`, `country`), terrible for high-concurrency OLTP writes!\n- **Inverted Index (GIN)**: Maps `token → posting list of doc IDs` — powers full-text search & JSONB!"
+        },
+        {
+          "id": "cs-db-query-optimization-joins",
+          "title": "Query Processing, Cost-Based Optimization, Join Algorithms & Reading `EXPLAIN ANALYZE`",
+          "difficulty": "Hard",
+          "sourceRef": "CMU 15-445 Lectures 12 & 15 (Andy Pavlo) · PostgreSQL EXPLAIN",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=MFazkaZKs1s",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/12-joins.pdf",
+            "article": "https://www.postgresql.org/docs/current/using-explain.html"
+          },
+          "studyNote": "## Inside the Query Engine: From SQL Text to Rows\n```mermaid\nflowchart LR\n    SQL[\"SQL Query\"] --> Parse[\"Parser + Binder (AST)\"]\n    Parse --> Rew[\"Logical Optimizer (Predicate/Projection Pushdown)\"]\n    Rew --> Cost[\"Cost-Based Optimizer (Histograms & Stats)\"]\n    Cost --> Plan[\"Physical Plan (Scan + Join Algos)\"]\n    Plan --> Exec[\"Volcano / Vectorized Executor\"]\n```\n\n### The 3 Physical Join Algorithms ($M$ pages outer, $N$ pages inner)\n| Join Algorithm | I/O Cost | Best When |\n| :--- | :--- | :--- |\n| **Block Nested Loop Join** | $M + (M / B) \\cdot N$ | Tiny outer table OR **Index Nested Loop** when inner join column has a B+ tree ($O(|R| \\log |S|)$)! |\n| **Grace Hash Join** | **$3(M + N)$** | **Default winner for large unsorted equi-joins (`=`)!** Build hash table on smaller table, probe with larger. |\n| **Sort-Merge Join** | Sort + $(M + N)$ | Inputs are **already sorted** (e.g. clustered index) or query wants `ORDER BY` / non-equi ranges! |\n\n### Reading `EXPLAIN ANALYZE` Like a Staff Engineer\n- **`Seq Scan`**: Full table scan (fine for tiny tables or >20% rows matched; red flag on 10M-row lookup!).\n- **`Index Scan` vs `Index Only Scan` vs `Bitmap Heap Scan`**: Index Only is fastest (zero heap fetches); Bitmap combines multiple indexes and sorts page IDs for sequential heap reads.\n- **`actual rows` vs `planned rows` huge mismatch?** Table statistics are stale → run **`ANALYZE`**!"
+        },
+        {
+          "id": "cs-db-acid-serializability",
+          "title": "ACID Properties, Schedules, Conflict/View Serializability & Recoverability",
+          "difficulty": "Medium",
+          "sourceRef": "CMU 15-445 Lecture 16 · Hussein Nasser ACID",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=pomxJOFVcQs",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/16-concurrencycontrol.pdf",
+            "article": "https://www.youtube.com/watch?v=4y656idl8ZU"
+          },
+          "studyNote": "## ACID — Know the Exact Mechanism Implementing Each Letter!\n- **Atomicity** (*All or Nothing*): Implemented via **Undo Logging (WAL)** — if a crash or error occurs mid-transaction, roll back partial writes.\n- **Consistency** (*Valid State → Valid State*): Enforced by schema constraints (`PK`, `FK`, `CHECK`, `UNIQUE`) + application invariants.\n- **Isolation** (*Concurrent txns behave as if serial*): Implemented via **2PL (Locks)**, **MVCC**, or **OCC**.\n- **Durability** (*Committed data survives power loss*): Implemented via **Redo Logging (WAL) + `fsync()`** to non-volatile storage before returning `COMMIT OK`!\n\n### Conflict Serializability (Exact Precedence Graph Test!)\nTwo operations from *different* transactions **conflict** iff they touch the **same data item** AND **at least one is a WRITE** (`R-W`, `W-R`, `W-W`; `R-R` NEVER conflicts!).\n- Draw a directed edge $T_i \\to T_j$ whenever an operation of $T_i$ conflicts with a *later* operation of $T_j$.\n- **Theorem**: A schedule is **Conflict Serializable** ⇔ its **Precedence Graph is Acyclic (a DAG)**! (Any topological sort gives an equivalent serial order.)\n- **View Serializable**: Strictly larger set than Conflict Serializable (allows **blind writes**); testing View Serializability is **NP-Complete**!\n\n### Recoverability Hierarchy (Strictest → Weakest)\n**Strict** (no reading OR writing uncommitted data until writer commits/aborts — **zero cascading aborts!**) $\\subset$ **Cascadeless (ACA)** (no dirty reads) $\\subset$ **Recoverable** (if $T_2$ reads $T_1$'s write, $T_1$ must commit before $T_2$)."
+        },
+        {
+          "id": "cs-db-2pl-locking",
+          "title": "Concurrency Control: Strict 2PL, Intention Locks, Deadlock Schemes (Wait-Die / Wound-Wait) & OCC",
+          "difficulty": "Hard",
+          "sourceRef": "CMU 15-445 Lectures 17–18 (Andy Pavlo)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=bXpkEt5P_Js",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/17-twophaselocking.pdf",
+            "article": "https://15445.courses.cs.cmu.edu/fall2024/notes/18-timestampordering.pdf"
+          },
+          "studyNote": "## Two-Phase Locking (2PL) — Pessimistic Concurrency Control\n1. **Growing Phase**: Transaction acquires locks (`S` Shared / `X` Exclusive); may NOT release any lock.\n2. **Shrinking Phase**: Transaction releases locks; may NOT acquire any new lock.\n- **Plain 2PL** guarantees **Conflict Serializability**, but STILL allows **Cascading Aborts** (if $T_1$ unlocks early and then aborts!).\n- **Strict 2PL (SS2PL)**: Hold **ALL** locks (especially `X` locks) until `COMMIT` or `ABORT` → guarantees **Conflict Serializable + Strict (zero cascading aborts)**! (Still can **deadlock**!)\n\n### Deadlock Prevention via Timestamps (Older = Smaller Timestamp!)\n| Scheme | Type | If Older $T_1$ waits for Younger $T_2$ | If Younger $T_2$ waits for Older $T_1$ |\n| :--- | :--- | :--- | :--- |\n| **Wait-Die** | Non-preemptive | **Old WAITS** for Young | **Young DIES** (aborts & restarts with SAME timestamp!) |\n| **Wound-Wait** | Preemptive | **Old WOUNDS (aborts)** Young | **Young WAITS** for Old |\n*(Keeping the original timestamp on restart prevents starvation!)*\n\n### Hierarchical / Intention Locks (`IS`, `IX`, `SIX`)\nTo lock a single row `X` without scanning 1M rows to see if someone holds a table lock, first put an **`IX` (Intention Exclusive)** lock on the Table/Page! Two transactions can both hold `IX` on the table while modifying different rows, while a full-table `S`/`X` lock instantly sees the conflict at the table level in $O(1)$!\n- **Optimistic Concurrency Control (OCC)**: Read → Validate at commit → Write. Great when conflicts are rare; wastes work under heavy contention."
+        },
+        {
+          "id": "cs-db-mvcc-isolation",
+          "title": "MVCC, Snapshot Isolation & SQL Isolation Levels (PostgreSQL vs MySQL InnoDB)",
+          "difficulty": "Hard",
+          "sourceRef": "CMU 15-445 Lecture 19 · PostgreSQL Docs (Transaction Isolation)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=niLwbfE3V9Q",
+            "doc": "https://www.postgresql.org/docs/current/transaction-iso.html",
+            "article": "https://15445.courses.cs.cmu.edu/fall2024/notes/19-multiversioning.pdf"
+          },
+          "studyNote": "## MVCC: \"Writers Don't Block Readers, Readers Don't Block Writers!\"\nInstead of overwriting a row in place, **MVCC** keeps **multiple timestamped versions** of each row (`xmin` = creator txn ID, `xmax` = deleter/updater txn ID in Postgres; Undo Log chain in MySQL InnoDB). Each transaction reads the latest committed version visible to its **Snapshot**!\n- **Garbage Collection**: Old invisible versions are cleaned up by **`VACUUM`** in PostgreSQL (and purge threads in InnoDB).\n\n### The 4 SQL Isolation Levels & Read Anomalies (Memorize Cold!)\n| Isolation Level | Dirty Read | Non-Repeatable Read | Phantom Read | Write Skew |\n| :--- | :---: | :---: | :---: | :---: |\n| **Read Uncommitted** | Possible | Possible | Possible | Possible |\n| **Read Committed** *(Postgres default)* | Prevented | Possible | Possible | Possible |\n| **Repeatable Read** *(MySQL InnoDB default)* | Prevented | Prevented | Prevented in PG & InnoDB* | **Possible under Snapshot Isolation!** |\n| **Serializable** | Prevented | Prevented | Prevented | **Prevented** |\n\n- **Critical Engine Difference (Staff-Level Differentiator!)**:\n  - **PostgreSQL `Repeatable Read`** uses pure **Snapshot Isolation** (prevents phantoms, but allows **Write Skew** — e.g., two on-call doctors both check `count >= 2` and simultaneously go off-call!). Postgres `Serializable` uses **SSI (Serializable Snapshot Isolation)** — detects rw-antidependency cycles without heavy locking!\n  - **MySQL InnoDB `Repeatable Read`** prevents phantoms for locking reads using **Next-Key Locks (Record Lock + Gap Lock)**, which lock the *index gaps* between keys!"
+        },
+        {
+          "id": "cs-db-aries-recovery",
+          "title": "Crash Recovery (ARIES Algorithm): WAL, Steal/No-Force, Checkpoints & Analysis-Redo-Undo",
+          "difficulty": "Hard",
+          "sourceRef": "CMU 15-445 Lectures 20–21 (Andy Pavlo)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=yVpzHdAP0TY",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/21-recovery.pdf",
+            "article": "https://15445.courses.cs.cmu.edu/fall2024/notes/20-logging.pdf"
+          },
+          "studyNote": "## How Databases Recover With Zero Data Loss After a Sudden Power Cut\n### Buffer Pool Policy: **STEAL + NO-FORCE** (Fastest Runtime, Hardest Recovery!)\n- **STEAL**: Buffer pool MAY evict an uncommitted dirty page to disk (means we need **UNDO** logging!).\n- **NO-FORCE**: Do NOT force all dirty data pages to disk on `COMMIT` — ONLY flush the sequential **Write-Ahead Log (WAL)** record (means we need **REDO** logging!).\n- **WAL Golden Rule**: Every modification's log record (with monotonic **LSN — Log Sequence Number**) MUST hit disk **before** the modified data page hits disk, and the `COMMIT` log record MUST hit disk before telling the client \"committed\"!\n\n### The 3 Phases of ARIES Recovery (IBM — Used in Postgres, DB2, SQL Server)\n1. **Analysis Phase** *(Forward from last Fuzzy Checkpoint)*: Rebuilds the **Active Transaction Table (ATT)** (losers that never committed) and **Dirty Page Table (DPT)** (pages modified in RAM that may not have reached disk).\n2. **Redo Phase** *(Forward from smallest `recLSN` in DPT)*: **Repeats history!** Replays ALL logged changes (even for aborted/loser txns!) whose `pageLSN < logLSN` so disk matches exact pre-crash state.\n3. **Undo Phase** *(Backward from end of log)*: Reverses all updates of uncommitted **loser** transactions in reverse order, writing **CLRs (Compensation Log Records)** so that **even if the DB crashes AGAIN during recovery**, it never re-undoes the same step!"
+        },
+        {
+          "id": "cs-db-nosql-lsm",
+          "title": "NoSQL Data Models, LSM-Trees, BASE vs ACID & Choosing SQL vs NoSQL in Interviews",
+          "difficulty": "Easy",
+          "sourceRef": "CMU 15-445 Lecture 04 (LSM-Trees) · ByteByteGo",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=IHtVWGhG0Xg",
+            "article": "https://www.youtube.com/watch?v=kkeFE6iRfMM",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/04-storage2.pdf"
+          },
+          "studyNote": "## SQL vs NoSQL — Answer With Storage & Workload Mechanics, Not Buzzwords!\n| Model | Examples | Core Storage Engine | Ideal Use Case |\n| :--- | :--- | :--- | :--- |\n| **Relational (SQL)** | PostgreSQL, MySQL | **B+ Tree** (in-place page updates) | Complex joins, multi-row ACID (banking, orders, inventory, SaaS). |\n| **Key-Value** | Redis, DynamoDB | In-memory hash / LSM-Tree | Sessions, caching, shopping carts, ultra-low latency lookups. |\n| **Document** | MongoDB | WiredTiger B-Tree | Flexible nested schemas (product catalogs, CMS, user profiles). |\n| **Wide-Column** | Cassandra, HBase, ScyllaDB | **LSM-Tree** (append-only!) | Massive **write-heavy** time-series, chat logs, IoT telemetry! |\n| **Graph** | Neo4j | Index-free adjacency pointers | Multi-hop social graphs, fraud rings, recommendations. |\n\n### Why LSM-Trees Crush B+ Trees on Heavy Writes (RocksDB / Cassandra / LevelDB)\n- **Writes** go sequentially to an in-memory **MemTable** (Red-Black/SkipList) + append-only WAL → **zero random disk I/O!**\n- When MemTable fills, flush to disk as an immutable sorted **SSTable (Sorted String Table)**; background **Compaction** merges SSTables.\n- **Reads** check MemTable → **Bloom Filter** (instantly skips SSTables that definitely don't contain the key!) → SSTables newest-to-oldest.\n- **ACID vs BASE**: **B**asically **A**vailable, **S**oft state, **E**ventual consistency (trades strong single-copy consistency for partition availability & horizontal write scale)."
+        }
+      ]
+    },
+    {
+      "id": "cs-06-sql-mastery",
+      "title": "06 · SQL Mastery: Execution Order, Joins, CTEs, Window Functions, Pivoting & Query Tuning",
+      "videoUrl": "https://www.youtube.com/watch?v=BHwzDmr6d7s",
+      "problems": [
+        {
+          "id": "cs-sql-execution-order-nulls",
+          "title": "SQL Execution Order, `WHERE` vs `HAVING`, `COUNT(*)` vs `COUNT(col)` & 3-Valued `NULL` Logic",
+          "difficulty": "Easy",
+          "sourceRef": "ByteByteGo SQL Order · SQLBolt · PostgreSQL Docs",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=BHwzDmr6d7s",
+            "practice": "https://sqlbolt.com/",
+            "doc": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+          },
+          "studyNote": "## Exact Logical SQL Execution Order (Explains 90% of SQL Syntax Errors!)\n```mermaid\nflowchart LR\n    F[\"1. FROM / JOIN\"] --> W[\"2. WHERE (row filter)\"]\n    W --> G[\"3. GROUP BY\"]\n    G --> H[\"4. HAVING (group filter)\"]\n    H --> S[\"5. SELECT + Window Fns\"]\n    S --> D[\"6. DISTINCT\"]\n    D --> O[\"7. ORDER BY\"]\n    O --> L[\"8. LIMIT / OFFSET\"]\n```\n- **Why you CANNOT use a `SELECT` alias inside `WHERE`**: `WHERE` runs at Step 2 **before** `SELECT` runs at Step 5! (You *can* use it in `ORDER BY` at Step 7!)\n- **`WHERE` vs `HAVING`**: `WHERE` filters individual **rows before grouping** (cannot contain `SUM()`/`COUNT()`); `HAVING` filters **aggregated groups after `GROUP BY`**. Always push non-aggregate filters into `WHERE` so fewer rows get grouped!\n- **`DELETE` vs `TRUNCATE` vs `DROP`**:\n  - `DELETE` (DML): Row-by-row, supports `WHERE`, fires triggers, fully logged (rollbackable), slow on huge tables.\n  - `TRUNCATE` (DDL): Instantly deallocates all data pages, resets identity, keeps table schema, minimal logging.\n  - `DROP` (DDL): Deletes data + schema + indexes + constraints completely!\n- **Three-Valued `NULL` Traps (Classic OA Killers!)**:\n  - `NULL = NULL` evaluates to **`UNKNOWN`** (falsy in `WHERE`!) — ALWAYS use `IS NULL` / `IS NOT NULL`, or `COALESCE(x, 0)`!\n  - `COUNT(*)` counts **all rows including NULLs**; `COUNT(col)` **ignores NULLs**; `AVG(col)` ignores NULLs in BOTH numerator AND denominator!"
+        },
+        {
+          "id": "cs-sql-joins-antijoin",
+          "title": "All SQL Joins Mastered: `INNER`, `LEFT`/`RIGHT`/`FULL OUTER`, `CROSS`, `SELF` & Anti-Join `NOT IN` Trap",
+          "difficulty": "Easy",
+          "sourceRef": "Joey Blue SQL Joins · PostgreSQL Docs",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=2HVMiPPuPIM",
+            "practice": "https://sqlbolt.com/",
+            "article": "https://www.youtube.com/watch?v=9URM1_2S0ho"
+          },
+          "studyNote": "## Join Semantics & The 3 Deadliest SQL Join Traps\n1. **`ON` vs `WHERE` in a `LEFT JOIN` (HUGE Trap!)**:\n   - Putting a filter on the right table inside **`WHERE r.status = 'active'`** silently **converts your `LEFT JOIN` into an `INNER JOIN`** (because unmatched rows have `r.status IS NULL`, which `WHERE` drops!).\n   - Put right-table conditions inside the **`ON`** clause when you want to preserve all left-table rows!\n2. **The `NOT IN` + `NULL` Anti-Join Bomb**:\n   ```sql\n   -- BUG! Returns ZERO ROWS if managers.id contains EVEN ONE NULL!\n   SELECT name FROM emp WHERE id NOT IN (SELECT manager_id FROM emp);\n   -- Because x NOT IN (1, NULL)  <=>  x != 1 AND x != NULL  <=>  UNKNOWN!\n\n   -- SAFE ANTI-JOIN (Always use NOT EXISTS or LEFT JOIN ... IS NULL!):\n   SELECT e.name FROM emp e\n   WHERE NOT EXISTS (SELECT 1 FROM emp m WHERE m.manager_id = e.id);\n   ```\n3. **Join Row-Count Bounds** (table $A$ size $m$, table $B$ size $n$):\n   - `INNER JOIN`: $[0, m \\cdot n]$ (if all keys match the same value!).\n   - `LEFT JOIN`: $[m, m \\cdot n]$.\n   - `FULL OUTER JOIN`: $[\\max(m, n), m \\cdot n]$.\n   - `CROSS JOIN`: always exactly $m \\cdot n$."
+        },
+        {
+          "id": "cs-sql-ctes-recursive",
+          "title": "Subqueries, Correlated Subqueries, CTEs (`WITH`) & Recursive CTEs (Org Trees & Graphs)",
+          "difficulty": "Medium",
+          "sourceRef": "techTFQ Recursive SQL · PostgreSQL WITH Queries",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7hZYh9qXxe4",
+            "doc": "https://www.postgresql.org/docs/current/queries-with.html",
+            "article": "https://www.youtube.com/watch?v=QNfnuK-1YYY"
+          },
+          "studyNote": "## Non-Correlated vs Correlated Subqueries & Recursive CTEs\n- **Non-Correlated Subquery**: Runs **once** independently; result fed to outer query.\n- **Correlated Subquery**: References a column from the outer row → conceptually re-runs per outer row (often rewritten by optimizer into a Semi-Join / Hash Join, or faster as a Window Function!).\n- **CTE (`WITH cte AS (...)`)**: Clean readable named temporary result set scoped to one query (in Postgres 12+, non-recursive CTEs are automatically **inlined** so indexes push down unless `MATERIALIZED` is specified!).\n\n### Recursive CTE Blueprint (Org Hierarchy, Category Tree, Date Series!)\n```sql\nWITH RECURSIVE org_tree AS (\n  -- 1. Anchor (Base Case): CEO with no manager\n  SELECT id, name, manager_id, 1 AS depth\n  FROM employees\n  WHERE manager_id IS NULL\n\n  UNION ALL  -- ALWAYS UNION ALL unless preventing cycles!\n\n  -- 2. Recursive Step: join previous level to next level\n  SELECT e.id, e.name, e.manager_id, t.depth + 1\n  FROM employees e\n  JOIN org_tree t ON e.manager_id = t.id\n  WHERE t.depth < 20  -- Guardrail against infinite cycles!\n)\nSELECT * FROM org_tree;\n```\n- **Interview Pro-Tip**: Use `UNION` (instead of `UNION ALL`) or track a `path` array (`NOT (e.id = ANY(t.path))`) to traverse cyclic graphs safely!"
+        },
+        {
+          "id": "cs-sql-window-ranking",
+          "title": "Window Functions I: `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`, `NTILE()` & Top-N Per Group",
+          "difficulty": "Medium",
+          "sourceRef": "techTFQ SQL Window Functions · PostgreSQL Window Docs",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Ww71knvhQ-s",
+            "doc": "https://www.postgresql.org/docs/current/tutorial-window.html"
+          },
+          "studyNote": "## Window Functions Keep Every Row (Unlike `GROUP BY` Which Collapses Rows!)\n### Ranking Differences on Scores `[100, 100, 90, 80]`\n| Score | `ROW_NUMBER()` | `RANK()` | `DENSE_RANK()` |\n| :---: | :---: | :---: | :---: |\n| 100 | 1 | 1 | 1 |\n| 100 | 2 | 1 | 1 |\n| 90 | 3 | **3** *(skips 2!)* | **2** *(no gaps!)* |\n| 80 | 4 | 4 | 3 |\n\n- **Rule of Thumb**:\n  - **\"Top 3 DISTINCT salaries per department\"** → **`DENSE_RANK()`**!\n  - **\"Deduplicate keeping exactly 1 newest row per user\"** → **`ROW_NUMBER()`**!\n  - **\"Quartiles / Deciles / Buckets\"** → **`NTILE(4)`**!\n\n### Top-N Per Group Canonical Pattern (Asked in ~40% of SQL Rounds!)\n```sql\nWITH ranked AS (\n  SELECT dept_id, emp_name, salary,\n         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk\n  FROM employees\n)\nSELECT dept_id, emp_name, salary\nFROM ranked\nWHERE rnk <= 3;   -- Window functions CANNOT appear directly in WHERE!\n```\n*(Because window functions execute during Step 5 `SELECT`, after Step 2 `WHERE` — wrap in a CTE/subquery, or use `QUALIFY` in BigQuery/Snowflake/DuckDB!)*"
+        },
+        {
+          "id": "cs-sql-window-frames-streaks",
+          "title": "Window Functions II: `LAG()`, `LEAD()`, Running Totals, Moving Averages & Gaps-and-Islands",
+          "difficulty": "Hard",
+          "sourceRef": "techTFQ Frame Clauses · PostgreSQL Window Functions",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=zAmJPdZu8Rg",
+            "doc": "https://www.postgresql.org/docs/current/tutorial-window.html"
+          },
+          "studyNote": "## Mastering Frame Clauses, Time-Series & Gaps-and-Islands!\n### 1. `ROWS` vs `RANGE` Frame Trap (Senior SQL Differentiator!)\n- When you write `SUM(amt) OVER (ORDER BY dt)` with NO explicit frame, SQL defaults to **`RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`** — meaning **tied dates get summed TOGETHER!**\n- For strict row-by-row running totals or 7-day rolling averages, ALWAYS specify the frame explicitly:\n  - Row count window: `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`\n  - Calendar time window (handles missing days!): `RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW`\n\n### 2. `LAG` / `LEAD` for Sessionization & Consecutive Changes\n```sql\n-- Flag a new session whenever user is inactive > 30 minutes:\nWITH gaps AS (\n  SELECT user_id, event_time,\n         CASE WHEN event_time - LAG(event_time) OVER (PARTITION BY user_id ORDER BY event_time)\n                   > INTERVAL '30 minutes' THEN 1 ELSE 0 END AS is_new\n  FROM events\n)\nSELECT user_id, event_time,\n       SUM(is_new) OVER (PARTITION BY user_id ORDER BY event_time) AS session_id\nFROM gaps;\n```\n\n### 3. Gaps-and-Islands Trick (Consecutive Login Streaks / Active Days!)\nSubtract `ROW_NUMBER()` from consecutive integer IDs or dates:\n`grp = login_date - INTERVAL '1 day' * ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date)`\n→ Every contiguous streak produces the **exact same `grp` constant**! Then `GROUP BY user_id, grp` gives streak start, end, and length!"
+        },
+        {
+          "id": "cs-sql-conditional-setops",
+          "title": "Conditional Aggregation (`CASE WHEN`), Pivoting, `UNION` vs `UNION ALL` & Dedup Patterns",
+          "difficulty": "Easy",
+          "sourceRef": "CMU 15-445 Lecture 02 (Modern SQL) · PostgreSQL Docs",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=MzigBKf84aY",
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/02-modernsql.pdf"
+          },
+          "studyNote": "## Conditional Aggregation (Pivoting Without Ugly Subqueries!)\nInstead of running 3 separate queries or self-joins, compute multiple metrics in **ONE single table pass**:\n```sql\nSELECT\n  TO_CHAR(trans_date, 'YYYY-MM') AS month,\n  country,\n  COUNT(*) AS trans_count,\n  SUM(CASE WHEN state = 'approved' THEN 1 ELSE 0 END) AS approved_count,\n  ROUND(100.0 * AVG(CASE WHEN state = 'approved' THEN 1.0 ELSE 0.0 END), 2) AS approval_pct\nFROM transactions\nGROUP BY 1, 2;\n```\n*(PostgreSQL even supports ultra-clean `COUNT(*) FILTER (WHERE state = 'approved')`!)*\n\n### Set Operations Traps\n- **`UNION`** removes duplicates (forces an expensive **Sort/Hash Distinct**!).\n- **`UNION ALL`** concatenates blindly in $O(N)$ — **ALWAYS default to `UNION ALL`** unless deduplication is genuinely needed!\n- **`INTERSECT`** (rows in both) and **`EXCEPT`** (rows in A but not B) require identical column count & compatible types.\n\n### Integer Division Trap (Catches Everyone in Postgres/SQL Server!)\n- `1 / 2` returns **`0`** in PostgreSQL/SQLite/SQL Server! Multiply by `1.0` or cast `::NUMERIC` before dividing!"
+        },
+        {
+          "id": "cs-sql-tuning-sargable",
+          "title": "SQL Performance Tuning: SARGable Queries, N+1 Problem, Views, Triggers & SQLi Defense",
+          "difficulty": "Medium",
+          "sourceRef": "Use The Index, Luke! · Hussein Nasser Postgres EXPLAIN",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=P7EUFtjeAmI",
+            "doc": "https://use-the-index-luke.com/sql/where-clause",
+            "article": "https://use-the-index-luke.com/sql/explain-plan"
+          },
+          "studyNote": "## SARGable Queries (Search ARGument ABLE — Making Indexes Actually Fire!)\nWrapping an indexed column in ANY function or expression **destroys index usage** and forces a full table scan:\n```sql\n-- BAD (Full Table Scan on 50M rows!):\nSELECT * FROM orders WHERE YEAR(created_at) = 2026;\nSELECT * FROM users  WHERE LOWER(email) = 'a@b.com';\nSELECT * FROM items  WHERE name LIKE '%phone%';\n\n-- GOOD (Index Range Scan in <1ms!):\nSELECT * FROM orders WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01';\n-- Or create a Functional Index: CREATE INDEX idx_email_lower ON users (LOWER(email));\n```\n- **`OFFSET 1000000 LIMIT 20` Trap**: DB still scans & discards 1,000,000 rows! **Fix**: **Keyset / Cursor Pagination** (`WHERE id > last_seen_id ORDER BY id LIMIT 20`) → $O(\\log N)$ constant time on page 50,000!\n- **N+1 Query Problem**: Fetching 100 orders (1 query) then looping to fetch each order's customer (100 queries) = 101 round-trips! **Fix**: `JOIN` or single `WHERE customer_id IN (...)` batch query.\n- **View vs Materialized View**: Standard **View** is a saved virtual query (always fresh, recomputed every read). **Materialized View** physically persists results on disk (instant reads, must `REFRESH MATERIALIZED VIEW` periodically!).\n- **SQL Injection Defense**: **NEVER** string-concatenate user input into SQL — ALWAYS use **Parameterized Queries / Prepared Statements** (separates SQL grammar from data!)."
+        }
+      ]
+    },
+    {
+      "id": "cs-07-cn-layers-ip-routing",
+      "title": "07 · Computer Networks I: OSI/TCP-IP, Ethernet/ARP, IPv4/IPv6, CIDR Subnetting, NAT & BGP",
+      "videoUrl": "https://www.youtube.com/watch?v=7IS7gigunyI",
+      "problems": [
+        {
+          "id": "cs-cn-osi-tcpip",
+          "title": "OSI 7-Layer vs TCP/IP Model, Encapsulation & Network Devices (Hub, Switch, Router, Gateway)",
+          "difficulty": "Easy",
+          "sourceRef": "Jim Kurose Ch. 1.5 · Hussein Nasser OSI Model",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7IS7gigunyI",
+            "article": "https://www.youtube.com/watch?v=ayRmLwXQtOs",
+            "doc": "https://en.wikipedia.org/wiki/OSI_model"
+          },
+          "studyNote": "## OSI 7 Layers vs TCP/IP 4/5 Layers (Memorize PDU, Protocol & Device Per Layer!)\n| OSI Layer | TCP/IP Layer | PDU Name | Key Protocols | Hardware Device |\n| :--- | :--- | :--- | :--- | :--- |\n| **7. Application** | Application | Message / Data | HTTP, DNS, SMTP, SSH, gRPC | L7 Load Balancer / Proxy |\n| **6. Presentation** | *(in App)* | Data | TLS/SSL encryption, gzip, JSON/Protobuf | — |\n| **5. Session** | *(in App)* | Data | Sessions, RPC dialogs | — |\n| **4. Transport** | Transport | **Segment** (TCP) / **Datagram** (UDP) | TCP, UDP, QUIC | L4 Load Balancer / Firewall |\n| **3. Network** | Internet | **Packet** | IPv4, IPv6, ICMP, OSPF, BGP | **Router** (splits broadcast domains!) |\n| **2. Data Link** | Link | **Frame** | Ethernet, Wi-Fi (802.11), **ARP**, VLAN | **Switch / Bridge** (splits collision domains!) |\n| **1. Physical** | Physical | **Bits** | Copper, Fiber, Radio | **Hub / Repeater** (1 single collision domain!) |\n\n- **Encapsulation**: Sending wraps headers top-down (`Data → +TCP → +IP → +Ethernet Header & Trailer`); receiving strips headers bottom-up.\n- **Classic Trap**: What happens to **IP addresses** vs **MAC addresses** as a packet crosses 5 routers?\n  - **Source & Destination IP** stay **CONSTANT** end-to-end (except NAT!).\n  - **Source & Destination MAC** are **REWRITTEN AT EVERY SINGLE ROUTER HOP** (hop-by-hop delivery)!"
+        },
+        {
+          "id": "cs-cn-link-ethernet-arp",
+          "title": "Data Link Layer: Framing, CRC, MAC/Ethernet, ARP/RARP, Switching & Sliding Window (GBN/SR)",
+          "difficulty": "Medium",
+          "sourceRef": "Jim Kurose Ch. 6 (Link Layer) · Wikipedia ARP",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=lMGWJZLTulY",
+            "doc": "https://en.wikipedia.org/wiki/Address_Resolution_Protocol"
+          },
+          "studyNote": "## Link Layer: Hop-by-Hop Delivery on a Local Network\n- **MAC Address**: 48-bit (6-byte, e.g., `AA:BB:CC:11:22:33`) flat hardware identifier burned into the NIC (unlike hierarchical IP addresses!).\n- **ARP (Address Resolution Protocol)**: Translates a **known local IP → unknown MAC address**:\n  1. Host broadcasts `ARP Request` to `FF:FF:FF:FF:FF:FF` (\"Who has 192.168.1.1?\").\n  2. Target replies via **unicast** `ARP Reply` with its MAC address.\n  3. Sender caches it in its **ARP Table** (`arp -a`) with a TTL (~60s–20m).\n  - *If destination IP is on a DIFFERENT subnet*: Host ARPs for its **Default Gateway (Router)** MAC, NOT the remote server!\n  - *Security Trap*: **ARP Spoofing / Poisoning** — ARP is stateless & unauthenticated, so an attacker can broadcast fake ARP replies to Man-in-the-Middle LAN traffic!\n- **Switch Self-Learning**: Inspects incoming frames' **Source MAC** to build a `MAC → Port` forwarding table; floods unknown destinations out all other ports. **STP (Spanning Tree Protocol)** breaks Layer-2 switch loops to prevent broadcast storms!\n- **Error Detection**: **CRC (Cyclic Redundancy Check)** polynomial division detects burst bit errors far better than simple parity/checksum.\n- **CSMA/CD (Wired Ethernet)** detects collisions & runs binary exponential backoff; **CSMA/CA (Wi-Fi)** avoids collisions via RTS/CTS (wireless radios can't detect collisions while transmitting + hidden terminal problem!).\n- **Go-Back-N vs Selective Repeat**: GBN retransmits the lost frame AND all subsequent frames (receiver window = 1); SR buffers out-of-order frames and retransmits ONLY the lost frame!"
+        },
+        {
+          "id": "cs-cn-ipv4-ipv6-icmp",
+          "title": "IPv4 vs IPv6 Headers, Fragmentation, MTU/MSS, TTL & ICMP (`ping` / `traceroute`)",
+          "difficulty": "Medium",
+          "sourceRef": "Jim Kurose Ch. 4.3 (Internet Protocol)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=sdIpLuIR1ZY",
+            "article": "https://www.youtube.com/watch?v=H9DivCEFuUg"
+          },
+          "studyNote": "## IPv4 vs IPv6 (Know Every Practical Difference!)\n| Feature | IPv4 | IPv6 |\n| :--- | :--- | :--- |\n| **Address Size** | **32 bits** (~4.3B addresses — exhausted!) | **128 bits** ($3.4 \\times 10^{38}$ — no NAT needed!) |\n| **Header Size** | Variable **20–60 bytes** (options) | Fixed **40 bytes** (faster hardware routing!) |\n| **Header Checksum** | Yes (recomputed at EVERY router because TTL decrements!) | **Removed** (relies on Link CRC + Transport checksum!) |\n| **Router Fragmentation** | Allowed at intermediate routers (uses ID, Flags, Offset) | **Forbidden at routers!** Source uses **Path MTU Discovery (PMTUD)**! |\n| **Broadcast** | Yes (`255.255.255.255`) | Replaced by **Multicast** & **Anycast** |\n\n- **MTU vs MSS**:\n  - **MTU (Maximum Transmission Unit)**: Max L2 payload size (Ethernet = **1500 bytes**).\n  - **MSS (Maximum Segment Size)**: Max TCP app payload = $\\text{MTU} - 20\\text{B IP} - 20\\text{B TCP} = \\mathbf{1460\\text{ bytes}}$!\n- **How `ping` & `traceroute` Actually Work (Classic Placement Question!)**:\n  - **`ping`**: Sends **ICMP Echo Request**; target returns **ICMP Echo Reply** → measures RTT & packet loss.\n  - **`traceroute`**: Sends probes with **`TTL = 1, 2, 3, ...`**. Each router decrements TTL; when TTL hits `0`, that router drops the packet and sends back **`ICMP Time Exceeded`** revealing its own IP — mapping every hop on the path!"
+        },
+        {
+          "id": "cs-cn-cidr-subnetting",
+          "title": "Subnetting, CIDR Notation, VLSM & Supernetting Math (60-Second Interview Formula)",
+          "difficulty": "Medium",
+          "sourceRef": "Practical Networking Subnetting Mastery · Wikipedia CIDR",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=5-wlfAdcmFQ",
+            "article": "https://www.youtube.com/watch?v=BWZ-MHIhqjM",
+            "doc": "https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing"
+          },
+          "studyNote": "## CIDR & Subnetting Math — Zero Mistakes Under OA Time Pressure!\nGiven an IP with prefix length `/p` (e.g., `192.168.10.75/26`):\n- **Host bits**: $h = 32 - p$ (here $32 - 26 = 6$).\n- **Block Size (Total IPs)**: $2^h = 2^6 = 64$.\n- **Usable Host IPs**: **$2^h - 2$** ($64 - 2 = 62$: subtract **1 Network ID** [all host bits 0] and **1 Broadcast address** [all host bits 1]!). *(Exception: `/31` point-to-point links have 2 usable hosts; `/32` is a single host route!)*\n- **Fast Mental Trick for `192.168.10.75/26`**:\n  - Block size = 64 → Subnets start at `.0`, `.64`, `.128`, `.192`.\n  - `75` falls in `[64, 127]`!\n  - **Network ID**: `192.168.10.64` | **Broadcast**: `192.168.10.127` | **Usable Range**: `.65 – .126` | **Mask**: `255.255.255.192`!\n\n### Private IPv4 Ranges (RFC 1918 — Non-Routable on Public Internet!)\n- `10.0.0.0/8` (16.7M IPs — AWS/GCP VPCs!)\n- `172.16.0.0/12` (`172.16.0.0 – 172.31.255.255`)\n- `192.168.0.0/16` (Home/Office LANs)\n- Loopback: `127.0.0.0/8` (`127.0.0.1`) | Link-local / Cloud Metadata: `169.254.0.0/16` (`169.254.169.254`!)\n- **Longest Prefix Match (LPM)**: When a router's forwarding table matches multiple CIDR prefixes (e.g., `/16` and `/24`), it **ALWAYS picks the longest (most specific) prefix**!"
+        },
+        {
+          "id": "cs-cn-nat-pat-dhcp",
+          "title": "NAT, PAT (NAPT), Port Forwarding, DHCP (DORA) & VPNs / STUN-TURN",
+          "difficulty": "Easy",
+          "sourceRef": "Practical Networking NAT/PAT · Hussein Nasser NAT",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=KA56kj23RPU",
+            "article": "https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/",
+            "doc": "https://www.youtube.com/watch?v=RG97rvw1eUo"
+          },
+          "studyNote": "## How 500 Devices Share 1 Public IP: PAT (NAPT)\n- **NAT (Network Address Translation)**: Rewrites private source IP ↔ public IP at the edge router.\n- **PAT / NAPT (Port Address Translation — what home routers & AWS NAT Gateways actually run!)**:\n  - Rewrites **BOTH Source IP AND Source Port** and stores the 4-tuple mapping in a **NAT Translation Table**:\n    `(192.168.1.5:50123) ↔ (203.0.113.10:41001)`\n  - When the reply arrives at `203.0.113.10:41001`, the router looks up port `41001` and forwards back to `192.168.1.5:50123`!\n  - **65,535 port limit**: A single public IP can map ~65K concurrent connections to the *same* destination `(dst_ip, dst_port)` (ephemeral port exhaustion!).\n- **DHCP (Dynamic Host Configuration Protocol — Runs over UDP Ports 67/68!)**:\n  Remember **DORA**:\n  1. **D**iscover *(Client broadcasts `0.0.0.0 → 255.255.255.255`)*\n  2. **O**ffer *(Server proposes IP, subnet mask, default gateway, DNS, lease time)*\n  3. **R**equest *(Client broadcasts acceptance so other DHCP servers withdraw offers)*\n  4. **A**cknowledge *(Server confirms lease)*\n- **NAT Traversal (WebRTC / P2P)**: **STUN** discovers your public mapped IP:port; **TURN** relays traffic when symmetric NAT blocks direct hole punching."
+        },
+        {
+          "id": "cs-cn-routing-ospf-bgp",
+          "title": "Routing Algorithms & Internet Routing: Distance Vector (RIP), Link State (OSPF) & BGP",
+          "difficulty": "Hard",
+          "sourceRef": "Jim Kurose Ch. 5.2–5.4 (OSPF & BGP) · Wikipedia BGP",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=2rV4tJkP-CQ",
+            "article": "https://www.youtube.com/watch?v=iUQmn3nNjaI",
+            "doc": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol"
+          },
+          "studyNote": "## Intra-AS (IGP) vs Inter-AS (EGP) Routing\n| Protocol | Algorithm | Scope | Convergence & Mechanics |\n| :--- | :--- | :--- | :--- |\n| **RIP** | **Distance Vector (Bellman-Ford)** | Intra-AS (small) | Neighbors swap distance vectors every 30s; max 15 hops; suffers from **Count-to-Infinity** (mitigated by Split Horizon & Poisoned Reverse). |\n| **OSPF** | **Link State (Dijkstra)** | Intra-AS (enterprise/DC) | Every router floods link-state advertisements (LSAs) so ALL routers hold the **complete topology graph** and run Dijkstra locally → fast convergence, $O(E \\log V)$! |\n| **BGP** | **Path Vector** (runs over **TCP 179!**) | **Inter-AS (The Glue of the Internet!)** | Autonomous Systems (ISPs, Google, Cloudflare) advertise CIDR prefixes + full **AS-PATH** (prevents loops automatically!). Picks routes by **business policy** (Local Preference > Shortest AS-PATH > MED), NOT just shortest hop count! |\n\n- **BGP Anycast (How CDNs & `1.1.1.1` / `8.8.8.8` Work)**: Dozens of data centers worldwide advertise the **exact same IP prefix** via BGP → Internet routers automatically send every user to the **nearest healthy PoP**!\n- **Famous Outages (Facebook 2021, Cloudflare)**: Withdrawing your own BGP routes makes your DNS servers & entire network vanish off the Internet!"
+        }
+      ]
+    },
+    {
+      "id": "cs-08-cn-transport-web",
+      "title": "08 · Computer Networks II: TCP/UDP, Congestion Control, DNS, HTTP/1–3, TLS 1.3 & Web Trace",
+      "videoUrl": "https://www.youtube.com/watch?v=qqRYkcta6IE",
+      "problems": [
+        {
+          "id": "cs-cn-tcp-vs-udp",
+          "title": "TCP vs UDP Deep Dive: Headers, Sockets, Multiplexing & Protocol Selection Trade-Offs",
+          "difficulty": "Easy",
+          "sourceRef": "Jim Kurose Ch. 3.1–3.3 · Hussein Nasser · HPBN",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=qqRYkcta6IE",
+            "article": "https://www.youtube.com/watch?v=CekW6ipRrGA",
+            "doc": "https://hpbn.co/building-blocks-of-udp/"
+          },
+          "studyNote": "## TCP vs UDP (Answer With Exact Header & Kernel Socket Mechanics!)\n| Property | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |\n| :--- | :--- | :--- |\n| **Connection** | Connection-oriented (3-way handshake, kernel state!) | Connectionless (fire & forget) |\n| **Header Overhead** | **20–60 bytes** (Seq, Ack, Flags, Window, Checksum) | **8 bytes** (Src Port, Dst Port, Length, Checksum) |\n| **Delivery** | Reliable, **in-order byte stream** (no message boundaries!) | Unreliable, **message-oriented datagrams** (may drop/reorder) |\n| **Flow / Congestion** | Built-in RWND + CWND congestion control | None (app builds its own, e.g., **QUIC / HTTP/3**!) |\n| **Socket Identity** | **4-tuple**: `(src_ip, src_port, dst_ip, dst_port)` | **2-tuple**: `(dst_ip, dst_port)` |\n| **Best Used For** | HTTP/1–2, SSH, DB connections, Email, File Transfer | **DNS, WebRTC / VoIP / Gaming, Video Streams, QUIC (HTTP/3), DHCP** |\n\n- **Critical Systems Trap (\"TCP is a Byte Stream, NOT Messages!\")**: Calling `send(\"hello\")` then `send(\"world\")` may arrive at `recv()` as `\"hel\"` + `\"loworld\"`! Application protocols MUST frame messages using length-prefixing (gRPC/Protobuf) or delimiters (`\\r\\n\\r\\n` in HTTP/1.1)!\n- **Why one server on Port 443 handles 1,000,000 clients**: Every TCP connection is demultiplexed by the full **4-tuple**, so 1M distinct client `(IP, ephemeral_port)` pairs easily connect to the same `(server_ip, 443)`!"
+        },
+        {
+          "id": "cs-cn-tcp-handshake-teardown",
+          "title": "TCP Connection Lifecycle: 3-Way Handshake, 4-Way Teardown, `TIME_WAIT`, `CLOSE_WAIT` & SYN Floods",
+          "difficulty": "Medium",
+          "sourceRef": "Hussein Nasser TCP Handshake · HPBN TCP",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=bW_BILl7n0Y",
+            "doc": "https://hpbn.co/building-blocks-of-tcp/"
+          },
+          "studyNote": "## TCP 3-Way Handshake & 4-Way Teardown (Memorize Every State & Trap!)\n```mermaid\nsequenceDiagram\n    participant C as Client\n    participant S as Server\n    C->>S: SYN (seq = x)\n    Note over S: SYN_RCVD (SYN Queue)\n    S->>C: SYN-ACK (seq = y, ack = x+1)\n    C->>S: ACK (ack = y+1)\n    Note over C,S: ESTABLISHED (Accept Queue)\n    C->>S: FIN (Active Close)\n    S->>C: ACK (Server enters CLOSE_WAIT)\n    S->>C: FIN (Server calls close())\n    C->>S: ACK (Client enters TIME_WAIT for 2*MSL!)\n```\n\n### Top 4 Production & Interview TCP Questions\n1. **Why 3-Way instead of 2-Way?** Both sides must verify bidirectional reachability AND synchronize randomized Initial Sequence Numbers (ISN) so delayed old duplicate `SYN` packets don't open ghost connections!\n2. **Why 4-Way Teardown?** TCP is **full-duplex**: Client's `FIN` only closes Client→Server; Server may still have pending data to flush before sending its own `FIN`!\n3. **Why does `TIME_WAIT` last $2 \\times \\text{MSL}$ (typically 60s on Linux)?**\n   - (a) Ensures the final `ACK` reached the peer (if lost, peer resends `FIN` and we can re-ACK!).\n   - (b) Lets stray delayed packets from the old connection die in the network before reusing the same 4-tuple!\n4. **Debugging `CLOSE_WAIT` vs `TIME_WAIT`**: Lots of **`CLOSE_WAIT`** sockets = **BUG IN YOUR APPLICATION CODE** (remote peer sent `FIN`, but your code leaked sockets and forgot to call `close()`!).\n- **SYN Flood DDoS Defense**: Attacker sends millions of `SYN`s without final `ACK`, filling the kernel's **SYN Backlog Queue**. **Fix**: **SYN Cookies** — kernel allocates ZERO state on `SYN`, encodes connection params cryptographically inside the `SYN-ACK` sequence number!"
+        },
+        {
+          "id": "cs-cn-tcp-flow-nagle",
+          "title": "TCP Reliability, Flow Control (Sliding Window / RWND), Zero-Window & Nagle Algorithm",
+          "difficulty": "Medium",
+          "sourceRef": "Jim Kurose Ch. 3.5 (TCP Reliability & Flow Control) · HPBN",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UYJP-6mhF6E",
+            "doc": "https://hpbn.co/building-blocks-of-tcp/"
+          },
+          "studyNote": "## Flow Control vs Congestion Control (NEVER Confuse Them!)\n- **Flow Control (`rwnd` — Receiver Window)**: Protects the **RECEIVER** from buffer overflow! Every `ACK` header advertises how many free bytes remain in the receiver's socket buffer.\n- **Congestion Control (`cwnd` — Congestion Window)**: Protects the **NETWORK (routers)** from link overload!\n- **Effective Send Window**:\n$$\\text{In-Flight Bytes} \\le \\min(\\text{cwnd}, \\text{rwnd})$$\n\n### Essential TCP Reliability Mechanics\n- **Cumulative ACKs + SACK (Selective ACK)**: Plain TCP ACKs the next expected contiguous byte; **SACK** lets the receiver tell the sender exact out-of-order byte ranges already received so only truly missing packets get retransmitted!\n- **RTT & Timeout Estimation (Jacobson/Karels)**:\n  - $\\text{SRTT} = (1 - \\alpha)\\text{SRTT} + \\alpha \\cdot \\text{SampleRTT}$ ($\\alpha = 0.125$)\n  - $\\text{RTO} = \\text{SRTT} + 4 \\cdot \\text{RTTVAR}$ (adapts dynamically to jitter!).\n- **Window Scaling Option**: Original 16-bit `rwnd` capped max window at 64 KB! TCP Window Scale multiplies it up to **1 GB** for high-speed links.\n- **Nagle's Algorithm + Delayed ACK = Classic 40 ms Latency Bug**: Nagle buffers tiny writes waiting for an ACK; receiver's Delayed ACK waits 40 ms hoping to piggyback data → **40 ms stall on every RPC!** **Fix**: Always set **`TCP_NODELAY = 1`** on low-latency APIs, databases, and trading engines!"
+        },
+        {
+          "id": "cs-cn-tcp-congestion-bdp",
+          "title": "TCP Congestion Control: Slow Start, AIMD, Fast Retransmit (Reno/CUBIC), BBR & BDP Math",
+          "difficulty": "Hard",
+          "sourceRef": "Jim Kurose Ch. 3.7 (TCP Congestion Control) · HPBN",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=cIHiSR4j3g4",
+            "doc": "https://hpbn.co/building-blocks-of-tcp/"
+          },
+          "studyNote": "## TCP Congestion Control Phases (Exact State Transitions!)\n1. **Slow Start**: Starts at `cwnd = IW` (10 MSS ≈ 14.6 KB on modern Linux). Increases `cwnd` by **+1 MSS per ACK** → **EXPONENTIAL growth ($\\times 2$ every RTT!)** until `cwnd >= ssthresh`.\n2. **Congestion Avoidance (AIMD — Additive Increase, Multiplicative Decrease)**: Increases `cwnd` by **+1 MSS per full RTT** (linear probing!).\n3. **Packet Loss Signals**:\n   - **3 Duplicate ACKs (Mild loss — packets still flowing!)** → **Fast Retransmit + Fast Recovery (TCP Reno)**: Immediately resend missing segment without waiting for RTO timeout; set `ssthresh = cwnd / 2`, `cwnd = ssthresh` (halves rate!).\n   - **RTO Timeout (Severe congestion!)** → Set `ssthresh = cwnd / 2`, reset **`cwnd = 1 MSS`** and restart Slow Start!\n\n### Modern Production Algorithms\n- **CUBIC** (Linux default for years): Uses a cubic function of time since last loss → scales much better on high-bandwidth long-RTT links (\"Long Fat Networks\").\n- **Google BBR (Bottleneck Bandwidth & RTT)**: **Model-based**, NOT loss-based! Measures actual bottleneck bandwidth & min RTT instead of filling router buffers until packets drop (**eliminates Bufferbloat**!).\n\n### Bandwidth-Delay Product (BDP — Must-Know Networking Formula!)\n$$\\text{BDP} = \\text{Bandwidth (bits/s)} \\times \\text{RTT (s)}, \\quad \\text{Max Throughput} \\le \\frac{\\text{Window Size}}{\\text{RTT}}$$\n*Example*: 1 Gbps link with 80 ms RTT → $\\text{BDP} = 10^9 \\times 0.08 = 80\\text{ Mbits} = \\mathbf{10\\text{ MB}}$ must be in flight simultaneously to saturate the pipe!"
+        },
+        {
+          "id": "cs-cn-dns-internals",
+          "title": "DNS Internals: Recursive vs Iterative Resolution, Hierarchy, Record Types & Anycast",
+          "difficulty": "Easy",
+          "sourceRef": "Jim Kurose Ch. 2.4 (DNS) · ByteByteGo · Wikipedia DNS",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=6lRcMh5Yphg",
+            "article": "https://www.youtube.com/watch?v=27r4Bzuj5NQ",
+            "doc": "https://en.wikipedia.org/wiki/Domain_Name_System"
+          },
+          "studyNote": "## End-to-End DNS Lookup Chain (Zero Hand-Waving!)\n1. **Browser DNS Cache** → **OS Stub Resolver Cache** + `/etc/hosts`.\n2. **Recursive Resolver** (ISP or `8.8.8.8` / `1.1.1.1`) — your laptop makes ONE **recursive** query; the resolver performs **iterative** queries on your behalf:\n   - Resolver → **Root Nameserver** (`.`, 13 logical Anycast clusters) → *\"Ask `.com` TLD!\"*\n   - Resolver → **TLD Nameserver** (`.com`) → *\"Ask `ns1.google.com` Authoritative NS!\"*\n   - Resolver → **Authoritative Nameserver** → Returns `142.250.x.x` with **TTL** (e.g. 300s).\n\n### Must-Know DNS Record Types\n| Type | Maps To | Classic Interview Trap |\n| :--- | :--- | :--- |\n| **`A` / `AAAA`** | Hostname → **IPv4** / **IPv6** | Multiple A records = simple Round-Robin DNS load balancing |\n| **`CNAME`** | Alias → Canonical Domain | **Cannot be placed at zone apex** (`example.com`) alongside NS/SOA! (Use provider `ALIAS`/`ANAME`!) |\n| **`NS`** | Domain → Authoritative Nameservers | Delegation glue |\n| **`MX`** | Domain → Mail Servers (with priority) | Email routing |\n| **`TXT`** | Arbitrary text | Domain verification, SPF/DKIM/DMARC email anti-spoofing |\n| **`PTR`** | IP → Hostname | Reverse DNS lookup |\n\n- **Why UDP Port 53 — and when does DNS switch to TCP Port 53?**\n  - **UDP** for normal tiny queries (1 RTT, no 3-way handshake overhead!).\n  - **TCP** when response is truncated (`TC` flag, >512B without EDNS0), **DNSSEC** large keys, or **Zone Transfers (`AXFR`)**!\n- **Encrypted DNS**: **DoH** (DNS over HTTPS, port 443) & **DoT** (DNS over TLS, port 853)."
+        },
+        {
+          "id": "cs-cn-http-versions",
+          "title": "HTTP/1.1 → HTTP/2 → HTTP/3 (QUIC): Methods, Idempotency, Status Codes & HoL Blocking",
+          "difficulty": "Medium",
+          "sourceRef": "Hussein Nasser HTTP Crash Course · MDN HTTP · HPBN",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=0OrmKCB0UrQ",
+            "article": "https://www.youtube.com/watch?v=a-sBfyiXysI",
+            "doc": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+          },
+          "studyNote": "## Evolution of HTTP (Know the EXACT Bottleneck Each Version Solved!)\n| Version | Transport | Key Innovation | Remaining Bottleneck |\n| :--- | :--- | :--- | :--- |\n| **HTTP/1.0** | New TCP per req | Plain text request/response | 1 TCP handshake per image/CSS/JS! |\n| **HTTP/1.1** | Persistent TCP (`Keep-Alive`) | Connection reuse, chunked transfer, `Host` header | **Application-Level Head-of-Line (HoL) Blocking** (browsers open 6 parallel TCP connections per domain as a hack!). |\n| **HTTP/2** | Single TCP | **Binary framing, multiplexed streams, HPACK header compression, Server Push** | **TCP-Level HoL Blocking!** Dropping **1 single TCP packet** stalls ALL 100 multiplexed streams waiting for TCP in-order reassembly! |\n| **HTTP/3 (QUIC)** | **UDP + QUIC** | **Independent per-stream loss recovery**, **TLS 1.3 baked in (1-RTT / 0-RTT)**, **Connection IDs** (seamless Wi-Fi → 5G migration without reconnecting!) | Slightly higher CPU than kernel-offloaded TCP; some strict corporate firewalls block UDP 443. |\n\n### HTTP Method Safety & Idempotency (Guaranteed API / Placement Question!)\n- **Safe** (no server state change): `GET`, `HEAD`, `OPTIONS`.\n- **Idempotent** ($N$ identical calls = same final state as 1 call): `GET`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`.\n- **NOT Idempotent**: **`POST`** (creates N resources unless protected by an `Idempotency-Key`!) and **`PATCH`** (not guaranteed unless designed idempotently).\n- **Caching**: `Cache-Control: max-age=3600, stale-while-revalidate=60`, conditional `If-None-Match: <ETag>` → returns lightweight **`304 Not Modified`**!\n- **Key Status Codes**: `200 OK`, `201 Created`, `204 No Content`, `301/308` (Permanent Redirect), `302/307` (Temporary), `304 Not Modified`, `400 Bad Request`, `401 Unauthorized` *(actually unauthenticated!)*, `403 Forbidden` *(authenticated, no permission!)*, `404`, `409 Conflict`, `429 Too Many Requests`, `500`, `502 Bad Gateway`, `503 Service Unavailable`, `504 Gateway Timeout`."
+        },
+        {
+          "id": "cs-cn-https-tls13",
+          "title": "HTTPS, TLS 1.2 vs TLS 1.3 Handshake, PKI Certificates, Forward Secrecy & mTLS",
+          "difficulty": "Medium",
+          "sourceRef": "Hussein Nasser TLS 1.2 & 1.3 · HPBN TLS",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=AlE5X1NlHgg",
+            "doc": "https://hpbn.co/transport-layer-security-tls/"
+          },
+          "studyNote": "## Why HTTPS Uses BOTH Asymmetric AND Symmetric Cryptography!\n- **Asymmetric Crypto (ECDHE / RSA / ECDSA)** is ~1000× slower than symmetric AES, so it is used **ONLY during the handshake** to (1) authenticate the server's identity via its CA-signed X.509 certificate and (2) securely agree on a shared **ephemeral symmetric session key**.\n- **Symmetric Crypto (AES-256-GCM / ChaCha20-Poly1305)** then encrypts ALL actual HTTP payload bytes at gigabits/sec with built-in AEAD integrity authentication!\n\n```mermaid\nsequenceDiagram\n    participant C as Client\n    participant S as Server\n    Note over C,S: TLS 1.3 Handshake (1-RTT!)\n    C->>S: ClientHello + Cipher Suites + KeyShare (ECDHE pub_c)\n    S->>C: ServerHello + KeyShare (ECDHE pub_s) + [Encrypted: Certificate + CertVerify + Finished]\n    Note over C: Verify Cert chain against OS Root CAs; derive session key\n    C->>S: [Encrypted: Finished + First HTTP Request!]\n```\n\n- **TLS 1.2 (2-RTT)** vs **TLS 1.3 (1-RTT, or 0-RTT resumption)**:\n  - TLS 1.3 removed broken ciphers (RC4, SHA-1, static RSA key exchange) and **mandates Perfect Forward Secrecy (PFS via ECDHE)**: even if an attacker steals the server's private key 5 years later, they **cannot decrypt recorded past traffic** because ephemeral DH keys were discarded!\n- **Certificate Chain of Trust**: Server Leaf Cert → signed by Intermediate CA → signed by **Root CA** pre-installed in your OS/Browser trust store.\n- **mTLS (Mutual TLS)**: BOTH server AND client present verified certificates — standard for Zero-Trust microservice-to-microservice auth (Istio/Envoy)!"
+        },
+        {
+          "id": "cs-cn-what-happens-google",
+          "title": "The Classic Mega-Question: \"What Happens When You Type `google.com` and Press Enter?\"",
+          "difficulty": "Hard",
+          "sourceRef": "Hussein Nasser 45-Min Deep Dive · Alex GitHub What-Happens-When",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=dh406O2v_1c",
+            "github": "https://github.com/alex/what-happens-when",
+            "article": "https://www.youtube.com/watch?v=AlkDbnbv7dk"
+          },
+          "studyNote": "## Master 12-Step End-to-End Trace (Ties OS + Networking + Security + Browser Together!)\n1. **Keyboard & OS Interrupt**: Pressing Enter triggers a hardware IRQ → OS routes event to browser main process.\n2. **URL Parsing & HSTS Check**: Browser parses scheme/host/path; checks **HSTS preload list** → automatically upgrades `http://` to **`https://`** before sending a single cleartext byte!\n3. **DNS Resolution**: Browser cache → OS cache / `/etc/hosts` → Recursive Resolver (UDP 53) → Root → `.com` TLD → Google Authoritative NS → returns nearest **BGP Anycast** edge IP!\n4. **Routing & ARP**: OS checks routing table; destination is outside local subnet → sends **ARP** (if uncached) to get the local router's **MAC address**!\n5. **TCP 3-Way Handshake** *(or QUIC over UDP for HTTP/3!)*: Kernel allocates socket, picks ephemeral source port, exchanges `SYN → SYN-ACK → ACK` (1 RTT).\n6. **TLS 1.3 Handshake (1 RTT)**: Negotiates cipher, exchanges ECDHE key shares, verifies Google's X.509 certificate chain against OS Root CAs, derives AES-GCM symmetric key!\n7. **Encrypted HTTP/2 or HTTP/3 `GET /`**: Sent with headers (`Host`, `Accept-Encoding: br, gzip`, cookies).\n8. **Edge Load Balancer & Server Processing**: Google Front End (GFE) terminates TLS, routes over internal RPC to app servers/caches, returns compressed HTML (`200 OK`).\n9. **Browser Parsing & Rendering Pipeline**:\n   - Parses HTML → **DOM Tree**; parses CSS → **CSSOM Tree** (render-blocking!).\n   - Combines into **Render Tree** → **Layout** (exact geometry) → **Paint** (pixels/layers) → **GPU Composite** (60/120 fps)!\n   - Executes JS on the main thread (V8 JIT) & fires async `fetch` calls over the reused HTTP/2–3 connection!"
+        }
+      ]
+    },
+    {
+      "id": "cs-09-oop-language-internals",
+      "title": "09 · Object-Oriented Programming (OOP), `vtable` Internals, SOLID & Runtime Memory / GC",
+      "videoUrl": "https://www.youtube.com/watch?v=oIV2KchSyGQ",
+      "problems": [
+        {
+          "id": "cs-oop-four-pillars",
+          "title": "4 Pillars of OOP Deep Dive: Encapsulation, Abstraction, Inheritance & Polymorphism",
+          "difficulty": "Easy",
+          "sourceRef": "VinciBits / Mosh OOP · Refactoring.Guru",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=ww3uVFFQ6ak",
+            "doc": "https://refactoring.guru/design-patterns"
+          },
+          "studyNote": "## Stop Giving Textbook Definitions — Nail the Subtle Interview Distinctions!\n1. **Encapsulation vs Abstraction (Asked in EVERY Placement Interview!)**:\n   - **Encapsulation** (*Implementation / Data Hiding*): Bundling state + behavior together and restricting direct field access via `private` + validated getters/setters so **class invariants can never be corrupted** (e.g., `balance` can't be set to `-500`).\n   - **Abstraction** (*Design / Complexity Hiding*): Exposing **WHAT** an object does via clean interfaces/abstract classes while hiding **HOW** it works internally (e.g., `List.sort()` hides Timsort!).\n2. **Inheritance**: `is-a` relationship reusing base behavior. Traps: **Fragile Base Class** problem, tight coupling, deep hierarchies → prefer **Composition**!\n3. **Polymorphism**:\n   - **Compile-Time (Static Binding)**: Method Overloading (same name, **different parameter list** — NOTE: changing ONLY return type is a compile error!) & Operator Overloading / C++ Templates.\n   - **Runtime (Dynamic Dispatch)**: Method Overriding — base reference/pointer invokes the **actual runtime subclass implementation**!\n   - **Cannot be overridden**: `private` (invisible), `final`/`sealed` (forbidden), `static` (belongs to class — redefining it is **Method Hiding**, resolved by *reference* type at compile time, NOT runtime object type!), and Constructors!"
+        },
+        {
+          "id": "cs-oop-vtable-diamond",
+          "title": "Under the Hood of Polymorphism: `vtable` & `vptr`, Virtual Destructors, Object Slicing & Diamond Problem",
+          "difficulty": "Hard",
+          "sourceRef": "The Cherno Virtual Functions · Wikipedia Virtual Method Table",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=oIV2KchSyGQ",
+            "doc": "https://en.wikipedia.org/wiki/Virtual_method_table"
+          },
+          "studyNote": "## How C++ / Java Runtime Dynamic Dispatch Actually Executes in Memory\n- Every class with at least one `virtual` method has ONE static **`vtable` (Virtual Method Table)** generated by the compiler — an array of function pointers to that class's overridden methods.\n- Every **object instance** of that class carries a hidden 8-byte **`vptr`** (usually at offset 0 of the object!) initialized by the constructor to point to its class's `vtable`.\n- Calling `basePtr->draw()` compiles to **2 pointer dereferences**: `(*(basePtr->vptr)[slot_draw])(basePtr)`! (Tiny cost: prevents inlining + extra indirect jump.)\n\n### 4 Classic C++ / OOP Interview Traps\n1. **Why MUST a Polymorphic Base Class Have a `virtual ~Base()` Destructor?**\n   - If you run `Base* p = new Derived(); delete p;` without a `virtual` destructor, ONLY `~Base()` executes — `~Derived()` is **skipped**, leaking every resource owned by `Derived` (Undefined Behavior!).\n2. **Object Slicing**: Passing `Derived` **by value** to `void fn(Base b)` copies ONLY the `Base` bytes and slices off all `Derived` fields + resets `vptr` to `Base`! **Fix**: Pass by `const Base&` or pointer!\n3. **Diamond Problem**: `D` inherits from `B` and `C`, both inheriting from `A` → `D` gets **two copies of `A`** (ambiguous!).\n   - **C++ fix**: `virtual` inheritance (`class B : virtual public A`) shares one `A` subobject.\n   - **Java fix**: Disallows multiple class inheritance; allows multiple **Interfaces** (if two interfaces have conflicting `default` methods, subclass MUST override!).\n4. **Abstract Class vs Interface**: Abstract class can hold **instance state (fields)** & constructors (`is-a`); Interface defines a pure **capability contract** (`can-do`, e.g., `Comparable`, `Serializable`)."
+        },
+        {
+          "id": "cs-oop-copy-move-raii",
+          "title": "Constructors, Shallow vs Deep Copy, Rule of 3/5/0, Move Semantics & Smart Pointers (RAII)",
+          "difficulty": "Hard",
+          "sourceRef": "The Cherno (Copy Constructors, Move Semantics & Smart Pointers) · CppReference",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UOB7-B2MfwA",
+            "article": "https://www.youtube.com/watch?v=ehMg6zvXuMY",
+            "doc": "https://en.cppreference.com/w/cpp/memory"
+          },
+          "studyNote": "## Resource Management Mastery (Guaranteed C++ / Systems Screening Topic!)\n- **Shallow Copy** (default compiler copy): Copies raw pointer address → two objects point to the **same heap block** → modifying one mutates both, and destroying both causes a **Double-Free crash**!\n- **Deep Copy**: Allocates fresh heap memory and copies the actual contents.\n- **Why Copy Constructor MUST Take `const T&` (Reference, NOT Value!)**: Taking `T` by value would invoke the copy constructor to pass the argument → **infinite compile-time recursion!**\n- **Move Semantics (`T&&` rvalue reference & `std::move`)**: Steals the internal pointer from an expiring temporary (`this->ptr = other.ptr; other.ptr = nullptr;`) in **$O(1)$ zero heap allocations!** (Note: `std::move(x)` doesn't actually move anything — it is just a compile-time cast to an rvalue reference!)\n- **RAII (Resource Acquisition Is Initialization)**: Acquire resources (RAM, file handles, mutexes) in a constructor and **deterministically release them in the destructor** when stack scope exits (even on exceptions! — `std::lock_guard`, Python `with`, Java `try-with-resources`).\n- **Rule of 0 / 3 / 5**: Prefer **Rule of 0** (use `std::vector`, `std::string`, smart pointers so you write zero manual destructors!). If you manage raw resources manually, define Destructor + Copy Ctor + Copy Assign (**Rule of 3**) + Move Ctor + Move Assign (**Rule of 5**).\n\n### C++ Smart Pointers\n| Smart Pointer | Ownership | Overhead | Primary Use |\n| :--- | :--- | :--- | :--- |\n| **`std::unique_ptr`** | Exclusive (move-only, non-copyable!) | **Zero** (same size as raw pointer!) | Default choice for 90% of heap objects |\n| **`std::shared_ptr`** | Shared via **atomic ref-count** control block | 2 pointers + atomic inc/dec | Multiple owners with unpredictable lifetimes |\n| **`std::weak_ptr`** | Non-owning observer (`.lock()` to use) | Ref to control block | **Breaks `shared_ptr` reference cycles** (parent↔child graphs, caches)! |"
+        },
+        {
+          "id": "cs-oop-relationships-solid",
+          "title": "Object Relationships (Association/Aggregation/Composition) & SOLID Principles With Refactors",
+          "difficulty": "Easy",
+          "sourceRef": "Amigoscode SOLID · Refactoring.Guru",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=_jDNAf3CzeY",
+            "doc": "https://refactoring.guru/design-patterns"
+          },
+          "studyNote": "## UML Object Relationships (Lifetime Determines Which One!)\n- **Association** (*uses / knows-a*): Independent lifetimes (e.g., `Doctor ↔ Patient`).\n- **Aggregation** (*weak has-a*, hollow diamond ◇): Whole contains parts, **parts SURVIVE if whole is destroyed** (e.g., `Department ◇— Professor`).\n- **Composition** (*strong owns-a*, filled diamond ◆): Whole owns parts exclusively, **destroying whole DESTROYS parts** (e.g., `House ◆— Room`, `Order ◆— OrderLineItem`).\n- **\"Favor Composition Over Inheritance\"**: Inheritance hardcodes a static compile-time tree; Composition injects interchangeable behavior at runtime (Strategy pattern!).\n\n### SOLID Principles — With the Exact Interview Counterexample for Each!\n- **S — Single Responsibility (SRP)**: One class = one **actor / reason to change** (don't mix `Invoice` calculation, PDF printing, and SQL persistence in one class!).\n- **O — Open/Closed (OCP)**: Open for extension, closed for modification — add `CryptoPayment implements PaymentStrategy` instead of adding another `else if` inside `CheckoutService`!\n- **L — Liskov Substitution (LSP)**: Subtypes must honor base behavioral contracts! *Classic violation*: `Square extends Rectangle` breaks `setWidth(4); setHeight(5); assert area == 20`!\n- **I — Interface Segregation (ISP)**: Split fat interfaces (`Worker.work() + eat()`) into focused ones (`Workable`, `Eatable`) so `Robot` isn't forced to throw `UnsupportedOperationException`!\n- **D — Dependency Inversion (DIP)**: High-level business logic depends on **abstractions** (`Notifier` interface), NOT concrete `SendGridEmailClient`, injected via constructor (**Dependency Injection** → easy unit testing with mocks!)."
+        },
+        {
+          "id": "cs-oop-runtime-gc-gil",
+          "title": "Runtime Memory Models & Garbage Collection: Stack vs Heap, JVM (G1/ZGC) & CPython (Refcount + GIL)",
+          "difficulty": "Hard",
+          "sourceRef": "Geekific JVM GC · Tech With Tim Python GIL · Oracle JVMS",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=XXOaCV5xm9s",
+            "article": "https://www.youtube.com/watch?v=XVcRQ6T9RHo",
+            "doc": "https://docs.python.org/3/glossary.html#term-global-interpreter-lock"
+          },
+          "studyNote": "## Stack vs Heap & How Garbage Collectors Actually Reclaim Memory\n- **Stack**: Thread-private, LIFO, bump-pointer allocation ($O(1)$ nanoseconds!), auto-freed on return, small fixed size (~1–8 MB).\n- **Heap**: Shared across threads, dynamic lifetime, slower allocation/GC, subject to fragmentation & leaks.\n\n### 1. JVM Memory & Generational GC (Java)\nBased on the **Weak Generational Hypothesis** (*most objects die young!*):\n- **Young Gen (Eden + Survivor S0/S1)**: New objects allocate via blazing-fast **TLAB** (Thread-Local Allocation Buffer). Minor GC copies live objects Eden → Survivor → promotes survivors to Old Gen.\n- **Old (Tenured) Gen**: Long-lived objects; collected via **Mark-Sweep-Compact** (compacting eliminates heap fragmentation!).\n- **Collectors**: **G1GC** (default: region-based, predictable pause target), **ZGC / Shenandoah** (sub-millisecond concurrent colored-pointer GC for multi-TB heaps!).\n- **Memory Leaks Still Happen in Java/Python!** Static collections (`static Map`), unremoved event listeners, unclosed streams, or ThreadLocal values in thread pools keep **strong references** alive so GC can NEVER collect them!\n- **`equals()` & `hashCode()` Contract**: If `a.equals(b)` is `true`, `a.hashCode() == b.hashCode()` **MUST** be `true` — breaking this makes objects vanish inside a `HashMap`/`HashSet`!\n\n### 2. CPython Memory & The GIL (Global Interpreter Lock)\n- **Primary GC**: **Reference Counting** (instant deallocation when `refcount == 0`).\n- **Secondary GC**: **Generational Cyclic Garbage Collector** (periodically detects & frees reference cycles like `a.next = b; b.next = a`!).\n- **GIL**: A single mutex allowing only **1 thread to execute Python bytecode at a time** (protects CPython's non-atomic reference counts!).\n  - **I/O-bound tasks**: Threads work great (GIL is released during sockets/disk/sleep!).\n  - **CPU-bound tasks**: Use **`multiprocessing`**, C/NumPy extensions (which release the GIL!), or Python 3.13+ experimental free-threading!"
+        },
+        {
+          "id": "cs-oop-semantics-traps",
+          "title": "Language Semantics & Interview Gotchas: Pass-by-Value vs Reference, Closures, Immutability & Type Erasure",
+          "difficulty": "Easy",
+          "sourceRef": "Oracle Java Docs · Python Docs · CppReference",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=BvR1Pgzzr38",
+            "doc": "https://docs.oracle.com/javase/specs/jvms/se21/html/index.html"
+          },
+          "studyNote": "## The 5 Language Semantics Questions That Trip Up Strong Coders!\n1. **\"Is Java Pass-by-Reference?\"** → **NO! Java is STRICTLY Pass-by-Value!**\n   - For objects, Java passes a **copy of the reference (pointer) by value**. You can mutate fields of the pointed-to object (`list.add(1)`), but reassigning the parameter (`list = new ArrayList<>()`) **does NOT change the caller's variable**! (Python uses the exact same \"pass-by-object-reference / call-by-sharing\" model!)\n2. **Why `String` is Immutable in Java / Python / Go**:\n   - Enables **String Interning / Pool** (memory sharing), **thread safety** without locks, **cached `hashCode()`** for $O(1)$ HashMap keys, and **security** (DB URLs/paths can't be mutated after validation!).\n   - *Trap*: Concatenating strings with `+` inside a loop is **$O(N^2)$**! Use `StringBuilder` (Java) or `\"\".join(parts)` (Python) for $O(N)$!\n3. **Python Mutable Default Argument Bug**:\n   - `def add(x, arr=[]):` evaluates `[]` **ONCE at function definition time** — every call shares the SAME list! Always use `arr=None` → `if arr is None: arr = []`.\n4. **Java Generics Type Erasure**: `List<String>` and `List<Integer>` both compile to raw `List` bytecode at runtime (backward compatibility with Java 1.4) — unlike C++ templates which monomorphize distinct machine code per type!\n5. **Closures & Late Binding**: A closure captures variables from its enclosing lexical scope. In Python/JS `var` loops, lambdas capture the **variable reference**, not its value at each iteration → bind explicitly (`lambda x, i=i:` or JS `let`)!"
+        }
+      ]
+    },
+    {
+      "id": "cs-10-arch-compilers-linux-git",
+      "title": "10 · Computer Architecture, CPU Caches, Compilers/Linkers, Linux Engineering & Git Internals",
+      "videoUrl": "https://www.youtube.com/watch?v=SAk-6gVkio0",
+      "problems": [
+        {
+          "id": "cs-arch-binary-ieee754",
+          "title": "Binary, Two's Complement, IEEE 754 Floating Point (`0.1 + 0.2 != 0.3`) & Endianness",
+          "difficulty": "Easy",
+          "sourceRef": "Computerphile Floating Point · 0.30000000000000004.com",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=PZRI1IfStY0",
+            "article": "https://0.30000000000000004.com/"
+          },
+          "studyNote": "## Numbers in Silicon (Classic Systems & HFT Screening Questions!)\n- **Two's Complement** ($n$-bit signed integer range: $[-2^{n-1},\\; 2^{n-1}-1]$, e.g., 32-bit `int`: $[-2^{31},\\; 2^{31}-1]$):\n  - Negate $x$: flip all bits and add 1 ($-x = \\sim x + 1$).\n  - Only **one zero** (`0000...`), and hardware uses the **exact same adder circuit** for both signed & unsigned addition!\n  - *Trap*: `-INT_MIN` overflows because `+2147483648` doesn't fit in 32-bit signed `int`!\n- **IEEE 754 Floating Point**: $(-1)^s \\times (1.\\text{mantissa})_2 \\times 2^{\\text{exp} - \\text{bias}}$\n  - **FP32 (`float`)**: 1 sign + 8 exponent (bias 127) + 23 mantissa (~7 decimal digits).\n  - **FP64 (`double`)**: 1 sign + 11 exponent (bias 1023) + 52 mantissa (~15–17 decimal digits).\n  - **Why `0.1 + 0.2 == 0.30000000000000004`**: Just like $1/3 = 0.3333\\dots$ repeats in base-10, $1/10$ repeats infinitely in binary (`0.0001100110011...`) and gets rounded at bit 53!\n  - **Production Rule**: NEVER use `float`/`double` for **money/currency** (use integer cents `BIGINT` or fixed-point `DECIMAL`), and NEVER compare floats with `==` (use `abs(a - b) < eps`)!\n  - **Special Values**: `exp = all 1s, mantissa = 0` → `±Infinity`; `exp = all 1s, mantissa != 0` → **`NaN`** (and `NaN != NaN`!).\n- **Endianness**:\n  - **Little-Endian** (x86-64, ARM default): Least Significant Byte stored at **lowest** memory address (`0x12345678` → `78 56 34 12`).\n  - **Big-Endian** (**Network Byte Order** in TCP/IP headers!): Most Significant Byte at lowest address (`12 34 56 78`) — convert via `htons()`/`htonl()`!"
+        },
+        {
+          "id": "cs-arch-pipeline-branch",
+          "title": "CPU Architecture & Pipelining: RISC vs CISC, Hazards (Structural/Data/Control) & Branch Prediction",
+          "difficulty": "Medium",
+          "sourceRef": "Computerphile (CPU Pipeline & Branch Prediction w/ Matt Godbolt)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=nczJ58WvtYo",
+            "article": "https://www.youtube.com/watch?v=BVNx3wtJ9vs",
+            "doc": "https://en.wikipedia.org/wiki/Instruction_pipelining"
+          },
+          "studyNote": "## Pipelining, Hazards & Why Sorting an Array Can Make an `if` Loop 5× Faster!\nClassic 5-stage RISC pipeline: **IF (Fetch) → ID (Decode) → EX (Execute) → MEM (Memory) → WB (Write Back)** — overlaps 5 instructions in flight so throughput approaches **1 instruction/cycle** (CPI ≈ 1, or < 1 on superscalar Out-of-Order CPUs!).\n\n### The 3 Pipeline Hazards\n1. **Structural Hazard**: Two stages need the same hardware unit simultaneously (fixed by separate **L1-I** Instruction and **L1-D** Data caches!).\n2. **Data Hazard (RAW — Read After Write)**: Instruction 2 reads a register before Instruction 1 writes it back! **Fix**: **Operand Forwarding (Bypassing)** routes ALU output directly to next EX stage; load-use hazard inserts a 1-cycle **Bubble (Stall)**.\n3. **Control Hazard (Branches)**: CPU doesn't know whether `if (x < 128)` is taken until several stages later!\n   - **Fix**: Hardware **Branch Predictor + Speculative Execution** guesses the branch target and executes ahead.\n   - **Branch Misprediction Penalty**: Modern 15–20 stage pipelines must **flush everything in flight** (~15–20 wasted cycles!).\n   - **Famous StackOverflow Question**: *\"Why is iterating a sorted array with `if (a[i] >= 128) sum += a[i]` 5× faster than an unsorted array?\"* Unsorted random data = 50% misprediction rate! Sorted data = branch predictor guesses right **99.99%** of the time! (Or eliminate the branch completely with branchless `CMOV`!)\n- **RISC (ARM, RISC-V)** vs **CISC (x86-64)**: RISC = fixed-length simple instructions, load/store only, many registers, high perf-per-watt; CISC = variable-length rich instructions decoded internally into RISC-like micro-ops (μops)!"
+        },
+        {
+          "id": "cs-arch-cpu-caches-mesi",
+          "title": "CPU Memory Hierarchy & Caches: L1/L2/L3, Cache Lines, AMAT, MESI Coherence & False Sharing",
+          "difficulty": "Hard",
+          "sourceRef": "Computerphile CPU Caches · EPFL MESI Coherence",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=SAk-6gVkio0",
+            "article": "https://www.youtube.com/watch?v=-p9tfMMu1PE",
+            "doc": "https://en.wikipedia.org/wiki/CPU_cache"
+          },
+          "studyNote": "## Hardware Speed Gap: Why Cache Locality Beats Big-O in Real Code!\n- **L1 Cache** (~32–64 KB/core): **~1 ns (4 cycles)** | **L2** (~256 KB–1 MB/core): **~4 ns** | **L3** (shared, 16–64 MB): **~15 ns** | **Main RAM**: **~80–100 ns** (100× slower than L1!).\n- **Cache Line (64 Bytes)**: CPUs NEVER fetch 1 byte from RAM — every miss pulls a full **64-byte aligned cache line** (exploits **Spatial Locality**!).\n  - **Row-Major vs Column-Major Matrix Traversal**: Iterating row-by-row hits 15 of 16 `int`s in L1; jumping column-by-column causes a cache miss EVERY iteration → **5×–15× slower** for the exact same $O(N^2)$ code!\n- **Mapping Policies**:\n  - **Direct-Mapped**: Each address maps to 1 fixed slot (fast, high **conflict misses**!).\n  - **Fully Associative**: Any block anywhere (zero conflict misses, expensive parallel tag compare — used for tiny TLBs).\n  - **N-Way Set-Associative** (e.g., 8-way L1): Best of both — address splits into `[Tag | Set Index | Block Offset]`!\n- **AMAT (Average Memory Access Time)**:\n$$\\text{AMAT} = \\text{Hit Time} + \\text{Miss Rate} \\times \\text{Miss Penalty}$$\n- **Write-Through vs Write-Back**: Write-Back only updates RAM on eviction (uses Dirty bit → far less bus traffic!).\n- **MESI Cache Coherence Protocol** (**M**odified, **E**xclusive, **S**hared, **I**nvalid): Keeps per-core L1/L2 caches consistent across cores via bus snooping/directory invalidation!\n- **False Sharing (Legendary HFT / Systems Performance Trap!)**: Thread 1 increments `counters[0]` and Thread 2 increments `counters[1]` — logically independent variables, **sitting on the SAME 64-byte cache line!** Cores violently ping-pong MESI Invalidations back and forth (10× slowdown!). **Fix**: Pad each counter to 64 bytes (`alignas(64)` in C++ / `@Contended` in Java)!"
+        },
+        {
+          "id": "cs-arch-compilers-linkers",
+          "title": "Compilation, Linking & Loading Pipeline: AST/IR, Static vs Dynamic Linking (`.so`/`.dll`) & ELF",
+          "difficulty": "Medium",
+          "sourceRef": "The Cherno (Compiler & Linker) · Wikipedia ELF",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=3tIqpEmWMLI",
+            "article": "https://www.youtube.com/watch?v=H4s55GgAg0I",
+            "doc": "https://en.wikipedia.org/wiki/Executable_and_Linkable_Format"
+          },
+          "studyNote": "## From `main.cpp` to Running Process: The 4 Build Stages\n```mermaid\nflowchart LR\n    Src[\"main.cpp\"] --> Pre[\"1. Preprocessor (#include, #define)\"]\n    Pre --> Comp[\"2. Compiler (Lexer → AST → LLVM IR → ASM)\"]\n    Comp --> Asm[\"3. Assembler (.o Object Files)\"]\n    Asm --> Link[\"4. Linker (Symbol Resolution + Relocation)\"]\n    Link --> Bin[\"ELF / Mach-O / PE Executable\"]\n```\n- **Compiler Error vs Linker Error**:\n  - **Compiler Error**: Syntax error, type mismatch, or undeclared identifier inside a single translation unit.\n  - **Linker Error (`undefined reference` / `duplicate symbol`)**: Function was declared in a header (`.h`), so compilation succeeded, but no `.o`/library provided its body (or two `.o` files defined the same global symbol)!\n\n### Static Linking (`.a`/`.lib`) vs Dynamic Linking (`.so`/`.dylib`/`.dll`)\n| Property | Static Linking | Dynamic Linking (Shared Libraries) |\n| :--- | :--- | :--- |\n| **Binary Size** | Larger (copies library code into executable) | Tiny executable |\n| **RAM Usage** | Duplicated per process | **1 physical copy of `libc.so` shared across ALL processes!** |\n| **Startup & Calls** | Slightly faster (direct addresses, LTO inlining!) | Loaded at runtime by `ld.so` using **PIC + PLT/GOT** lazy symbol binding |\n| **Deployment** | Zero dependency hell (Go/Rust single binaries!) | Easy security patching (update OpenSSL once), risks \"DLL Hell\" |\n\n- **AOT (C/C++/Rust/Go)** vs **Interpreter (CPython)** vs **JIT (JVM HotSpot / V8)**: JIT profiles hot loops at runtime and compiles them into specialized native machine code (with speculative devirtualization & inlining!)."
+        },
+        {
+          "id": "cs-linux-cli-debugging",
+          "title": "Linux Internals & CLI Power Tools: Permissions, Signals, `strace`, `lsof`, `ss` & Shell Pipelines",
+          "difficulty": "Medium",
+          "sourceRef": "MIT Missing Semester (Shell Tools) · Linux Man Pages",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=kgII-YWo3Zw",
+            "doc": "https://missing.csail.mit.edu/2020/shell-tools/"
+          },
+          "studyNote": "## Production Linux Debugging Toolkit (Asked in Systems, SRE, Backend & DevOps Rounds!)\n### 1. File Permissions (`r=4, w=2, x=1` for User / Group / Other)\n- `chmod 755 script.sh` → `rwxr-xr-x` (owner full, group+others read/exec).\n- **Subtle Directory Trap**: On a **directory**, `r` = list filenames (`ls`), `w` = create/delete files inside, **`x` = traverse / `cd` into it**!\n- **File Descriptors**: `0 = stdin`, `1 = stdout`, `2 = stderr`. Redirect both stdout + stderr to a file: `cmd > out.log 2>&1`.\n\n### 2. Essential Live Troubleshooting Commands (Memorize What Each Inspects!)\n| Scenario | Exact Command | What It Reveals |\n| :--- | :--- | :--- |\n| **\"What is bound to port 8080?\"** | `lsof -i :8080` or `ss -tulpn` | Exact PID, binary & socket state (`LISTEN`, `CLOSE_WAIT`, `TIME_WAIT`) |\n| **\"App hung — what syscall is it stuck on?\"** | `strace -p <PID>` | Live trace of every kernel syscall (`futex`, `read`, `connect`, `open`)! |\n| **\"Disk 100% full but `du` says 40%!\"** | `df -h` + `lsof +L1` | Unlinked (deleted) files still held open by a running process! |\n| **\"CPU / Memory / Load spike?\"** | `top` / `htop` / `vmstat 1` / `free -h` | Load average (runnable + uninterruptible `D` I/O tasks!), swap/OOM, page cache |\n| **\"Inspect raw network packets?\"** | `tcpdump -i any port 443` | Live TCP handshakes, RSTs, retransmissions, DNS queries |\n| **\"Process log text fast?\"** | `grep -rn`, `awk '{print $1}'`, `sort | uniq -c | sort -nr` | Top error IPs/endpoints in 1 pipeline! |"
+        },
+        {
+          "id": "cs-git-internals",
+          "title": "Git Internals & Version Control Mastery: Commit DAG, `merge` vs `rebase`, `reset` & `reflog`",
+          "difficulty": "Easy",
+          "sourceRef": "MIT Missing Semester (Git) · Pro Git Book Ch. 10 (Git Internals)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=2sjqTHE0zok",
+            "doc": "https://git-scm.com/book/en/v2/Git-Internals-Plumbing-and-Porcelain",
+            "article": "https://missing.csail.mit.edu/2020/version-control/"
+          },
+          "studyNote": "## Git Is a Content-Addressable Directed Acyclic Graph (DAG), NOT a List of Diffs!\nEvery object inside `.git/objects` is addressed by its **SHA-1 / SHA-256 hash**:\n1. **Blob**: Raw compressed file contents (no filename!).\n2. **Tree**: Directory snapshot mapping filenames → blob/tree hashes.\n3. **Commit**: Points to 1 root **Tree** snapshot + parent commit hash(es) + author + message.\n- **A Branch** is literally a **41-byte text file** containing one commit hash! Creating/switching branches is $O(1)$!\n- **`HEAD`**: Pointer to the current branch (or directly to a commit hash = **Detached HEAD**).\n\n### Commands Every Interview Expects You to Contrast Cleanly\n- **`git merge` vs `git rebase`**:\n  - `merge`: Preserves true branching history with a 2-parent merge commit (never rewrites history).\n  - `rebase`: Replays your commits on top of target branch creating **new commit hashes** (clean linear history). **Golden Rule**: NEVER rebase a public/shared branch!\n- **`git reset` Modes** (moves `HEAD` & current branch backward):\n  - `--soft`: Keeps changes **staged** (index + working tree untouched).\n  - `--mixed` *(default)*: Unstages changes, keeps edits in working directory.\n  - `--hard`: **Wipes** index AND working directory!\n- **`git revert`**: Creates a **new** inverse commit — safe for undoing commits already pushed to `main`!\n- **`git reflog`**: Local log of every `HEAD` movement for 30–90 days — lets you **recover \"lost\" commits even after `git reset --hard`**!\n- **`git bisect`**: Binary searches commit history in $O(\\log N)$ steps to pinpoint the exact commit that introduced a bug!"
+        }
+      ]
+    },
+    {
+      "id": "cs-11-security-crypto-containers",
+      "title": "11 · Web Security, Applied Cryptography, Auth (JWT/OAuth2) & Containers vs VMs",
+      "videoUrl": "https://www.youtube.com/watch?v=8ZtInClXe1Q",
+      "problems": [
+        {
+          "id": "cs-sec-cryptography",
+          "title": "Applied Cryptography: Hashing (SHA-256/bcrypt/Argon2), HMAC, AES vs RSA/ECC & Signatures",
+          "difficulty": "Medium",
+          "sourceRef": "Computerphile Password Storage · OWASP Password Cheat Sheet · MIT Missing Semester",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8ZtInClXe1Q",
+            "doc": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+            "article": "https://www.youtube.com/watch?v=Z3FwixsBE94"
+          },
+          "studyNote": "## Encoding vs Encryption vs Hashing (NEVER Mix These Up in Interviews!)\n- **Encoding (Base64, URL-encode)**: Reversible format conversion, **ZERO security** (no key!).\n- **Encryption (AES, RSA)**: Reversible **only with a secret key** → provides **Confidentiality**.\n- **Cryptographic Hashing (SHA-256)**: **One-way**, deterministic, avalanche effect, collision-resistant → provides **Integrity**!\n\n### Password Storage (Top Security Interview Question!)\n- **NEVER store plain SHA-256(password)!** Why?\n  1. Identical passwords hash identically → **Rainbow Table** instant lookup!\n  2. GPUs compute **billions of SHA-256 hashes/second** → brute-forced in minutes!\n- **Gold Standard**: **Per-user random Salt** (defeats rainbow tables) + **Memory-Hard Slow KDF**: **`Argon2id`** (OWASP #1) or **`bcrypt`** / **`scrypt`** (intentionally slow: ~100 ms/hash!).\n\n### Symmetric vs Asymmetric vs Digital Signatures\n- **Symmetric (AES-256-GCM)**: Same key encrypts & decrypts — ultra-fast; hard part is **key distribution**.\n- **Asymmetric (RSA / ECC)**: Public key + Private key pair:\n  - **Encryption (Confidentiality)**: Encrypt with **Receiver's Public Key** → only Receiver's Private Key can decrypt.\n  - **Digital Signature (Authenticity + Integrity + Non-Repudiation)**: Sign hash with **Sender's Private Key** → anyone can verify with Sender's Public Key!\n- **HMAC (`HMAC-SHA256(secret, msg)`)**: Keyed hash proving message integrity + authenticity between two parties sharing a secret (webhooks, JWT HS256!)."
+        },
+        {
+          "id": "cs-sec-owasp-web",
+          "title": "Web Security & OWASP Top 10: XSS, CSRF, SQL Injection, SSRF, CORS & SameSite Cookies",
+          "difficulty": "Medium",
+          "sourceRef": "Computerphile (XSS, CSRF, SQLi) · OWASP Cheat Sheets · MDN CORS",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=L5l9lSnNMxg",
+            "article": "https://www.youtube.com/watch?v=_jKylhJtPmI",
+            "doc": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+          },
+          "studyNote": "## Master the 5 Most Asked Web Attacks & Exact Defenses!\n| Attack | How It Exploits Your App | Exact Production Defense |\n| :--- | :--- | :--- |\n| **XSS (Cross-Site Scripting)** | Attacker injects malicious `<script>` into your site (Stored, Reflected, or DOM) → steals session/tokens or acts as victim! | **Context-aware output escaping** (React auto-escapes; ban `dangerouslySetInnerHTML`), strict **Content-Security-Policy (CSP)**, mark auth cookies **`HttpOnly`** (JS `document.cookie` cannot read them!). |\n| **CSRF (Cross-Site Request Forgery)** | Victim visits `evil.com`, which auto-submits a form/request to `bank.com/transfer`; browser **auto-attaches** `bank.com` cookies! | **`SameSite=Lax` / `Strict` cookies** + **Anti-CSRF Synchronizer Token** (checked in custom header!) + verify `Origin` header. |\n| **SQL Injection (SQLi)** | Unsanitized user string (`' OR 1=1 --`) alters SQL syntax to dump/drop DB! | **Parameterized Queries / Prepared Statements** + least-privilege DB user. |\n| **SSRF (Server-Side Request Forgery)** | User passes URL `http://169.254.169.254/latest/meta-data/` to your image-fetcher backend → steals cloud IAM keys! | Strict domain allowlist, block private RFC 1918 + link-local IPs **after DNS resolution**, enforce IMDSv2! |\n| **Clickjacking** | Invisible `<iframe>` tricks user into clicking hidden buttons on your app. | `X-Frame-Options: DENY` / CSP `frame-ancestors 'none'`. |\n\n### SOP & CORS (Demystified!)\n- **Same-Origin Policy (SOP)**: Browser blocks JS on `https://a.com` from reading responses from `https://api.b.com` (Origin = **scheme + host + port**!).\n- **CORS**: Server opts in via `Access-Control-Allow-Origin: https://a.com`. Non-simple requests (e.g., `Authorization` header or JSON `PUT`) first send a browser **Preflight `OPTIONS`** request!"
+        },
+        {
+          "id": "cs-sec-auth-jwt-oauth",
+          "title": "Authentication & Authorization: Sessions vs JWT, OAuth 2.0 (PKCE), OIDC & RBAC",
+          "difficulty": "Medium",
+          "sourceRef": "ByteByteGo (Session vs JWT & OAuth 2.0) · OWASP Auth",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=d8MGSzk-SmY",
+            "article": "https://www.youtube.com/watch?v=20xIeaJ33gs",
+            "doc": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+          },
+          "studyNote": "## Sessions vs JWT — Know the Real Trade-Offs (Not Just \"JWT is Stateless\"!)\n- **Server-Side Session Cookie**: Cookie holds opaque random `session_id`; server looks up user state in Redis/DB.\n  - *Pros*: **Instant revocation / logout** (delete key in Redis!), tiny cookie, no secret leakage to client.\n- **JWT (`Base64(Header).Base64(Payload).Signature`)**: Self-contained signed token verified cryptographically via secret (HS256) or public key (RS256/ES256) without hitting a DB!\n  - **Trap #1**: JWT payload is **SIGNED, NOT ENCRYPTED** — anyone can Base64-decode it! NEVER put passwords or PII inside a JWT!\n  - **Trap #2 (Revocation Problem)**: You CANNOT instantly invalidate a leaked stateless JWT before its `exp`! **Production pattern**: Short-lived **Access JWT (5–15 min)** + revocable **Refresh Token** stored in DB/Redis inside an **`HttpOnly; Secure; SameSite=Strict`** cookie with **Refresh Token Rotation**!\n\n### OAuth 2.0 (Authorization) vs OIDC (Authentication)\n- **OAuth 2.0** = **Delegated Authorization** (\"Let App X read my Google Calendar without giving it my password!\"). Modern standard flow: **Authorization Code + PKCE** (hash verifier `code_challenge` stops auth-code interception on SPAs/mobile!).\n- **OIDC (OpenID Connect)** = Identity layer built ON TOP of OAuth 2.0 adding a signed **ID Token (JWT)** proving *who* the user is (\"Sign in with Google\").\n- **AuthN vs AuthZ**: **Authentication (401)** = *Who are you?* | **Authorization (403)** = *Are you allowed to do this?* (**RBAC** = role-based; **ABAC** = attribute/policy-based)."
+        },
+        {
+          "id": "cs-sec-containers-vms",
+          "title": "Virtualization & Containers: Hypervisors (VMs) vs Docker (Linux Namespaces, cgroups & OverlayFS)",
+          "difficulty": "Easy",
+          "sourceRef": "ByteByteGo Docker · Julia Evans \"What Even Is a Container?\"",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=b0HMimUb4f0",
+            "article": "https://jvns.ca/blog/2016/10/10/what-even-is-a-container/"
+          },
+          "studyNote": "## A Container Is NOT a Mini-VM — It Is Just an Isolated Linux Process!\n| Feature | Virtual Machine (VM) | Container (Docker / containerd) |\n| :--- | :--- | :--- |\n| **Virtualization Layer** | Hardware virtualized by **Hypervisor** (Type 1: KVM/ESXi/Nitro; Type 2: VirtualBox) | **Shares the Host OS Linux Kernel!** |\n| **Guest OS** | Full separate OS kernel per VM (GBs) | None — only app + user-space libs (MBs) |\n| **Boot Time** | Seconds to minutes | **Milliseconds!** |\n| **Security Isolation** | Strongest (hardware VT-x/AMD-V boundary; AWS Firecracker microVMs for untrusted code!) | Kernel-level isolation (a Linux kernel exploit can escape container unless sandboxed via gVisor/Firecracker!) |\n\n### The 3 Linux Kernel Primitives That Literally ARE a Container (Top Systems Answer!)\n1. **Namespaces** (*What you can SEE* — isolation):\n   - `PID` (container thinks its app is PID 1!), `NET` (own IP/ports/routing table), `MNT` (own root filesystem), `UTS` (hostname), `IPC`, `USER`.\n2. **cgroups (Control Groups)** (*How much you can USE* — resource limits):\n   - Enforces hard caps on **CPU shares**, **RAM** (triggers container OOM killer exit 137!), Disk I/O, and PID count so one noisy container can't starve the host!\n3. **Union File System (OverlayFS)**:\n   - Stacks read-only immutable **image layers** (shared across containers!) with 1 thin **Copy-on-Write writable top layer** per running container!"
+        }
+      ]
+    },
+    {
+      "id": "cs-12-practice-sql",
+      "title": "12 · Hands-On Practice I: 26 Must-Solve Free SQL Interview Queries (LeetCode SQL 50 Core)",
+      "videoUrl": "https://www.youtube.com/watch?v=Ww71knvhQ-s",
+      "problems": [
+        {
+          "id": "cs-sql-lc-joins-anti",
+          "title": "SQL Drill: Combine Two Tables & Customers Who Never Order (LC 175 + 183 — LEFT JOIN & Anti-Join)",
+          "difficulty": "Easy",
+          "sourceRef": "LeetCode 175 & 183 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/customers-who-never-order/",
+            "practice": "https://leetcode.com/problems/combine-two-tables/"
+          },
+          "studyNote": "## Canonical Anti-Join Pattern (Zero `NULL` Traps!)\n```sql\n-- LC 183: Customers Who Never Order\nSELECT c.name AS Customers\nFROM Customers c\nLEFT JOIN Orders o ON c.id = o.customerId\nWHERE o.id IS NULL;\n```\n- **Also try**: `WHERE NOT EXISTS (SELECT 1 FROM Orders o WHERE o.customerId = c.id)`.\n- **Why interviewers ask this**: Checks if you accidentally write `INNER JOIN` (drops unmatched rows!) or `NOT IN` (fails silently if subquery ever returns `NULL`!)."
+        },
+        {
+          "id": "cs-sql-lc-nth-salary",
+          "title": "SQL Drill: Second Highest Salary & Nth Highest Salary (LC 176 + 177 — `DENSE_RANK` & `NULL` Edge Case)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 176 & 177 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/second-highest-salary/",
+            "practice": "https://leetcode.com/problems/nth-highest-salary/"
+          },
+          "studyNote": "## The #1 Most Asked SQL Placement Question in History!\n```sql\n-- LC 176: Must return NULL (not 0 rows!) when fewer than 2 distinct salaries exist!\nSELECT (\n  SELECT DISTINCT salary\n  FROM Employee\n  ORDER BY salary DESC\n  LIMIT 1 OFFSET 1\n) AS SecondHighestSalary;\n\n-- Window Function alternative (generalizes cleanly to Nth Highest):\nWITH ranked AS (\n  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk\n  FROM Employee\n)\nSELECT MAX(salary) AS SecondHighestSalary FROM ranked WHERE rnk = 2;\n```\n- **Edge Case Trap**: Wrapping in a scalar subquery or `MAX(...)` guarantees returning a single `NULL` row instead of an empty result set when `N` exceeds distinct salaries!"
+        },
+        {
+          "id": "cs-sql-lc-dept-top3",
+          "title": "SQL Drill: Department Highest & Department Top Three Salaries (LC 184 + 185 — Top-N Per Group)",
+          "difficulty": "Hard",
+          "sourceRef": "LeetCode 184 & 185 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/department-top-three-salaries/",
+            "practice": "https://leetcode.com/problems/department-highest-salary/"
+          },
+          "studyNote": "## Top-K Distinct Values Per Partition\n```sql\n-- LC 185: Department Top Three Salaries\nWITH ranked AS (\n  SELECT d.name AS Department,\n         e.name AS Employee,\n         e.salary AS Salary,\n         DENSE_RANK() OVER (PARTITION BY e.departmentId ORDER BY e.salary DESC) AS rnk\n  FROM Employee e\n  JOIN Department d ON e.departmentId = d.id\n)\nSELECT Department, Employee, Salary\nFROM ranked\nWHERE rnk <= 3;\n```\n- **Why `DENSE_RANK()` instead of `RANK()` or `ROW_NUMBER()`?** Two employees tied for #1 highest salary should BOTH appear, and the next salary down is still the **2nd unique salary** (not 3rd!)."
+        },
+        {
+          "id": "cs-sql-lc-rank-consecutive",
+          "title": "SQL Drill: Rank Scores & Consecutive Numbers (LC 178 + 180 — `DENSE_RANK` & `LAG`/`LEAD`)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 178 & 180 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/consecutive-numbers/",
+            "practice": "https://leetcode.com/problems/rank-scores/"
+          },
+          "studyNote": "## Consecutive Runs Using `LAG` / `LEAD` ($O(N \\log N)$, Cleaner Than 3-Way Self-Join!)\n```sql\n-- LC 180: Numbers appearing at least 3 times consecutively\nWITH neighbors AS (\n  SELECT num,\n         LAG(num, 1) OVER (ORDER BY id) AS prev1,\n         LAG(num, 2) OVER (ORDER BY id) AS prev2\n  FROM Logs\n)\nSELECT DISTINCT num AS ConsecutiveNums\nFROM neighbors\nWHERE num = prev1 AND num = prev2;\n```\n- **Follow-up Trap**: *\"What if IDs have gaps (e.g., 1, 2, 5) or you need $K = 50$ consecutive rows?\"* Use the **Gaps-and-Islands** trick: `ROW_NUMBER() OVER (ORDER BY id) - ROW_NUMBER() OVER (PARTITION BY num ORDER BY id)`!"
+        },
+        {
+          "id": "cs-sql-lc-self-join-mgr",
+          "title": "SQL Drill: Employees Earning More Than Managers & Managers With ≥5 Direct Reports (LC 181 + 570)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 181 & 570 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports/",
+            "practice": "https://leetcode.com/problems/employees-earning-more-than-their-managers/"
+          },
+          "studyNote": "## Self-Join + `HAVING` Aggregation Pattern\n```sql\n-- LC 570: Managers with at Least 5 Direct Reports\nSELECT m.name\nFROM Employee e\nJOIN Employee m ON e.managerId = m.id\nGROUP BY m.id, m.name\nHAVING COUNT(*) >= 5;\n```\n- **Subtle Trap**: ALWAYS `GROUP BY m.id, m.name` (NOT just `m.name`!) — two different managers can share the same name `\"John\"`!"
+        },
+        {
+          "id": "cs-sql-lc-dedup-emails",
+          "title": "SQL Drill: Duplicate Emails & Delete Duplicate Emails In-Place (LC 182 + 196)",
+          "difficulty": "Easy",
+          "sourceRef": "LeetCode 182 & 196 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/delete-duplicate-emails/",
+            "practice": "https://leetcode.com/problems/duplicate-emails/"
+          },
+          "studyNote": "## Safe In-Place Deduplication Keeping Smallest ID\n```sql\n-- LC 196 (PostgreSQL / Standard SQL):\nDELETE FROM Person\nWHERE id NOT IN (\n  SELECT min_id FROM (SELECT MIN(id) AS min_id FROM Person GROUP BY email) t\n);\n\n-- Self-join DELETE (MySQL):\nDELETE p1 FROM Person p1\nJOIN Person p2 ON p1.email = p2.email AND p1.id > p2.id;\n```\n- **MySQL Gotcha**: MySQL forbids reading & deleting the exact same table in a direct subquery without wrapping in a derived table alias `t`!"
+        },
+        {
+          "id": "cs-sql-lc-dates-retention",
+          "title": "SQL Drill: Rising Temperature & Game Play Analysis IV — Cohort Day-1 Retention (LC 197 + 550)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 197 & 550 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/game-play-analysis-iv/",
+            "practice": "https://leetcode.com/problems/rising-temperature/"
+          },
+          "studyNote": "## Classic Product Analytics Day-1 Retention Query (FAANG Data/SDE Favorite!)\n```sql\n-- LC 550: Fraction of players who logged in the very next day after their FIRST login\nWITH first_login AS (\n  SELECT player_id, MIN(event_date) AS first_dt\n  FROM Activity\n  GROUP BY player_id\n)\nSELECT ROUND(\n  1.0 * COUNT(DISTINCT a.player_id) / COUNT(DISTINCT f.player_id), 2\n) AS fraction\nFROM first_login f\nLEFT JOIN Activity a\n  ON a.player_id = f.player_id\n AND a.event_date = f.first_dt + INTERVAL '1 day';\n```\n- **Trap on LC 197 (Rising Temp)**: Don't use `LAG()` blindly without checking `recordDate - prev_date = 1 day` — dates can have missing calendar days!"
+        },
+        {
+          "id": "cs-sql-lc-trips-users",
+          "title": "SQL Drill: Trips and Users — Multi-Join Unbanned Cancellation Rate (LC 262 Hard)",
+          "difficulty": "Hard",
+          "sourceRef": "LeetCode 262 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/trips-and-users/"
+          },
+          "studyNote": "## Joining the Same Dimension Table TWICE (Client + Driver)\n```sql\n-- LC 262: Cancellation rate of unbanned client & driver requests\nSELECT\n  t.request_at AS Day,\n  ROUND(\n    AVG(CASE WHEN t.status != 'completed' THEN 1.0 ELSE 0.0 END), 2\n  ) AS \"Cancellation Rate\"\nFROM Trips t\nJOIN Users c ON t.client_id = c.users_id AND c.banned = 'No'\nJOIN Users d ON t.driver_id = d.users_id AND d.banned = 'No'\nWHERE t.request_at BETWEEN '2013-10-01' AND '2013-10-03'\nGROUP BY t.request_at;\n```\n- **Clean Insight**: `AVG(CASE WHEN cond THEN 1.0 ELSE 0.0 END)` computes rates cleanly in one expression with zero divide-by-zero risk!"
+        },
+        {
+          "id": "cs-sql-lc-stadium-islands",
+          "title": "SQL Drill: Human Traffic of Stadium — Gaps & Islands ≥3 Consecutive Rows (LC 601 Hard)",
+          "difficulty": "Hard",
+          "sourceRef": "LeetCode 601 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/human-traffic-of-stadium/"
+          },
+          "studyNote": "## The Definitive Gaps-and-Islands Solution (Works for ANY Streak Length $K$!)\n```sql\n-- LC 601: Consecutive IDs with >= 100 people, island length >= 3\nWITH filtered AS (\n  SELECT id, visit_date, people,\n         id - ROW_NUMBER() OVER (ORDER BY id) AS grp\n  FROM Stadium\n  WHERE people >= 100\n),\ncounted AS (\n  SELECT id, visit_date, people,\n         COUNT(*) OVER (PARTITION BY grp) AS island_len\n  FROM filtered\n)\nSELECT id, visit_date, people\nFROM counted\nWHERE island_len >= 3\nORDER BY visit_date;\n```\n- **Why this beats `LAG`/`LEAD`**: Scales instantly to \"at least 10 consecutive days\" with zero extra joins!"
+        },
+        {
+          "id": "cs-sql-lc-conditional-agg",
+          "title": "SQL Drill: Monthly Transactions I & Confirmation Rate (LC 1193 + 1934 — Conditional Aggregation)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 1193 & 1934 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/confirmation-rate/",
+            "practice": "https://leetcode.com/problems/monthly-transactions-i/"
+          },
+          "studyNote": "## Left-Join Zero-Safe Rate Calculation\n```sql\n-- LC 1934: Confirmation Rate (users with 0 requests must output 0.00, NOT NULL!)\nSELECT\n  s.user_id,\n  ROUND(AVG(CASE WHEN c.action = 'confirmed' THEN 1.0 ELSE 0.0 END), 2) AS confirmation_rate\nFROM Signups s\nLEFT JOIN Confirmations c ON s.user_id = c.user_id\nGROUP BY s.user_id;\n```\n- **Key Detail**: Because `ELSE 0.0` handles `c.action IS NULL` automatically, users with zero confirmation rows cleanly evaluate to `0.00` without needing `COALESCE`!"
+        },
+        {
+          "id": "cs-sql-lc-running-moving",
+          "title": "SQL Drill: Last Person to Fit in the Bus & Restaurant Growth (LC 1204 + 1321 — Running Sum & 7-Day Window)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 1204 & 1321 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/last-person-to-fit-in-the-bus/",
+            "practice": "https://leetcode.com/problems/restaurant-growth/"
+          },
+          "studyNote": "## Cumulative Sum + Rolling 7-Day Moving Average\n```sql\n-- LC 1204: Last Person to Fit in the Bus (weight limit = 1000)\nWITH running AS (\n  SELECT person_name, turn,\n         SUM(weight) OVER (ORDER BY turn ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cum_wt\n  FROM Queue\n)\nSELECT person_name\nFROM running\nWHERE cum_wt <= 1000\nORDER BY turn DESC\nLIMIT 1;\n```\n- **On LC 1321 (Restaurant Growth)**: First `GROUP BY visited_on` to collapse multiple customers on the same day into 1 daily row, THEN apply `SUM(daily_amt) OVER (ORDER BY visited_on ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)` and skip the first 6 incomplete days!"
+        },
+        {
+          "id": "cs-sql-lc-asof-price",
+          "title": "SQL Drill: Product Price at a Given Date & Immediate Food Delivery II (LC 1164 + 1174 — Point-in-Time Lookup)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 1164 & 1174 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/product-price-at-a-given-date/",
+            "practice": "https://leetcode.com/problems/immediate-food-delivery-ii/"
+          },
+          "studyNote": "## As-Of Temporal Lookup With Default Fallback Value\n```sql\n-- LC 1164: Price of every product on 2019-08-16 (default = 10 if no prior change)\nWITH latest AS (\n  SELECT product_id, new_price,\n         ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY change_date DESC) AS rn\n  FROM Products\n  WHERE change_date <= '2019-08-16'\n)\nSELECT p.product_id, COALESCE(l.new_price, 10) AS price\nFROM (SELECT DISTINCT product_id FROM Products) p\nLEFT JOIN latest l ON p.product_id = l.product_id AND l.rn = 1;\n```\n- **Real-world link**: This exact \"latest price as-of timestamp $T$\" pattern powers financial ledgers, feature store point-in-time joins, and pricing audit systems!"
+        },
+        {
+          "id": "cs-sql-lc-union-tiebreak",
+          "title": "SQL Drill: Friend Requests II & Movie Rating (LC 602 + 1341 — `UNION ALL` Graph Degree & Tie-Breaking)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 602 & 1341 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/",
+            "practice": "https://leetcode.com/problems/movie-rating/"
+          },
+          "studyNote": "## Undirected Graph Degree via `UNION ALL`\n```sql\n-- LC 602: User with most friends (undirected edge = requester + accepter)\nWITH all_edges AS (\n  SELECT requester_id AS id FROM RequestAccepted\n  UNION ALL\n  SELECT accepter_id  AS id FROM RequestAccepted\n)\nSELECT id, COUNT(*) AS num\nFROM all_edges\nGROUP BY id\nORDER BY num DESC\nLIMIT 1;\n```\n- **Trap**: Using `UNION` instead of `UNION ALL` silently collapses duplicate IDs and returns `COUNT(*) = 1` for everyone!"
+        },
+        {
+          "id": "cs-sql-lc-tree-seats",
+          "title": "SQL Drill: Tree Node Classification & Exchange Seats (LC 608 + 626 — `CASE WHEN` Logic & Parity Swap)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 608 & 626 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/tree-node/",
+            "practice": "https://leetcode.com/problems/exchange-seats/"
+          },
+          "studyNote": "## `CASE WHEN` Hierarchy Classification & Adjacent Seat Swapping\n```sql\n-- LC 608: Root / Inner / Leaf Tree Node\nSELECT id,\n  CASE\n    WHEN p_id IS NULL THEN 'Root'\n    WHEN id IN (SELECT DISTINCT p_id FROM Tree WHERE p_id IS NOT NULL) THEN 'Inner'\n    ELSE 'Leaf'\n  END AS type\nFROM Tree;\n\n-- LC 626: Swap adjacent seats (leave last odd student untouched!)\nSELECT\n  CASE\n    WHEN id % 2 = 1 AND id = (SELECT MAX(id) FROM Seat) THEN id\n    WHEN id % 2 = 1 THEN id + 1\n    ELSE id - 1\n  END AS id,\n  student\nFROM Seat\nORDER BY id;\n```\n- **Notice**: Filtering `WHERE p_id IS NOT NULL` inside `IN (...)` protects against three-valued `NULL` traps!"
+        }
+      ]
+    },
+    {
+      "id": "cs-13-practice-systems-concurrency",
+      "title": "13 · Hands-On Practice II: Concurrency, OS Simulation, Networking & OOP Coding Drills",
+      "videoUrl": "https://www.youtube.com/watch?v=d8rmosXttTE",
+      "problems": [
+        {
+          "id": "cs-drill-lc-order-foobar",
+          "title": "Code Drill: Print in Order & Print FooBar Alternately (LC 1114 + 1115 — Barriers & Semaphores)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 1114 & 1115 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/print-foobar-alternately/",
+            "practice": "https://leetcode.com/problems/print-in-order/"
+          },
+          "studyNote": "## Thread Ordering With Two Semaphores (Zero Busy-Waiting!)\n- **LC 1114 (Print in Order)**: Start `sem2 = Semaphore(0)`, `sem3 = Semaphore(0)`. Thread 1 prints then calls `sem2.release()`; Thread 2 waits on `sem2`, prints, releases `sem3`; Thread 3 waits on `sem3`.\n- **LC 1115 (FooBar Alternately)**: Start `foo_sem = Semaphore(1)`, `bar_sem = Semaphore(0)`.\n  - `foo`: `foo_sem.acquire() → printFoo() → bar_sem.release()`\n  - `bar`: `bar_sem.acquire() → printBar() → foo_sem.release()`\n- **Also practice with Mutex + Condition Variable**: Check `while turn != 0: cv.wait()` so you master both primitives!"
+        },
+        {
+          "id": "cs-drill-lc-zero-h2o",
+          "title": "Code Drill: Print Zero Even Odd & Building H2O (LC 1116 + 1117 — Multi-Thread Synchronization)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 1116 & 1117 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/print-zero-even-odd/",
+            "practice": "https://leetcode.com/problems/building-h2o/"
+          },
+          "studyNote": "## Coordinating 3+ Heterogeneous Threads Without Deadlocks or Races\n- **LC 1116 (ZeroEvenOdd)**: 3 semaphores `s_zero(1), s_odd(0), s_even(0)`. `zero()` loops `i = 1..n`: acquires `s_zero`, prints `0`, releases `s_odd` if `i` is odd else `s_even`. Both `odd()` and `even()` release `s_zero` after printing!\n- **LC 1117 (Building H2O)**: Combine `h_sem = Semaphore(2)`, `o_sem = Semaphore(1)`, and a **3-party `Barrier(3)`**!\n  - Guarantees exactly 2 H's and 1 O enter each molecule batch, wait at the barrier until all 3 bond, then release permits cleanly for the next molecule!"
+        },
+        {
+          "id": "cs-drill-lc-dining",
+          "title": "Code Drill: The Dining Philosophers (LC 1226 — Deadlock-Free Lock Ordering)",
+          "difficulty": "Medium",
+          "sourceRef": "LeetCode 1226 (100% Free)",
+          "links": {
+            "leetcode": "https://leetcode.com/problems/the-dining-philosophers/"
+          },
+          "studyNote": "## Implementing Deadlock-Free Dining Philosophers Cleanly\n- Forks for philosopher `p` are `left = p` and `right = (p + 1) % 5`.\n- **Resource Ordering (Best!)**: Always lock `first = min(left, right)`, then `second = max(left, right)`!\n  - Philosopher 4 locks fork `0` before fork `4`, breaking the circular wait cycle completely — **zero deadlock, zero starvation, maximum parallelism** (2 philosophers eat simultaneously)!"
+        },
+        {
+          "id": "cs-drill-blocking-queue",
+          "title": "Code Drill: Thread-Safe Bounded Blocking Queue (Producer-Consumer) From Scratch",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 30 · Runnable in Pacer Python Scratchpad",
+          "links": {
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf"
+          },
+          "studyNote": "## The #1 Concurrency Coding Question at Google, Meta, Uber & Databricks!\nOpen the **Code** tab in Pacer AI for a runnable multi-threaded starter & test harness!\n### Requirements to Nail\n- Fixed capacity `cap`: `enqueue(x)` **blocks** when full; `dequeue()` **blocks** when empty.\n- Use **1 Mutex + 2 Condition Variables** (`not_full`, `not_empty`):\n  - Always guard both with **`while` loops** (spurious wakeups + Mesa semantics!).\n  - `enqueue` notifies `not_empty`; `dequeue` notifies `not_full` — avoids waking the wrong kind of thread (unlike a single CV which needs `notify_all()`)!\n- **Follow-Up**: Add `try_enqueue(x, timeout_ms)` and graceful `close()` poison-pill shutdown!"
+        },
+        {
+          "id": "cs-drill-scheduler-paging",
+          "title": "Code Drill: Simulate CPU Schedulers (RR / SRTF) & Page Replacement (FIFO / LRU / Clock)",
+          "difficulty": "Medium",
+          "sourceRef": "OSTEP Ch. 7 & 22 · Runnable in Pacer Python Scratchpad",
+          "links": {
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+            "article": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
+          },
+          "studyNote": "## Hands-On OS Verification Lab (Open Code Tab in Pacer AI!)\nNothing cements OS algorithms like coding them in 30 lines of Python and watching Belady's Anomaly happen live!\n1. **Round Robin Simulator**: Given `[(pid, arrival, burst)]` and quantum `q`, compute exact **Completion Time, TAT, Waiting Time, and Response Time** (remember: enqueue newly arriving jobs *before* re-enqueuing the preempted job!).\n2. **Page Replacement Simulator**: Run **FIFO**, **LRU**, and **Clock (Second-Chance)** on `[1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]` with 3 frames vs 4 frames and verify FIFO faults jump from **9 → 10** while LRU drops monotonically!"
+        },
+        {
+          "id": "cs-drill-bankers",
+          "title": "Code Drill: Implement Banker's Algorithm Safety Check & Wait-For Graph Deadlock Detector",
+          "difficulty": "Medium",
+          "sourceRef": "Silberschatz Ch. 8 · Runnable in Pacer Python Scratchpad",
+          "links": {
+            "article": "https://www.geeksforgeeks.org/operating-systems/bankers-algorithm-in-operating-system-2/"
+          },
+          "studyNote": "## Hands-On Deadlock Lab (Open Code Tab in Pacer AI!)\n1. **Banker's Safety Sequence**: Compute `Need = Max - Alloc`, iteratively pick unfinished process `i` where `Need[i] <= Work`, add `Alloc[i]` to `Work`, and return the safe sequence (or `None` if unsafe!).\n2. **DB Wait-For Graph Cycle Detection**: Represent lock waits as a directed graph $T_i \\to T_j$ and run 3-color DFS (`UNVISITED / VISITING / DONE`) to detect deadlock cycles in $O(V + E)$!"
+        },
+        {
+          "id": "cs-drill-cidr-http",
+          "title": "Code Drill: Bitwise CIDR Subnet Calculator & Minimal Non-Blocking HTTP/1.1 TCP Server",
+          "difficulty": "Hard",
+          "sourceRef": "Beej's Guide to Network Programming · Runnable in Pacer Python Scratchpad",
+          "links": {
+            "doc": "https://beej.us/guide/bgnet/html/"
+          },
+          "studyNote": "## Bitwise Networking & Socket Lifecycle Drill (Open Code Tab in Pacer AI!)\n1. **Bitwise CIDR Calculator**: Pack IPv4 string into a 32-bit unsigned int:\n   - `mask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF`\n   - `network = ip_int & mask`\n   - `broadcast = network | (~mask & 0xFFFFFFFF)`\n   - `usable_hosts = max(0, (1 << (32 - prefix)) - 2)`\n2. **Minimal HTTP/1.1 Server Loop**: Know the exact BSD socket syscall sequence: **`socket() → setsockopt(SO_REUSEADDR) → bind() → listen() → accept() → recv()/send() → close()`** (and multiplexing with `selectors.DefaultSelector` / `epoll`!)."
+        },
+        {
+          "id": "cs-drill-smartptr-vtable",
+          "title": "Code Drill: Custom `SharedPtr` Reference Counter, Object Pool & Manual `vtable` Dispatch",
+          "difficulty": "Hard",
+          "sourceRef": "The Cherno · CppReference · Systems C++/OOP Interview Drill",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UOB7-B2MfwA",
+            "doc": "https://en.cppreference.com/w/cpp/memory"
+          },
+          "studyNote": "## Classic Systems / C++ / Quant OOP Implementation Drill\nBe ready to write a clean custom `SharedPtr<T>` on a whiteboard in 15 minutes:\n1. Store `T* ptr` + heap-allocated `std::atomic<int>* ref_count` (shared across copies!).\n2. **Copy Constructor**: Copy both pointers, atomically increment `++(*ref_count)`.\n3. **Move Constructor**: Steal both pointers, null out `other.ptr = nullptr; other.ref_count = nullptr;` (**zero atomic ops!**).\n4. **Copy Assignment (Self-Assignment Trap!)**: Check `if (this == &other) return *this;` (or use **Copy-and-Swap idiom**!), decrement old count (delete if 0), copy new pointers & increment!\n5. **Destructor**: Decrement `--(*ref_count)`; if `0`, `delete ptr; delete ref_count;`!"
+        }
+      ]
+    },
+    {
+      "id": "cs-14-oral-numerical-mocks",
+      "title": "14 · Rapid-Fire 100-Question Oral Bank, Numerical Mastery Sheet & Timed Placement Mocks",
+      "videoUrl": "https://www.youtube.com/watch?v=dh406O2v_1c",
+      "problems": [
+        {
+          "id": "cs-oral-100-rapidfire",
+          "title": "100 Rapid-Fire CS Fundamentals Interview Traps (OS + DBMS + SQL + CN + OOP + Arch + Linux)",
+          "difficulty": "Medium",
+          "sourceRef": "Pace Top-1% Placement Rapid-Fire Bank",
+          "links": {
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+          },
+          "studyNote": "## High-Frequency Screening Traps (Drill Until Every Answer Takes <20 Seconds!)\n### Operating Systems\n- **Process vs Thread**: Isolated VA + own page table vs shared heap/FDs + own stack/registers; thread switch skips TLB flush!\n- **Zombie vs Orphan**: Zombie = exited, un-reaped by parent (keeps PID slot, `kill -9` does nothing!); Orphan = parent died, adopted by PID 1.\n- **Mutex vs Binary Semaphore**: Mutex has strict owner (supports Priority Inheritance); Semaphore has no owner (used for cross-thread signaling).\n- **Paging vs Segmentation**: Paging = fixed-size physical blocks (internal frag only, zero external frag); Segmentation = logical variable-size units (external frag).\n- **Why `while` on Condition Variable?** Spurious wakeups + Mesa semantics (another thread may consume state before you re-acquire the lock).\n- **Hard vs Soft Link**: Same inode (survives original deletion, same FS) vs new inode storing path string (breaks if target deleted, crosses FS).\n\n### DBMS & SQL\n- **`WHERE` vs `HAVING`**: Row filter before `GROUP BY` vs group filter after `GROUP BY`.\n- **`DELETE` vs `TRUNCATE` vs `DROP`**: Row-by-row DML rollbackable vs instant page dealloc DDL vs destroys table schema too.\n- **3NF vs BCNF**: 3NF allows non-superkey LHS if RHS is prime (always dependency-preserving); BCNF requires LHS to ALWAYS be a superkey (may lose dependency preservation).\n- **Why B+ Tree over B-Tree?** Higher internal fanout (no data in internal nodes → shorter height) + doubly-linked leaf list for fast range scans.\n- **Postgres vs MySQL Repeatable Read**: Postgres uses pure Snapshot Isolation (allows Write Skew); InnoDB adds Next-Key/Gap Locks for locking reads.\n- **`NOT IN` with `NULL`**: Always returns 0 rows if subquery has any `NULL` — use `NOT EXISTS`!\n\n### Computer Networks\n- **TCP vs UDP**: Connection-oriented reliable stream (20B header, flow+congestion control) vs connectionless datagrams (8B, DNS/WebRTC/QUIC).\n- **`TIME_WAIT` vs `CLOSE_WAIT`**: Normal $2\\times\\text{MSL}$ wait on active closer vs socket-close bug on passive closer!\n- **HTTP/2 vs HTTP/3**: HTTP/2 multiplexes on 1 TCP (suffers TCP HoL blocking); HTTP/3 runs QUIC over UDP (per-stream loss recovery + 1-RTT TLS 1.3 + connection migration).\n- **DNS UDP vs TCP**: UDP 53 for fast queries; TCP 53 for truncated responses >512B, DNSSEC, and Zone Transfers.\n- **`401` vs `403`**: `401` = unauthenticated (who are you?); `403` = authenticated but unauthorized (not allowed!).\n\n### OOP, Arch & Security\n- **Virtual Destructor**: Prevents leaking derived class members when deleting through a `Base*`.\n- **Java Pass-by-Value**: Passes a copy of the object reference by value!\n- **False Sharing**: Two threads mutating distinct variables on the same 64B cache line trigger MESI invalidation ping-pong!\n- **XSS vs CSRF**: XSS runs attacker JS inside your origin (defend: escaping + CSP + `HttpOnly`); CSRF abuses auto-attached cookies from another site (defend: `SameSite` + CSRF token)."
+        },
+        {
+          "id": "cs-numerical-mastery-sheet",
+          "title": "CS Numerical Mastery Sheet: Page Tables, TLB EAT, CPU Gantt, CIDR, B+ Tree Fanout, RAID & TCP BDP",
+          "difficulty": "Hard",
+          "sourceRef": "OA / GATE / FAANG Quantitative Formulas",
+          "links": {
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf"
+          },
+          "studyNote": "## Every Single Formula Asked in Campus OAs & Technical Screens!\n### 1. Virtual Memory & Page Table Sizing\n- $\\text{Offset bits} = \\log_2(\\text{Page Size})$, $\\text{Num Pages} = 2^{\\text{VA bits} - \\text{Offset bits}}$\n- $\\text{Single-level PT Size} = \\text{Num Pages} \\times \\text{PTE Size}$\n- **TLB EAT** ($k$-level PT): $\\text{EAT} = h(t_{\\text{TLB}} + t_{\\text{mem}}) + (1 - h)(t_{\\text{TLB}} + (k+1)t_{\\text{mem}})$\n- **Page Fault EAT** (fault rate $p$): $\\text{EAT} = (1 - p)\\cdot t_{\\text{mem}} + p \\cdot t_{\\text{fault}}$ *(Notice: if $t_{\\text{fault}} = 10\\text{ ms}$ and $t_{\\text{mem}} = 100\\text{ ns}$, even $p = 0.001$ makes RAM **100× slower**!)*\n\n### 2. CPU Cache & Memory Hierarchy\n- **AMAT**: $\\text{AMAT} = t_{\\text{hit}} + \\text{MissRate} \\times \\text{MissPenalty}$\n- **Cache Address Split**: $\\text{Offset} = \\log_2(\\text{Line Size})$, $\\text{Index} = \\log_2\\left(\\frac{\\text{Cache Size}}{\\text{Line Size} \\times \\text{Associativity}}\\right)$, $\\text{Tag} = \\text{Addr Bits} - \\text{Index} - \\text{Offset}$\n\n### 3. CPU Scheduling & RAID\n- $\\text{TAT} = \\text{CT} - \\text{AT}$, $\\quad \\text{WT} = \\text{TAT} - \\text{BT}$, $\\quad \\text{RT} = \\text{FirstRun} - \\text{AT}$\n- **RAID Usable Storage** ($N$ disks × $C$): RAID 0 = $NC$, RAID 1 = $C$, RAID 5 = $(N-1)C$, RAID 6 = $(N-2)C$, RAID 10 = $(N/2)C$\n\n### 4. B+ Tree Fanout & Networking\n- **B+ Tree Order $p$**: $p \\cdot P_{\\text{ptr}} + (p - 1) \\cdot K_{\\text{key}} \\le \\text{Block Size}$; Height $\\approx \\lceil \\log_p(N) \\rceil$\n- **CIDR Usable Hosts**: $2^{32 - p} - 2$; Subnet block size in active octet = $256 - \\text{octet mask}$\n- **TCP Bandwidth-Delay Product**: $\\text{BDP} = \\text{BW} \\times \\text{RTT}$; Max Throughput = $\\frac{\\text{Window}}{\\text{RTT}}$\n- **Link Utilization (Stop-and-Wait)**: $U = \\frac{T_t}{T_t + 2 T_p} = \\frac{1}{1 + 2a}$ where $T_t = L / B$ and $T_p = d / v$!"
+        },
+        {
+          "id": "cs-mock-1-placement-oa",
+          "title": "Timed Mock 1 (Campus Placement SDE-1): OS + DBMS + SQL + Networking Rapid-Fire (45m)",
+          "difficulty": "Practice",
+          "sourceRef": "Interactive Pacer AI CS Fundamentals Mock",
+          "links": {
+            "doc": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+          },
+          "studyNote": "## Placement SDE-1 CS Fundamentals Mock Blueprint (45 Min)\nClick the **Sparkles (Pacer AI)** button to launch the Timed Mock Interview Studio!\n- **0–12m (Operating Systems)**: Process vs Thread, Deadlock prevention, Virtual Memory / Paging + 1 quick TLB EAT or Round-Robin trace.\n- **12–25m (DBMS & Live SQL)**: Normalization (2NF/3NF/BCNF) + Indexes + write 1 Top-N Per Group or Anti-Join SQL query cold.\n- **25–35m (Computer Networks)**: TCP 3-way handshake, `TIME_WAIT`, DNS lookup, HTTP/2 vs HTTP/3, or a CIDR subnetting calculation.\n- **35–45m (OOP & Traps)**: Virtual functions/`vtable`, SOLID refactor, Java/Python memory & GC."
+        },
+        {
+          "id": "cs-mock-2-product-faang",
+          "title": "Timed Mock 2 (Product Co / FAANG Core): Virtual Memory + MVCC/Indexing + HTTPS + Hard SQL (45m)",
+          "difficulty": "Practice",
+          "sourceRef": "Interactive Pacer AI CS Fundamentals Mock",
+          "links": {
+            "doc": "https://15445.courses.cs.cmu.edu/fall2024/notes/19-multiversioning.pdf"
+          },
+          "studyNote": "## FAANG / Product Company Deep CS Fundamentals Mock (45 Min)\nClick **Sparkles (Pacer AI)** to run an interactive timed mock with live follow-up probes:\n- **Deep Dive 1 (DBMS Internals)**: Composite index leftmost prefix, reading an `EXPLAIN ANALYZE` plan, MVCC Snapshot Isolation vs Write Skew, and WAL/ARIES crash recovery.\n- **Deep Dive 2 (Live Hard SQL)**: Gaps-and-Islands consecutive streaks or Day-1 cohort retention without `NULL` bugs.\n- **Deep Dive 3 (OS + Networking)**: Page fault handling + `fork()` COW, `epoll` vs threads, TLS 1.3 handshake + TCP congestion control (BDP / Nagle)."
+        },
+        {
+          "id": "cs-mock-3-systems-barraiser",
+          "title": "Timed Mock 3 (Systems / Infra / HFT Bar-Raiser): Linux Kernel + Concurrency + Caches + `google.com` (60m)",
+          "difficulty": "Practice",
+          "sourceRef": "Interactive Pacer AI CS Fundamentals Mock",
+          "links": {
+            "github": "https://github.com/alex/what-happens-when"
+          },
+          "studyNote": "## Systems / Infra / HFT Bar-Raiser Mock (60 Min)\nClick **Sparkles (Pacer AI)** to stress-test top-1% systems depth:\n- **0–15m (Concurrency & Atomics)**: Implement a deadlock-free Bounded Blocking Queue or compare `futex`, CAS ABA problem, and memory barriers.\n- **15–30m (Architecture & Performance)**: Debug a 10× slowdown caused by **False Sharing** (MESI) or **Branch Misprediction** or column-major cache misses.\n- **30–45m (Linux Debugging)**: Diagnose a live prod outage (100% disk with 40% `du`, socket `CLOSE_WAIT` storm, OOM exit 137, `strace`).\n- **45–60m (End-to-End Trace)**: Full 12-step `google.com` trace from hardware IRQ through ARP, BGP Anycast, TCP/QUIC, TLS 1.3, and browser rendering!"
+        }
+      ]
+    }
+  ]
+}

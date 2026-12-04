@@ -52,7 +52,7 @@ export interface AITutorDrawerProps {
   trackTitle?: string;
   companyName?: string;
   patternTip?: string;
-  mode?: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore';
+  mode?: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
   problems?: Array<{ id: string; title: string; difficulty: string }>;
   currentProblem?: {
     id: string;
@@ -96,21 +96,30 @@ export default function AITutorDrawer({
   const effectiveChatKey = currentProblem?.id || topicKey;
   const hasStudyGuide = Boolean(currentProblem?.studyNote);
   const referenceBadge = currentProblem?.sourceRef || currentProblem?.ddiaRef;
+  const isCSFund =
+    mode === 'csfund' ||
+    Boolean(currentProblem?.id?.startsWith('cs-')) ||
+    Boolean(trackTitle?.toLowerCase().includes('cs fundamentals'));
   const isMLCore =
-    mode === 'mlcore' ||
-    Boolean(currentProblem?.id?.startsWith('ml-')) ||
-    Boolean(trackTitle?.toLowerCase().includes('core ml'));
+    !isCSFund &&
+    (mode === 'mlcore' ||
+      Boolean(currentProblem?.id?.startsWith('ml-')) ||
+      Boolean(trackTitle?.toLowerCase().includes('core ml')));
   const isAIML =
+    !isCSFund &&
     !isMLCore &&
     (mode === 'aiml' ||
       Boolean(currentProblem?.id?.startsWith('ai-')) ||
       Boolean(trackTitle?.toLowerCase().includes('ai & ml')));
   const isSystemDesign =
+    !isCSFund &&
     !isMLCore &&
     !isAIML &&
     (mode === 'sysdesign' ||
       Boolean(currentProblem?.id?.startsWith('sd-')) ||
       Boolean(trackTitle?.toLowerCase().includes('system design')));
+  const isCSSqlItem = Boolean(currentProblem?.id && currentProblem.id.startsWith('cs-sql-'));
+  const isCSDrillItem = Boolean(currentProblem?.id && currentProblem.id.startsWith('cs-drill-'));
   const isMLCodingDrill = Boolean(currentProblem?.id && currentProblem.id.startsWith('ml-drill-'));
   const isLLDItem = Boolean(
     currentProblem?.id &&
@@ -130,7 +139,9 @@ export default function AITutorDrawer({
         currentProblem.id.startsWith('ai-tokenization'))
   );
 
-  const effectiveMode: MockMode = isMLCore
+  const effectiveMode: MockMode = isCSFund
+    ? 'csfund'
+    : isMLCore
     ? 'mlcore'
     : isAIML
     ? 'aiml'
@@ -208,7 +219,14 @@ export default function AITutorDrawer({
       ? 'Rust'
       : 'Neutral';
 
-  const THINKING_MESSAGES = isMLCore
+  const THINKING_MESSAGES = isCSFund
+    ? [
+        'Pacer is tracing kernel, DB & wire mechanics…',
+        'Double-checking formulas, SQL edge cases & locks…',
+        'Pulling classic placement follow-up traps…',
+        'Writing it up…',
+      ]
+    : isMLCore
     ? [
         'Pacer is deriving it from first principles…',
         'Checking tensor shapes & numerical stability…',
@@ -653,7 +671,64 @@ export default function AITutorDrawer({
     }
   };
 
-  const starterPrompts = isMLCore
+  const starterPrompts = isCSFund
+    ? isCSSqlItem
+      ? [
+          {
+            title: 'Optimal SQL Query + Execution Plan',
+            prompt: `Write the cleanest, bug-free PostgreSQL query for "${targetTitle}" using CTEs/window functions where appropriate, and explain the exact execution order and indexes that make it fast.`,
+          },
+          {
+            title: 'Edge Cases & NULL / Tie Traps',
+            prompt: `Walk through the exact SQL edge cases (NULL three-valued logic, ties, empty tables, duplicate names, missing calendar dates) that trip candidates up on "${targetTitle}".`,
+          },
+          {
+            title: 'Trace on a Tiny Sample Table',
+            prompt: `Create a tiny 5-row sample table and trace "${targetTitle}" step-by-step from FROM/JOIN through WHERE, GROUP BY, Window Functions, and final SELECT.`,
+          },
+          {
+            title: 'Run a Live SQL Screen Mock',
+            prompt: `Run an interactive placement / FAANG SQL screen mock on "${targetTitle}". Give me the table schemas and problem statement first, then wait for my SQL query before critiquing edge cases, indexes, and scoring me.`,
+          },
+        ]
+      : isCSDrillItem
+      ? [
+          {
+            title: 'Invariants & Clean Implementation',
+            prompt: `Explain the exact synchronization / OS / networking invariants for "${targetTitle}" and write a clean, deadlock-free implementation with edge-case checks.`,
+          },
+          {
+            title: 'Deadlock, Race & Bug Walkthrough',
+            prompt: `What subtle concurrency bugs (spurious wakeups, lock-order inversion, lost wakeups, ABA, bitmask off-by-one) break naive implementations of "${targetTitle}"?`,
+          },
+          {
+            title: 'Run a Systems Coding Mock',
+            prompt: `Run an interactive systems / concurrency coding mock on "${targetTitle}". State the exact requirements and API contract first and wait for my approach/code one turn at a time before scoring me.`,
+          },
+          {
+            title: 'Compare Approaches & Trade-Offs',
+            prompt: `Compare the different ways to solve "${targetTitle}" (e.g. Mutex+CV vs Semaphores vs Lock-Free Atomics, or algorithmic trade-offs) and when interviewers prefer each.`,
+          },
+        ]
+      : [
+          {
+            title: 'Under-the-Hood Deep Dive',
+            prompt: `Explain "${targetTitle}" under the hood at a top-1% placement / FAANG systems level: exact mechanics, data structures in RAM/kernel/wire, and why real systems are built this way.`,
+          },
+          {
+            title: 'Numerical Example & Formula Trace',
+            prompt: `Give me a concrete OA / interview numerical or step-by-step state trace for "${targetTitle}" (double-checking every calculation!) so the concept is crystal clear.`,
+          },
+          {
+            title: 'Top Interview Traps & Follow-Ups',
+            prompt: `What sharp follow-up questions, trick MCQs, production debugging scenarios, and common misconceptions do interviewers probe on "${targetTitle}"?`,
+          },
+          {
+            title: 'Run a CS Fundamentals Oral Mock',
+            prompt: `Run an interactive placement / FAANG CS Fundamentals oral mock on "${targetTitle}". Ask me ONE concrete deep question first and wait for my answer before probing deeper, then give me a hiring scorecard at the end.`,
+          },
+        ]
+    : isMLCore
     ? isMLCodingDrill
       ? [
           {
@@ -858,7 +933,9 @@ export default function AITutorDrawer({
                   className={`${styles.tabBtn} ${tab === 'guide' ? styles.tabActive : ''}`}
                   onClick={() => setTab('guide')}
                   title={
-                    isMLCore
+                    isCSFund
+                      ? 'Study Guide & CS Core Notes'
+                      : isMLCore
                       ? 'Study Guide & Math Notes'
                       : isAIML
                       ? 'Study Guide & Frontier Notes'
@@ -1010,7 +1087,13 @@ export default function AITutorDrawer({
                 >
                   <Bot size={13} />
                   <span>
-                    {isMLCore
+                    {isCSFund
+                      ? isCSSqlItem
+                        ? 'Run SQL Screen Mock'
+                        : isCSDrillItem
+                        ? 'Run Systems Coding Mock'
+                        : 'Run CS Core Oral Mock'
+                      : isMLCore
                       ? isMLCodingDrill
                         ? 'Run ML Coding Screen'
                         : 'Run ML Oral Mock'
@@ -1193,7 +1276,13 @@ export default function AITutorDrawer({
                   </div>
                   <h4 className={styles.welcomeTitle}>Meet Pacer</h4>
                   <p className={styles.welcomeDesc}>
-                    {isMLCore ? (
+                    {isCSFund ? (
+                      <>
+                        Master <strong>{targetTitle}</strong> under the hood: trace OS, DBMS, SQL,
+                        Networking, OOP &amp; Architecture mechanics, test queries in the Code tab,
+                        or run a timed placement/FAANG CS oral mock.
+                      </>
+                    ) : isMLCore ? (
                       <>
                         Master <strong>{targetTitle}</strong> from first principles: derive the
                         math step-by-step, trace tensor shapes in NumPy/PyTorch, or run an
@@ -1383,7 +1472,9 @@ export default function AITutorDrawer({
               value={note}
               onChange={(e) => setNote(noteKey, e.target.value)}
               placeholder={
-                isMLCore
+                isCSFund
+                  ? 'Record your own OS/DBMS/CN formulas, SQL patterns, Linux debugging commands, or mock takeaways...'
+                  : isMLCore
                   ? 'Record your own derivations, tensor shape notes, loss/gradient formulas, or mock feedback...'
                   : isAIML
                   ? 'Record your own GPU/KV-cache math, eval rubrics, architecture trade-offs, or mock feedback...'

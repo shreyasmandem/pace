@@ -5,6 +5,7 @@ import type { Problem, ReviewState, TrackId } from '../types';
 export type CheatSheetScope =
   | 'bookmarks_notes'
   | 'due_weak'
+  | 'csfund'
   | 'mlcore'
   | 'aiml'
   | 'sysdesign';
@@ -19,6 +20,11 @@ export const CHEAT_SHEET_SCOPES: Array<{ id: CheatSheetScope; label: string; des
     id: 'due_weak',
     label: 'Due & Shaky Reviews (SM-2)',
     desc: 'All overdue/due items and cards rated Again or Hard',
+  },
+  {
+    id: 'csfund',
+    label: 'CS Fundamentals Mastery',
+    desc: 'Complete 101-item OS, DBMS, SQL, CN, OOP, Arch & Security guide',
   },
   {
     id: 'mlcore',
@@ -64,9 +70,9 @@ export function collectRevisionItems(
   const seen = new Set<string>();
 
   const targetTracks: TrackId[] =
-    scope === 'mlcore' || scope === 'aiml' || scope === 'sysdesign'
+    scope === 'csfund' || scope === 'mlcore' || scope === 'aiml' || scope === 'sysdesign'
       ? [scope]
-      : ['mlcore', 'aiml', 'sysdesign', ...TRACK_ORDER.filter((t) => !['mlcore', 'aiml', 'sysdesign'].includes(t))];
+      : ['csfund', 'mlcore', 'aiml', 'sysdesign', ...TRACK_ORDER.filter((t) => !['csfund', 'mlcore', 'aiml', 'sysdesign'].includes(t))];
 
   for (const trackId of targetTracks) {
     const track = ALL_TRACKS[trackId];

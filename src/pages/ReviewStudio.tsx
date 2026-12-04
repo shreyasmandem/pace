@@ -45,6 +45,7 @@ import styles from './ReviewStudio.module.css';
 const DECK_META: Array<{ id: DeckId; label: string }> = [
   { id: 'due', label: 'Due Today' },
   { id: 'bookmarked', label: 'Bookmarked' },
+  { id: 'csfund', label: 'CS Core' },
   { id: 'mlcore', label: 'ML & LLM' },
   { id: 'aiml', label: 'AI / ML SD' },
   { id: 'sysdesign', label: 'SysDesign' },
@@ -335,7 +336,7 @@ export default function ReviewStudio() {
             className={styles.shuffleBtn}
             onClick={() => {
               const scope: CheatSheetScope =
-                deckId === 'mlcore' || deckId === 'aiml' || deckId === 'sysdesign'
+                deckId === 'csfund' || deckId === 'mlcore' || deckId === 'aiml' || deckId === 'sysdesign'
                   ? deckId
                   : deckId === 'due'
                   ? 'due_weak'
@@ -352,7 +353,7 @@ export default function ReviewStudio() {
             className={styles.shuffleBtn}
             onClick={() => {
               const scope: CheatSheetScope =
-                deckId === 'mlcore' || deckId === 'aiml' || deckId === 'sysdesign'
+                deckId === 'csfund' || deckId === 'mlcore' || deckId === 'aiml' || deckId === 'sysdesign'
                   ? deckId
                   : deckId === 'due'
                   ? 'due_weak'
@@ -513,8 +514,8 @@ export default function ReviewStudio() {
               </h3>
               <p>
                 {deckId === 'due'
-                  ? 'You are completely caught up on SM-2 spaced repetition. Pick ML & LLM, AI / ML SD, or SysDesign above to build your review queue.'
-                  : 'Bookmark or solve problems across any track, or jump into the 336 built-in Study Guides above.'}
+                  ? 'You are completely caught up on SM-2 spaced repetition. Pick CS Core, ML & LLM, AI / ML SD, or SysDesign above to build your review queue.'
+                  : 'Bookmark or solve problems across any track, or jump into the 437 built-in Study Guides above.'}
               </p>
               <button
                 type="button"

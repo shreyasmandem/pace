@@ -29,6 +29,7 @@
   --track-sysdesign: #f472b6;
   --track-aiml: #fbbf24;
   --track-mlcore: #818cf8;
+  --track-csfund: #2dd4bf;
 
   color-scheme: dark;
   --bg: #0b0c0f;
@@ -87,6 +88,7 @@
   --track-sysdesign: #c02669;
   --track-aiml: #b45309;
   --track-mlcore: #4338ca;
+  --track-csfund: #0d9488;
   --difficulty-easy: #12915c;
   --difficulty-medium: #9a6400;
   --difficulty-hard: #c4223f;
@@ -125,6 +127,7 @@
     --track-sysdesign: #c02669;
     --track-aiml: #b45309;
     --track-mlcore: #4338ca;
+  --track-csfund: #0d9488;
     --difficulty-easy: #12915c;
     --difficulty-medium: #9a6400;
     --difficulty-hard: #c4223f;

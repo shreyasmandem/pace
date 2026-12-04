@@ -301,6 +301,8 @@ export default function TrackSheet() {
               ? 'aiml'
               : id === 'mlcore'
               ? 'mlcore'
+              : id === 'csfund'
+              ? 'csfund'
               : 'dsa'
           }
           onClose={handleCloseTutor}

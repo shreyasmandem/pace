@@ -19,7 +19,7 @@ export interface PythonScratchpadProps {
   draftKey: string;
   problemId?: string;
   title: string;
-  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore';
+  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
   onAskPacerReview: (code: string, result: PythonRunResult | null) => void;
 }
 

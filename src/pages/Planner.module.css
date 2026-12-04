@@ -544,6 +544,11 @@
   color: var(--track-mlcore);
 }
 
+.trackPill_csfund {
+  background: rgba(45, 212, 191, 0.14);
+  color: var(--track-csfund);
+}
+
 .diffEasy {
   color: var(--difficulty-easy);
   font-weight: 500;

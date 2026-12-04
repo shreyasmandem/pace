@@ -2,7 +2,7 @@ import { ALL_TRACKS, TRACK_META, TRACK_ORDER, getTopicNote } from '../data';
 import { getDueReviewIds } from './spacedRepetition';
 import type { Problem, ReviewState, TrackId } from '../types';
 
-export type DeckId = 'due' | 'bookmarked' | 'mlcore' | 'aiml' | 'sysdesign' | 'dsa' | 'all';
+export type DeckId = 'due' | 'bookmarked' | 'csfund' | 'mlcore' | 'aiml' | 'sysdesign' | 'dsa' | 'all';
 
 export interface FlashcardItem {
   id: string;
@@ -10,7 +10,7 @@ export interface FlashcardItem {
   trackShortLabel: string;
   trackLabel: string;
   accent: string;
-  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore';
+  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
   groupId: string;
   groupTitle: string;
   title: string;
@@ -22,7 +22,8 @@ export interface FlashcardItem {
   patternTip?: string;
 }
 
-function getModeForTrack(trackId: TrackId): 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' {
+function getModeForTrack(trackId: TrackId): 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' {
+  if (trackId === 'csfund') return 'csfund';
   if (trackId === 'sysdesign') return 'sysdesign';
   if (trackId === 'aiml') return 'aiml';
   if (trackId === 'mlcore') return 'mlcore';
@@ -38,6 +39,15 @@ function buildPromptCue(problem: Problem, trackId: TrackId): string {
   }
   if (problem.id.startsWith('sd-lld-') || problem.id.startsWith('sd-lc-')) {
     return 'Sketch the core entities, natural design patterns, and concurrency invariants for:';
+  }
+  if (problem.id.startsWith('cs-sql-lc-')) {
+    return 'Write the exact SQL query, check NULL / tie-breaking edge cases, and explain the execution plan for:';
+  }
+  if (problem.id.startsWith('cs-drill-')) {
+    return 'State the concurrency invariants, lock ordering, or bit/algorithm logic before coding:';
+  }
+  if (trackId === 'csfund') {
+    return 'Recall the exact under-the-hood mechanics, formulas, and classic interview traps for:';
   }
   if (trackId === 'mlcore') {
     return 'Derive from first principles and recall the core formulas, intuition, and traps for:';
@@ -104,22 +114,24 @@ export function buildAllFlashcardPools(state: {
   reviews: Record<string, ReviewState>;
 }): Record<DeckId, FlashcardItem[]> {
   const byId = new Map<string, FlashcardItem>();
+  const csfund: FlashcardItem[] = [];
   const mlcore: FlashcardItem[] = [];
   const aiml: FlashcardItem[] = [];
   const sysdesign: FlashcardItem[] = [];
   const dsa: FlashcardItem[] = [];
 
   const orderedTracks: TrackId[] = [
+    'csfund',
     'mlcore',
     'aiml',
     'sysdesign',
-    ...TRACK_ORDER.filter((t) => t !== 'mlcore' && t !== 'aiml' && t !== 'sysdesign'),
+    ...TRACK_ORDER.filter((t) => t !== 'csfund' && t !== 'mlcore' && t !== 'aiml' && t !== 'sysdesign'),
   ];
 
   for (const trackId of orderedTracks) {
     const track = ALL_TRACKS[trackId];
     if (!track) continue;
-    const isStudyGuideTrack = trackId === 'mlcore' || trackId === 'aiml' || trackId === 'sysdesign';
+    const isStudyGuideTrack = trackId === 'csfund' || trackId === 'mlcore' || trackId === 'aiml' || trackId === 'sysdesign';
 
     for (const group of track.groups) {
       for (const problem of group.problems) {
@@ -130,7 +142,9 @@ export function buildAllFlashcardPools(state: {
           byId.set(problem.id, card);
         }
 
-        if (trackId === 'mlcore') {
+        if (trackId === 'csfund') {
+          csfund.push(card);
+        } else if (trackId === 'mlcore') {
           mlcore.push(card);
         } else if (trackId === 'aiml') {
           aiml.push(card);
@@ -165,11 +179,12 @@ export function buildAllFlashcardPools(state: {
     if (c) bookmarked.push(c);
   }
 
-  const all = [...mlcore, ...aiml, ...sysdesign];
+  const all = [...csfund, ...mlcore, ...aiml, ...sysdesign];
 
   return {
     due,
     bookmarked,
+    csfund,
     mlcore,
     aiml,
     sysdesign,

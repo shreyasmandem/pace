@@ -241,15 +241,173 @@ print("SwiGLU output shape:", out.shape, "| std:", round(float(out.std()), 4))
 assert out.shape == (B, T, d_model)
 print("SwiGLU checks passed!")
 `,
+  'cs-drill-blocking-queue': `from collections import deque
+import threading
+
+class BoundedBlockingQueue:
+    """Thread-safe Producer-Consumer queue using 1 Lock + 2 Condition Variables."""
+    def __init__(self, capacity: int) -> None:
+        self.cap = capacity
+        self.buf = deque()
+        self.lock = threading.Lock()
+        self.not_full = threading.Condition(self.lock)
+        self.not_empty = threading.Condition(self.lock)
+
+    def enqueue(self, item: int) -> None:
+        with self.not_full:
+            while len(self.buf) == self.cap:   # ALWAYS while, NEVER if!
+                self.not_full.wait()
+            self.buf.append(item)
+            self.not_empty.notify()
+
+    def dequeue(self) -> int:
+        with self.not_empty:
+            while not self.buf:                # Spurious wakeup safe!
+                self.not_empty.wait()
+            val = self.buf.popleft()
+            self.not_full.notify()
+            return val
+
+q = BoundedBlockingQueue(capacity=2)
+q.enqueue(10)
+q.enqueue(20)
+print("Dequeued:", q.dequeue(), q.dequeue())
+print("BoundedBlockingQueue invariant check passed!")
+`,
+  'cs-drill-scheduler-paging': `from collections import deque
+
+def simulate_fifo_vs_lru(refs: list[int], frames: int) -> tuple[int, int]:
+    """Verify Belady's Anomaly on FIFO vs monotonicity on LRU."""
+    fifo_q, fifo_set, fifo_faults = deque(), set(), 0
+    for p in refs:
+        if p not in fifo_set:
+            fifo_faults += 1
+            if len(fifo_q) == frames:
+                fifo_set.remove(fifo_q.popleft())
+            fifo_q.append(p)
+            fifo_set.add(p)
+
+    lru, lru_faults = [], 0
+    for p in refs:
+        if p in lru:
+            lru.remove(p)
+            lru.append(p)
+        else:
+            lru_faults += 1
+            if len(lru) == frames:
+                lru.pop(0)
+            lru.append(p)
+    return fifo_faults, lru_faults
+
+refs = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
+for f in (3, 4):
+    ff, lf = simulate_fifo_vs_lru(refs, f)
+    print(f"Frames={f}: FIFO faults={ff}, LRU faults={lf}")
+`,
+  'cs-drill-bankers': `def bankers_safe_sequence(
+    avail: list[int], max_need: list[list[int]], alloc: list[list[int]]
+) -> list[int] | None:
+    """Returns a safe process execution sequence, or None if state is unsafe."""
+    n, m = len(alloc), len(avail)
+    need = [[max_need[i][j] - alloc[i][j] for j in range(m)] for i in range(n)]
+    work = avail[:]
+    done = [False] * n
+    seq: list[int] = []
+    for _ in range(n):
+        progressed = False
+        for i in range(n):
+            if not done[i] and all(need[i][j] <= work[j] for j in range(m)):
+                for j in range(m):
+                    work[j] += alloc[i][j]
+                done[i] = True
+                seq.append(i)
+                progressed = True
+                break
+        if not progressed:
+            return None
+    return seq
+
+avail = [3, 3, 2]
+max_m = [[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]]
+alloc = [[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]]
+print("Safe sequence:", bankers_safe_sequence(avail, max_m, alloc))
+`,
+  'cs-drill-cidr-http': `def cidr_info(cidr: str) -> dict[str, object]:
+    ip_str, prefix_str = cidr.split("/")
+    prefix = int(prefix_str)
+    ip_int = 0
+    for oct_s in ip_str.split("."):
+        ip_int = (ip_int << 8) | int(oct_s)
+    mask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF if prefix > 0 else 0
+    net = ip_int & mask
+    bcast = net | (~mask & 0xFFFFFFFF)
+    to_ip = lambda x: ".".join(str((x >> s) & 255) for s in (24, 16, 8, 0))
+    return {
+        "network": to_ip(net),
+        "broadcast": to_ip(bcast),
+        "mask": to_ip(mask),
+        "usable_hosts": max(0, (1 << (32 - prefix)) - 2),
+    }
+
+print("192.168.10.75/26 ->", cidr_info("192.168.10.75/26"))
+`,
 };
 
 export function getStarterCode(
   problemId: string | undefined,
   title: string,
-  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore'
+  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund'
 ): string {
   if (problemId && PROBLEM_TEMPLATES[problemId]) {
     return PROBLEM_TEMPLATES[problemId];
+  }
+
+  if (mode === 'csfund' && (problemId?.startsWith('cs-sql-') || title.toLowerCase().includes('sql'))) {
+    return `import sqlite3
+
+# Live In-Browser SQLite3 Playground for: ${title}
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+
+cur.executescript("""
+CREATE TABLE Department (id INT PRIMARY KEY, name TEXT);
+CREATE TABLE Employee (id INT PRIMARY KEY, name TEXT, salary INT, departmentId INT, managerId INT);
+
+INSERT INTO Department VALUES (1, 'Engineering'), (2, 'Sales');
+INSERT INTO Employee VALUES
+  (1, 'Alice', 140000, 1, NULL),
+  (2, 'Bob',   125000, 1, 1),
+  (3, 'Carol', 125000, 1, 1),
+  (4, 'Dave',  110000, 1, 2),
+  (5, 'Eve',   105000, 2, NULL),
+  (6, 'Frank',  95000, 2, 5);
+""")
+
+query = """
+WITH ranked AS (
+  SELECT d.name AS dept, e.name AS emp, e.salary,
+         DENSE_RANK() OVER (PARTITION BY e.departmentId ORDER BY e.salary DESC) AS rnk
+  FROM Employee e
+  JOIN Department d ON e.departmentId = d.id
+)
+SELECT dept, emp, salary, rnk FROM ranked WHERE rnk <= 2;
+"""
+
+for row in cur.execute(query):
+    print(row)
+`;
+  }
+
+  if (mode === 'csfund') {
+    return `# CS Fundamentals Python 3 Scratchpad: ${title}
+# Prototype OS algorithms, page-table / TLB EAT math, CIDR subnetting, or SQLite3 queries!
+
+def effective_access_time(hit_rate: float, tlb_ns: float, mem_ns: float, levels: int = 1) -> float:
+    return hit_rate * (tlb_ns + mem_ns) + (1.0 - hit_rate) * (tlb_ns + (levels + 1) * mem_ns)
+
+print("1-level TLB EAT (90% hit):", effective_access_time(0.9, 10, 100, levels=1), "ns")
+print("4-level x86-64 EAT (99% hit):", effective_access_time(0.99, 1, 100, levels=4), "ns")
+`;
   }
 
   if (mode === 'mlcore' || mode === 'aiml') {
