@@ -535,8 +535,8 @@ export default function Settings() {
           <div className={styles.themeOptions} style={{ flexWrap: 'wrap' }}>
             {(
               [
-                { value: 'smart', label: 'Smart Mix' },
-                { value: 'add', label: 'Add Alongside YT' },
+                { value: 'add', label: 'Keep YouTube + Coursera' },
+                { value: 'smart', label: 'Smart Replace' },
                 { value: 'off', label: 'Off' },
               ] as Array<{ value: CourseraVideoMode; label: string }>
             ).map((opt) => (

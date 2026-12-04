@@ -65,18 +65,18 @@ const BROADCAST_STORAGE_KEY = 'pace_global_broadcast';
 const DELETED_USERS_KEY = 'pace_admin_deleted_users_v1';
 const BANNED_USERS_KEY = 'pace_admin_banned_users_v1';
 export const GHOST_MODE_KEY = 'pace_admin_ghost_mode';
-export const COURSERA_MODE_KEY = 'pace_admin_coursera_mode';
+export const COURSERA_MODE_KEY = 'pace_admin_coursera_mode_v2';
 
 export type CourseraVideoMode = 'smart' | 'add' | 'off';
 
 export function getCourseraVideoMode(): CourseraVideoMode {
   try {
-    if (typeof window === 'undefined' || !window.localStorage) return 'smart';
+    if (typeof window === 'undefined' || !window.localStorage) return 'add';
     const raw = localStorage.getItem(COURSERA_MODE_KEY);
     if (raw === 'smart' || raw === 'add' || raw === 'off') return raw;
-    return 'smart';
+    return 'add';
   } catch {
-    return 'smart';
+    return 'add';
   }
 }
 
