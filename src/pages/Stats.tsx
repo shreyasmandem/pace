@@ -16,10 +16,14 @@ import {
   AlertTriangle,
   Copy,
   Check,
+  Award,
+  RotateCw,
+  Trash2,
 } from 'lucide-react';
 import { TRACK_META, ALL_TRACKS } from '../data';
 import { useAggregateStat, useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore, currentStreak } from '../state/store';
+import { getDueReviewIds } from '../lib/spacedRepetition';
 import { useAuthUser } from '../hooks/useAuth';
 import { signInWithGoogle } from '../lib/firebase';
 import {
@@ -46,6 +50,18 @@ export default function Stats() {
 
   const progress = usePaceStore((s) => s.progress || {});
   const solveLog = usePaceStore((s) => s.solveLog || {});
+  const reviews = usePaceStore((s) => s.reviews || {});
+  const mockHistory = usePaceStore((s) => s.mockHistory || []);
+  const deleteMockScorecard = usePaceStore((s) => s.deleteMockScorecard);
+  const dueReviewCount = useMemo(() => getDueReviewIds(reviews).length, [reviews]);
+  const totalReviewedCount = Object.keys(reviews).length;
+  const hireRate = useMemo(() => {
+    if (mockHistory.length === 0) return null;
+    const hires = mockHistory.filter(
+      (m) => m.hiringSignal === 'Strong Hire' || m.hiringSignal === 'Hire'
+    ).length;
+    return Math.round((hires / mockHistory.length) * 100);
+  }, [mockHistory]);
   const streak = currentStreak(solveLog);
   const maxStreak = longestStreak(solveLog);
   const solvedToday = (solveLog[new Date().toISOString().slice(0, 10)] || 0) > 0;
@@ -867,6 +883,118 @@ service cloud.firestore {
           solveLog={solveLog}
           userRank={userRank}
         />
+      )}
+
+      {/* Spaced Repetition & Mock Interview Scorecards */}
+      {(viewMode === 'progress' || viewMode === 'both') && (
+        <section className={styles.readinessBlock}>
+          <div className={styles.readinessHeader}>
+            <div className={styles.readinessTitleRow}>
+              <Award size={17} color="var(--accent)" />
+              <h2 className={styles.blockTitle} style={{ margin: 0 }}>
+                Retention &amp; Mock Interview Scorecards
+              </h2>
+            </div>
+            <Link to="/review" className={styles.reviewJumpLink}>
+              <RotateCw size={13} />
+              <span>
+                {dueReviewCount > 0 ? `Review ${dueReviewCount} due →` : 'Open Flashcard Studio →'}
+              </span>
+            </Link>
+          </div>
+
+          <div className={styles.readinessSummaryGrid}>
+            <div className={styles.readinessStat}>
+              <span className={styles.readinessStatLabel}>Spaced Reviews Due</span>
+              <span className={styles.readinessStatVal}>{dueReviewCount}</span>
+              <span className={styles.readinessStatSub}>
+                {totalReviewedCount} total items scheduled in SM-2
+              </span>
+            </div>
+            <div className={styles.readinessStat}>
+              <span className={styles.readinessStatLabel}>Timed Mocks Completed</span>
+              <span className={styles.readinessStatVal}>{mockHistory.length}</span>
+              <span className={styles.readinessStatSub}>
+                {hireRate !== null
+                  ? `${hireRate}% Hire / Strong Hire rate`
+                  : 'Run a timed mock in Pacer AI'}
+              </span>
+            </div>
+          </div>
+
+          {mockHistory.length > 0 ? (
+            <div className={styles.mockList}>
+              {mockHistory.slice(0, 8).map((card) => {
+                const signalClass =
+                  card.hiringSignal === 'Strong Hire' || card.hiringSignal === 'Hire'
+                    ? styles.signalHire
+                    : card.hiringSignal === 'Lean Hire'
+                    ? styles.signalLean
+                    : styles.signalNoHire;
+                const modeLabel =
+                  card.mode === 'mlcore'
+                    ? 'ML & LLM'
+                    : card.mode === 'aiml'
+                    ? 'AI / ML SD'
+                    : card.mode === 'sysdesign'
+                    ? 'SysDesign'
+                    : 'DSA';
+                const minsUsed = Math.max(1, Math.round(card.durationSec / 60));
+                const dateText = new Date(card.createdAt).toLocaleDateString(undefined, {
+                  month: 'short',
+                  day: 'numeric',
+                });
+
+                return (
+                  <div key={card.id} className={styles.mockCard}>
+                    <div className={styles.mockCardTop}>
+                      <div className={styles.mockCardTitleWrap}>
+                        <span className={styles.mockModeTag}>{modeLabel}</span>
+                        <strong className={styles.mockCardTitle}>{card.title}</strong>
+                      </div>
+                      <div className={styles.mockCardRight}>
+                        <span className={`${styles.signalPill} ${signalClass}`}>
+                          {card.hiringSignal}
+                        </span>
+                        <span className={`${styles.mockMetaText} mono`}>
+                          {minsUsed}m · {dateText}
+                        </span>
+                        <button
+                          type="button"
+                          className={styles.mockDeleteBtn}
+                          onClick={() => deleteMockScorecard(card.id)}
+                          title="Delete scorecard"
+                          aria-label="Delete scorecard"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    </div>
+
+                    {card.scores.length > 0 && (
+                      <div className={styles.mockDims}>
+                        {card.scores.map((s) => (
+                          <span key={s.label} className={styles.mockDimPill}>
+                            <span>{s.label}</span>
+                            <strong className="mono">{s.score}/5</strong>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {card.summary && <p className={styles.mockSummary}>{card.summary}</p>}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className={styles.mockEmpty}>
+              Open any problem or topic in <strong>Pacer AI</strong>, click the{' '}
+              <strong>Timer</strong> icon to start a 30/45/60-min timed mock, and click{' '}
+              <strong>End &amp; Grade</strong> to log your hiring scorecard here.
+            </div>
+          )}
+        </section>
       )}
 
       {/* By Track Progress Breakdown */}

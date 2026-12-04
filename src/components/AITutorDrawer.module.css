@@ -966,3 +966,361 @@
     padding-bottom: max(env(safe-area-inset-bottom, 0px), 14px);
   }
 }
+
+/* Spaced Repetition Strip in Study Guide */
+.guideReviewBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.guideReviewTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.guideReviewMeta {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.guideReviewMeta strong {
+  color: var(--accent);
+}
+
+.guideReviewRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.reviewRateBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-raised);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.reviewRateBtn small {
+  font-size: 0.66rem;
+  opacity: 0.8;
+}
+
+.reviewRateBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.reviewRateActive {
+  box-shadow: 0 0 0 1.5px currentColor;
+}
+
+.reviewRate_again {
+  color: var(--difficulty-hard);
+  border-color: color-mix(in srgb, var(--difficulty-hard) 35%, transparent);
+}
+
+.reviewRate_hard {
+  color: var(--difficulty-medium);
+  border-color: color-mix(in srgb, var(--difficulty-medium) 35%, transparent);
+}
+
+.reviewRate_good {
+  color: var(--track-nc150);
+  border-color: color-mix(in srgb, var(--track-nc150) 35%, transparent);
+}
+
+.reviewRate_easy {
+  color: var(--difficulty-easy);
+  border-color: color-mix(in srgb, var(--difficulty-easy) 35%, transparent);
+}
+
+/* Timed Mock Studio Bar */
+.mockToggleActive {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.mockBar {
+  flex: none;
+  padding: 10px var(--space-5);
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--surface-sunken);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mockTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mockTimerCluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mockClock {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+}
+
+.mockClockWarn {
+  color: var(--difficulty-medium);
+}
+
+.mockClockDone {
+  color: var(--difficulty-hard);
+}
+
+.mockDurPills {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.mockDurBtn {
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-raised);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mockDurBtnActive {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.mockControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mockPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mockSubtleBtn,
+.mockResetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mockGradeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--difficulty-easy) 42%, transparent);
+  background: color-mix(in srgb, var(--difficulty-easy) 14%, transparent);
+  color: var(--difficulty-easy);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mockGradeBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mockPhases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.mockPhaseStep {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-raised);
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+  min-width: 0;
+}
+
+.mockPhaseNum {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--surface-subtle);
+}
+
+.mockPhaseLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mockPhaseActive {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.mockPhaseActive .mockPhaseNum {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.mockPhaseDone {
+  border-color: color-mix(in srgb, var(--difficulty-easy) 35%, transparent);
+  color: var(--difficulty-easy);
+}
+
+.mockPhaseTip {
+  font-size: 0.71rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.mockPhaseTip strong {
+  color: var(--text-primary);
+}
+
+.scorecardBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  font-size: 0.72rem;
+  color: var(--text-primary);
+  flex-wrap: wrap;
+}
+
+.scorecardInfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scorecardIcon {
+  color: var(--accent);
+  flex: none;
+}
+
+.scorecardSaveBtn {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scorecardSaved {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--difficulty-easy);
+  font-weight: 600;
+}
+
+/* Voice-to-Text Mic Button */
+.micBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.micBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.micBtnListening {
+  color: #fff;
+  background: var(--difficulty-hard);
+  border-color: var(--difficulty-hard);
+  animation: pulse 1.2s infinite;
+}
+
+.voiceNotice {
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  color: var(--difficulty-medium);
+}
+
+@media (max-width: 760px) {
+  .mockBar {
+    padding: 10px var(--space-4);
+  }
+  .mockPhases {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

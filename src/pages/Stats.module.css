@@ -1026,3 +1026,214 @@
 .copyRulesBtn:hover {
   opacity: 0.9;
 }
+
+/* Retention & Mock Interview Scorecards */
+.readinessBlock {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.readinessHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.readinessTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reviewJumpLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.reviewJumpLink:hover {
+  text-decoration: underline;
+}
+
+.readinessSummaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.readinessStat {
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.readinessStatLabel {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.readinessStatVal {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.readinessStatSub {
+  font-size: 0.74rem;
+  color: var(--text-tertiary);
+}
+
+.mockList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mockCard {
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mockCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mockCardTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.mockModeTag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  flex: none;
+}
+
+.mockCardTitle {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mockCardRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.signalPill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.signalHire {
+  color: var(--difficulty-easy);
+  background: color-mix(in srgb, var(--difficulty-easy) 16%, transparent);
+}
+
+.signalLean {
+  color: var(--difficulty-medium);
+  background: color-mix(in srgb, var(--difficulty-medium) 16%, transparent);
+}
+
+.signalNoHire {
+  color: var(--difficulty-hard);
+  background: color-mix(in srgb, var(--difficulty-hard) 16%, transparent);
+}
+
+.mockMetaText {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+.mockDeleteBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+}
+
+.mockDeleteBtn:hover {
+  color: var(--difficulty-hard);
+  background: var(--surface-hover);
+}
+
+.mockDims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mockDimPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.mockDimPill strong {
+  color: var(--text-primary);
+}
+
+.mockSummary {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.mockEmpty {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}

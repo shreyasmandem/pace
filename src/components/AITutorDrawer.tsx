@@ -1,23 +1,48 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  Award,
   BookOpen,
   Bot,
   Check,
-  Copy,
+  Code2,
+  Flag,
   GraduationCap,
   Maximize2,
+  Mic,
+  MicOff,
   Minimize2,
   NotebookPen,
+  Pause,
+  Play,
   RotateCcw,
   Send,
   Sparkles,
+  Timer,
   X,
 } from 'lucide-react';
 import { usePaceStore } from '../state/store';
 import { askGroqTutor, type TutorContext } from '../lib/groq';
 import { acquireBodyScrollLock } from '../lib/bodyScrollLock';
+import {
+  CONFIDENCE_OPTIONS,
+  formatDueLabel,
+  previewNextInterval,
+} from '../lib/spacedRepetition';
+import {
+  MOCK_PHASES,
+  buildMockGradePrompt,
+  buildMockStartPrompt,
+  formatCountdown,
+  getActivePhaseIndex,
+  parseScorecardFromReply,
+  type MockMode,
+} from '../lib/mockInterview';
+import type { PythonRunResult } from '../lib/pyodideRunner';
+import type { ConfidenceRating, MockScorecard } from '../types';
 import ErrorBoundary from './ErrorBoundary';
+import MarkdownView from './MarkdownView';
+import PythonScratchpad from './PythonScratchpad';
 import styles from './AITutorDrawer.module.css';
 
 export interface AITutorDrawerProps {
@@ -38,7 +63,19 @@ export interface AITutorDrawerProps {
     ddiaRef?: string;
     sourceRef?: string;
   } | null;
+  initialTab?: 'guide' | 'tutor' | 'code' | 'notes';
   onClose: () => void;
+}
+
+interface BrowserSpeechRecognition {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: any) => void) | null;
+  onerror: ((event: any) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
 }
 
 const EMPTY_MESSAGES: any[] = [];
@@ -52,6 +89,7 @@ export default function AITutorDrawer({
   mode,
   problems,
   currentProblem,
+  initialTab,
   onClose,
 }: AITutorDrawerProps) {
   const effectiveChatKey = currentProblem?.id || topicKey;
@@ -91,7 +129,16 @@ export default function AITutorDrawer({
         currentProblem.id.startsWith('ai-tokenization'))
   );
 
-  const [tab, setTab] = useState<'guide' | 'tutor' | 'notes'>(() => {
+  const effectiveMode: MockMode = isMLCore
+    ? 'mlcore'
+    : isAIML
+    ? 'aiml'
+    : isSystemDesign
+    ? 'sysdesign'
+    : 'dsa';
+
+  const [tab, setTab] = useState<'guide' | 'tutor' | 'code' | 'notes'>(() => {
+    if (initialTab) return initialTab;
     const existingCount = usePaceStore.getState().tutorChats?.[effectiveChatKey]?.length ?? 0;
     return hasStudyGuide && existingCount === 0 ? 'guide' : 'tutor';
   });
@@ -100,10 +147,29 @@ export default function AITutorDrawer({
   const [error, setError] = useState<string | null>(null);
   const [lastFailedMessage, setLastFailedMessage] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isClosing, setIsClosing] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [thinkingStep, setThinkingStep] = useState(0);
+
+  // Timed Mock Interview Studio state
+  const defaultMockMins = effectiveMode === 'dsa' || isMLCodingDrill ? 30 : 45;
+  const [mockStudioOpen, setMockStudioOpen] = useState<boolean>(() =>
+    Boolean(currentProblem?.id && /-mock-/.test(currentProblem.id))
+  );
+  const [mockPlannedMins, setMockPlannedMins] = useState<number>(defaultMockMins);
+  const [mockElapsedSec, setMockElapsedSec] = useState<number>(0);
+  const [mockRunning, setMockRunning] = useState<boolean>(false);
+  const [pendingScorecard, setPendingScorecard] = useState<Omit<MockScorecard, 'id' | 'createdAt'> | null>(null);
+  const [savedScorecardId, setSavedScorecardId] = useState<string | null>(null);
+
+  // Voice-to-text (Web Speech API) state
+  const speechSupported =
+    typeof window !== 'undefined' &&
+    Boolean((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
+  const voiceBaseInputRef = useRef<string>('');
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -118,6 +184,9 @@ export default function AITutorDrawer({
   const touchStartRef = useRef<{ x: number; y: number; isLeftEdge: boolean } | null>(null);
 
   const tutorLanguage = usePaceStore((s) => s.tutorLanguage || 'python');
+  const review = usePaceStore((s) => (currentProblem?.id ? s.reviews?.[currentProblem.id] : undefined));
+  const rateProblemReview = usePaceStore((s) => s.rateProblemReview);
+  const saveMockScorecard = usePaceStore((s) => s.saveMockScorecard);
 
   const langDisplayName =
     tutorLanguage === 'python'
@@ -176,9 +245,90 @@ export default function AITutorDrawer({
     return () => clearInterval(interval);
   }, [loading, THINKING_MESSAGES.length]);
 
+  // Timed Mock Interview countdown ticker
+  useEffect(() => {
+    if (!mockRunning) return;
+    const totalSec = mockPlannedMins * 60;
+    const id = setInterval(() => {
+      setMockElapsedSec((prev) => {
+        if (prev + 1 >= totalSec) {
+          setMockRunning(false);
+          return totalSec;
+        }
+        return prev + 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [mockRunning, mockPlannedMins]);
+
+  // Stop voice recording cleanly on unmount or drawer close
+  const stopVoice = useCallback(() => {
+    try {
+      recognitionRef.current?.stop();
+    } catch {
+      // ignore
+    }
+    recognitionRef.current = null;
+    setIsListening(false);
+  }, []);
+
+  useEffect(() => () => stopVoice(), [stopVoice]);
+
+  const toggleVoiceInput = () => {
+    setVoiceError(null);
+    if (isListening) {
+      stopVoice();
+      return;
+    }
+    if (!speechSupported) {
+      setVoiceError('Voice input requires Chrome, Edge, or Safari with Speech Recognition.');
+      return;
+    }
+    try {
+      const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      const rec: BrowserSpeechRecognition = new SpeechRec();
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.lang = 'en-US';
+      voiceBaseInputRef.current = input.trim() ? `${input.trim()} ` : '';
+
+      rec.onresult = (event: any) => {
+        let transcript = '';
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0]?.transcript || '';
+        }
+        const combined = `${voiceBaseInputRef.current}${transcript}`;
+        setInput(combined);
+        if (textareaRef.current) {
+          textareaRef.current.style.height = 'auto';
+          textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 120)}px`;
+        }
+      };
+
+      rec.onerror = (event: any) => {
+        if (event?.error && event.error !== 'no-speech' && event.error !== 'aborted') {
+          setVoiceError(`Mic error: ${event.error}`);
+        }
+        setIsListening(false);
+      };
+
+      rec.onend = () => {
+        setIsListening(false);
+      };
+
+      recognitionRef.current = rec;
+      rec.start();
+      setIsListening(true);
+    } catch {
+      setVoiceError('Could not access microphone. Check browser mic permissions.');
+      setIsListening(false);
+    }
+  };
+
   // Handle close action (from UI button, backdrop, Escape key, or swipe gestures)
   const handleClose = useCallback(() => {
     if (isClosing) return;
+    stopVoice();
     setIsClosing(true);
 
     if (historyPushedRef.current) {
@@ -195,7 +345,7 @@ export default function AITutorDrawer({
     closingTimeoutRef.current = setTimeout(() => {
       onCloseRef.current();
     }, 240);
-  }, [isClosing]);
+  }, [isClosing, stopVoice]);
 
   // Push history state on mobile viewports only so back swipe closes drawer instead of navigating away
   useEffect(() => {
@@ -277,8 +427,6 @@ export default function AITutorDrawer({
     const isLeftEdge = touchStartRef.current.isLeftEdge;
     touchStartRef.current = null;
 
-    // Swipe right to dismiss:
-    // Started near left edge and moved right > 45px, or generic swipe right > 90px
     const isHorizontalSwipeRight =
       (isLeftEdge && deltaX > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) ||
       (deltaX > 90 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4);
@@ -294,14 +442,12 @@ export default function AITutorDrawer({
     const deltaX = touch.clientX - touchStartRef.current.x;
     const deltaY = touch.clientY - touchStartRef.current.y;
 
-    // Swipe down on header / mobile handle > 50px
     if (deltaY > 50 && deltaY > Math.abs(deltaX) * 1.2) {
       touchStartRef.current = null;
       handleClose();
       return;
     }
 
-    // Swipe right on header > 50px
     if (deltaX > 50 && deltaX > Math.abs(deltaY) * 1.2) {
       touchStartRef.current = null;
       handleClose();
@@ -309,14 +455,24 @@ export default function AITutorDrawer({
     }
   };
 
-  // Reset input, errors, and default tab whenever the active problem/topic key changes
+  // Reset input, errors, mock timer, and default tab whenever the active problem/topic key changes
   useEffect(() => {
+    stopVoice();
     setInput('');
     setError(null);
     setConfirmClear(false);
-    const existingCount = usePaceStore.getState().tutorChats?.[effectiveChatKey]?.length ?? 0;
-    setTab(hasStudyGuide && existingCount === 0 ? 'guide' : 'tutor');
-  }, [effectiveChatKey, hasStudyGuide]);
+    setMockRunning(false);
+    setMockElapsedSec(0);
+    setPendingScorecard(null);
+    setSavedScorecardId(null);
+    setMockStudioOpen(Boolean(currentProblem?.id && /-mock-/.test(currentProblem.id)));
+    if (initialTab) {
+      setTab(initialTab);
+    } else {
+      const existingCount = usePaceStore.getState().tutorChats?.[effectiveChatKey]?.length ?? 0;
+      setTab(hasStudyGuide && existingCount === 0 ? 'guide' : 'tutor');
+    }
+  }, [effectiveChatKey, hasStudyGuide, initialTab, currentProblem?.id, stopVoice]);
 
   // Zustand Store - safe defensive access with stable EMPTY_MESSAGES fallback
   const chatMessages = usePaceStore((s) => s.tutorChats?.[effectiveChatKey] ?? EMPTY_MESSAGES);
@@ -328,7 +484,6 @@ export default function AITutorDrawer({
   const note = usePaceStore((s) => (s.notes && s.notes[noteKey]) ?? '');
   const setNote = usePaceStore((s) => s.setNote);
 
-  // Auto scroll to bottom of chat
   const scrollToBottom = (smooth = true) => {
     messagesEndRef.current?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
   };
@@ -353,7 +508,8 @@ export default function AITutorDrawer({
     }
   }, [tab, effectiveChatKey]);
 
-  // Context passed to Groq
+  const targetTitle = currentProblem?.title || topicTitle;
+
   const tutorContext: TutorContext = {
     topicTitle,
     trackTitle,
@@ -362,10 +518,15 @@ export default function AITutorDrawer({
     problems: problems?.map((p) => ({ title: p.title, difficulty: p.difficulty })),
     currentProblem,
     preferredLanguage: tutorLanguage,
-    mode: isMLCore ? 'mlcore' : isAIML ? 'aiml' : isSystemDesign ? 'sysdesign' : 'dsa',
+    mode: effectiveMode,
   };
 
-  const handleSendMessage = async (textToSend?: string, isRetry = false) => {
+  const handleSendMessage = async (
+    textToSend?: string,
+    isRetry = false,
+    options?: { parseScorecard?: boolean }
+  ) => {
+    stopVoice();
     const fallbackRetry = isRetry
       ? lastFailedMessage || [...chatMessages].reverse().find((m) => m.role === 'user')?.content || ''
       : '';
@@ -390,12 +551,63 @@ export default function AITutorDrawer({
       const assistantReply = await askGroqTutor(tutorContext, history, messageContent);
 
       addTutorMessage(effectiveChatKey, { role: 'assistant', content: assistantReply });
+
+      if (options?.parseScorecard || mockStudioOpen) {
+        const parsed = parseScorecardFromReply(assistantReply, {
+          topicKey: effectiveChatKey,
+          title: targetTitle,
+          mode: effectiveMode,
+          durationSec: Math.max(60, mockElapsedSec),
+          plannedMinutes: mockPlannedMins,
+        });
+        if (parsed) {
+          setPendingScorecard(parsed);
+          setSavedScorecardId(null);
+        }
+      }
     } catch (err: any) {
       setLastFailedMessage(messageContent);
       setError(err?.message || 'Failed to connect to AI Tutor. Please try again.');
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleStartTimedMock = () => {
+    setMockStudioOpen(true);
+    setTab('tutor');
+    setMockElapsedSec(0);
+    setMockRunning(true);
+    setPendingScorecard(null);
+    setSavedScorecardId(null);
+    if (chatMessages.length === 0) {
+      handleSendMessage(buildMockStartPrompt(targetTitle, effectiveMode, mockPlannedMins));
+    }
+  };
+
+  const handleEndAndGradeMock = () => {
+    setMockRunning(false);
+    setTab('tutor');
+    handleSendMessage(buildMockGradePrompt(effectiveMode, mockElapsedSec, mockPlannedMins), false, {
+      parseScorecard: true,
+    });
+  };
+
+  const handleSaveScorecard = () => {
+    if (!pendingScorecard) return;
+    const saved = saveMockScorecard(pendingScorecard);
+    setSavedScorecardId(saved.id);
+  };
+
+  const handleAskPacerReviewCode = (code: string, result: PythonRunResult | null) => {
+    setTab('tutor');
+    const outputSummary = result
+      ? result.ok
+        ? `\n\nMy Python/NumPy run PASSED in ${result.durationMs}ms.\nStdout:\n\`\`\`text\n${(result.stdout || '(none)').slice(0, 1000)}\n\`\`\``
+        : `\n\nMy Python/NumPy run FAILED (${result.durationMs}ms).\nStderr:\n\`\`\`text\n${(result.stderr || 'Unknown error').slice(0, 1200)}\n\`\`\``
+      : '';
+    const prompt = `Review my Python implementation for "${targetTitle}". Check correctness, tensor shapes / edge cases, numerical stability, and time/space complexity. Point out exact lines to fix or optimize:\n\n\`\`\`python\n${code.slice(0, 5000)}\n\`\`\`${outputSummary}`;
+    handleSendMessage(prompt);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -412,217 +624,6 @@ export default function AITutorDrawer({
       handleSendMessage();
     }
   };
-
-  const handleCopyCode = async (code: string, key: string) => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopiedKey(key);
-      setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
-    } catch {
-      // ignore clipboard errors on restricted contexts
-    }
-  };
-
-  // Helper to render markdown text and code blocks cleanly
-  const renderFormattedContent = (content: string, messageKey: string) => {
-    if (!content || typeof content !== 'string') return null;
-    try {
-      // Split by code blocks ```lang ... ``` (supports c++, c#, objective-c, trailing spaces, CRLF)
-      const codeBlockRegex = /```([^\n`]*)\r?\n([\s\S]*?)```/g;
-      const parts: React.ReactNode[] = [];
-      let lastIndex = 0;
-      let match: RegExpExecArray | null;
-      let blockCounter = 0;
-
-      while ((match = codeBlockRegex.exec(content)) !== null) {
-        // Text before code block
-        if (match.index > lastIndex) {
-          const textSegment = content.slice(lastIndex, match.index);
-          parts.push(
-            <div key={`text-${lastIndex}`} className={styles.textBlock}>
-              {renderInlineMarkdown(textSegment)}
-            </div>
-          );
-        }
-
-        const lang = match[1].trim() || 'code';
-        const code = match[2];
-        const codeIndex = blockCounter++;
-        const blockCopyKey = `${messageKey}-${codeIndex}`;
-
-        parts.push(
-          <div key={`code-${codeIndex}`} className={styles.codeBlockWrapper}>
-            <div className={styles.codeBlockHeader}>
-              <span className={styles.codeBlockLang}>{lang}</span>
-              <button
-                type="button"
-                className={styles.copyBtn}
-                onClick={() => handleCopyCode(code, blockCopyKey)}
-                title="Copy code"
-              >
-                {copiedKey === blockCopyKey ? (
-                  <>
-                    <Check size={12} className={styles.copyCheck} />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy size={12} />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-            </div>
-            <pre className={styles.codePre}>
-              <code>{code}</code>
-            </pre>
-          </div>
-        );
-
-        lastIndex = match.index + match[0].length;
-      }
-
-      if (lastIndex < content.length) {
-        parts.push(
-          <div key={`text-end`} className={styles.textBlock}>
-            {renderInlineMarkdown(content.slice(lastIndex))}
-          </div>
-        );
-      }
-
-      return parts;
-    } catch {
-      return (
-        <div className={styles.textBlock}>
-          <p className={styles.paragraph}>{content}</p>
-        </div>
-      );
-    }
-  };
-
-  // Inline formatting helper (with clean Markdown table support)
-  const renderInlineMarkdown = (text: string) => {
-    const lines = text.split(/\r?\n/);
-    const nodes: React.ReactNode[] = [];
-    let i = 0;
-
-    while (i < lines.length) {
-      const line = lines[i];
-
-      // Markdown table: | h1 | h2 | followed by | --- | --- |
-      if (
-        line.trim().startsWith('|') &&
-        line.trim().endsWith('|') &&
-        i + 1 < lines.length &&
-        /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())
-      ) {
-        const parseRow = (r: string) =>
-          r
-            .trim()
-            .slice(1, -1)
-            .split('|')
-            .map((cell) => cell.trim());
-
-        const headers = parseRow(line);
-        const rows: string[][] = [];
-        let j = i + 2;
-        while (j < lines.length && lines[j].trim().startsWith('|') && lines[j].trim().endsWith('|')) {
-          rows.push(parseRow(lines[j]));
-          j++;
-        }
-
-        nodes.push(
-          <div key={`tbl-${i}`} className={styles.tableWrap}>
-            <table className={styles.mdTable}>
-              <thead>
-                <tr>
-                  {headers.map((h, hIdx) => (
-                    <th key={hIdx}>{formatBoldAndCode(h)}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r, rIdx) => (
-                  <tr key={rIdx}>
-                    {r.map((cell, cIdx) => (
-                      <td key={cIdx}>{formatBoldAndCode(cell)}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        );
-        i = j;
-        continue;
-      }
-
-      // Headers
-      if (line.startsWith('### ')) {
-        nodes.push(<h4 key={i} className={styles.h4}>{formatBoldAndCode(line.slice(4))}</h4>);
-      } else if (line.startsWith('## ')) {
-        nodes.push(<h3 key={i} className={styles.h3}>{formatBoldAndCode(line.slice(3))}</h3>);
-      } else if (line.startsWith('# ')) {
-        nodes.push(<h2 key={i} className={styles.h2}>{formatBoldAndCode(line.slice(2))}</h2>);
-      } else if (line.startsWith('- ') || line.startsWith('* ')) {
-        nodes.push(
-          <div key={i} className={styles.listItem}>
-            <span aria-hidden="true">• </span>
-            {formatBoldAndCode(line.slice(2))}
-          </div>
-        );
-      } else if (/^\s+-\s+/.test(line)) {
-        const trimmed = line.replace(/^\s+-\s+/, '');
-        nodes.push(
-          <div key={i} className={styles.nestedListItem}>
-            <span aria-hidden="true">◦ </span>
-            {formatBoldAndCode(trimmed)}
-          </div>
-        );
-      } else {
-        const numMatch = line.match(/^(\d+\.)\s+(.*)$/);
-        if (numMatch) {
-          nodes.push(
-            <div key={i} className={styles.numberedItem}>
-              <span className={styles.bold}>{numMatch[1]} </span>
-              {formatBoldAndCode(numMatch[2])}
-            </div>
-          );
-        } else if (!line.trim()) {
-          nodes.push(<div key={i} className={styles.spacer} />);
-        } else {
-          nodes.push(<p key={i} className={styles.paragraph}>{formatBoldAndCode(line)}</p>);
-        }
-      }
-      i++;
-    }
-
-    return nodes;
-  };
-
-  const formatBoldAndCode = (str: string): React.ReactNode => {
-    const segments = str.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
-    return segments.map((seg, i) => {
-      if (seg.startsWith('`') && seg.endsWith('`') && seg.length > 2) {
-        return <code key={i} className={styles.inlineCode}>{seg.slice(1, -1)}</code>;
-      }
-      if (seg.startsWith('**') && seg.endsWith('**') && seg.length > 4) {
-        const inner = seg.slice(2, -2);
-        return (
-          <strong key={i} className={styles.bold}>
-            {inner.includes('`') ? formatBoldAndCode(inner) : inner}
-          </strong>
-        );
-      }
-      if (seg.startsWith('*') && seg.endsWith('*') && seg.length > 2) {
-        const inner = seg.slice(1, -1);
-        return <em key={i}>{inner.includes('`') ? formatBoldAndCode(inner) : inner}</em>;
-      }
-      return seg;
-    });
-  };
-
-  const targetTitle = currentProblem?.title || topicTitle;
 
   const starterPrompts = isMLCore
     ? isMLCodingDrill
@@ -772,10 +773,22 @@ export default function AITutorDrawer({
         },
       ];
 
-  const launchPromptFromGuide = (prompt: string) => {
+  const launchPromptFromGuide = (prompt: string, isMockLaunch = false) => {
     setTab('tutor');
+    if (isMockLaunch) {
+      setMockStudioOpen(true);
+      setMockElapsedSec(0);
+      setMockRunning(true);
+      setPendingScorecard(null);
+      setSavedScorecardId(null);
+    }
     handleSendMessage(prompt);
   };
+
+  const mockPhases = MOCK_PHASES[effectiveMode];
+  const mockTotalSec = mockPlannedMins * 60;
+  const mockRemainingSec = Math.max(0, mockTotalSec - mockElapsedSec);
+  const activePhaseIdx = getActivePhaseIndex(effectiveMode, mockElapsedSec, mockPlannedMins);
 
   if (typeof document === 'undefined') return null;
 
@@ -810,7 +823,7 @@ export default function AITutorDrawer({
           </div>
 
           <div className={styles.headerControls}>
-            {/* Tab switch between Study Guide (when available), AI Tutor & manual notes */}
+            {/* Tab switch: Study Guide (when available) | Pacer AI | Python Scratchpad | Personal Notes */}
             <div className={styles.tabToggle}>
               {hasStudyGuide && (
                 <button
@@ -837,6 +850,14 @@ export default function AITutorDrawer({
                 <Bot size={14} />
               </button>
               <button
+                className={`${styles.tabBtn} ${tab === 'code' ? styles.tabActive : ''}`}
+                onClick={() => setTab('code')}
+                title="Python / NumPy Scratchpad (Pyodide)"
+                aria-label="Python Scratchpad"
+              >
+                <Code2 size={14} />
+              </button>
+              <button
                 className={`${styles.tabBtn} ${tab === 'notes' ? styles.tabActive : ''}`}
                 onClick={() => setTab('notes')}
                 title="Personal Notes"
@@ -846,6 +867,19 @@ export default function AITutorDrawer({
               </button>
             </div>
 
+            {/* Timed Mock Mode Toggle */}
+            <button
+              className={`${styles.iconBtn} ${mockStudioOpen ? styles.mockToggleActive : ''}`}
+              onClick={() => {
+                setTab('tutor');
+                setMockStudioOpen((v) => !v);
+              }}
+              title={mockStudioOpen ? 'Hide Timed Mock Studio' : 'Open Timed Mock Studio'}
+              aria-label="Timed Mock Studio"
+            >
+              <Timer size={14} />
+            </button>
+
             {/* Clear Chat Button */}
             {tab === 'tutor' && chatMessages.length > 0 && (
               <button
@@ -854,6 +888,8 @@ export default function AITutorDrawer({
                   if (confirmClear) {
                     clearTutorChat(effectiveChatKey);
                     setConfirmClear(false);
+                    setPendingScorecard(null);
+                    setSavedScorecardId(null);
                   } else {
                     setConfirmClear(true);
                     setTimeout(() => setConfirmClear(false), 3000);
@@ -891,8 +927,38 @@ export default function AITutorDrawer({
               </div>
             )}
             <div className={styles.guideBody}>
-              {renderFormattedContent(currentProblem.studyNote, `guide-${effectiveChatKey}`)}
+              <MarkdownView content={currentProblem.studyNote} idPrefix={`guide-${effectiveChatKey}`} />
             </div>
+
+            {/* Spaced Repetition Confidence Strip right inside Study Guide */}
+            {currentProblem?.id && (
+              <div className={styles.guideReviewBox}>
+                <div className={styles.guideReviewTop}>
+                  <span className={styles.starterLabel}>Spaced Repetition Confidence</span>
+                  {review && (
+                    <span className={styles.guideReviewMeta}>
+                      Next review: <strong>{formatDueLabel(review)}</strong>
+                    </span>
+                  )}
+                </div>
+                <div className={styles.guideReviewRow}>
+                  {CONFIDENCE_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.rating}
+                      type="button"
+                      className={`${styles.reviewRateBtn} ${styles[`reviewRate_${opt.rating}`]} ${
+                        review?.rating === opt.rating ? styles.reviewRateActive : ''
+                      }`}
+                      onClick={() => rateProblemReview(currentProblem.id, opt.rating as ConfidenceRating)}
+                    >
+                      <span>{opt.label}</span>
+                      <small className="mono">{previewNextInterval(review, opt.rating)}</small>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className={styles.guideActions}>
               <span className={styles.starterLabel}>Practice with Pacer AI</span>
               <div className={styles.guideActionRow}>
@@ -909,7 +975,8 @@ export default function AITutorDrawer({
                   className={styles.starterChip}
                   onClick={() =>
                     launchPromptFromGuide(
-                      (starterPrompts.find((p) => p.title.toLowerCase().includes('mock')) || starterPrompts[1]).prompt
+                      (starterPrompts.find((p) => p.title.toLowerCase().includes('mock')) || starterPrompts[1]).prompt,
+                      true
                     )
                   }
                 >
@@ -931,8 +998,164 @@ export default function AITutorDrawer({
               </div>
             </div>
           </div>
+        ) : tab === 'code' ? (
+          <PythonScratchpad
+            draftKey={effectiveChatKey}
+            problemId={currentProblem?.id}
+            title={targetTitle}
+            mode={effectiveMode}
+            onAskPacerReview={handleAskPacerReviewCode}
+          />
         ) : tab === 'tutor' ? (
           <>
+            {/* Real Timed Mock Interview Bar */}
+            {mockStudioOpen && (
+              <div className={styles.mockBar}>
+                <div className={styles.mockTopRow}>
+                  <div className={styles.mockTimerCluster}>
+                    <span
+                      className={`${styles.mockClock} mono ${
+                        mockRemainingSec === 0
+                          ? styles.mockClockDone
+                          : mockRemainingSec <= 300 && mockElapsedSec > 0
+                          ? styles.mockClockWarn
+                          : ''
+                      }`}
+                    >
+                      {formatCountdown(mockRemainingSec)}
+                    </span>
+
+                    {!mockRunning && mockElapsedSec === 0 && (
+                      <div className={styles.mockDurPills}>
+                        {[30, 45, 60].map((m) => (
+                          <button
+                            key={m}
+                            type="button"
+                            className={`${styles.mockDurBtn} ${
+                              mockPlannedMins === m ? styles.mockDurBtnActive : ''
+                            }`}
+                            onClick={() => setMockPlannedMins(m)}
+                          >
+                            {m}m
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className={styles.mockControls}>
+                    {!mockRunning ? (
+                      <button
+                        type="button"
+                        className={styles.mockPrimaryBtn}
+                        onClick={
+                          mockElapsedSec === 0
+                            ? handleStartTimedMock
+                            : () => setMockRunning(true)
+                        }
+                      >
+                        <Play size={11} fill="currentColor" />
+                        <span>{mockElapsedSec === 0 ? 'Start Mock' : 'Resume'}</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className={styles.mockSubtleBtn}
+                        onClick={() => setMockRunning(false)}
+                      >
+                        <Pause size={11} />
+                        <span>Pause</span>
+                      </button>
+                    )}
+
+                    {(mockElapsedSec > 0 || chatMessages.length > 0) && (
+                      <button
+                        type="button"
+                        className={styles.mockGradeBtn}
+                        onClick={handleEndAndGradeMock}
+                        disabled={loading}
+                        title="Finish mock & generate rubric scorecard"
+                      >
+                        <Flag size={11} />
+                        <span>End &amp; Grade</span>
+                      </button>
+                    )}
+
+                    {mockElapsedSec > 0 && (
+                      <button
+                        type="button"
+                        className={styles.mockResetBtn}
+                        onClick={() => {
+                          setMockRunning(false);
+                          setMockElapsedSec(0);
+                        }}
+                        title="Reset countdown"
+                        aria-label="Reset timer"
+                      >
+                        <RotateCcw size={11} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Live Phase Checkpoints */}
+                <div className={styles.mockPhases}>
+                  {mockPhases.map((phase, idx) => {
+                    const isDone = mockElapsedSec > 0 && idx < activePhaseIdx;
+                    const isCurrent = mockElapsedSec > 0 && idx === activePhaseIdx;
+                    return (
+                      <div
+                        key={phase.id}
+                        className={`${styles.mockPhaseStep} ${
+                          isCurrent
+                            ? styles.mockPhaseActive
+                            : isDone
+                            ? styles.mockPhaseDone
+                            : ''
+                        }`}
+                        title={phase.tip}
+                      >
+                        <span className={styles.mockPhaseNum}>{idx + 1}</span>
+                        <span className={styles.mockPhaseLabel}>{phase.shortLabel}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {mockElapsedSec > 0 && (
+                  <div className={styles.mockPhaseTip}>
+                    Now: <strong>{mockPhases[activePhaseIdx].label}</strong> — {mockPhases[activePhaseIdx].tip}
+                  </div>
+                )}
+
+                {/* Auto-detected Rubric Scorecard Save Banner */}
+                {pendingScorecard && (
+                  <div className={styles.scorecardBanner}>
+                    <div className={styles.scorecardInfo}>
+                      <Award size={14} className={styles.scorecardIcon} />
+                      <span>
+                        Signal: <strong>{pendingScorecard.hiringSignal}</strong> ·{' '}
+                        {pendingScorecard.scores.map((s) => `${s.label.split(' ')[0]} ${s.score}/5`).join(' · ')}
+                      </span>
+                    </div>
+                    {savedScorecardId ? (
+                      <span className={styles.scorecardSaved}>
+                        <Check size={12} /> Saved to Progress
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        className={styles.scorecardSaveBtn}
+                        onClick={handleSaveScorecard}
+                      >
+                        Save Scorecard
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Messages Thread */}
             <div className={styles.thread}>
               {chatMessages.length === 0 ? (
@@ -946,11 +1169,11 @@ export default function AITutorDrawer({
                       <>
                         Master <strong>{targetTitle}</strong> from first principles: derive the
                         math step-by-step, trace tensor shapes in NumPy/PyTorch, or run an
-                        interactive placement & frontier-lab oral/coding mock.
+                        interactive placement &amp; frontier-lab oral/coding mock.
                       </>
                     ) : isAIML ? (
                       <>
-                        Practice <strong>{targetTitle}</strong> for placements & frontier AI labs:
+                        Practice <strong>{targetTitle}</strong> for placements &amp; frontier AI labs:
                         run an Anthropic/OpenAI/Gemini mock interview, drill GPU/KV-cache math, or
                         code ML blocks from scratch.
                       </>
@@ -970,15 +1193,27 @@ export default function AITutorDrawer({
 
                   <div className={styles.starterPromptGrid}>
                     <span className={styles.starterLabel}>Quick prompts:</span>
-                    {starterPrompts.map((p, idx) => (
-                      <button
-                        key={idx}
-                        className={styles.starterChip}
-                        onClick={() => handleSendMessage(p.prompt)}
-                      >
-                        {p.title}
-                      </button>
-                    ))}
+                    {starterPrompts.map((p, idx) => {
+                      const isMockChip = p.title.toLowerCase().includes('mock');
+                      return (
+                        <button
+                          key={idx}
+                          className={styles.starterChip}
+                          onClick={() => {
+                            if (isMockChip) {
+                              setMockStudioOpen(true);
+                              setMockElapsedSec(0);
+                              setMockRunning(true);
+                              setPendingScorecard(null);
+                              setSavedScorecardId(null);
+                            }
+                            handleSendMessage(p.prompt);
+                          }}
+                        >
+                          {p.title}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               ) : (
@@ -999,7 +1234,7 @@ export default function AITutorDrawer({
                           {isUser ? (
                             <p className={styles.userText}>{msg.content}</p>
                           ) : (
-                            renderFormattedContent(msg.content, msg.id || String(idx))
+                            <MarkdownView content={msg.content} idPrefix={msg.id || String(idx)} />
                           )}
                         </div>
                       </div>
@@ -1042,8 +1277,9 @@ export default function AITutorDrawer({
               )}
             </div>
 
-            {/* Input Bar */}
+            {/* Input Bar with Voice-to-Text Mic */}
             <div className={styles.inputArea}>
+              {voiceError && <div className={styles.voiceNotice}>{voiceError}</div>}
               <div className={styles.inputContainer}>
                 <textarea
                   ref={textareaRef}
@@ -1052,8 +1288,29 @@ export default function AITutorDrawer({
                   value={input}
                   onChange={handleInputChange}
                   onKeyDown={handleKeyDown}
-                  placeholder={currentProblem ? `Ask about ${currentProblem.title}...` : `Ask about ${topicTitle}...`}
+                  placeholder={
+                    isListening
+                      ? 'Listening… speak your answer clearly…'
+                      : currentProblem
+                      ? `Ask about ${currentProblem.title}...`
+                      : `Ask about ${topicTitle}...`
+                  }
                 />
+                <button
+                  type="button"
+                  className={`${styles.micBtn} ${isListening ? styles.micBtnListening : ''}`}
+                  onClick={toggleVoiceInput}
+                  title={
+                    !speechSupported
+                      ? 'Voice input unavailable in this browser'
+                      : isListening
+                      ? 'Stop voice input'
+                      : 'Speak answer aloud (Web Speech API)'
+                  }
+                  aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
+                >
+                  {isListening ? <MicOff size={15} /> : <Mic size={15} />}
+                </button>
                 <button
                   className={`${styles.sendBtn} ${input.trim() && !loading ? styles.sendBtnActive : ''}`}
                   onClick={() => handleSendMessage()}

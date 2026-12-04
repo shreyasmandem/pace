@@ -7,6 +7,7 @@ import {
   BarChart3,
   Building2,
   CalendarDays,
+  Layers,
   PanelLeftClose,
   PanelLeftOpen,
   ShieldCheck,
@@ -14,6 +15,7 @@ import {
 import { TRACK_META } from '../data';
 import { useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore, currentStreak } from '../state/store';
+import { getDueReviewIds } from '../lib/spacedRepetition';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import Lane from './Lane';
 import ThemeToggle from './ThemeToggle';
@@ -26,6 +28,8 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
   const location = useLocation();
   const stats = useTrackStats();
   const solveLog = usePaceStore((s) => s.solveLog);
+  const reviews = usePaceStore((s) => s.reviews || {});
+  const dueReviewCount = getDueReviewIds(reviews).length;
   const {
     isAdmin,
     visibleTrackOrder: TRACK_ORDER,
@@ -132,6 +136,20 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
         >
           <CalendarDays size={16} />
           {!isCollapsed && <span>Roadmap &amp; Planner</span>}
+        </NavLink>
+
+        <NavLink
+          to="/review"
+          className={({ isActive }) => `${styles.utilityLink} ${isActive ? styles.active : ''}`}
+          title={isCollapsed ? 'Flashcards & Review' : undefined}
+        >
+          <Layers size={16} />
+          {!isCollapsed && (
+            <>
+              <span>Flashcards &amp; Review</span>
+              {dueReviewCount > 0 && <span className={styles.navBadge}>{dueReviewCount}</span>}
+            </>
+          )}
         </NavLink>
 
         <NavLink

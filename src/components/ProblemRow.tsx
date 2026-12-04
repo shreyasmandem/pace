@@ -1,8 +1,15 @@
-import { forwardRef, useState, type CSSProperties } from 'react';
+import { forwardRef, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { noteUserSolveIntent } from '../lib/celebrate';
-import { Bookmark, Check, Sparkles } from 'lucide-react';
-import type { Problem } from '../types';
+import { Bookmark, Check, RotateCw, Sparkles } from 'lucide-react';
+import type { ConfidenceRating, Problem } from '../types';
 import { usePaceStore } from '../state/store';
+import {
+  CONFIDENCE_OPTIONS,
+  formatDueLabel,
+  isReviewDue,
+  previewNextInterval,
+} from '../lib/spacedRepetition';
 import ResourceLinks from './ResourceLinks';
 import styles from './ProblemRow.module.css';
 
@@ -21,18 +28,74 @@ const DIFFICULTY_CLASS: Record<string, string> = {
   Practice: styles.practice,
 };
 
+const RATING_CLASS: Record<ConfidenceRating, string> = {
+  again: styles.confAgain,
+  hard: styles.confHard,
+  good: styles.confGood,
+  easy: styles.confEasy,
+};
+
 const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemRow(
   { problem, index, highlighted, onOpenNotes, onOpenTutor },
   ref
 ) {
   const solved = usePaceStore((s) => !!s.progress[problem.id]);
   const toggleProblem = usePaceStore((s) => s.toggleProblem);
+  const review = usePaceStore((s) => s.reviews?.[problem.id]);
+  const rateProblemReview = usePaceStore((s) => s.rateProblemReview);
   const hasChat = usePaceStore((s) => !!s.tutorChats?.[problem.id]?.length);
   const hasNote = usePaceStore((s) => !!s.notes?.[problem.id]?.trim());
   const bookmarked = usePaceStore((s) => !!s.bookmarks[problem.id]);
   const toggleBookmark = usePaceStore((s) => s.toggleBookmark);
 
   const [burstKey, setBurstKey] = useState(0);
+  const [popoverOpen, setPopoverOpen] = useState(false);
+  const [popoverPos, setPopoverPos] = useState<{ top: number; left: number } | null>(null);
+  const confBtnRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+
+  const due = isReviewDue(review);
+
+  useEffect(() => {
+    if (!popoverOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        popoverRef.current?.contains(target) ||
+        confBtnRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setPopoverOpen(false);
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPopoverOpen(false);
+    };
+    const handleScroll = () => setPopoverOpen(false);
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleKey);
+    window.addEventListener('scroll', handleScroll, true);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleKey);
+      window.removeEventListener('scroll', handleScroll, true);
+    };
+  }, [popoverOpen]);
+
+  const openPopover = () => {
+    if (popoverOpen) {
+      setPopoverOpen(false);
+      return;
+    }
+    const rect = confBtnRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const width = 264;
+    const left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.left));
+    const showAbove = window.innerHeight - rect.bottom < 120;
+    const top = showAbove ? rect.top - 92 : rect.bottom + 6;
+    setPopoverPos({ top, left });
+    setPopoverOpen(true);
+  };
 
   const handleToggle = () => {
     if (!solved) {
@@ -40,6 +103,11 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
       setBurstKey((k) => k + 1);
     }
     toggleProblem(problem.id);
+  };
+
+  const handleRate = (rating: ConfidenceRating) => {
+    rateProblemReview(problem.id, rating);
+    setPopoverOpen(false);
   };
 
   const handleTutorClick = () => {
@@ -59,6 +127,16 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
     problem.links?.github ||
     problem.links?.doc ||
     problem.links?.youtube;
+
+  const confLabel = review
+    ? due
+      ? 'Due'
+      : CONFIDENCE_OPTIONS.find((o) => o.rating === review.rating)?.short || 'Rated'
+    : 'Rate';
+
+  const confTitle = review
+    ? `${formatDueLabel(review)} · Interval ${review.intervalDays}d · Click to rate confidence`
+    : 'Rate recall confidence to schedule spaced repetition';
 
   return (
     <div ref={ref} className={`${styles.row} ${highlighted ? styles.highlighted : ''}`}>
@@ -96,6 +174,26 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
             {problem.title}
           </span>
         )}
+
+        {(solved || review) && (
+          <button
+            ref={confBtnRef}
+            type="button"
+            className={`${styles.confPill} ${
+              due
+                ? styles.confDue
+                : review
+                ? RATING_CLASS[review.rating]
+                : styles.confUnrated
+            }`}
+            onClick={openPopover}
+            title={confTitle}
+            aria-label={`Confidence rating: ${confLabel}`}
+          >
+            {due && <RotateCw size={9} />}
+            <span>{confLabel}</span>
+          </button>
+        )}
       </div>
 
       <span className={`${styles.difficulty} ${DIFFICULTY_CLASS[problem.difficulty] ?? styles.practice}`}>
@@ -124,6 +222,40 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
           <Bookmark size={14} fill={bookmarked ? 'currentColor' : 'none'} />
         </button>
       </div>
+
+      {popoverOpen &&
+        popoverPos &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            ref={popoverRef}
+            className={styles.confPopover}
+            style={{ top: popoverPos.top, left: popoverPos.left }}
+            role="dialog"
+            aria-label="Spaced repetition confidence"
+          >
+            <div className={styles.confPopoverTop}>
+              <span>How well did you recall this?</span>
+              {review && <span className={styles.confPopoverMeta}>{formatDueLabel(review)}</span>}
+            </div>
+            <div className={styles.confPopoverGrid}>
+              {CONFIDENCE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.rating}
+                  type="button"
+                  className={`${styles.confOptBtn} ${RATING_CLASS[opt.rating]} ${
+                    review?.rating === opt.rating ? styles.confOptActive : ''
+                  }`}
+                  onClick={() => handleRate(opt.rating)}
+                >
+                  <strong>{opt.label}</strong>
+                  <span className="mono">{previewNextInterval(review, opt.rating)}</span>
+                </button>
+              ))}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 });

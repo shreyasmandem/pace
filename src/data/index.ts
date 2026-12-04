@@ -249,6 +249,40 @@ export function getTopicNote(trackId: TrackId, groupId: string, groupTitle: stri
 
 export const ALL_TRACKS = NORMALIZED;
 
+export interface ResolvedProblemRef {
+  trackId: TrackId;
+  trackLabel: string;
+  trackShortLabel: string;
+  accent: string;
+  groupId: string;
+  groupTitle: string;
+  problem: import('../types').Problem;
+}
+
+export function findProblemById(problemId: string): ResolvedProblemRef | null {
+  for (const trackId of TRACK_ORDER) {
+    const track = NORMALIZED[trackId];
+    const meta = TRACK_META[trackId];
+    if (!track || !meta) continue;
+    for (const group of track.groups) {
+      for (const problem of group.problems) {
+        if (problem.id === problemId) {
+          return {
+            trackId,
+            trackLabel: meta.label,
+            trackShortLabel: meta.shortLabel,
+            accent: meta.accent,
+            groupId: group.id,
+            groupTitle: group.title,
+            problem,
+          };
+        }
+      }
+    }
+  }
+  return null;
+}
+
 const companyCache = new Map<string, CompanyProblem[]>();
 
 export function getCompanyMeta(id: string): CompanyMeta | undefined {

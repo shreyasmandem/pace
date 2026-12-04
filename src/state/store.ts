@@ -1,6 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { TrackId, CustomTrack } from '../types';
+import type {
+  TrackId,
+  CustomTrack,
+  ConfidenceRating,
+  ReviewState,
+  MockScorecard,
+} from '../types';
 import {
   BASE_TRACK_ORDER,
   getAllProblems,
@@ -9,6 +15,7 @@ import {
   TRACK_META,
 } from '../data';
 import { addDaysToKey, todayDateKey } from '../lib/date';
+import { scheduleReview } from '../lib/spacedRepetition';
 
 export type Theme = 'light' | 'dark' | 'system';
 
@@ -73,6 +80,8 @@ export interface PlanItem {
     neetcode?: string | null;
     article?: string | null;
     practice?: string | null;
+    github?: string | null;
+    doc?: string | null;
   };
   completed?: boolean;
 }
@@ -98,6 +107,18 @@ interface PaceState {
 
   bookmarks: Record<string, boolean>;
   toggleBookmark: (id: string) => void;
+
+  reviews: Record<string, ReviewState>;
+  rateProblemReview: (id: string, rating: ConfidenceRating) => void;
+  clearProblemReview: (id: string) => void;
+
+  mockHistory: MockScorecard[];
+  saveMockScorecard: (card: Omit<MockScorecard, 'id' | 'createdAt'> & { id?: string; createdAt?: number }) => MockScorecard;
+  deleteMockScorecard: (id: string) => void;
+
+  codeDrafts: Record<string, string>;
+  setCodeDraft: (key: string, code: string) => void;
+  clearCodeDraft: (key: string) => void;
 
   solveLog: Record<string, number>;
 
@@ -198,12 +219,14 @@ export const usePaceStore = create<PaceState>()(
           const progress = { ...state.progress };
           const notes = { ...state.notes };
           const bookmarks = { ...state.bookmarks };
+          const reviews = { ...(state.reviews || {}) };
 
           for (const id of trackProblemIds) {
             if (protectedIds.has(id)) continue;
             delete progress[id];
             delete notes[id];
             delete bookmarks[id];
+            delete reviews[id];
           }
 
           const planner = { ...state.planner };
@@ -230,6 +253,7 @@ export const usePaceStore = create<PaceState>()(
             progress,
             notes,
             bookmarks,
+            reviews,
             planner,
           };
         }),
@@ -300,13 +324,16 @@ export const usePaceStore = create<PaceState>()(
           log[day] = (log[day] || 0) + (next ? 1 : -1);
           if (log[day] <= 0) delete log[day];
           const progress = { ...state.progress };
+          const reviews = { ...(state.reviews || {}) };
           if (next) {
             progress[id] = true;
           } else {
             delete progress[id];
+            delete reviews[id];
           }
           return {
             progress,
+            reviews,
             solveLog: log,
           };
         }),
@@ -376,6 +403,52 @@ export const usePaceStore = create<PaceState>()(
           if (bookmarks[id]) delete bookmarks[id];
           else bookmarks[id] = true;
           return { bookmarks };
+        }),
+
+      reviews: {},
+      rateProblemReview: (id, rating) =>
+        set((state) => {
+          const reviews = { ...(state.reviews || {}) };
+          reviews[id] = scheduleReview(reviews[id], rating, todayISO());
+          return { reviews };
+        }),
+      clearProblemReview: (id) =>
+        set((state) => {
+          const reviews = { ...(state.reviews || {}) };
+          delete reviews[id];
+          return { reviews };
+        }),
+
+      mockHistory: [],
+      saveMockScorecard: (card) => {
+        const entry: MockScorecard = {
+          ...card,
+          id: card.id || 'mock_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          createdAt: card.createdAt || Date.now(),
+        };
+        set((state) => ({
+          mockHistory: [entry, ...(state.mockHistory || [])].slice(0, 50),
+        }));
+        return entry;
+      },
+      deleteMockScorecard: (id) =>
+        set((state) => ({
+          mockHistory: (state.mockHistory || []).filter((m) => m.id !== id),
+        })),
+
+      codeDrafts: {},
+      setCodeDraft: (key, code) =>
+        set((state) => {
+          const codeDrafts = { ...(state.codeDrafts || {}) };
+          if (code.trim()) codeDrafts[key] = code;
+          else delete codeDrafts[key];
+          return { codeDrafts };
+        }),
+      clearCodeDraft: (key) =>
+        set((state) => {
+          const codeDrafts = { ...(state.codeDrafts || {}) };
+          delete codeDrafts[key];
+          return { codeDrafts };
         }),
 
       solveLog: {},
@@ -517,12 +590,16 @@ export const usePaceStore = create<PaceState>()(
           const progress = { ...state.progress };
           const notes = { ...state.notes };
           const bookmarks = { ...state.bookmarks };
+          const reviews = { ...(state.reviews || {}) };
+          const codeDrafts = { ...(state.codeDrafts || {}) };
           for (const id of problemIds) {
             delete progress[id];
             delete notes[id];
             delete bookmarks[id];
+            delete reviews[id];
+            delete codeDrafts[id];
           }
-          return { progress, notes, bookmarks };
+          return { progress, notes, bookmarks, reviews, codeDrafts };
         }),
       resetAll: () => {
         try {
@@ -551,6 +628,9 @@ export const usePaceStore = create<PaceState>()(
           progress: {},
           notes: {},
           bookmarks: {},
+          reviews: {},
+          mockHistory: [],
+          codeDrafts: {},
           solveLog: {},
           tutorChats: {},
           planner: {},
@@ -560,13 +640,29 @@ export const usePaceStore = create<PaceState>()(
       },
 
       exportSnapshot: () => {
-        const { progress, notes, bookmarks, solveLog, tutorChats, planner, registeredTracks, customTracks, tutorLanguage } = get();
+        const {
+          progress,
+          notes,
+          bookmarks,
+          reviews,
+          mockHistory,
+          codeDrafts,
+          solveLog,
+          tutorChats,
+          planner,
+          registeredTracks,
+          customTracks,
+          tutorLanguage,
+        } = get();
         return JSON.stringify(
           {
             exportedAt: new Date().toISOString(),
             progress,
             notes,
             bookmarks,
+            reviews: reviews || {},
+            mockHistory: mockHistory || [],
+            codeDrafts: codeDrafts || {},
             solveLog,
             tutorChats: tutorChats || {},
             planner: planner || {},
@@ -590,6 +686,9 @@ export const usePaceStore = create<PaceState>()(
             progress: isPlainObject(parsed.progress) ? parsed.progress : {},
             notes: isPlainObject(parsed.notes) ? parsed.notes : {},
             bookmarks: isPlainObject(parsed.bookmarks) ? parsed.bookmarks : {},
+            reviews: isPlainObject(parsed.reviews) ? (parsed.reviews as Record<string, ReviewState>) : {},
+            mockHistory: Array.isArray(parsed.mockHistory) ? (parsed.mockHistory as MockScorecard[]) : [],
+            codeDrafts: isPlainObject(parsed.codeDrafts) ? (parsed.codeDrafts as Record<string, string>) : {},
             solveLog: isPlainObject(parsed.solveLog) ? parsed.solveLog : {},
             tutorChats: isPlainObject(parsed.tutorChats) ? parsed.tutorChats : {},
             planner: isPlainObject(parsed.planner) ? parsed.planner : {},
@@ -619,6 +718,9 @@ export const usePaceStore = create<PaceState>()(
         notes: state.notes,
         tutorChats: state.tutorChats || {},
         bookmarks: state.bookmarks,
+        reviews: state.reviews || {},
+        mockHistory: state.mockHistory || [],
+        codeDrafts: state.codeDrafts || {},
         solveLog: state.solveLog,
         planner: state.planner || {},
         registeredTracks: state.registeredTracks || [],
@@ -636,6 +738,9 @@ export const usePaceStore = create<PaceState>()(
             notes: isPlainObject(persistedState?.notes) ? persistedState.notes : {},
             tutorChats: isPlainObject(persistedState?.tutorChats) ? persistedState.tutorChats : {},
             bookmarks: isPlainObject(persistedState?.bookmarks) ? persistedState.bookmarks : {},
+            reviews: {},
+            mockHistory: Array.isArray(persistedState?.mockHistory) ? persistedState.mockHistory : [],
+            codeDrafts: isPlainObject(persistedState?.codeDrafts) ? persistedState.codeDrafts : {},
             solveLog: {},
             planner: isPlainObject(persistedState?.planner) ? persistedState.planner : {},
             registeredTracks: [],
@@ -656,6 +761,9 @@ export const usePaceStore = create<PaceState>()(
           notes: isPlainObject(persistedState?.notes) ? persistedState.notes : {},
           tutorChats: isPlainObject(persistedState?.tutorChats) ? persistedState.tutorChats : {},
           bookmarks: isPlainObject(persistedState?.bookmarks) ? persistedState.bookmarks : {},
+          reviews: isPlainObject(persistedState?.reviews) ? persistedState.reviews : {},
+          mockHistory: Array.isArray(persistedState?.mockHistory) ? persistedState.mockHistory : [],
+          codeDrafts: isPlainObject(persistedState?.codeDrafts) ? persistedState.codeDrafts : {},
           solveLog: isPlainObject(persistedState?.solveLog) ? persistedState.solveLog : {},
           planner: isPlainObject(persistedState?.planner) ? persistedState.planner : {},
           sidebarCollapsed: Boolean(persistedState?.sidebarCollapsed),

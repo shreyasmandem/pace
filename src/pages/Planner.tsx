@@ -23,11 +23,17 @@ import {
   GraduationCap,
   Scale,
   Target,
+  RotateCw,
 } from 'lucide-react';
 import { usePaceStore, currentStreak, type PlanItem } from '../state/store';
-import { TRACK_META, getA2ZSteps, getTrack } from '../data';
+import { TRACK_META, getA2ZSteps, getTrack, findProblemById } from '../data';
 import { useVisibleTracks } from '../hooks/useTrackStats';
-import type { TrackId, ProblemLinks } from '../types';
+import type { TrackId, ProblemLinks, ConfidenceRating } from '../types';
+import {
+  CONFIDENCE_OPTIONS,
+  formatDueLabel,
+  getDueReviewIds,
+} from '../lib/spacedRepetition';
 import { generateSmartPlan, type SmartPlanStrategy } from '../lib/smartPlanner';
 import {
   createGoogleCalendarUrl,
@@ -99,8 +105,47 @@ export default function Planner() {
   } = useVisibleTracks();
   const planner = usePaceStore((s) => s.planner || {});
   const progress = usePaceStore((s) => s.progress || {});
+  const reviews = usePaceStore((s) => s.reviews || {});
+  const rateProblemReview = usePaceStore((s) => s.rateProblemReview);
   const solveLog = usePaceStore((s) => s.solveLog || {});
   const streak = currentStreak(solveLog);
+
+  const dueReviewEntries = useMemo(() => {
+    const ids = getDueReviewIds(reviews, todayStr);
+    return ids
+      .map((id) => {
+        const ref = findProblemById(id);
+        if (!ref) return null;
+        return { ref, review: reviews[id] };
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+  }, [reviews, todayStr]);
+
+  const handleAddDueToToday = () => {
+    if (dueReviewEntries.length === 0) return;
+    const existingIds = new Set((planner[todayStr] || []).map((it) => it.problemId).filter(Boolean));
+    const toAdd = dueReviewEntries
+      .filter(({ ref }) => !existingIds.has(ref.problem.id))
+      .slice(0, 8)
+      .map(({ ref }) => ({
+        date: todayStr,
+        title: ref.problem.title,
+        type: 'problem' as const,
+        trackId: ref.trackId,
+        topicTitle: ref.groupTitle,
+        problemId: ref.problem.id,
+        difficulty: ref.problem.difficulty,
+        links: ref.problem.links,
+        completed: false,
+      }));
+    if (toAdd.length === 0) {
+      showToast('Due items are already in Today’s plan');
+      return;
+    }
+    addToPlan(todayStr, toAdd);
+    setSelectedDate(todayStr);
+    showToast(`Added ${toAdd.length} due review${toAdd.length === 1 ? '' : 's'} to Today`);
+  };
 
   // Add problem & subtopic modal state
   const [modalTrack, setModalTrack] = useState<TrackId>(registeredTracks[0] || 'a2z');
@@ -530,6 +575,24 @@ export default function Planner() {
           </span>
           <span className={styles.metricSub}>Consecutive solve activity</span>
         </div>
+
+        <Link to="/review?deck=due" className={styles.metricCardLink}>
+          <div className={styles.metricCard}>
+            <div className={styles.metricTop}>
+              <span>Due for Review</span>
+              <RotateCw
+                size={15}
+                color={dueReviewEntries.length > 0 ? 'var(--accent)' : 'var(--text-tertiary)'}
+              />
+            </div>
+            <span className={styles.metricValue}>{dueReviewEntries.length}</span>
+            <span className={styles.metricSub}>
+              {dueReviewEntries.length > 0
+                ? 'Open Flashcard Review →'
+                : 'All spaced reviews caught up'}
+            </span>
+          </div>
+        </Link>
       </section>
 
       {/* Horizontal Date Scrubber */}
@@ -621,6 +684,70 @@ export default function Planner() {
           })}
         </div>
       </section>
+
+      {/* Spaced Repetition Due Queue */}
+      {dueReviewEntries.length > 0 && (
+        <section className={styles.dueSection}>
+          <div className={styles.dueHeader}>
+            <div className={styles.dueTitleGroup}>
+              <RotateCw size={15} color="var(--accent)" />
+              <h2 className={styles.dueTitle}>Due for Review Today</h2>
+              <span className={styles.dueCountPill}>{dueReviewEntries.length}</span>
+            </div>
+            <div className={styles.dueActions}>
+              <button
+                type="button"
+                className={styles.subtleBtn}
+                onClick={handleAddDueToToday}
+              >
+                <Plus size={13} />
+                <span>Add to Today</span>
+              </button>
+              <Link to="/review?deck=due" className={styles.dueFlashcardBtn}>
+                <Layers size={13} />
+                <span>Flashcards</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+          </div>
+
+          <div className={styles.dueList}>
+            {dueReviewEntries.slice(0, 5).map(({ ref, review }) => (
+              <div key={ref.problem.id} className={styles.dueRow}>
+                <div className={styles.dueInfo}>
+                  <Link
+                    to={`/track/${ref.trackId}?highlight=${ref.problem.id}`}
+                    className={styles.dueProblemLink}
+                  >
+                    {ref.problem.title}
+                  </Link>
+                  <div className={styles.dueMeta}>
+                    <span className={`${styles.trackPill} ${styles[`trackPill_${ref.trackId}`] || ''}`}>
+                      {ref.trackShortLabel}
+                    </span>
+                    <span className={styles.dueOverdueTag}>{formatDueLabel(review, todayStr)}</span>
+                  </div>
+                </div>
+                <div className={styles.dueRateGroup}>
+                  {CONFIDENCE_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.rating}
+                      type="button"
+                      className={`${styles.dueRateBtn} ${styles[`dueRate_${opt.rating}`]}`}
+                      onClick={() => {
+                        rateProblemReview(ref.problem.id, opt.rating as ConfidenceRating);
+                        showToast(`Scheduled "${ref.problem.title}" (${opt.label})`);
+                      }}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Selected Day Content */}
       <section className={styles.daySection}>

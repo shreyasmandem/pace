@@ -7,6 +7,7 @@ import Stats from './pages/Stats';
 import Settings from './pages/Settings';
 import CompanySheet from './pages/CompanySheet';
 import Planner from './pages/Planner';
+import ReviewStudio from './pages/ReviewStudio';
 import AuthPage from './pages/AuthPage';
 import AdminPanel from './pages/AdminPanel';
 import { useThemeEffect } from './hooks/useTheme';
@@ -24,6 +25,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/planner" element={<Planner />} />
+          <Route path="/review" element={<ReviewStudio />} />
           <Route path="/track/:trackId" element={<TrackSheet />} />
           <Route path="/companies" element={<CompanySheet />} />
           <Route path="/company/:companyId" element={<CompanySheet />} />

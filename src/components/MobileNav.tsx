@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, Search, BarChart3, Settings, Building2, CalendarDays } from 'lucide-react';
+import { Home, Search, BarChart3, Settings, Building2, CalendarDays, Layers } from 'lucide-react';
 import styles from './MobileNav.module.css';
 
 export default function MobileNav({ onOpenSearch }: { onOpenSearch: () => void }) {
@@ -10,7 +10,7 @@ export default function MobileNav({ onOpenSearch }: { onOpenSearch: () => void }
     <nav className={styles.nav}>
       <NavLink to="/" end className={({ isActive }) => (isActive ? styles.active : styles.item)}>
         <div className={styles.iconWrapper}>
-          <Home size={18} />
+          <Home size={17} />
         </div>
         <span className={styles.label}>Home</span>
       </NavLink>
@@ -20,9 +20,19 @@ export default function MobileNav({ onOpenSearch }: { onOpenSearch: () => void }
         className={({ isActive }) => (isActive ? styles.active : styles.item)}
       >
         <div className={styles.iconWrapper}>
-          <CalendarDays size={18} />
+          <CalendarDays size={17} />
         </div>
-        <span className={styles.label}>Planner</span>
+        <span className={styles.label}>Plan</span>
+      </NavLink>
+
+      <NavLink
+        to="/review"
+        className={({ isActive }) => (isActive ? styles.active : styles.item)}
+      >
+        <div className={styles.iconWrapper}>
+          <Layers size={17} />
+        </div>
+        <span className={styles.label}>Review</span>
       </NavLink>
 
       <NavLink
@@ -30,14 +40,14 @@ export default function MobileNav({ onOpenSearch }: { onOpenSearch: () => void }
         className={`${isCompanyActive ? styles.active : styles.item}`}
       >
         <div className={styles.iconWrapper}>
-          <Building2 size={18} />
+          <Building2 size={17} />
         </div>
-        <span className={styles.label}>Companies</span>
+        <span className={styles.label}>Firms</span>
       </NavLink>
 
       <button className={styles.item} onClick={onOpenSearch} aria-label="Search problems">
         <div className={styles.iconWrapper}>
-          <Search size={18} />
+          <Search size={17} />
         </div>
         <span className={styles.label}>Search</span>
       </button>
@@ -47,9 +57,9 @@ export default function MobileNav({ onOpenSearch }: { onOpenSearch: () => void }
         className={({ isActive }) => (isActive ? styles.active : styles.item)}
       >
         <div className={styles.iconWrapper}>
-          <BarChart3 size={18} />
+          <BarChart3 size={17} />
         </div>
-        <span className={styles.label}>Progress</span>
+        <span className={styles.label}>Stats</span>
       </NavLink>
 
       <NavLink
@@ -57,9 +67,9 @@ export default function MobileNav({ onOpenSearch }: { onOpenSearch: () => void }
         className={({ isActive }) => (isActive ? styles.active : styles.item)}
       >
         <div className={styles.iconWrapper}>
-          <Settings size={18} />
+          <Settings size={17} />
         </div>
-        <span className={styles.label}>Settings</span>
+        <span className={styles.label}>More</span>
       </NavLink>
     </nav>
   );

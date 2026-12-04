@@ -2,7 +2,7 @@ import { doc, onSnapshot, setDoc, type Unsubscribe } from 'firebase/firestore';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { auth, db } from '../lib/firebase';
 import { usePaceStore, currentStreak, type ChatMessage, type PlanItem, type TrackId, type TutorLanguage } from './store';
-import type { CustomTrack } from '../types';
+import type { CustomTrack, ReviewState, MockScorecard } from '../types';
 import { syncCustomTracksRegistry } from '../data';
 import { publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard';
 import {
@@ -21,6 +21,9 @@ type SyncableState = {
   progress: Record<string, boolean>;
   notes: Record<string, string>;
   bookmarks: Record<string, boolean>;
+  reviews: Record<string, ReviewState>;
+  mockHistory: MockScorecard[];
+  codeDrafts: Record<string, string>;
   solveLog: Record<string, number>;
   planner: Record<string, PlanItem[]>;
   registeredTracks: TrackId[];
@@ -33,6 +36,9 @@ const SYNC_FIELDS: (keyof SyncableState)[] = [
   'progress',
   'notes',
   'bookmarks',
+  'reviews',
+  'mockHistory',
+  'codeDrafts',
   'solveLog',
   'planner',
   'registeredTracks',
@@ -110,12 +116,42 @@ function cleanTutorChatsMap(map: Record<string, ChatMessage[]> | undefined): Rec
   return clean;
 }
 
+function cleanReviewsMap(map: Record<string, ReviewState> | undefined): Record<string, ReviewState> {
+  const clean: Record<string, ReviewState> = {};
+  if (!map || typeof map !== 'object') return clean;
+  for (const [k, v] of Object.entries(map)) {
+    if (v && typeof v === 'object' && typeof v.nextReview === 'string' && typeof v.rating === 'string') {
+      clean[k] = v;
+    }
+  }
+  return clean;
+}
+
+function cleanMockHistoryList(list: MockScorecard[] | undefined): MockScorecard[] {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((m) => m && typeof m === 'object' && typeof m.id === 'string' && typeof m.title === 'string')
+    .slice(0, 50);
+}
+
+function cleanCodeDraftsMap(map: Record<string, string> | undefined): Record<string, string> {
+  const clean: Record<string, string> = {};
+  if (!map || typeof map !== 'object') return clean;
+  for (const [k, v] of Object.entries(map)) {
+    if (typeof v === 'string' && v.trim()) clean[k] = v;
+  }
+  return clean;
+}
+
 function pickSyncable(state: ReturnType<typeof usePaceStore.getState>): SyncableState {
   const customTracks = cleanCustomTracksMap(state.customTracks);
   return {
     progress: cleanProgressMap(state.progress),
     notes: cleanNotesMap(state.notes),
     bookmarks: cleanBookmarksMap(state.bookmarks),
+    reviews: cleanReviewsMap(state.reviews),
+    mockHistory: cleanMockHistoryList(state.mockHistory),
+    codeDrafts: cleanCodeDraftsMap(state.codeDrafts),
     solveLog: state.solveLog || {},
     planner: cleanPlannerMap(state.planner),
     registeredTracks: cleanRegisteredTracks(state.registeredTracks, customTracks),
@@ -260,6 +296,9 @@ function pushToFirestore(uid: string) {
       progress: payload.progress,
       notes: payload.notes,
       bookmarks: payload.bookmarks,
+      reviews: payload.reviews,
+      mockHistory: payload.mockHistory,
+      codeDrafts: payload.codeDrafts,
       solveLog: payload.solveLog,
       planner: payload.planner,
       registeredTracks: payload.registeredTracks,
@@ -275,6 +314,9 @@ function pushToFirestore(uid: string) {
         'progress',
         'notes',
         'bookmarks',
+        'reviews',
+        'mockHistory',
+        'codeDrafts',
         'solveLog',
         'planner',
         'registeredTracks',
@@ -414,6 +456,9 @@ async function startSyncing(user: User) {
           progress: {},
           notes: cleanNotesMap(remoteData.notes),
           bookmarks: cleanBookmarksMap(remoteData.bookmarks),
+          reviews: {},
+          mockHistory: cleanMockHistoryList(remoteData.mockHistory),
+          codeDrafts: cleanCodeDraftsMap(remoteData.codeDrafts),
           solveLog: {},
           planner: cleanPlannerMap(remoteData.planner),
           registeredTracks: [],
@@ -451,6 +496,9 @@ async function startSyncing(user: User) {
           Object.keys(local.progress).length > 0 ||
           Object.keys(local.bookmarks).length > 0 ||
           Object.keys(local.notes).length > 0 ||
+          Object.keys(local.reviews).length > 0 ||
+          local.mockHistory.length > 0 ||
+          Object.keys(local.codeDrafts).length > 0 ||
           Object.keys(local.planner).length > 0 ||
           local.registeredTracks.length > 0 ||
           Object.keys(local.customTracks || {}).length > 0 ||
@@ -469,6 +517,13 @@ async function startSyncing(user: User) {
               ...cleanRegisteredTracks(local.registeredTracks, mergedCustomTracks),
             ])
           );
+          const mergedMockMap = new Map<string, MockScorecard>();
+          for (const m of cleanMockHistoryList(remoteData.mockHistory)) mergedMockMap.set(m.id, m);
+          for (const m of local.mockHistory) mergedMockMap.set(m.id, m);
+          const mergedMocks = [...mergedMockMap.values()]
+            .sort((a, b) => b.createdAt - a.createdAt)
+            .slice(0, 50);
+
           const merged: SyncableState = {
             progress: {
               ...cleanProgressMap(remoteData.progress),
@@ -481,6 +536,15 @@ async function startSyncing(user: User) {
             bookmarks: {
               ...cleanBookmarksMap(remoteData.bookmarks),
               ...local.bookmarks,
+            },
+            reviews: {
+              ...cleanReviewsMap(remoteData.reviews),
+              ...local.reviews,
+            },
+            mockHistory: mergedMocks,
+            codeDrafts: {
+              ...cleanCodeDraftsMap(remoteData.codeDrafts),
+              ...local.codeDrafts,
             },
             solveLog: mergeSolveLog(local.solveLog, remoteData.solveLog),
             planner: {
@@ -516,6 +580,9 @@ async function startSyncing(user: User) {
         progress: cleanProgressMap(remoteData.progress),
         notes: cleanNotesMap(remoteData.notes),
         bookmarks: cleanBookmarksMap(remoteData.bookmarks),
+        reviews: cleanReviewsMap(remoteData.reviews),
+        mockHistory: cleanMockHistoryList(remoteData.mockHistory),
+        codeDrafts: cleanCodeDraftsMap(remoteData.codeDrafts),
         solveLog: remoteData.solveLog || {},
         planner: cleanPlannerMap(remoteData.planner),
         registeredTracks: cleanRegisteredTracks(remoteData.registeredTracks, remoteCustomTracks),

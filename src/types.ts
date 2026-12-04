@@ -130,3 +130,29 @@ export interface CompanyProblem {
   timeframe?: string;
   links: ProblemLinks;
 }
+
+export type ConfidenceRating = 'again' | 'hard' | 'good' | 'easy';
+
+export interface ReviewState {
+  rating: ConfidenceRating;
+  intervalDays: number;
+  easeFactor: number;
+  repetitions: number;
+  lastReviewed: string; // YYYY-MM-DD
+  nextReview: string; // YYYY-MM-DD
+}
+
+export type HiringSignal = 'Strong Hire' | 'Hire' | 'Lean Hire' | 'Lean No Hire' | 'No Hire';
+
+export interface MockScorecard {
+  id: string;
+  topicKey: string;
+  title: string;
+  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore';
+  durationSec: number;
+  plannedMinutes: number;
+  hiringSignal: HiringSignal;
+  scores: Array<{ label: string; score: number }>;
+  summary: string;
+  createdAt: number;
+}

@@ -1457,3 +1457,184 @@
   border-radius: 4px;
   flex-shrink: 0;
 }
+
+/* Spaced Repetition Due Queue */
+.metricCardLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.metricCardLink .metricCard {
+  height: 100%;
+  transition: border-color 0.15s var(--easing), transform 0.15s var(--easing);
+}
+
+.metricCardLink:hover .metricCard {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.dueSection {
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dueHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.dueTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dueTitle {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.dueCountPill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.dueActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dueFlashcardBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.dueFlashcardBtn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.dueList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dueRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  flex-wrap: wrap;
+}
+
+.dueInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.dueProblemLink {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dueProblemLink:hover {
+  color: var(--accent);
+}
+
+.dueMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+}
+
+.dueOverdueTag {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dueRateGroup {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.dueRateBtn {
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--bg-raised);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.dueRateBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.dueRate_again {
+  color: var(--difficulty-hard);
+  border-color: color-mix(in srgb, var(--difficulty-hard) 35%, transparent);
+}
+
+.dueRate_hard {
+  color: var(--difficulty-medium);
+  border-color: color-mix(in srgb, var(--difficulty-medium) 35%, transparent);
+}
+
+.dueRate_good {
+  color: var(--track-nc150);
+  border-color: color-mix(in srgb, var(--track-nc150) 35%, transparent);
+}
+
+.dueRate_easy {
+  color: var(--difficulty-easy);
+  border-color: color-mix(in srgb, var(--difficulty-easy) 35%, transparent);
+}

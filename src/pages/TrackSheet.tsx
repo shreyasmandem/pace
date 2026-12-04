@@ -4,6 +4,7 @@ import { Check, Lock, Search, Sparkles, Trash2 } from 'lucide-react';
 import { getTopicNote, getTrack, TRACK_META, getCustomTrack } from '../data';
 import { useDifficultyBreakdown, useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore } from '../state/store';
+import { isReviewDue } from '../lib/spacedRepetition';
 import type { TrackId, Problem } from '../types';
 import Lane from '../components/Lane';
 import TopicSection from '../components/TopicSection';
@@ -12,7 +13,7 @@ import ConfirmDialog from '../components/ConfirmDialog';
 import styles from './TrackSheet.module.css';
 
 const BASE_DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'];
-const STATUSES = ['All', 'Solved', 'Unsolved'];
+const STATUSES = ['All', 'Solved', 'Unsolved', 'Due'];
 
 interface TutorSessionState {
   topicKey: string;
@@ -46,6 +47,7 @@ export default function TrackSheet() {
   }, []);
 
   const progress = usePaceStore((s) => s.progress);
+  const reviews = usePaceStore((s) => s.reviews || {});
   const customTracks = usePaceStore((s) => s.customTracks);
   const deleteCustomTrack = usePaceStore((s) => s.deleteCustomTrack);
   const { visibleRegisteredTracks: registeredTracks } = useVisibleTracks();
@@ -62,6 +64,16 @@ export default function TrackSheet() {
   );
   const difficulties = hasPractice ? [...BASE_DIFFICULTIES, 'Practice'] : BASE_DIFFICULTIES;
 
+  const dueCount = useMemo(() => {
+    let n = 0;
+    for (const g of track.groups) {
+      for (const p of g.problems) {
+        if (isReviewDue(reviews[p.id])) n++;
+      }
+    }
+    return n;
+  }, [track.groups, reviews]);
+
   const filteredGroups = useMemo(() => {
     const q = query.trim().toLowerCase();
     return track.groups
@@ -72,12 +84,13 @@ export default function TrackSheet() {
           const solved = !!progress[p.id];
           if (status === 'Solved' && !solved) return false;
           if (status === 'Unsolved' && solved) return false;
+          if (status === 'Due' && !isReviewDue(reviews[p.id])) return false;
           return true;
         });
         return { ...group, problems };
       })
       .filter((g) => g.problems.length > 0);
-  }, [track.groups, query, difficulty, status, progress]);
+  }, [track.groups, query, difficulty, status, progress, reviews]);
 
   if (!isValidTrack) {
     return <Navigate to="/" replace />;
@@ -230,7 +243,7 @@ export default function TrackSheet() {
               className={`${styles.chip} ${status === s ? styles.chipActive : ''}`}
               onClick={() => setStatus(s)}
             >
-              {s}
+              {s === 'Due' && dueCount > 0 ? `Due (${dueCount})` : s}
             </button>
           ))}
         </div>
@@ -248,7 +261,7 @@ export default function TrackSheet() {
             accent={meta.accent}
             note={getTopicNote(id, group.id, group.title)}
             defaultOpen={i === 0 && !query && difficulty === 'All' && status === 'All'}
-            forceOpen={Boolean(query.trim())}
+            forceOpen={Boolean(query.trim()) || status === 'Due'}
             highlightId={highlightId}
             onOpenTutor={(session) => {
               setTutorSession({
