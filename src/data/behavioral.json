@@ -1,0 +1,700 @@
+{
+  "trackId": "behavioral",
+  "title": "Behavioral, HM & Project Deep-Dive Mastery",
+  "groups": [
+    {
+      "id": "beh-01-story-architecture",
+      "title": "01 · Behavioral Foundations: STARL, Signal Rubrics & Master Story Matrix",
+      "videoUrl": "https://www.youtube.com/watch?v=8hpSMnCwCxY",
+      "problems": [
+        {
+          "id": "beh-signal-rubric",
+          "title": "How Interviewers Actually Grade You: BARS Rubrics, Hiring Committees & Signal Axes",
+          "difficulty": "Easy",
+          "sourceRef": "Tech Interview Handbook · Dan Croitor · Ex-FAANG Rubrics",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8hpSMnCwCxY",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-rubrics/",
+            "article": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Behavioral Rounds Are NOT \"Vibe Checks\" — They Are Evidence Audits\nAt Big Tech, frontier AI labs, and top quant/product firms, behavioral rounds determine **both** the hire/no-hire bar AND your **level (L3 vs L4 vs L5 — a 30–60% TC swing)**. Interviewers do not score \"charm\"; they fill a **BARS (Behaviorally Anchored Rating Scale)** packet that a Hiring Committee reads cold.\n\n| Signal Axis | Weak / Down-Level Signal | Top 1% Strong-Hire Signal |\n| :--- | :--- | :--- |\n| **Ownership** | Says \"we decided\", waited to be assigned tickets, blamed PM/legacy code | Owned the outcome end-to-end, spotted risk unprompted, took accountability |\n| **Scope & Ambiguity** | Needed step-by-step specs; solved a single isolated bug | Turned vague problem into written RFC, aligned 2+ stakeholders, phased rollout |\n| **Engineering Judgment** | Picked first tech that came to mind; couldn't defend alternatives | Quantified 2–3 trade-offs (latency/cost/complexity) and stated why alternatives lost |\n| **Collaboration** | Won arguments by force, or silently caved without pushing back | Used benchmarks/data to resolve conflict, preserved relationships, elevated teammates |\n| **Self-Awareness** | \"I have no weaknesses\"; defensive under follow-up probes | Names specific mistakes calmly and shows **systemic guardrails** built afterward |\n\n### The Bar Raiser / Committee Litmus Test\nEvery packet question reduces to 3 checks:\n1. **Did this candidate actually do the work?** (Specificity beats adjectives 100% of the time.)\n2. **What is the complexity ceiling of what they've navigated?** (Sets your level.)\n3. **Would senior engineers trust them with an ambiguous P0 on Friday at 5 PM?**"
+        },
+        {
+          "id": "beh-starl-framework",
+          "title": "Mastering STARL / CARL: Pacing Budget, Signposting & Killing the \"We\" Trap",
+          "difficulty": "Easy",
+          "sourceRef": "Aced (Exponent) · interviewing.io · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=iC7ioNxRIsk",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/",
+            "article": "https://www.youtube.com/watch?v=PJKYqLP6MRE"
+          },
+          "studyNote": "## The STARL Time Budget (Target: 2:30 – 3:15 Per Story)\nMost candidates spend 70% of their answer explaining background context and rush the actual engineering decisions in 15 seconds. Invert that ratio completely:\n\n```mermaid\nflowchart LR\n    S[\"Situation (20–30s)<br/>1–2 sentences: scale + stakes\"] --> T[\"Task (15–20s)<br/>YOUR exact mandate & constraint\"]\n    T --> A[\"Action (90–120s)<br/>3 numbered decisions YOU made\"]\n    A --> R[\"Result (25–30s)<br/>Hard metrics before vs after\"]\n    R --> L[\"Learning / Systemic Fix (15–20s)<br/>Process or architecture changed\"]\n```\n\n### 5 Rules That Instantly Separate Top 1% Answers\n1. **Lead with a 1-sentence headline (BLUF)**: *\"I'll share how I resolved a p99 latency regression during our checkout migration that cut tail latency 58%.\"* Now the interviewer knows what to listen for.\n2. **Kill the \"We\" Trap**: Use *\"we\"* once in Situation (*\"my 4-person payments squad\"*), then switch strictly to **\"I\"** in Task & Action: *\"I profiled...\", \"I proposed...\", \"I negotiated...\"*.\n3. **Number your Actions**: *\"I took three steps: first..., second..., third...\"* Signposting prevents rambling and makes note-taking effortless for the interviewer.\n4. **Never skip the tension / constraint**: A story with no trade-off, pushback, or deadline is a resume bullet, not a behavioral story.\n5. **Pause at 2.5 minutes and invite depth**: *\"That's the high-level arc — happy to dive deeper into the caching trade-off or how I aligned the PM.\"*"
+        },
+        {
+          "id": "beh-master-story-matrix",
+          "title": "The 6-Story Master Matrix: Covering 50+ Questions With 6 Deep, Reusable Stories",
+          "difficulty": "Medium",
+          "sourceRef": "Mayank Verma · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=_vQzGHSuO9c",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## Never Memorize 50 Scripts — Prepare 6 Deep Stories Mapped Across Themes\nTrying to memorize 40 shallow anecdotes guarantees robotic delivery and collapses on the 2nd follow-up probe. Instead, prepare **6 rich, deeply verified stories** (from internships, capstone/flagship projects, open-source, or research) and flex the **lens** depending on the question:\n\n| Story Slot | Core Experience Source | Primary Prompts It Answers | Secondary Lenses |\n| :--- | :--- | :--- | :--- |\n| **1. Flagship Build** | Hardest system / product shipped | Most proud of, Project Deep-Dive, Think Big | Ambiguity, Ownership |\n| **2. Production Failure / Bug** | Real outage, bad deploy, missed deadline | Biggest mistake, Dive Deep, Humility | Learning, Insist on Standards |\n| **3. Technical Conflict** | Disagreement with peer/senior/PM on design | Disagree & Commit, Conflict, Influence | Earn Trust, Data-Driven |\n| **4. Extreme Ambiguity** | Vague spec, zero docs, shifting priorities | Ambiguity, Initiative, Bias for Action | Customer Obsession |\n| **5. Tight Deadline / Trade-off** | Scope cut, hack vs clean arch under pressure | Deliver Results, Pushing Back, Prioritization | Frugality |\n| **6. People / Mentorship** | Unblocking a teammate, tough feedback, team friction | Collaboration, Mentorship, Empathy | Googleyness / Leadership |\n\n### For Campus / New Grad Candidates (No Full-Time Experience Yet)\nUse **internships (highest signal)** → **deployed personal/team projects with real users or benchmarks** → **research labs / open-source PRs** → **hackathon or club engineering leadership**. Never use generic classroom homework where everyone solved the same spec unless you engineered something meaningfully above scope."
+        },
+        {
+          "id": "beh-pitch-tmay",
+          "title": "The 60–90s \"Tell Me About Yourself\" & \"Why This Company?\" Pitch Formula",
+          "difficulty": "Easy",
+          "sourceRef": "Paul Pham · Mark Benliyan",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UyBDu1K2oPg",
+            "article": "https://www.youtube.com/watch?v=VtmAL3tzFdA",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## The Present → Past → Peak → Future Formula (60–90 Seconds Max)\n\"Tell me about yourself\" is your opening anchor — if you ramble for 4 minutes reciting your childhood or every semester course, you lose the room before the interview starts.\n\n1. **Present (15s)**: Current status + core technical identity.\n   > *\"I'm a final-year CS undergrad focused on distributed backend systems and applied ML infrastructure.\"*\n2. **Past Proof #1 — Internship / Core Experience (25s)**: Highest-signal impact with 1 hard metric.\n   > *\"Last summer at [Company], I owned [component], where I redesigned [X] and reduced [metric] by [Y%].\"*\n3. **Past Proof #2 — Flagship Project / Spike (25s)**: Differentiating technical depth.\n   > *\"Outside work, I built [Project] — a [brief arch] benchmarked at [metric] — which got me deeply interested in [domain].\"*\n4. **Future / Bridge to Them (15s)**: Why THIS exact team/company now.\n   > *\"I'm excited about [Company/Team] specifically because of [concrete engineering blog/product/problem], and I want to work where [specific value].\"*\n\n### Nailing \"Why This Company?\" Without Sounding Generic\nNever say *\"You're a market leader with great culture.\"* Reference **one specific engineering artifact**: an engineering blog post, a public architecture/API you used, an open-source repo, a research paper, or a real product pain point you noticed as a user — and connect it directly to something you have already built."
+        },
+        {
+          "id": "beh-level-calibration",
+          "title": "Level Calibration (L3/New Grad vs L4/Mid vs L5/Senior): Avoiding Down-Leveling",
+          "difficulty": "Medium",
+          "sourceRef": "Levels.fyi SWE Level Framework · A Life Engineered",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "doc": "https://www.levels.fyi/blog/swe-level-framework.html"
+          },
+          "studyNote": "## Same Story, Different Leveling Outcome\nInterviewers calibrate level along four axes: **Autonomy, Scope, Ambiguity, and Technical Influence**.\n\n| Dimension | L3 / SDE-1 / New Grad | L4 / SDE-2 / Mid-Level | L5 / Senior / SDE-3 |\n| :--- | :--- | :--- | :--- |\n| **Scope** | Feature / well-defined module | Full service / multi-sprint project | Multi-service / cross-team architecture |\n| **Ambiguity** | Clarifies edge cases in a given spec | Defines technical spec from product goal | Identifies the problem itself before it's assigned |\n| **Execution** | Ships clean, tested code reliably; unblocks self fast | Anticipates operational failure modes, observability, rollout | Sets team standards, mentors others, multiplies team velocity |\n| **Conflict** | Accepts feedback gracefully, argues from facts | Resolves peer & PM trade-offs with data | Resolves cross-org misalignment; says no to wrong projects |\n\n### 3 Mistakes That Cause Instant Down-Leveling\n1. **Framing every decision as \"my manager told me to...\"** → Even as an intern/new grad, highlight where you **proposed** the approach, spotted an edge case, or wrote the test/monitoring harness unprompted.\n2. **Zero operational awareness** → Mentioning rollout flags, rollback plans, latency budgets, and metrics signals L4+ engineering maturity immediately.\n3. **Focusing purely on syntax/libraries** instead of **why** the architecture mattered to users or the business."
+        },
+        {
+          "id": "beh-followups-probing",
+          "title": "Surviving 5-Layer Deep Follow-Up Probing Without Contradicting Yourself",
+          "difficulty": "Medium",
+          "sourceRef": "interviewing.io · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+            "article": "https://www.youtube.com/watch?v=XBiyCP-JJ9A",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Follow-Up Probes Are a GOOD Sign — Here Is How to Pass All 5 Layers\nTrained interviewers (especially Amazon Bar Raisers and Meta/Stripe HMs) will intentionally interrupt or drill 4–5 layers deep into ONE story to separate **real owners** from **story embellishers**.\n\n### The 5-Layer Interrogation Ladder\n1. **Layer 1 (Ownership)**: *\"What part of this did YOU personally write vs your teammate?\"*\n   - Be surgically honest: *\"My teammate owned the ingestion pipeline; I owned the indexing worker, schema migration, and load tests.\"*\n2. **Layer 2 (Alternatives)**: *\"What other designs did you seriously consider and reject?\"*\n   - Always have **2 rejected alternatives** with exact reasons (e.g., latency overhead, operational complexity, cost).\n3. **Layer 3 (Data & Measurement)**: *\"How did you measure that 40% speedup? What was the baseline?\"*\n   - Never invent numbers! Know your exact sample size, p50 vs p99, or be transparent: *\"We didn't have Datadog yet, so I ran a 10k-request k6 benchmark before and after.\"*\n4. **Layer 4 (Friction / Pushback)**: *\"Who disagreed with you, and what was their strongest counterargument?\"*\n   - **Pro tip**: Steelman the other person's argument! Showing you deeply understood their concern signals senior emotional intelligence.\n5. **Layer 5 (Hindsight)**: *\"If you had 2 more weeks or built it again today, what would you change?\"*\n   - Give a genuine architectural upgrade (e.g., idempotency keys, backpressure, eval automation), never *\"nothing, it was perfect.\"*"
+        },
+        {
+          "id": "beh-delivery-presence",
+          "title": "Communication Polish: Executive Presence, Thinking Pauses & Recovering Smoothly",
+          "difficulty": "Easy",
+          "sourceRef": "freeCodeCamp · Mark Benliyan",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=VtmAL3tzFdA",
+            "article": "https://www.youtube.com/watch?v=8hpSMnCwCxY",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## How You Deliver Matters Almost As Much As What You Built\n### 1. The 5-Second Strategic Pause (Always Allowed!)\nWhen hit with a tough prompt, **never start talking immediately to fill silence**. Say:\n> *\"Great question — let me take five seconds to pick the strongest example for that.\"*\nA calm 5-second pause to choose the right story beats 2 minutes of meandering into a weak story every single time.\n\n### 2. The \"Zoom-Out / Zoom-In\" Check-In\nEngineering candidates often either stay too high-level (hand-wavy) or drown the HM in line-by-line code trivia. Use mid-story check-ins:\n> *\"At a high level I fixed it by switching from polling to an event queue with dead-letter retries — would you like me to zoom into the idempotency design, or the stakeholder alignment part?\"*\n\n### 3. Recovery Scripts When Things Go Sideways\n- **Realize mid-story you picked a bad example**: *\"Actually, now that I think about it, I have a much sharper example where the stakes were higher — mind if I pivot to that?\"* (Shows self-awareness, NOT weakness!)\n- **Asked a prompt you genuinely haven't experienced (e.g., managing reports as a new grad)**: Acknowledge cleanly + give the closest analogous experience + explain the principle you'd apply."
+        }
+      ]
+    },
+    {
+      "id": "beh-02-amazon-lps",
+      "title": "02 · Amazon 16 Leadership Principles & Bar Raiser Mastery",
+      "videoUrl": "https://www.youtube.com/watch?v=wfc7hMjtpzQ",
+      "problems": [
+        {
+          "id": "beh-lp-bar-raiser",
+          "title": "Inside the Amazon Loop: Bar Raiser Mechanics, LP Allocation & Non-Repetition Rules",
+          "difficulty": "Medium",
+          "sourceRef": "Amazon Official Leadership Principles · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=p--xZlHwKZ8",
+            "doc": "https://www.aboutamazon.com/about-us/leadership-principles",
+            "article": "https://www.youtube.com/watch?v=XBiyCP-JJ9A"
+          },
+          "studyNote": "## Why Amazon Behavioral Prep Pays Off Everywhere\nAmazon's **16 Leadership Principles (LPs)** are the superset of almost every tech company's behavioral rubric. Master them and you are 90% prepared for Meta, Google, Uber, Microsoft, and startups too.\n\n### How the Amazon Loop Actually Works\n- **Pre-assigned LPs**: Each interviewer is assigned **2 specific LPs** (plus coding/design). You will get 2–3 behavioral questions per round — **even in coding rounds!**\n- **The Bar Raiser**: One interviewer from a *different org* with veto power who ensures you raise the average bar of **50% of current engineers at that level**. They run the debrief and watch specifically for inflated claims, weak ownership, or repeated stories.\n- **No-Repeat Discipline**: Debrief participants compare written notes side-by-side. Reusing the exact same story in 3 rounds looks like thin experience. Aim for **8–10 distinct story beats** (or completely different angles/sub-problems of major projects).\n- **The BARS Trap (Dan Croitor)**: Don't name-drop LP buzzwords (*\"I showed Customer Obsession!\"*). Show **behaviors** — data, trade-offs, customer pain, and uncomfortable actions you took."
+        },
+        {
+          "id": "beh-lp-customer-ownership",
+          "title": "Customer Obsession & Ownership: Thinking Beyond Your Ticket & Long-Term Trust",
+          "difficulty": "Easy",
+          "sourceRef": "Amazon Official LPs · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=wfc7hMjtpzQ",
+            "doc": "https://www.aboutamazon.com/about-us/leadership-principles"
+          },
+          "studyNote": "## 1. Customer Obsession\n*Leaders start with the customer and work backwards. They work vigorously to earn and keep customer trust.*\n- **Common Prompts**: *\"Tell me about a time you went above and beyond for a customer.\"* / *\"A time you pushed back against an internal request to protect user experience.\"*\n- **Strong Signal**: Talking directly to users (or internal engineer-customers!), reading support tickets/logs, sacrificing an easy engineering shortcut because it hurt user latency/trust.\n- **Weak Signal**: Treating \"customer\" only as \"my professor/manager liked it.\"\n\n## 2. Ownership\n*Leaders act on behalf of the entire company, beyond just their own team. They never say \"that's not my job.\"*\n- **Common Prompts**: *\"Tell me about a time you took on something outside your area of responsibility.\"* / *\"A time you made a short-term sacrifice for long-term health.\"*\n- **Strong Signal**: Spotting a flaky CI pipeline, silent data corruption, or broken onboarding doc owned by another team — fixing it, documenting it, and ensuring it stayed fixed even without getting direct credit."
+        },
+        {
+          "id": "beh-lp-dive-deep-right",
+          "title": "Dive Deep & Are Right, A Lot: Root-Cause Forensics & Updating Beliefs With Data",
+          "difficulty": "Medium",
+          "sourceRef": "Amazon Official LPs · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=XBiyCP-JJ9A",
+            "doc": "https://www.aboutamazon.com/about-us/leadership-principles"
+          },
+          "studyNote": "## 3. Dive Deep\n*Leaders operate at all levels, stay connected to the details, audit frequently, and are skeptical when metrics and anecdote differ.*\n- **Common Prompts**: *\"Tell me about a time you solved a complex problem where the root cause wasn't obvious.\"* / *\"A time metrics contradicted everyone's intuition.\"*\n- **Strong Signal**: Refusing to slap a band-aid retry on a Heisenbug; tracing from user symptom → logs → flamegraph / `EXPLAIN ANALYZE` / packet capture → exact root cause, plus adding an alert so it can't hide again.\n\n## 4. Are Right, A Lot\n*Leaders have strong judgment and good instincts. They seek diverse perspectives and work to disconfirm their beliefs.*\n- **Common Prompts**: *\"Tell me about a time you made a tough call with incomplete data.\"* / *\"A time you proved your own initial assumption wrong.\"*\n- **Strong Signal**: Explicitly **seeking disconfirming evidence** — asking the strongest skeptic on the team to poke holes in your RFC, or running a cheap 1-day prototype to falsify your favorite hypothesis before committing 6 weeks of engineering."
+        },
+        {
+          "id": "beh-lp-bias-deliver",
+          "title": "Bias for Action & Deliver Results: One-Way vs Two-Way Doors & High-Stakes Shipping",
+          "difficulty": "Medium",
+          "sourceRef": "Amazon Official LPs · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=p--xZlHwKZ8",
+            "doc": "https://www.aboutamazon.com/about-us/leadership-principles"
+          },
+          "studyNote": "## 5. Bias for Action\n*Speed matters in business. Many decisions and actions are reversible and do not need extensive study. We value calculated risk taking.*\n- **Jeff Bezos's Decision Framework (Mention This Concept Naturally!)**:\n  - **Type 1 (One-Way Door)**: Irreversible, high blast radius (e.g., public API schema, DB engine migration, security boundary) → slow down, RFC, thorough review.\n  - **Type 2 (Two-Way Door)**: Easily reversible behind a feature flag → decide with **~70% of the information** and iterate!\n- **Trap**: Confusing Bias for Action with recklessness. Always mention the **rollback/mitigation** that made the fast move a calculated risk.\n\n## 6. Deliver Results\n*Leaders focus on the key inputs for their business and deliver them with the right quality and in a timely fashion. Despite setbacks, they rise to the occasion.*\n- **Common Prompts**: *\"Tell me about a time you hit a major blocker right before a critical deadline.\"*\n- **Strong Signal**: Showing **ruthless prioritization** (what you cut vs protected), escalating early with options instead of surprises, and shipping verified quality — NOT glorifying pulling 3 all-nighters due to poor planning."
+        },
+        {
+          "id": "beh-lp-invent-standards",
+          "title": "Invent and Simplify & Insist on the Highest Standards: Raising the Quality Bar",
+          "difficulty": "Medium",
+          "sourceRef": "Amazon Official LPs · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=wfc7hMjtpzQ",
+            "doc": "https://www.aboutamazon.com/about-us/leadership-principles"
+          },
+          "studyNote": "## 7. Invent and Simplify\n*Leaders expect and require innovation and invention from their teams and always find ways to simplify.*\n- **Key Insight**: \"Simplify\" is often **stronger** than \"Invent\"! Deleting 2,000 lines of brittle config, replacing 3 microservices with 1 PostgreSQL queue, or automating a manual 4-hour deploy into a 1-command script scores huge points.\n\n## 8. Insist on the Highest Standards\n*Leaders have relentlessly high standards — continually raising the bar and driving teams to deliver high-quality products, services, and processes.*\n- **Common Prompts**: *\"Tell me about a time you were unsatisfied with the status quo and refused to compromise on quality.\"*\n- **Strong Signal**: Blocking a release (or redesigning your own working prototype) because error handling, test coverage, latency p99, or accessibility was unacceptable — and turning that higher bar into an automated lint/CI gate so quality stayed high permanently."
+        },
+        {
+          "id": "beh-lp-disagree-commit",
+          "title": "Have Backbone; Disagree and Commit & Earn Trust: Constructive Friction & Candor",
+          "difficulty": "Hard",
+          "sourceRef": "Amazon Official LPs · Andrey Tech",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8Q3v8Kda23s",
+            "doc": "https://www.aboutamazon.com/about-us/leadership-principles"
+          },
+          "studyNote": "## 9. Have Backbone; Disagree and Commit\n*Leaders respectfully challenge decisions when they disagree, even when doing so is uncomfortable. Once a decision is determined, they commit wholly.*\n- **Two Halves — Prepare Stories for BOTH**:\n  1. **You disagreed and persuaded them** (with a benchmark, prototype, or cost calculation — never ego).\n  2. **You disagreed, LOST the decision, and committed 100%** (executed their choice wholeheartedly without passive-aggressive \"I told you so\" later!). *Interviewers LOVE the second variant because it proves low ego.*\n\n## 10. Earn Trust\n*Leaders listen attentively, speak candidly, and treat others respectfully. They are vocally self-critical, even when doing so is awkward or embarrassing.*\n- **Strong Signal**: Admitting a mistake **early** before anyone discovered it, giving credit publicly to teammates, following through on every small promise, and keeping commitments transparent when estimates slip."
+        },
+        {
+          "id": "beh-lp-learn-frugal-big",
+          "title": "Learn and Be Curious, Frugality & Think Big: High-Leverage Engineering",
+          "difficulty": "Easy",
+          "sourceRef": "Amazon Official LPs · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=_vQzGHSuO9c",
+            "doc": "https://www.aboutamazon.com/about-us/leadership-principles"
+          },
+          "studyNote": "## 11. Learn and Be Curious\n- **Trap**: Saying *\"I watched a YouTube course.\"*\n- **Strong Signal**: Show how curiosity **changed an engineering outcome** — e.g., digging into Postgres MVCC or Linux `epoll` internals led you to solve a production memory/latency bottleneck nobody else understood.\n\n## 12. Frugality\n*Accomplish more with less. Constraints breed resourcefulness, self-sufficiency, and invention.*\n- **Strong Signal**: Cutting cloud/LLM inference spend 60% via caching/quantization/batching, or solving a problem with existing infra instead of spinning up an expensive new managed service.\n\n## 13. Think Big\n*Thinking small is a self-fulfilling prophecy. Leaders create and communicate a bold direction that inspires results.*\n- **Strong Signal**: Turning a one-off fix for one team into a reusable internal library, framework, or platform abstraction adopted across multiple projects — thinking 2–3 steps ahead of the initial ticket."
+        },
+        {
+          "id": "beh-lp-hire-employer-broad",
+          "title": "Hire & Develop the Best, Earth's Best Employer & Broad Responsibility (LPs 14–16)",
+          "difficulty": "Easy",
+          "sourceRef": "Amazon Official LPs · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=p--xZlHwKZ8",
+            "doc": "https://www.aboutamazon.com/about-us/leadership-principles"
+          },
+          "studyNote": "## 14. Hire and Develop the Best\n- Even as a **student / SDE-1**, you show this via: thorough, constructive code reviews that explain *why*; onboarding a new intern/teammate with docs and pairing; mentoring juniors in a club/lab; or raising the bar on team engineering practices.\n\n## 15. Strive to Be Earth's Best Employer\n- Creating psychological safety, stepping in when a teammate is burned out or stuck, giving credit in demos, making processes inclusive and humane (e.g., fixing noisy 3 AM on-call pages!).\n\n## 16. Success and Scale Bring Broad Responsibility\n- Thinking through **second-order societal, privacy, security, and accessibility impacts** of what you ship: PII protection, rate-limiting abuse, bias auditing in ML models, or accessible UI design — not just shipping the happy path."
+        }
+      ]
+    },
+    {
+      "id": "beh-03-bigtech-frontier",
+      "title": "03 · Big Tech, Frontier AI Labs & Quant Culture Bars",
+      "videoUrl": "https://www.youtube.com/watch?v=TWFs3dxfiOc",
+      "problems": [
+        {
+          "id": "beh-google-gnl",
+          "title": "Google Googleyness & Leadership (G&L): Ambiguity, Collaboration & Positivity",
+          "difficulty": "Medium",
+          "sourceRef": "Jeff H Sipe (Ex-Google Recruiter) · Ben Talks Talent",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=TWFs3dxfiOc",
+            "article": "https://www.youtube.com/watch?v=ogXGVniGw1g",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## What Google Actually Scores in \"Googleyness & Leadership\"\nGoogle splits its non-coding behavioral signal into **Googleyness** (how you work with others) and **Emergent Leadership** (stepping up without formal authority):\n\n| Pillar | What Earns \"Strong Hire\" | What Triggers \"No Hire\" |\n| :--- | :--- | :--- |\n| **Thriving in Ambiguity** | Creates structure calmly, aligns stakeholders, iterates | Complains about \"bad specs\" or waits passively |\n| **Valuing Feedback & Inclusion** | Actively invites quieter voices, acts on critique gratefully | Defensive, dismissive of non-engineers, cynical tone |\n| **Challenging Status Quo** | Respectfully improves broken processes with evidence | Blindly follows rules OR attacks teammates personally |\n| **Putting Users First** | Anchors decisions in user impact, accessibility, ethics | Purely resume-driven over-engineering |\n| **Doing the Right Thing** | Flags security/privacy/integrity flaws even under pressure | Cuts corners quietly to hit a vanity metric |\n\n### Jeff Sipe's #1 Rule for Google Interviews\nMaintain **constructive, forward-looking positivity** throughout every story — even conflict and failure stories. Frame past friction as *\"different priorities we needed to align\"* rather than *\"my stubborn teammate refused to listen.\"*"
+        },
+        {
+          "id": "beh-google-gca",
+          "title": "Google GCA (General Cognitive Ability): The CFAS Framework for Open-Ended Hypotheticals",
+          "difficulty": "Hard",
+          "sourceRef": "Jeff H Sipe · Practice Interviews",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=zuMTR8qN-V0",
+            "article": "https://www.youtube.com/watch?v=iyew6uPNkqs",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Google Loves Hypotheticals — Don't Answer Them Like STAR!\nGoogle routinely mixes **behavioral** (*\"Tell me about a time...\"*) with **hypothetical GCA** prompts (*\"Imagine you join a team whose flagship launch is 3 weeks behind schedule and two senior engineers disagree on the architecture. What do you do?\"*).\n\n### Use the CFAS Framework (Clarify → Framework → Assumptions → Solution)\n```mermaid\nflowchart LR\n    C[\"1. Clarify (30s)<br/>Ask 2–3 sharp scoping questions\"] --> F[\"2. Framework (30s)<br/>State 3–4 structured buckets upfront\"]\n    F --> A[\"3. Assumptions (15s)<br/>State explicit working assumptions\"]\n    A --> S[\"4. Solution + Trade-offs (3m)<br/>Walk each bucket & handle curveballs\"]\n```\n\n### Example GCA Breakdown\n- **Clarify**: *\"Is the launch date a hard external commitment (regulatory/conference) or an internal target? Are the two proposals differing on long-term scalability or immediate risk?\"*\n- **Framework**: *\"I'd approach this in four parts: (1) Align on launch-blocking criteria, (2) Time-box a technical trade-off matrix, (3) De-risk via scope/phasing, and (4) Lock monitoring & post-launch cleanup.\"*\n- **Key GCA Signal**: When the interviewer changes a constraint mid-answer (*\"Now suppose the CEO refuses to slip the date\"*), **pivot smoothly** — adaptability under changing constraints is literally what GCA measures!"
+        },
+        {
+          "id": "beh-meta-values",
+          "title": "Meta Behavioral Loop: Move Fast, Be Direct, Long-Term Impact & Conflict Resolution",
+          "difficulty": "Medium",
+          "sourceRef": "Meta Careers Official Prep · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+            "doc": "https://www.metacareers.com/culture/",
+            "article": "https://www.metacareers.com/swe-prep-onsite/"
+          },
+          "studyNote": "## Inside Meta's 45-Minute Behavioral Interview\nMeta's behavioral round is uniquely **fast-paced, direct, and focused on engineering autonomy** (Meta has notoriously flat, bottom-up engineering teams).\n\n### The 5 Signals Meta Evaluates Explicitly\n1. **Resolving Conflict**: Meta WILL ask about a serious disagreement. They value **\"Be Direct and Respect Your Colleagues\"** — addressing issues 1:1 early and candidly rather than escalating silently or gossiping.\n2. **Growing Continuously**: Taking tough feedback, pivoting quickly after mistakes, self-directed learning.\n3. **Embracing Ambiguity**: Bottom-up problem finding — spotting high-leverage work without waiting for a manager's roadmap.\n4. **Driving Results (\"Move Fast\" + \"Focus on Long-Term Impact\")**: Shipping iteratively with real metrics while avoiding catastrophic tech debt.\n5. **Communicating Effectively**: Crisp, structured answers with zero fluff — Meta interviewers cover **4–6 stories in 45 minutes**, so keep answers tight (2–2.5 min) and let them drill in!"
+        },
+        {
+          "id": "beh-anthropic-safety",
+          "title": "Anthropic Culture & Values Round: AI Safety Judgment, Intellectual Honesty & High Trust",
+          "difficulty": "Hard",
+          "sourceRef": "Anthropic Official Candidate Guidance · Frontier Lab Loops",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "doc": "https://www.anthropic.com/candidate-ai-guidance",
+            "article": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Why Frontier AI Lab Culture Rounds Are Different\nAt **Anthropic**, the culture/mission round is widely cited as one of the highest-bar interviews in tech. Generic *\"I think AI is cool and will change the world\"* fails immediately.\n\n### What Anthropic Evaluates Deeply\n1. **Genuine Mission & Safety Engagement**: Have an informed, nuanced point of view on AI capabilities, alignment, evals, interpretability, or societal deployment risks — NOT memorized buzzwords, and NOT performative fear. Be ready to discuss **real trade-offs** between shipping fast and verifying safety.\n2. **Radical Intellectual Honesty & Calibration**: Saying *\"I don't know, here's how I'd find out\"* or *\"Here's where my previous belief was wrong\"* scores vastly higher than bluffing.\n3. **High-Trust, Low-Ego Collaboration**: Treating hard disagreements as truth-seeking exercises (*\"let's find what's true\"*, not *\"let me win\"*).\n4. **Pragmatic Rigor Under Uncertainty**: Building reliable, empirically evaluated systems when the underlying models are stochastic and rapidly changing.\n5. **AI Tool Policy Awareness**: Follow Anthropic's explicit guidance — use AI to study/prepare, NEVER during live assessments unless explicitly allowed."
+        },
+        {
+          "id": "beh-openai-deepmind",
+          "title": "OpenAI & Google DeepMind: High Agency, Research Taste & Zero-Ego Execution",
+          "difficulty": "Hard",
+          "sourceRef": "OpenAI Careers · Jeff H Sipe · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=hDK5jsmk-88",
+            "doc": "https://openai.com/careers/",
+            "article": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## OpenAI's Operating Principles & DeepMind's Research-Engineering Bar\n### OpenAI Core Signals\n- **High Agency (\"Find a Way\")**: Stories where you unblocked yourself across disciplines (infra + research + product) without waiting for permission or perfect org boundaries.\n- **Act With Humility + Update Quickly**: Holding strong hypotheses loosely — updating fast when experiments/evals contradict your intuition.\n- **Scale & Craft (\"Ship Joy\")**: Balancing extreme urgency with reliability when millions of users hit a product on Day 1.\n\n### Google DeepMind Core Signals\n- **Scientific Rigor**: Designing clean baselines, ablation studies, and reproducible experiments rather than cherry-picking lucky runs.\n- **Research ↔ Engineering Bridge**: Translating messy research prototypes into clean, fast, distributed production/training code while respecting both research iteration speed and engineering reliability.\n- **Expect Deep \"Why This Problem?\" Probing**: Know 2–3 recent papers or releases from the lab and articulate an authentic technical critique or extension idea."
+        },
+        {
+          "id": "beh-stripe-craft",
+          "title": "Stripe, Ramp & High-Craft Product Teams: User Empathy, Pragmatism & Writing Clarity",
+          "difficulty": "Medium",
+          "sourceRef": "Stripe Official Culture · Paul Pham",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UyBDu1K2oPg",
+            "doc": "https://stripe.com/jobs/culture",
+            "article": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## The \"High-Craft / Pragmatic Engineering\" Bar (Stripe, Ramp, Figma, Linear, Vercel)\nThese companies explicitly reject rote LeetCode culture in favor of **product taste, developer empathy, clean abstractions, and written clarity**.\n\n### What Wins Their Hiring Manager & Culture Rounds\n1. **Users First — Sweating the 1% Edge Cases**: Talk about error messages, idempotency, backwards compatibility, latency spikes, and developer ergonomics — not just \"happy path worked.\"\n2. **Writing & Async Clarity**: Stripe and Linear are intensely writing-driven cultures. Mention design docs, RFCs, clear PR descriptions, and crisp postmortems you authored.\n3. **Pragmatism Over Resume-Driven Development**: Choosing boring, rock-solid technology when it serves users better than a trendy distributed stack.\n4. **Extreme Reliability Mindset**: In payments/fintech (Stripe, Ramp, Razorpay, Coinbase), **correctness and auditability beat speed** — highlight how you thought about double-charges, retries, reconciliation, and data integrity."
+        },
+        {
+          "id": "beh-quant-startups",
+          "title": "Quant Firms (Jane Street/Citadel) & Early Startups: EV Thinking, Ownership & Velocity",
+          "difficulty": "Medium",
+          "sourceRef": "A Life Engineered · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Two Contrasting High-Bar Cultures\n### 1. Quant / Trading Firms (Jane Street, Citadel, HRT, Optiver, Two Sigma)\n- **Expected-Value & First-Principles Mindset**: Frame decisions in terms of **probabilities, payoffs, worst-case downside, and calibration**.\n- **Low-Ego Truth Seeking**: At Jane Street, admitting *\"Wait, my assumption breaks in case X, let me revise\"* is actively rewarded! Defensiveness is an instant reject.\n- **Systems Correctness & Determinism**: Care deeply about tail latency, race conditions, numerical precision, and silent bugs.\n\n### 2. High-Growth Startups (Seed → Series C)\n- **0→1 Scrappiness + Customer Proximity**: Talking directly to users, shipping an MVP in days, instrumenting usage, and deleting features nobody uses.\n- **Comfort With Chaos**: Wearing multiple hats (backend + infra + on-call + product scoping) without needing a 10-page PRD.\n- **High Slope Over Credentials**: Showing steep learning velocity — how fast you went from zero knowledge in a stack to owning production systems."
+        }
+      ]
+    },
+    {
+      "id": "beh-04-project-deep-dive",
+      "title": "04 · 30-Minute Project Deep-Dive & Architecture Defense",
+      "videoUrl": "https://www.youtube.com/watch?v=UyBDu1K2oPg",
+      "problems": [
+        {
+          "id": "beh-proj-blueprint",
+          "title": "The 5-Minute Executive Overview Blueprint: Controlling the Room From Minute 0",
+          "difficulty": "Easy",
+          "sourceRef": "Paul Pham · Aced (Exponent)",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UyBDu1K2oPg",
+            "article": "https://www.youtube.com/watch?v=iC7ioNxRIsk",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Never Wing a Project Deep-Dive — Run the 5-Layer Architecture Narrative\nIn a 30–45 minute Project Deep-Dive, the interviewer wants to test whether you have **true architectural ownership** or just stitched tutorials together. Deliver a razor-sharp **5-minute overview** before handing them the steering wheel:\n\n```mermaid\nflowchart LR\n    P1[\"1. Problem & Stakes (45s)<br/>Who used it? Why build it?\"] --> P2[\"2. Scale & Constraints (30s)<br/>Traffic, latency, budget, team\"]\n    P2 --> P3[\"3. Architecture Diagram (90s)<br/>3–5 core boxes + data flow\"]\n    P3 --> P4[\"4. Hardest Trade-off (60s)<br/>What YOU owned & why\"]\n    P4 --> P5[\"5. Verified Impact (45s)<br/>Before/after metrics + next probe\"]\n```\n\n### Rules for Picking Your Flagship Project\n- Pick the project with the **richest engineering trade-offs**, NOT necessarily the flashiest UI or newest buzzword.\n- Be ready to sketch its **exact request path, data schema, and failure modes** on a whiteboard/Excalidraw in 90 seconds from memory.\n- End your 5-minute overview with a **menu of deep hooks**: *\"I can dive deepest into (a) how I handled concurrency/consistency, (b) the query/caching optimization, or (c) the evaluation harness — where would you like to go first?\"*"
+        },
+        {
+          "id": "beh-proj-tradeoffs",
+          "title": "Defending Every Technical Trade-Off: Rejected Alternatives & \"Why Not X?\"",
+          "difficulty": "Medium",
+          "sourceRef": "A Life Engineered · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## The #1 Deep-Dive Killer: \"Because I Already Knew It / It Was Popular\"\nFor EVERY major technology box on your resume project, prepare a **3-row Trade-Off Card** so you never freeze on *\"Why didn't you use X?\"*:\n\n| Decision Area | What You Chose | Strong Alternative | Concrete Reason Your Choice Won + When You'd Flip |\n| :--- | :--- | :--- | :--- |\n| **Database** | PostgreSQL | MongoDB / DynamoDB | Relational joins + ACID transactions needed; would flip to DynamoDB at >50k writes/sec key-value scale |\n| **Communication** | Async Queue (Kafka/SQS) | Sync REST/gRPC | Decouples slow workers & absorbs traffic spikes; trades immediate response for eventual consistency |\n| **Caching** | Redis Cache-Aside + TTL | In-process LRU | Shared across horizontal app replicas; trades ~1ms network hop + invalidation complexity for consistency |\n| **Auth** | Short-lived JWT + Refresh | Stateful Sessions | Stateless edge verification; paired with Redis revocation list for forced logout |\n\n### The Magic Second Half of Every Trade-Off Answer\nAlways state **what you GAVE UP** and **at what threshold you would switch**! Admitting *\"MongoDB would have been simpler initially, and if our write rate exceeded X we'd revisit sharding\"* proves genuine engineering judgment."
+        },
+        {
+          "id": "beh-proj-bottlenecks",
+          "title": "Stress-Testing Under 10× / 100× Scale: \"What Breaks First in Your System Tomorrow?\"",
+          "difficulty": "Hard",
+          "sourceRef": "interviewing.io · System Design + HM Loops",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Expect the Scaling Stress-Test in EVERY Senior / HM Project Round\nEven for a college project with 50 users, interviewers WILL ask: **\"Suppose 100,000 concurrent users hit this tomorrow. Walk me through what breaks first, second, and third.\"**\n\n### The 6-Point Bottleneck Audit (Run This on Your Own Projects BEFORE the Interview!)\n1. **Database Connections & Locks**: Does each request open a DB connection? (Fixes: PgBouncer connection pooling, read replicas, covering indexes, eliminating N+1 queries.)\n2. **Hot Keys / Hot Partitions**: Does one celebrity/popular item hammer a single cache key or DB row? (Fixes: request coalescing / singleflight, local L1 cache, key salting.)\n3. **Synchronous Blocking on Slow I/O**: Are external API / LLM / email calls blocking HTTP worker threads? (Fixes: background job queues + webhooks/SSE streaming + strict timeouts & circuit breakers.)\n4. **Memory / Payload Bloat**: Unbounded `SELECT *`, loading full uploads into RAM, missing pagination? (Fixes: cursor pagination, presigned S3 direct uploads, streaming parsers.)\n5. **Single Points of Failure (SPOFs)**: Single instance, in-memory sessions/rate-limits, unbacked cron jobs? (Fixes: stateless app tier, Redis-backed state, idempotent distributed locks.)\n6. **Thundering Herd / Retry Storms**: Fixed-interval retries amplifying outages? (Fixes: exponential backoff + full jitter + bounded concurrency)."
+        },
+        {
+          "id": "beh-proj-metrics-benchmarks",
+          "title": "Benchmarking Student & Side Projects: Turning \"It Works\" Into Hard Proof",
+          "difficulty": "Medium",
+          "sourceRef": "A Life Engineered · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "doc": "https://www.techinterviewhandbook.org/resume/"
+          },
+          "studyNote": "## No Production Users Yet? Measure the Engine!\nThe biggest gap between average student projects and top-1% resumes is **empirical measurement**. Before any interview, spend 2 hours benchmarking your flagship project and recording real numbers:\n\n### 5 Easy, Real Benchmarks Anyone Can Run in 1 Afternoon\n1. **Load & Tail Latency (`k6`, `wrk`, `locust`)**: Measure throughput (req/s), **p50, p95, and p99 latency**, and error rate under 50 / 200 / 500 concurrent virtual users — BEFORE and AFTER adding indexing, caching, or pooling!\n2. **Database Query Plans (`EXPLAIN ANALYZE`)**: Show exact execution time drop (e.g., *Seq Scan 142ms → Composite Index Scan 1.8ms on 500k synthetic rows*).\n3. **Frontend Performance (Lighthouse / Web Vitals / Bundle Visualizer)**: Measure exact bundle KB reduction via code-splitting, LCP/INP improvements, and zero layout shifts.\n4. **Memory & CPU Profiling (`py-spy`, `pprof`, Chrome DevTools)**: Quantify peak RAM reduction or event-loop blocking eliminated.\n5. **ML / AI Eval Suite**: Build a 100–300 example golden test set and report **precision/recall/F1, faithfulness/MRR, token cost per query, and TTFT (Time-to-First-Token)** across ablations!\n\n> **Golden Rule**: NEVER fabricate numbers — interviewers immediately ask *\"How did you measure that?\"* Run one real 5-minute benchmark and own the exact methodology."
+        },
+        {
+          "id": "beh-proj-debugging-warstory",
+          "title": "The Hardest Bug & Production Incident War Story: Hypothesis-Driven Forensics",
+          "difficulty": "Medium",
+          "sourceRef": "Andrey Tech · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=RB1mtSNgM-E",
+            "article": "https://www.youtube.com/watch?v=XBiyCP-JJ9A",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## How to Tell a Debugging War Story That Screams \"Strong Senior Engineer\"\n*\"Tell me about the hardest bug you ever diagnosed\"* is a staple HM question because **anyone can write greenfield code; great engineers debug under uncertainty**.\n\n### The 5-Step Forensic Arc\n1. **Symptom & Blast Radius**: Concrete failure signature (e.g., *\"OOM kills every 6 hours under steady traffic\"*, *\"intermittent race condition failing 0.4% of checkouts\"*, *\"silent NaN gradient collapse after epoch 3\"*).\n2. **Why Naive Hypotheses Failed**: Mention 1–2 reasonable initial guesses you **tested and falsified quickly** (proves scientific method, not random `console.log` thrashing!).\n3. **Instrumentation & Isolation**: Exact diagnostic tool used (`git bisect`, heap snapshot, `EXPLAIN ANALYZE`, thread dump, `tcpdump`, minimal deterministic repro test).\n4. **Exact Root Cause**: Crisp 2-sentence explanation of the mechanism (e.g., stale closure retaining buffers, missing `FOR UPDATE` lock under `READ COMMITTED`, connection pool leak on exception path).\n5. **Permanent Guardrail**: The regression test, lint rule, metric alert, or architectural invariant you added so that entire **class** of bug can never recur."
+        },
+        {
+          "id": "beh-proj-ml-ai-defense",
+          "title": "Defending ML, GenAI & Agent Projects: Baselines, Ablations, Leakage & Latency/Cost",
+          "difficulty": "Hard",
+          "sourceRef": "Frontier AI & ML Hiring Manager Rubrics",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UyBDu1K2oPg",
+            "doc": "https://www.anthropic.com/candidate-ai-guidance",
+            "article": "https://openai.com/careers/"
+          },
+          "studyNote": "## 90% of AI/ML Student Projects Collapse on These 6 HM Questions\nIf you have an LLM, RAG, fine-tuning, or classical ML project on your resume, hiring managers will immediately probe past the API wrapper:\n\n1. **\"What was your stupid-simple baseline?\"**\n   - Always compare against a naive baseline (BM25 / zero-shot prompt / logistic regression / majority class). Without a baseline, \"88% accuracy\" is meaningless.\n2. **\"How did you evaluate it without vibes?\"**\n   - Describe your offline golden eval set (size, edge cases, adversarial prompts), retrieval metrics (**Recall@k, MRR, nDCG**), generation metrics (LLM-as-judge calibrated against human labels, exact-match/unit-test pass@1), and online feedback signals.\n3. **\"Where could data leakage or train/serve skew happen?\"**\n   - Scaling/imputation before train/val split, temporal leakage in time-series, duplicate chunks across train/test, or prompt/feature mismatch in production.\n4. **\"What failure modes still break your system?\"**\n   - Naming 2 real failure modes (e.g., multi-hop table retrieval, high-latency tool loops, long-tail OOD inputs) + concrete mitigation shows massive maturity.\n5. **\"What is the exact unit economics (cost & p95 latency per request)?\"**\n   - Know tokens/req, model routing (small fast model vs frontier model), prompt caching, semantic caching, and streaming TTFT.\n6. **\"Why fine-tune vs RAG vs prompt engineering?\"**\n   - Prompting/few-shot first → RAG for dynamic private knowledge → fine-tuning strictly for style, format adherence, domain latency/cost distillation, or strict tool-calling reliability."
+        },
+        {
+          "id": "beh-proj-code-walkthrough",
+          "title": "Live Code & PR Walkthrough Rounds: Navigating Cleanly & Owning Imperfect Code",
+          "difficulty": "Medium",
+          "sourceRef": "Stripe / Startup / HM Practical Loops",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=iC7ioNxRIsk",
+            "doc": "https://stripe.com/jobs/culture"
+          },
+          "studyNote": "## Acing the \"Share Your Screen and Walk Me Through Your Repo\" Round\nMany startups, Anthropic/OpenAI/Stripe-style loops, and campus technical-manager rounds ask you to open a real repo or PR and explain it live.\n\n### Pre-Interview Repo Hygiene (15-Minute Prep)\n- Know your **3 key files** cold: (1) Entry point / core abstraction, (2) Hardest algorithmic or concurrency hot path, (3) Test suite / benchmark script.\n- Have a clean terminal ready to run tests live (`npm test` / `pytest`) without scrambling for `.env` keys.\n- Clean up README architecture diagrams and commit history highlights so you can navigate effortlessly.\n\n### How to Walk Through Code Like a Staff Engineer\n1. **Top-down, NEVER file-tree-alphabetical**: Start at the request/data entry point and trace **one concrete end-to-end execution path**.\n2. **Explain invariants, not syntax**: Don't read `for i in range(n)` aloud; explain *\"This loop enforces idempotency by deduplicating event IDs within a 5-minute sliding window.\"*\n3. **Own ugly code proactively**: If you spot a hacky block, call it out first: *\"I intentionally kept this synchronous for the MVP, and here's the exact refactor I'd do before multi-tenant rollout.\"* Preempting critique converts a weakness into a senior signal!"
+        },
+        {
+          "id": "beh-proj-hindsight",
+          "title": "The \"What Would You Do Differently?\" Question: Architectural Maturity Without Self-Sabotage",
+          "difficulty": "Easy",
+          "sourceRef": "interviewing.io · Paul Pham",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+            "article": "https://www.youtube.com/watch?v=UyBDu1K2oPg"
+          },
+          "studyNote": "## Why Every Great HM Ends Deep-Dives With Hindsight\n*\"If you rebuilt this project from scratch today, what would you do differently?\"* tests **learning velocity, systems foresight, and intellectual honesty**.\n\n### Two Deadly Traps to Avoid\n- ❌ **Trap 1 (Arrogance)**: *\"Honestly it worked great, I wouldn't change much.\"* → Signals blind spots and zero growth since building it.\n- ❌ **Trap 2 (Self-Sabotage)**: *\"My whole architecture was terrible and messy.\"* → Undermines confidence in your engineering baseline.\n\n### The Winning 3-Part Hindsight Formula\n1. **Validate the original constraint**: *\"Given our 3-week timeline and single-node budget, keeping X simple was the right initial call...\"*\n2. **Name 2 high-leverage architectural upgrades**:\n   - One **Reliability / Observability** upgrade (e.g., structured OpenTelemetry traces, dead-letter queues, schema migrations, property-based tests).\n   - One **Scale / Product** upgrade (e.g., separating read/write paths, streaming responses, automated eval regressions in CI).\n3. **Connect to a transferable principle**: *\"Since then, I always design idempotency keys and baseline metrics on Day 1 rather than bolting them on later.\"*"
+        }
+      ]
+    },
+    {
+      "id": "beh-05-hard-archetypes",
+      "title": "05 · The 8 Hardest Behavioral Archetypes (Conflict, Failure, Ambiguity & Traps)",
+      "videoUrl": "https://www.youtube.com/watch?v=8Q3v8Kda23s",
+      "problems": [
+        {
+          "id": "beh-arch-failure",
+          "title": "Real Failures & Outages: Zero Humblebrag, Immediate Triage & Systemic Guardrails",
+          "difficulty": "Hard",
+          "sourceRef": "Andrey Tech · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=RB1mtSNgM-E",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## The Anatomy of a Top-1% Failure Answer\nInterviewers instantly spot fake failures (*\"I worked too hard and finished early!\"*) and minor trivialities (*\"I had a typo in a PR\"*). Pick a **real, meaningful mistake** — ideally one that happened early enough that you can prove long-term growth since.\n\n### The 5-Beat Failure Formula (R-T-R-G-O)\n1. **Real Ownership (Zero Excuses)**: State clearly what broke and **your direct role** in it (*\"I shipped a migration without testing lock duration on production-sized tables, locking writes for 9 minutes\"*).\n2. **Immediate Triage & Transparency**: How you stopped the bleeding first (rollback, feature flag kill, proactive stakeholder update) before debating blame.\n3. **Blameless Root Cause**: Why your process allowed a human error to reach production.\n4. **Systemic Guardrail**: What **automated/process safeguard** you built so neither you nor anyone else could hit that trap again (e.g., migration linter, canary deploy, staging load replay).\n5. **Proof of Sustained Change**: How that guardrail caught a future issue or became a team standard."
+        },
+        {
+          "id": "beh-arch-conflict",
+          "title": "Technical Disagreement With a Senior Engineer or Manager: De-Escalation & Data",
+          "difficulty": "Hard",
+          "sourceRef": "Andrey Tech · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8Q3v8Kda23s",
+            "article": "https://www.youtube.com/watch?v=XBiyCP-JJ9A",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Turn Conflict Into a Showcase of Maturity, Not Ego\nWhether the prompt is *\"disagreed with a senior\"*, *\"dealt with a difficult teammate\"*, or *\"disagreed with your manager\"*, interviewers watch for **empathy + objectivity + clean resolution**.\n\n### The 4-Step Conflict De-Escalation Playbook\n1. **Seek First to Understand (Private 1:1)**: Never ambush someone in a big meeting or Slack channel. Meet 1:1 and articulate **their strongest concern** back to them (*\"You're worried microservices will double our deploy latency and on-call load — is that fair?\"*).\n2. **Shift From \"Me vs You\" to \"Us vs the Problem\"**: Agree on shared evaluation criteria first (latency target, dev velocity, maintenance budget).\n3. **Bring Objective Evidence**: Write a 1-page comparison doc or run a 2-hour benchmark/spike instead of debating opinions in circles.\n4. **Clean Resolution**:\n   - Either reach a **hybrid/data-backed consensus**, OR\n   - **Disagree and Commit** cleanly if the decision-maker overrides you — then execute at 100% with zero resentment."
+        },
+        {
+          "id": "beh-arch-ambiguity",
+          "title": "Navigating Extreme Ambiguity: Turning Vague Goals Into Scoped Roadmaps",
+          "difficulty": "Medium",
+          "sourceRef": "Jeff H Sipe · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=ceBVswJldnI",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## Ambiguity Is the #1 Differentiator Between Junior and Senior Engineers\nPrompt: *\"Tell me about a time you were handed an open-ended problem with unclear requirements.\"*\n\n### The 4-Step Ambiguity Crusher\n1. **Deconstruct Unknowns Into Explicit Questions**: Separate *known facts*, *risky assumptions*, and *decisions blocked on stakeholders*.\n2. **Time-Box Discovery & Prototype Early**: Talk to 3 users/stakeholders and build a throwaway spike or wireframe in 48 hours — people give 10× sharper feedback reacting to a concrete draft than staring at a blank doc!\n3. **Write a 1-Page Decision Doc (RFC / Problem Brief)**: Explicitly document **Goals, Non-Goals (crucial!), Success Metrics, and Phase 1 MVP vs Phase 2**.\n4. **Build Short Feedback Loops**: Weekly demos or milestone checkpoints so scope drift is caught in days, not months."
+        },
+        {
+          "id": "beh-arch-pushback",
+          "title": "Pushing Back on Unrealistic Deadlines & Scope Creep: Trade-Off Framing",
+          "difficulty": "Medium",
+          "sourceRef": "Paul Pham · interviewing.io",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UyBDu1K2oPg",
+            "article": "https://www.youtube.com/watch?v=AK0JgiFJmSY"
+          },
+          "studyNote": "## Never Say Flat \"No\" — Present an Explicit Trade-Off Menu\nPrompt: *\"Tell me about a time a PM or manager asked for an impossible deadline or rushed feature.\"*\n\n### Why Both Extremes Fail\n- ❌ **\"Yes-person\"**: Quietly agrees, skips tests, ships broken code or burns out and misses the date anyway.\n- ❌ **\"Blocker\"**: Says *\"That's impossible, engineering needs 6 weeks\"* without understanding the business deadline.\n\n### The Winning \"Option A / B / C\" Framing\n1. **Understand the \"Why\" Behind the Date**: Is there a hard investor demo, compliance cutoff, or arbitrary sprint boundary?\n2. **Break Down Effort Transparently**: Show exact engineering estimates + risks.\n3. **Offer 3 Concrete Options**:\n   - **Option A (Hit Date, Cut Scope — Recommended)**: Ship the core 80%-value MVP with full tests on Friday; defer edge-case export to next sprint.\n   - **Option B (Full Scope, +10 Days)**: Include everything without accruing reliability debt.\n   - **Option C (Add Resource / De-prioritize X)**: Pull Engineer Y off Task Z to parallelize.\n4. **Let the stakeholder choose with eyes open** — you look like a strategic partner, not an obstacle!"
+        },
+        {
+          "id": "beh-arch-influence",
+          "title": "Influencing Without Authority & Cross-Functional Alignment (PM, Design, Infra)",
+          "difficulty": "Hard",
+          "sourceRef": "A Life Engineered · Mayank Verma",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=_vQzGHSuO9c",
+            "article": "https://www.youtube.com/watch?v=4kAVuLbAUAc"
+          },
+          "studyNote": "## How to Drive Change When Nobody Reports to You\nPrompt: *\"Tell me about a time you convinced another team or skeptical stakeholders to adopt your idea.\"*\n\n### The Influence Playbook (4 Proven Levers)\n1. **Speak THEIR Metric, Not Yours**: Don't pitch a refactor to a PM as *\"cleaner code\"*. Pitch it as *\"cuts checkout bug rate 40% and lets us ship Q3 experiments 2× faster.\"*\n2. **Lower the Activation Energy**: Don't dump work on another team. Build the proof-of-concept, write the migration script, or submit the first PR to their repo yourself!\n3. **Build Coalition Before the Big Review**: Pre-socialize your RFC with 2–3 key influencers 1:1 before the group meeting so surprises and defensiveness vanish.\n4. **Pilot Small, Let Results Sell**: Get a 1-team pilot win with clear metrics, then let the results pull other teams in organically."
+        },
+        {
+          "id": "beh-arch-feedback",
+          "title": "Receiving Harsh Feedback & Coaching an Underperforming or Struggling Teammate",
+          "difficulty": "Medium",
+          "sourceRef": "Jeff H Sipe · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=ogXGVniGw1g",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## Part A: Receiving Critical Feedback\nPrompt: *\"Tell me about a time you received tough feedback that was hard to hear.\"*\n- **Trap**: Picking fake feedback (*\"my manager told me I care too much\"*).\n- **Strong Arc**: Pick real constructive feedback (e.g., *\"my PRs were too large and slowed review velocity\"* or *\"I jumped to coding before aligning on design\"*). Show: (1) Listening without getting defensive, (2) Asking clarifying examples, (3) Building a **concrete habit change** (e.g., <300-line PR rule, 1-pager before coding), and (4) Checking back 30 days later to verify improvement!\n\n## Part B: Giving Tough Feedback / Helping a Struggling Teammate\n- Use **SBI (Situation → Behavior → Impact)**:\n  - **Private & Kind, Yet Direct**: *\"In yesterday's PR (S), three endpoints shipped without error handling (B), which blocked integration tests for two teammates (I).\"*\n- **Diagnose Before Judging**: Ask what's blocking them — unclear requirements, missing domain context, or overload?\n- **Pair & Empower**: Pair-program the first fix, share a checklist, and follow up positively when they improve."
+        },
+        {
+          "id": "beh-arch-weakness",
+          "title": "\"What Is Your Biggest Weakness?\" & \"A Time You Were Wrong\": Honest Growth Arcs",
+          "difficulty": "Easy",
+          "sourceRef": "freeCodeCamp · Ben Talks Talent",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=EzQqSY7Akzs",
+            "article": "https://www.youtube.com/watch?v=8hpSMnCwCxY"
+          },
+          "studyNote": "## Answering \"Biggest Weakness\" Without Triggering a Red Flag\n### Never Say:\n- ❌ Disguised strengths (*\"I'm a perfectionist\"*, *\"I work too hard\"*).\n- ❌ Core role disqualifiers (*\"I hate writing tests\"*, *\"I struggle to get along with people\"*, *\"I miss deadlines\"*).\n\n### The Authentic 3-Part Formula (Real Tendency → Concrete Cost → Active System)\n1. **Name a genuine, relatable engineering tendency**:\n   - *Example 1*: \"Earlier on, I tended to over-invest in researching edge-case optimizations before getting a simple end-to-end prototype running.\"\n   - *Example 2*: \"I used to keep debugging silently for too long when stuck instead of asking targeted questions earlier.\"\n   - *Example 3*: \"In design discussions, I sometimes jumped straight into low-level implementation details before ensuring non-technical stakeholders aligned on the high-level goal.\"\n2. **Acknowledge the concrete cost** it once caused briefly.\n3. **Show the concrete system/habit you now use** (e.g., strict 45-minute timebox rule before asking a structured question with what you already tried) and the measurable improvement."
+        },
+        {
+          "id": "beh-arch-ethics-gaps",
+          "title": "Tricky Curveballs: Ethical Dilemmas, Resume Gaps, Low GPA & \"Why Are You Leaving?\"",
+          "difficulty": "Medium",
+          "sourceRef": "Tech Interview Handbook · Jeff H Sipe",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=TWFs3dxfiOc",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## Defusing High-Risk Curveball Questions Calmly\n| Curveball Question | Deadly Mistake | Top 1% Composed Framing |\n| :--- | :--- | :--- |\n| **\"Why are you leaving your current role?\"** | Badmouthing your manager, pay, or \"toxic coworkers\" | **Pull, not Push**: *\"I learned a ton owning X, and now I'm looking for larger distributed scale / closer product impact / deeper AI systems ownership — which is why this role stood out.\"* |\n| **\"Explain this GPA dip / career gap\"** | Rambling excuses or sounding ashamed | **2-sentence honesty + pivot to proof**: State the context matter-of-factly, highlight what you built/learned since, and point to recent strong results. |\n| **\"Manager asks you to ship insecure / unethical code\"** | Either blindly obeying OR self-righteous outrage | **Objective risk escalation**: Quantify concrete user/legal/reputational blast radius, propose a safe low-cost mitigation, document concerns professionally, escalate through proper channels if unresolved. |\n| **\"Tell me about a boring/mundane task\"** | Saying you hated it or automated it sloppily | Show ownership: understood why it mattered to the team, executed reliably, and automated/improved the root toil cleanly. |"
+        }
+      ]
+    },
+    {
+      "id": "beh-06-career-craft",
+      "title": "06 · Resume Craft, Reverse-Interviewing, Offer Negotiation & PPO Conversion",
+      "videoUrl": "https://www.youtube.com/watch?v=8kzbpVpNC3E",
+      "problems": [
+        {
+          "id": "beh-resume-xyz",
+          "title": "Google XYZ Resume Engineering: Quantified Bullets, ATS Rules & 6-Second Scan Design",
+          "difficulty": "Easy",
+          "sourceRef": "Striver · Tech Interview Handbook Official Resume Guide",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8kzbpVpNC3E",
+            "doc": "https://www.techinterviewhandbook.org/resume/"
+          },
+          "studyNote": "## Recruiters Spend 6–8 Seconds on First Pass — Engineer Every Pixel\n### The Google XYZ Bullet Formula\n> **Accomplished `[X]` as measured by `[Y]`, by doing `[Z]`.**\n\n- ❌ *Weak*: \"Worked on backend APIs in Node.js and helped optimize database queries.\"\n- ✅ *Top 1%*: \"**Cut checkout API p99 latency by 54% (410ms → 188ms)** by adding composite PostgreSQL indexes, Redis read-through caching, and eliminating 4 N+1 queries across 12k RPM.\"\n\n### Non-Negotiable Resume Engineering Rules\n1. **Strictly 1 page** (for students, new grads, and engineers with <8–10 YoE), single-column LaTeX/Jake's Resume style, exported as selectable-text PDF.\n2. **Zero skill progress bars, photos, icons, or multi-column sidebars** (they break ATS parsers and waste space).\n3. **Section order (Student / New Grad)**: Header (Email, GitHub, LinkedIn, Portfolio) → Education (if strong GPA/tier) → Experience (Internships) → Technical Projects (2–3 deep ones with live links + metrics) → Technical Skills → Achievements (ICPC/Codeforces/Hackathons/OSS).\n4. **Bold the metric & impact**, keep bullets 1–2 lines max, start every bullet with a sharp verb (*Architected, Reduced, Built, Automated, Migrated* — never *Worked on, Helped, Responsible for*).\n5. **Every word on your resume is fair game**: Never list Kubernetes or Kafka if you can't survive 3 layers of technical follow-ups on it!"
+        },
+        {
+          "id": "beh-reverse-interview",
+          "title": "High-Signal Reverse Interviewing: Smart Questions for HMs, Engineers & Founders",
+          "difficulty": "Easy",
+          "sourceRef": "viraptor/reverse-interview · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=VpBWdFx9_n0",
+            "doc": "https://www.techinterviewhandbook.org/questions-to-ask/",
+            "article": "https://github.com/viraptor/reverse-interview"
+          },
+          "studyNote": "## The Last 5 Minutes Can Flip a \"Lean Hire\" Into a \"Strong Hire\"\nSaying *\"No, I think you answered everything\"* signals low curiosity and low seniority. Tailor 2–3 crisp questions to **who is sitting across from you**:\n\n### For the Hiring Manager\n1. *\"What is the single most important technical or product milestone this team needs to nail over the next 6 months?\"*\n2. *\"What separates someone who is merely doing well at 90 days in this role from someone who exceeds expectations?\"*\n3. *\"How does the team balance shipping roadmap features against paying down reliability/infrastructure debt?\"*\n\n### For Senior / Staff Engineers\n1. *\"What part of the codebase or architecture causes the most friction today, and how is the team thinking about evolving it?\"*\n2. *\"Walk me through a recent technical decision the team debated — how did you settle it?\"*\n3. *\"How is code reviewed, tested, and deployed to production here — what's the typical path from merged PR to prod?\"*\n\n### For Founders / Leadership\n1. *\"What's the biggest unsolved technical risk between where the product is today and where you want it in 18 months?\"*"
+        },
+        {
+          "id": "beh-comp-anatomy",
+          "title": "Anatomy of Tech Compensation: Base, RSUs, Cliff/Vesting, Sign-On & Indian CTC Traps",
+          "difficulty": "Medium",
+          "sourceRef": "Levels.fyi · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=VBj-Yr8pOLs",
+            "doc": "https://www.techinterviewhandbook.org/understanding-compensation/",
+            "article": "https://www.levels.fyi/"
+          },
+          "studyNote": "## Always Normalize Offers to Year-1 Cash + Annualized True TC\nHeadline CTC numbers (especially in India and back-loaded US offers) frequently hide huge structural differences:\n\n| Component | What to Inspect Carefully | Red Flag / Trap |\n| :--- | :--- | :--- |\n| **Base Salary** | Guaranteed monthly cash; drives annual raises & bonus % | High variable bonus disguised inside \"fixed\" |\n| **Performance Bonus** | Target % (e.g., 10–15% at Google/Meta/Microsoft) | Uncapped/discretionary bonuses that rarely pay 100% |\n| **Sign-On / Joining Bonus** | One-time cash (often replaces unvested equity/bonus); **most negotiable lever!** | 1–2 year **clawback clause** if you leave early |\n| **Public RSUs (Liquid)** | Vesting schedule: standard 25%/yr vs Amazon (5/15/40/40) vs Google (38/32/20/10) | Including **4-year total equity** inside \"1st-year CTC\" (classic India campus CTC inflation!) |\n| **Private Startup Options (ESOPs)** | Strike price, 409A vs preferred valuation, % ownership, **exercise window** (90 days vs 10 years!) | Paper money priced at peak valuation with 90-day post-departure exercise trap |\n| **Refreshers** | Annual new equity grants after Year 1 (huge at Meta/Google) | Year-5 \"equity cliff\" where TC drops 35% without refreshers |"
+        },
+        {
+          "id": "beh-negotiation-rules",
+          "title": "Haseeb Qureshi's 10 Rules & Levels.fyi Playbook: Scripts, Leverage & Counter-Emails",
+          "difficulty": "Hard",
+          "sourceRef": "Haseeb Qureshi · Peter Yoon · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=NvU97kPh0IA",
+            "doc": "https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/",
+            "article": "https://www.techinterviewhandbook.org/negotiation-rules/"
+          },
+          "studyNote": "## Negotiating Respectfully Can Add 15–35% TC in Two 10-Minute Calls\n**Core Truth**: Offers are almost NEVER rescinded for polite, data-backed negotiation — companies have already spent $20k–$50k of engineering time interviewing you and want you to say yes.\n\n### Haseeb Qureshi's Core Rules Distilled\n1. **Never give the first number** (current salary or target). Deflect warmly: *\"I'm still learning about the full scope and total comp structure — I'd love to hear your standard band for this level.\"*\n2. **Never accept or reject on the verbal offer call**: Say *\"Thank you so much, I'm genuinely excited! Could you email the full breakdown so I can review everything carefully with my family/mentors and get back to you in a couple days?\"*\n3. **Line up BATNA (competing processes/offers)**: Even late-stage onsite invites create urgency; a real competing offer is the #1 leverage multiplier.\n4. **Always stay warm, positive, and WINNABLE**: Give the recruiter a clear closing condition they can take to the Comp Committee.\n\n### Word-for-Word Counter-Offer Email Template\n> *\"Hi [Recruiter], thank you again for the offer — I loved meeting [HM] and the team, and [Company] is my top choice. I've been reviewing the numbers alongside another offer / Levels.fyi market data for [Level] in [Location]. While the role is a great fit, there's a gap on [total comp / sign-on / equity]. If we could move the [base/RSUs/sign-on] to [$X / ₹X], I'd be thrilled to sign immediately and wrap up my other processes. Is that something we could explore together?\"*"
+        },
+        {
+          "id": "beh-exploding-offers",
+          "title": "Handling Exploding Deadlines, \"Expected CTC?\" Screens & Down-Level Appeals",
+          "difficulty": "Medium",
+          "sourceRef": "Leonard Thiele · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=aGq3NNpDWjI",
+            "doc": "https://www.techinterviewhandbook.org/negotiation-rules/"
+          },
+          "studyNote": "## Defusing High-Pressure Recruiter Tactics\n### 1. Early Screen: \"What Are Your Compensation Expectations?\"\n- **First deflection**: *\"I'm primarily focused on finding the right technical scope first; I'm confident we can find a fair market number if there's a strong mutual fit. Could you share the budgeted band for this role?\"*\n- **If forced on an online form**: Research **Levels.fyi** 75th percentile for that exact company/level/city and give a **wide band** anchored high, noting *\"flexible depending on total package (equity/bonus/level).\"*\n\n### 2. Exploding Offers (\"Sign in 48 Hours!\")\n- Almost always an artificial deadline. Respond calmly: *\"I'm really excited about this offer and want to make a thoughtful, long-term commitment. I'm finishing one final conversation next Tuesday — could we extend the deadline to Thursday so I can give you a 100% committed yes?\"*\n- Simultaneously email your other active companies immediately: *\"I just received a strong offer with a deadline on [Date], but [Your Company] is a top priority — can we expedite the final round?\"*\n\n### 3. Down-Level Appeals (e.g., Offered L3/SDE-1 When Targeting L4/SDE-2)\n- Ask politely for the **exact rubric gap** (*\"Was it System Design or Behavioral scope?\"*). Sometimes you can request **1 additional follow-up System Design / HM interview** to re-calibrate upward before signing."
+        },
+        {
+          "id": "beh-intern-ppo",
+          "title": "The Internship-to-PPO Conversion Playbook: Weeks 1–12 Execution & Managing Up",
+          "difficulty": "Easy",
+          "sourceRef": "TW Lightwork · Big Tech Intern Rubrics",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=6rJ_mVyUO74",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Internships Are the Highest-ROI Path to Top-1% Offers — Don't Leave PPO to Chance\nMost interns fail PPO conversion NOT because they can't code, but because of **silent blockers, invisible work, or poor expectation alignment**.\n\n### The 12-Week PPO Operating System\n- **Weeks 1–2 (Fast Ramp + Design Doc)**: Ship your first tiny PR by Day 3–4 to clear environment friction. By end of Week 2, write a crisp **1–2 page Intern Project Design Doc** (problem, architecture, milestones, stretch goals) and get manager + mentor sign-off!\n- **Weekly 1:1 \"Managing Up\" Template**: Come prepared with a 3-bullet doc: (1) Shipped this week, (2) Next week's milestone, (3) Blockers / decisions needed + ask *\"Am I tracking cleanly toward a strong return-offer bar?\"*\n- **The 30-Minute Stuck Rule**: Don't ping after 2 minutes, and NEVER spin silently for 2 days. After 30–45 minutes stuck, ask a **high-signal question**: *\"I'm seeing error X. I checked A, B, and C, and suspect D — am I missing something?\"*\n- **Midpoint Review (Week 5–6)**: Explicitly ask for **1–2 concrete areas to elevate** from \"Meets\" to \"Exceeds\" — then close those gaps visibly by Week 10.\n- **Demo Day & Handoff**: Leave rock-solid tests, runbooks, dashboards, and a crisp 5-minute demo framed around **team/user impact**, not lines of code."
+        },
+        {
+          "id": "beh-campus-hr-gd",
+          "title": "Campus Placement HR Rounds, Managerial Rounds & Group Discussions (GD)",
+          "difficulty": "Easy",
+          "sourceRef": "Campus Placement & Big Tech HR Playbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=EzQqSY7Akzs",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## Crushing Campus HR, Tech-Managerial & GD Rounds\n### 1. Campus HR Classics (Prepare Tight 60-Second Answers)\n- **\"Why should we hire you over 200 other CS students?\"** → Pick **2 verifiable differentiators** (e.g., production internship + benchmarked system project + strong DSA/CS fundamentals) mapped directly to what the role demands.\n- **\"Are you planning for MS/MBA?\"** → If interviewing for SWE roles, affirm genuine excitement to build production engineering depth over the next several years.\n- **\"Relocation / Team Flexibility / Long Hours?\"** → Express positive adaptability while showing professionalism.\n\n### 2. Group Discussions (GD — Used by Goldman, FinTech & Campus Drives)\n- **What actually scores top marks**: **Structure, listening, and synthesis** — NOT shouting the loudest!\n- **3 Winning Moves**:\n  1. *Open with a crisp 3-pillar framework* (e.g., Economic, Technical, Ethical dimensions) if you have a clear point.\n  2. *Build on quiet participants*: *\"Building on what [Name] mentioned about latency...\"* (signals leadership & awareness!).\n  3. *Deliver a neutral, structured 30-second conclusion* capturing both sides cleanly when time wraps."
+        }
+      ]
+    },
+    {
+      "id": "beh-07-rapid-fire-bank",
+      "title": "07 · 50-Question Rapid-Fire Behavioral & HM Prompt Bank (Self-Drill)",
+      "videoUrl": "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+      "problems": [
+        {
+          "id": "beh-bank-ownership-execution",
+          "title": "Rapid-Fire Drill 1: Ownership, Execution, Ambiguity & Deadlines (12 Prompts)",
+          "difficulty": "Medium",
+          "sourceRef": "Tech Interview Handbook · Amazon / Meta / Google Loops",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=wfc7hMjtpzQ",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## Drill Out Loud (Max 2:30 Per Prompt — Use Pacer AI Coach to Grade!)\n1. Tell me about a time you took ownership of a problem nobody asked you to solve.\n2. Describe a project with extremely vague requirements. How did you create clarity?\n3. Tell me about a time you had to make a critical engineering decision with <70% of the data.\n4. Give an example of a time you had to cut scope or take calculated technical debt to hit a hard deadline.\n5. Tell me about a time you missed a commitment or realized a project was slipping. What did you do?\n6. Describe a time you simplified an overly complex system, workflow, or codebase.\n7. Tell me about a time you went well beyond your stated job/internship scope to help a user or another team.\n8. Give an example of a time you juggled 2–3 competing high-priority tasks simultaneously.\n9. Describe a time you identified a long-term risk nobody else noticed and prevented a future outage.\n10. Tell me about a time you refused to ship something because the quality bar wasn't high enough.\n11. Describe the most ambitious technical goal you set for yourself and how you executed it.\n12. Tell me about a time you accomplished a major result under severe compute, cost, or time constraints.\n\n> **Self-Check**: Did every answer include (a) **\"I\"** ownership, (b) a real **trade-off**, and (c) a **measurable result**?"
+        },
+        {
+          "id": "beh-bank-conflict-collab",
+          "title": "Rapid-Fire Drill 2: Conflict, Feedback, Influence & Collaboration (12 Prompts)",
+          "difficulty": "Medium",
+          "sourceRef": "Andrey Tech · Jeff H Sipe · Tech Interview Handbook",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8Q3v8Kda23s",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## Drill Out Loud — Watch Tone, Empathy & Objective Data\n13. Tell me about a strong technical disagreement with a senior engineer or tech lead. How did it end?\n14. Tell me about a time you disagreed with a decision, lost the debate, and committed to executing it anyway.\n15. Describe a time you had to work with a difficult, unresponsive, or skeptical stakeholder/teammate.\n16. Give an example of influencing a team or peer to adopt a tool, architecture, or process without formal authority.\n17. Tell me about a time a PM or manager pushed an unrealistic timeline. How did you push back?\n18. Describe a time you gave tough, candid feedback to a teammate whose work was hurting the project.\n19. Tell me about a time you received sharp critical feedback that stung initially. How did you respond?\n20. Describe a time you mentored, unblocked, or leveled up a junior teammate or peer.\n21. Tell me about a time two teammates were stuck in an unproductive conflict and you helped align them.\n22. Give an example of collaborating across functions (backend + frontend / ML + product / eng + design) where goals clashed.\n23. Describe a time you advocated for a quieter voice or an unpopular idea in a room.\n24. Tell me about a time you rebuilt broken trust with a teammate, manager, or user."
+        },
+        {
+          "id": "beh-bank-failure-growth",
+          "title": "Rapid-Fire Drill 3: Failure, Humility, Learning & Curveballs (12 Prompts)",
+          "difficulty": "Hard",
+          "sourceRef": "Andrey Tech · Amazon / Anthropic / Google Loops",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=RB1mtSNgM-E",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-questions/"
+          },
+          "studyNote": "## Drill Out Loud — Zero Excuses, Real Systemic Guardrails\n25. Tell me about the biggest engineering mistake or production incident you caused.\n26. Describe a time you were 100% convinced you were right — and later discovered you were completely wrong.\n27. Tell me about a project that failed or never shipped. What did you learn?\n28. Describe the hardest bug you ever tracked down where everyone's initial theory was wrong.\n29. Tell me about a time you had to learn an unfamiliar language, distributed system, or codebase under extreme time pressure.\n30. What is a genuine engineering weakness you are actively working on right now?\n31. Tell me about a time you noticed an ethical, privacy, or security flaw in a feature before launch.\n32. Describe a time you caught yourself over-engineering a solution and pulled back to something simpler.\n33. Tell me about a time a metric contradicted user anecdotes — how did you dig into the truth?\n34. Describe a situation where you felt completely out of your depth. How did you operate?\n35. What's a strongly held engineering opinion you changed in the last 12 months?\n36. Imagine you join our team and your first major PR gets 40 critical review comments. Walk me through your next 24 hours."
+        },
+        {
+          "id": "beh-bank-project-probes",
+          "title": "Rapid-Fire Drill 4: Adversarial Project Deep-Dive Interrogation (14 Technical Probes)",
+          "difficulty": "Hard",
+          "sourceRef": "Hiring Manager & Staff Engineer Deep-Dive Loops",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UyBDu1K2oPg",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Answer Every Single Probe Below for Your #1 Resume Project!\n37. Explain the full architecture and request lifecycle of your flagship project in under 3 minutes.\n38. Which exact components did YOU write vs libraries/teammates?\n39. What was the #1 hardest technical trade-off you had to make, and what were the 2 rejected alternatives?\n40. If traffic jumped 50× tomorrow, what is the VERY FIRST bottleneck that crashes, and how do you fix it?\n41. What happens if your database, cache, or downstream external API hangs for 30 seconds mid-request?\n42. How did you prevent race conditions, duplicate writes, or partial failures?\n43. Walk me through your exact data model / schema and your highest-frequency query + indexes.\n44. How did you verify correctness and performance? What exact numbers did you benchmark?\n45. What security vulnerabilities (auth, injection, rate limiting, PII, prompt injection) did you mitigate — and what's still exposed?\n46. How would you monitor this in production? Name the 4 golden metrics and 2 alerts you'd page on.\n47. How did you handle deployment, zero-downtime schema changes, or rollbacks?\n48. For ML/AI projects: what was your baseline, your exact eval set, your biggest failure mode, and your cost per 1,000 requests?\n49. Show me the ugliest hack in your codebase right now and explain why it exists.\n50. If you had 4 weeks to rebuild this from scratch today, what are the top 2 architectural changes you'd make?"
+        },
+        {
+          "id": "beh-bank-story-audit",
+          "title": "Pre-Interview 15-Minute Story Audit & Red-Flag Elimination Checklist",
+          "difficulty": "Easy",
+          "sourceRef": "Tech Interview Handbook · Dan Croitor",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8hpSMnCwCxY",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-rubrics/"
+          },
+          "studyNote": "## Run This Audit 24 Hours Before Every Hiring Manager / Behavioral Loop\n- [ ] **6-Story Matrix Ready**: Every story has a 1-line title, Situation (20s), YOUR Task, 3 numbered Actions, **1+ hard metric**, and 1 systemic Learning.\n- [ ] **Zero \"We\" Bloat**: Every Action verb starts with **\"I\"** (I profiled, I drafted, I aligned, I measured).\n- [ ] **2 Rejected Alternatives** memorized for every major technical choice on your resume.\n- [ ] **Zero Blame Tone**: Re-check your Conflict & Failure stories — do you sound calm, objective, and fair to the other party?\n- [ ] **Company Research Done**: You can cite 1 specific engineering blog, product detail, or core value for this exact company.\n- [ ] **3 Tailored Reverse-Interview Questions** written down (distinct for HM vs Engineer vs Recruiter).\n- [ ] **Timing Tested Out Loud**: Record yourself answering 2 stories on your phone — cut ruthlessly if you cross 3:15!"
+        }
+      ]
+    },
+    {
+      "id": "beh-08-timed-mocks",
+      "title": "08 · Full Timed Behavioral, Hiring Manager & Bar Raiser Mock Simulations",
+      "videoUrl": "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+      "problems": [
+        {
+          "id": "beh-mock-hm-general",
+          "title": "Mock 1 (45m): Big Tech Hiring Manager Screen (Pitch + 3 Behavioral Prompts + Reverse Q&A)",
+          "difficulty": "Medium",
+          "sourceRef": "Pace Timed Mock Studio · interviewing.io Format",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=AK0JgiFJmSY",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview-rubrics/"
+          },
+          "studyNote": "## Timed Mock Protocol — Launch \"Mock\" in Pacer AI Drawer!\n- **Format (45 min total)**:\n  - **0–5m**: \"Tell me about yourself\" + \"Why this role/company?\"\n  - **5–35m**: 3 deep behavioral prompts (Ambiguity, Conflict, Failure/Ownership) with 3–4 follow-up probes each.\n  - **35–45m**: Candidate Reverse-Interviewing Q&A.\n- **Pass Bar**: Every story stays under 3 min on first pass, uses explicit \"I\" ownership, cites verifiable metrics, handles follow-ups calmly without contradicting earlier claims, and closes with 2+ insightful HM questions."
+        },
+        {
+          "id": "beh-mock-project-deepdive",
+          "title": "Mock 2 (45m): Adversarial 30-Minute Project Deep-Dive & Architecture Defense",
+          "difficulty": "Hard",
+          "sourceRef": "Pace Timed Mock Studio · Staff Engineer / HM Deep-Dive",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=UyBDu1K2oPg",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Timed Mock Protocol — Pick Your #1 Resume Project & Defend It!\n- **Format (45 min total)**:\n  - **0–5m**: Crisp executive overview + high-level architecture walkthrough.\n  - **5–25m**: Adversarial drill-down on **2 rejected alternatives**, exact schema/API/concurrency mechanics, and debugging/testing rigor.\n  - **25–40m**: **10× / 100× scaling stress test** + failure injection (*\"DB lags 5s, cache dies, duplicate webhook fires\"*).\n  - **40–45m**: Hindsight redesign (*\"What would you rebuild differently today?\"*).\n- **Pass Bar**: Defends every choice with constraints (never \"because I knew it\"), knows exact bottleneck order, and handles unknowns with structured first-principles reasoning."
+        },
+        {
+          "id": "beh-mock-amazon-barraiser",
+          "title": "Mock 3 (60m): Amazon Bar Raiser Full Loop (4 Paired LPs + 5-Layer Probing)",
+          "difficulty": "Hard",
+          "sourceRef": "Pace Timed Mock Studio · Amazon BARS Loop",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=p--xZlHwKZ8",
+            "doc": "https://www.aboutamazon.com/about-us/leadership-principles"
+          },
+          "studyNote": "## Timed Mock Protocol — Zero Repeated Stories Allowed!\n- **Format (60 min total)**: 4 distinct stories covering paired LPs:\n  1. **Dive Deep + Insist on Highest Standards**\n  2. **Ownership + Bias for Action**\n  3. **Have Backbone; Disagree & Commit + Earn Trust**\n  4. **Customer Obsession + Deliver Results**\n- **Bar Raiser Rules**: Expect 4–5 rapid follow-up probes per story testing exact personal contribution, baseline metrics, steelmanned opposing views, and systemic guardrails."
+        },
+        {
+          "id": "beh-mock-google-gca-gnl",
+          "title": "Mock 4 (45m): Google Googleyness & Leadership + Open-Ended GCA Hypotheticals",
+          "difficulty": "Hard",
+          "sourceRef": "Pace Timed Mock Studio · Google G&L + GCA Loop",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=zuMTR8qN-V0",
+            "article": "https://www.youtube.com/watch?v=ogXGVniGw1g",
+            "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
+          },
+          "studyNote": "## Timed Mock Protocol — Mix Behavioral STARL + Hypothetical CFAS!\n- **Format (45 min total)**:\n  - **Part 1 (20m — G&L Behavioral)**: 2 stories probing ambiguity, inclusive collaboration, and constructive feedback.\n  - **Part 2 (20m — Open-Ended GCA)**: 1–2 messy hypotheticals with mid-stream constraint changes (*\"Now budget is cut 50% and launch moves up 2 weeks\"*).\n  - **Part 3 (5m)**: Reverse Q&A.\n- **Pass Bar**: Uses **Clarify → Framework → Assumptions → Solution** on hypotheticals, adapts cleanly when constraints shift, and maintains positive, user-first tone."
+        },
+        {
+          "id": "beh-mock-frontier-culture",
+          "title": "Mock 5 (45m): Frontier AI Lab / High-Craft Product Culture & Judgment Round",
+          "difficulty": "Hard",
+          "sourceRef": "Pace Timed Mock Studio · Anthropic / OpenAI / Stripe Bar",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "doc": "https://www.anthropic.com/candidate-ai-guidance",
+            "article": "https://stripe.com/jobs/culture"
+          },
+          "studyNote": "## Timed Mock Protocol — High Agency, Intellectual Honesty & Trade-Off Judgment\n- **Format (45 min total)**:\n  - **0–15m**: Mission alignment, safety/reliability vs velocity trade-off dilemma.\n  - **15–30m**: Deep dive into a time you changed your mind on a strong technical belief + a time you raised craft/reliability when pressured to cut corners.\n  - **30–45m**: Open discussion on a technical critique of a recent product/paper from the lab + candidate questions.\n- **Pass Bar**: Zero generic hype, crisp calibration on uncertainty, low ego, and deep user/safety empathy."
+        },
+        {
+          "id": "beh-mock-negotiation-sim",
+          "title": "Mock 6 (30m): Live Recruiter Offer Call & Multi-Offer Negotiation Simulation",
+          "difficulty": "Medium",
+          "sourceRef": "Pace Timed Mock Studio · Haseeb Qureshi / Levels.fyi",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=NvU97kPh0IA",
+            "doc": "https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/",
+            "article": "https://www.techinterviewhandbook.org/negotiation-rules/"
+          },
+          "studyNote": "## Timed Mock Protocol — Practice Saying Hard Numbers Calmly!\n- **Format (30 min total)**: Roleplay with Pacer AI playing a seasoned Big Tech recruiter across 3 realistic scenarios:\n  1. **Recruiter Screen**: Deflecting *\"What is your current/expected CTC?\"* cleanly.\n  2. **Verbal Offer Call**: Responding warmly to a below-market initial offer with a 48-hour exploding deadline without folding.\n  3. **Counter-Offer Call**: Anchoring on Levels.fyi data + competing process, trading base vs sign-on/equity, and stating a clear **winnable** close.\n- **Pass Bar**: Never loses warmth, never caves to fake urgency, backs every ask with calm data, and asks for written confirmation."
+        }
+      ]
+    }
+  ]
+}

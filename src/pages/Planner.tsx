@@ -1774,6 +1774,10 @@ export default function Planner() {
             ? 'mlcore'
             : tutorSession.item.trackId === 'csfund'
             ? 'csfund'
+            : tutorSession.item.trackId === 'behavioral'
+            ? 'behavioral'
+            : tutorSession.item.trackId === 'quant'
+            ? 'quant'
             : 'dsa';
         return (
           <AITutorDrawer

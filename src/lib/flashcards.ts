@@ -2,7 +2,7 @@ import { ALL_TRACKS, TRACK_META, TRACK_ORDER, getTopicNote } from '../data';
 import { getDueReviewIds } from './spacedRepetition';
 import type { Problem, ReviewState, TrackId } from '../types';
 
-export type DeckId = 'due' | 'bookmarked' | 'csfund' | 'mlcore' | 'aiml' | 'sysdesign' | 'dsa' | 'all';
+export type DeckId = 'due' | 'bookmarked' | 'csfund' | 'behavioral' | 'quant' | 'mlcore' | 'aiml' | 'sysdesign' | 'dsa' | 'all';
 
 export interface FlashcardItem {
   id: string;
@@ -10,7 +10,7 @@ export interface FlashcardItem {
   trackShortLabel: string;
   trackLabel: string;
   accent: string;
-  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
+  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant';
   groupId: string;
   groupTitle: string;
   title: string;
@@ -22,7 +22,9 @@ export interface FlashcardItem {
   patternTip?: string;
 }
 
-function getModeForTrack(trackId: TrackId): 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' {
+function getModeForTrack(trackId: TrackId): 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant' {
+  if (trackId === 'behavioral') return 'behavioral';
+  if (trackId === 'quant') return 'quant';
   if (trackId === 'csfund') return 'csfund';
   if (trackId === 'sysdesign') return 'sysdesign';
   if (trackId === 'aiml') return 'aiml';
@@ -45,6 +47,12 @@ function buildPromptCue(problem: Problem, trackId: TrackId): string {
   }
   if (problem.id.startsWith('cs-drill-')) {
     return 'State the concurrency invariants, lock ordering, or bit/algorithm logic before coding:';
+  }
+  if (trackId === 'behavioral') {
+    return 'Recall the exact STARL/CFAS structure, key hiring signals, rejected alternatives, and traps for:';
+  }
+  if (trackId === 'quant') {
+    return 'Derive the exact probability/EV answer, mental shortcut, and edge-case twist before flipping for:';
   }
   if (trackId === 'csfund') {
     return 'Recall the exact under-the-hood mechanics, formulas, and classic interview traps for:';
@@ -115,23 +123,23 @@ export function buildAllFlashcardPools(state: {
 }): Record<DeckId, FlashcardItem[]> {
   const byId = new Map<string, FlashcardItem>();
   const csfund: FlashcardItem[] = [];
+  const behavioral: FlashcardItem[] = [];
+  const quant: FlashcardItem[] = [];
   const mlcore: FlashcardItem[] = [];
   const aiml: FlashcardItem[] = [];
   const sysdesign: FlashcardItem[] = [];
   const dsa: FlashcardItem[] = [];
 
+  const studyTracks: TrackId[] = ['csfund', 'behavioral', 'quant', 'mlcore', 'aiml', 'sysdesign'];
   const orderedTracks: TrackId[] = [
-    'csfund',
-    'mlcore',
-    'aiml',
-    'sysdesign',
-    ...TRACK_ORDER.filter((t) => t !== 'csfund' && t !== 'mlcore' && t !== 'aiml' && t !== 'sysdesign'),
+    ...studyTracks,
+    ...TRACK_ORDER.filter((t) => !studyTracks.includes(t)),
   ];
 
   for (const trackId of orderedTracks) {
     const track = ALL_TRACKS[trackId];
     if (!track) continue;
-    const isStudyGuideTrack = trackId === 'csfund' || trackId === 'mlcore' || trackId === 'aiml' || trackId === 'sysdesign';
+    const isStudyGuideTrack = studyTracks.includes(trackId);
 
     for (const group of track.groups) {
       for (const problem of group.problems) {
@@ -144,6 +152,10 @@ export function buildAllFlashcardPools(state: {
 
         if (trackId === 'csfund') {
           csfund.push(card);
+        } else if (trackId === 'behavioral') {
+          behavioral.push(card);
+        } else if (trackId === 'quant') {
+          quant.push(card);
         } else if (trackId === 'mlcore') {
           mlcore.push(card);
         } else if (trackId === 'aiml') {
@@ -179,12 +191,14 @@ export function buildAllFlashcardPools(state: {
     if (c) bookmarked.push(c);
   }
 
-  const all = [...csfund, ...mlcore, ...aiml, ...sysdesign];
+  const all = [...csfund, ...behavioral, ...quant, ...mlcore, ...aiml, ...sysdesign];
 
   return {
     due,
     bookmarked,
     csfund,
+    behavioral,
+    quant,
     mlcore,
     aiml,
     sysdesign,

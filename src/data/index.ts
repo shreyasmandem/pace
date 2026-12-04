@@ -6,6 +6,8 @@ import sysdesignRaw from './sysdesign.json';
 import aimlRaw from './aiml.json';
 import mlcoreRaw from './mlcore.json';
 import csfundRaw from './csfund.json';
+import behavioralRaw from './behavioral.json';
+import quantRaw from './quant.json';
 import topicNotesRaw from './topic-notes.json';
 import companiesRaw from './companies.json';
 import type {
@@ -30,6 +32,8 @@ const sysdesign = sysdesignRaw as GroupedTrackData;
 const aiml = aimlRaw as GroupedTrackData;
 const mlcore = mlcoreRaw as GroupedTrackData;
 const csfund = csfundRaw as GroupedTrackData;
+const behavioral = behavioralRaw as GroupedTrackData;
+const quant = quantRaw as GroupedTrackData;
 
 export const topicNotes = topicNotesRaw as TopicNotes;
 
@@ -106,12 +110,30 @@ export const TRACK_META: Record<TrackId, TrackMeta> = {
     sourceUrl: 'https://pages.cs.wisc.edu/~remzi/OSTEP/',
     accent: 'var(--track-csfund)',
   },
+  behavioral: {
+    id: 'behavioral',
+    label: 'Behavioral, HM & Project Deep-Dive',
+    shortLabel: 'Behavioral',
+    subtitle: 'STARL, Amazon 16 LPs, Frontier Lab culture, Project defense, XYZ resume & negotiation.',
+    source: 'TIH · Dan Croitor · Levels.fyi',
+    sourceUrl: 'https://www.techinterviewhandbook.org/behavioral-interview/',
+    accent: 'var(--track-behavioral)',
+  },
+  quant: {
+    id: 'quant',
+    label: 'Probability, Puzzles & Quant / OA',
+    shortLabel: 'Quant & OA',
+    subtitle: 'Stat 110, Bayes, Markov chains, EV/Game theory, classic puzzles, 80-in-8 & Monte Carlo.',
+    source: 'Harvard Stat 110 · Jane Street · Brainstellar',
+    sourceUrl: 'https://probabilitybook.net/',
+    accent: 'var(--track-quant)',
+  },
 } as Record<TrackId, TrackMeta>;
 
 export const ADMIN_ONLY_TRACKS: TrackId[] = [];
 
-export const BASE_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'csfund', 'sysdesign', 'aiml', 'mlcore'];
-export const BASE_PUBLIC_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'csfund', 'sysdesign', 'aiml', 'mlcore'];
+export const BASE_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'csfund', 'sysdesign', 'aiml', 'mlcore', 'behavioral', 'quant'];
+export const BASE_PUBLIC_TRACK_ORDER: TrackId[] = ['a2z', 'nc150', 'nc250', 'blind75', 'csfund', 'sysdesign', 'aiml', 'mlcore', 'behavioral', 'quant'];
 
 export const TRACK_ORDER: TrackId[] = [...BASE_TRACK_ORDER];
 export const PUBLIC_TRACK_ORDER: TrackId[] = [...BASE_PUBLIC_TRACK_ORDER];
@@ -142,6 +164,8 @@ const NORMALIZED: Record<TrackId, NormalizedTrack> = {
   aiml: normalizeGrouped(aiml),
   mlcore: normalizeGrouped(mlcore),
   csfund: normalizeGrouped(csfund),
+  behavioral: normalizeGrouped(behavioral),
+  quant: normalizeGrouped(quant),
 } as Record<TrackId, NormalizedTrack>;
 
 const customTracksRegistry: Record<string, CustomTrack> = {};
@@ -257,6 +281,8 @@ export function getTopicNote(trackId: TrackId, groupId: string, groupTitle: stri
   if (trackId === 'aiml') return topicNotes.aiml?.[groupId] ?? null;
   if (trackId === 'mlcore') return topicNotes.mlcore?.[groupId] ?? null;
   if (trackId === 'csfund') return topicNotes.csfund?.[groupId] ?? null;
+  if (trackId === 'behavioral') return topicNotes.behavioral?.[groupId] ?? null;
+  if (trackId === 'quant') return topicNotes.quant?.[groupId] ?? null;
   return topicNotes.neetcode[groupTitle] ?? null;
 }
 

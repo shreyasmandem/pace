@@ -303,6 +303,10 @@ export default function TrackSheet() {
               ? 'mlcore'
               : id === 'csfund'
               ? 'csfund'
+              : id === 'behavioral'
+              ? 'behavioral'
+              : id === 'quant'
+              ? 'quant'
               : 'dsa'
           }
           onClose={handleCloseTutor}

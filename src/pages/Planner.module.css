@@ -549,6 +549,16 @@
   color: var(--track-csfund);
 }
 
+.trackPill_behavioral {
+  background: rgba(251, 113, 133, 0.14);
+  color: var(--track-behavioral);
+}
+
+.trackPill_quant {
+  background: rgba(163, 230, 53, 0.14);
+  color: var(--track-quant);
+}
+
 .diffEasy {
   color: var(--difficulty-easy);
   font-weight: 500;

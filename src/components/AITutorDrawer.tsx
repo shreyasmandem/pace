@@ -52,7 +52,7 @@ export interface AITutorDrawerProps {
   trackTitle?: string;
   companyName?: string;
   patternTip?: string;
-  mode?: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
+  mode?: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant';
   problems?: Array<{ id: string; title: string; difficulty: string }>;
   currentProblem?: {
     id: string;
@@ -96,22 +96,39 @@ export default function AITutorDrawer({
   const effectiveChatKey = currentProblem?.id || topicKey;
   const hasStudyGuide = Boolean(currentProblem?.studyNote);
   const referenceBadge = currentProblem?.sourceRef || currentProblem?.ddiaRef;
+  const isBehavioral =
+    mode === 'behavioral' ||
+    Boolean(currentProblem?.id?.startsWith('beh-')) ||
+    Boolean(trackTitle?.toLowerCase().includes('behavioral'));
+  const isQuant =
+    !isBehavioral &&
+    (mode === 'quant' ||
+      Boolean(currentProblem?.id?.startsWith('qnt-')) ||
+      Boolean(trackTitle?.toLowerCase().includes('quant')));
   const isCSFund =
-    mode === 'csfund' ||
-    Boolean(currentProblem?.id?.startsWith('cs-')) ||
-    Boolean(trackTitle?.toLowerCase().includes('cs fundamentals'));
+    !isBehavioral &&
+    !isQuant &&
+    (mode === 'csfund' ||
+      Boolean(currentProblem?.id?.startsWith('cs-')) ||
+      Boolean(trackTitle?.toLowerCase().includes('cs fundamentals')));
   const isMLCore =
+    !isBehavioral &&
+    !isQuant &&
     !isCSFund &&
     (mode === 'mlcore' ||
       Boolean(currentProblem?.id?.startsWith('ml-')) ||
       Boolean(trackTitle?.toLowerCase().includes('core ml')));
   const isAIML =
+    !isBehavioral &&
+    !isQuant &&
     !isCSFund &&
     !isMLCore &&
     (mode === 'aiml' ||
       Boolean(currentProblem?.id?.startsWith('ai-')) ||
       Boolean(trackTitle?.toLowerCase().includes('ai & ml')));
   const isSystemDesign =
+    !isBehavioral &&
+    !isQuant &&
     !isCSFund &&
     !isMLCore &&
     !isAIML &&
@@ -120,6 +137,7 @@ export default function AITutorDrawer({
       Boolean(trackTitle?.toLowerCase().includes('system design')));
   const isCSSqlItem = Boolean(currentProblem?.id && currentProblem.id.startsWith('cs-sql-'));
   const isCSDrillItem = Boolean(currentProblem?.id && currentProblem.id.startsWith('cs-drill-'));
+  const isQuantSimItem = Boolean(currentProblem?.id && currentProblem.id.startsWith('qnt-sim-'));
   const isMLCodingDrill = Boolean(currentProblem?.id && currentProblem.id.startsWith('ml-drill-'));
   const isLLDItem = Boolean(
     currentProblem?.id &&
@@ -139,7 +157,11 @@ export default function AITutorDrawer({
         currentProblem.id.startsWith('ai-tokenization'))
   );
 
-  const effectiveMode: MockMode = isCSFund
+  const effectiveMode: MockMode = isBehavioral
+    ? 'behavioral'
+    : isQuant
+    ? 'quant'
+    : isCSFund
     ? 'csfund'
     : isMLCore
     ? 'mlcore'
@@ -219,7 +241,21 @@ export default function AITutorDrawer({
       ? 'Rust'
       : 'Neutral';
 
-  const THINKING_MESSAGES = isCSFund
+  const THINKING_MESSAGES = isBehavioral
+    ? [
+        'Pacer is checking your STARL signal & ownership…',
+        'Preparing sharp Bar Raiser follow-up probes…',
+        'Weighing level calibration & red flags…',
+        'Writing it up…',
+      ]
+    : isQuant
+    ? [
+        'Pacer is working out the exact probability & EV…',
+        'Checking symmetry, conditioning & small-n cases…',
+        'Preparing a follow-up twist…',
+        'Writing it up…',
+      ]
+    : isCSFund
     ? [
         'Pacer is tracing kernel, DB & wire mechanics…',
         'Double-checking formulas, SQL edge cases & locks…',
@@ -671,7 +707,45 @@ export default function AITutorDrawer({
     }
   };
 
-  const starterPrompts = isCSFund
+  const starterPrompts = isBehavioral
+    ? [
+        {
+          title: 'Audit My Draft STARL Story',
+          prompt: `Help me build and audit a strong 2.5-minute STARL story for "${targetTitle}". Ask me 3 quick questions about my real project or internship first, then turn it into a crisp Big Tech / Bar Raiser answer with exact metrics.`,
+        },
+        {
+          title: '5-Layer Bar Raiser Follow-Up Probes',
+          prompt: `List the 5 sharpest follow-up probes a seasoned Hiring Manager or Amazon Bar Raiser will fire at me on "${targetTitle}", and show strong vs weak ways to respond.`,
+        },
+        {
+          title: 'Strong vs Weak Signal Contrast',
+          prompt: `Show a concrete Before (average candidate / L3) vs After (Top 1% Strong Hire / L4+) comparison for "${targetTitle}" and highlight the exact signals that flip the rubric.`,
+        },
+        {
+          title: 'Run a Live HM / Bar Raiser Mock',
+          prompt: `Run an interactive Behavioral / Hiring Manager mock on "${targetTitle}". Ask me ONLY ONE opening prompt first and wait for my response before probing follow-ups and scoring me on the rubric.`,
+        },
+      ]
+    : isQuant
+    ? [
+        {
+          title: 'Intuition + Exact Proof',
+          prompt: `Give me the 1-line quant intuition (symmetry, odds form, indicator RVs, backward induction, or Martingale trick) AND the exact step-by-step derivation for "${targetTitle}".`,
+        },
+        {
+          title: 'Hard Follow-Up Twists',
+          prompt: `What 2–3 harder follow-up twists do Jane Street, Citadel, or Optiver interviewers ask after "${targetTitle}", and how do the formulas/answers change?`,
+        },
+        {
+          title: 'Python Monte Carlo Check',
+          prompt: `Write a clean 15-line Python Monte Carlo simulation to empirically verify "${targetTitle}" (and check standard error) that I can run in Pace's Code tab.`,
+        },
+        {
+          title: 'Run a Live Quant / Market-Making Mock',
+          prompt: `Run an interactive Quant / Puzzle mock interview on "${targetTitle}". Give me ONLY ONE concrete problem or Bid@Ask market-making prompt first and wait for my reasoning before hinting or scoring me.`,
+        },
+      ]
+    : isCSFund
     ? isCSSqlItem
       ? [
           {
@@ -933,7 +1007,11 @@ export default function AITutorDrawer({
                   className={`${styles.tabBtn} ${tab === 'guide' ? styles.tabActive : ''}`}
                   onClick={() => setTab('guide')}
                   title={
-                    isCSFund
+                    isBehavioral
+                      ? 'Study Guide & Behavioral Playbook'
+                      : isQuant
+                      ? 'Study Guide & Quant Notes'
+                      : isCSFund
                       ? 'Study Guide & CS Core Notes'
                       : isMLCore
                       ? 'Study Guide & Math Notes'
@@ -1087,7 +1165,13 @@ export default function AITutorDrawer({
                 >
                   <Bot size={13} />
                   <span>
-                    {isCSFund
+                    {isBehavioral
+                      ? 'Run HM / Behavioral Mock'
+                      : isQuant
+                      ? isQuantSimItem
+                        ? 'Run Quant & Python Mock'
+                        : 'Run Quant / Puzzle Mock'
+                      : isCSFund
                       ? isCSSqlItem
                         ? 'Run SQL Screen Mock'
                         : isCSDrillItem
@@ -1276,7 +1360,19 @@ export default function AITutorDrawer({
                   </div>
                   <h4 className={styles.welcomeTitle}>Meet Pacer</h4>
                   <p className={styles.welcomeDesc}>
-                    {isCSFund ? (
+                    {isBehavioral ? (
+                      <>
+                        Sharpen <strong>{targetTitle}</strong> with a Big Tech Hiring Manager &amp;
+                        Bar Raiser: audit your STARL stories, defend project trade-offs under
+                        5-layer probing, or run a live behavioral/negotiation mock.
+                      </>
+                    ) : isQuant ? (
+                      <>
+                        Master <strong>{targetTitle}</strong> like a desk quant: derive exact
+                        probabilities &amp; EV shortcuts, verify puzzles via Python Monte Carlo in
+                        the Code tab, or run a live Jane Street / Optiver mock.
+                      </>
+                    ) : isCSFund ? (
                       <>
                         Master <strong>{targetTitle}</strong> under the hood: trace OS, DBMS, SQL,
                         Networking, OOP &amp; Architecture mechanics, test queries in the Code tab,
@@ -1472,7 +1568,11 @@ export default function AITutorDrawer({
               value={note}
               onChange={(e) => setNote(noteKey, e.target.value)}
               placeholder={
-                isCSFund
+                isBehavioral
+                  ? 'Draft your personal STARL bullets, project metrics, rejected trade-offs, or tailored company questions...'
+                  : isQuant
+                  ? 'Jot down key probability shortcuts, edge-case traps, mental-math tricks, or Monte Carlo notes...'
+                  : isCSFund
                   ? 'Record your own OS/DBMS/CN formulas, SQL patterns, Linux debugging commands, or mock takeaways...'
                   : isMLCore
                   ? 'Record your own derivations, tensor shape notes, loss/gradient formulas, or mock feedback...'

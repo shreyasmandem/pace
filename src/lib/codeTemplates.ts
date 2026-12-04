@@ -351,12 +351,99 @@ print("Safe sequence:", bankers_safe_sequence(avail, max_m, alloc))
 
 print("192.168.10.75/26 ->", cidr_info("192.168.10.75/26"))
 `,
+
+  // Quant & Probability Monte Carlo Interactive Labs
+  'qnt-sim-100-prisoners': `import random, math
+
+# Interactive Monte Carlo Lab: 100 Prisoners Loop-Following Strategy
+# Exact analytical survival probability = 1 - sum_{L=51}^{100} (1/L) ≈ 1 - ln(2) ≈ 0.3118
+
+def run_trial(n: int = 100, max_opens: int = 50) -> bool:
+    boxes = list(range(n))
+    random.shuffle(boxes)
+    for prisoner in range(n):
+        cur = prisoner
+        found = False
+        for _ in range(max_opens):
+            val = boxes[cur]
+            if val == prisoner:
+                found = True
+                break
+            cur = val
+        if not found:
+            return False
+    return True
+
+N = 5000
+wins = sum(run_trial(100, 50) for _ in range(N))
+exact = 1.0 - sum(1.0 / L for L in range(51, 101))
+print(f"Loop Strategy ({N} trials): {wins / N:.4f}")
+print(f"Exact Formula (1 - H_100 + H_50): {exact:.4f}  (1 - ln 2 = {1 - math.log(2):.4f})")
+`,
+
+  'qnt-sim-markov-hth': `import random, statistics
+
+# Interactive Monte Carlo Lab: Pattern Waiting Times, Penney's Game & Kelly Criterion
+
+def flips_until(pattern: str, trials: int = 10000) -> float:
+    total = 0
+    k = len(pattern)
+    for _ in range(trials):
+        buf = ""
+        steps = 0
+        while not buf.endswith(pattern):
+            buf = (buf + ("H" if random.random() < 0.5 else "T"))[-k:]
+            steps += 1
+        total += steps
+    return total / trials
+
+for pat, exact in [("HH", 6), ("HT", 4), ("HHH", 14), ("HTH", 10), ("HTT", 8)]:
+    print(f"E[flips to {pat:>3}] = {flips_until(pat, 5000):.2f}  (exact = {exact})")
+
+# Kelly Criterion: 60% even-money coin -> f* = 2p - 1 = 0.20
+def median_terminal_wealth(f: float, p: float = 0.6, rounds: int = 150, paths: int = 2000) -> float:
+    finals = []
+    for _ in range(paths):
+        w = 1.0
+        for _ in range(rounds):
+            w *= (1.0 + f) if random.random() < p else (1.0 - f)
+        finals.append(w)
+    return statistics.median(finals)
+
+print("\nKelly Criterion Median Wealth after 150 bets (p=0.60, f*=0.20):")
+for label, f in [("Half-Kelly (0.10)", 0.10), ("Full Kelly (0.20)", 0.20), ("Overbet 2f* (0.40)", 0.40), ("Ruin (0.50)", 0.50)]:
+    print(f"  {label:<20}: {median_terminal_wealth(f):.2f}x")
+`,
+
+  'qnt-oa-python-montecarlo': `import random
+
+# Monte Carlo Sandbox: Verify Broken Stick (0.25) & Monty Hall Switching (0.6667)
+N = 50_000
+
+# 1. Broken Stick forms a triangle iff all 3 pieces < 0.5
+tri_wins = 0
+for _ in range(N):
+    x, y = sorted((random.random(), random.random()))
+    if x < 0.5 and (y - x) < 0.5 and (1.0 - y) < 0.5:
+        tri_wins += 1
+print(f"Broken Stick P(triangle): {tri_wins / N:.4f}  (exact = 0.2500)")
+
+# 2. Monty Hall: Switch vs Stay
+switch_wins = 0
+for _ in range(N):
+    car = random.randint(0, 2)
+    pick = random.randint(0, 2)
+    # Switching wins iff initial pick was NOT the car
+    if pick != car:
+        switch_wins += 1
+print(f"Monty Hall P(switch win): {switch_wins / N:.4f}  (exact = 0.6667)")
+`,
 };
 
 export function getStarterCode(
   problemId: string | undefined,
   title: string,
-  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund'
+  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant'
 ): string {
   if (problemId && PROBLEM_TEMPLATES[problemId]) {
     return PROBLEM_TEMPLATES[problemId];
@@ -395,6 +482,37 @@ SELECT dept, emp, salary, rnk FROM ranked WHERE rnk <= 2;
 
 for row in cur.execute(query):
     print(row)
+`;
+  }
+
+  if (mode === 'quant') {
+    return `import random, math
+
+# Quant & Probability Monte Carlo Scratchpad: ${title}
+# Verify any probability, expected value, or Markov chain puzzle in 10 lines!
+
+def simulate_dice_reroll(trials: int = 50_000) -> float:
+    total = 0
+    for _ in range(trials):
+        r1 = random.randint(1, 6)
+        total += r1 if r1 >= 4 else random.randint(1, 6)
+    return total / trials
+
+print(f"1-Reroll Fair Die EV: {simulate_dice_reroll():.4f} (exact = 4.2500)")
+`;
+  }
+
+  if (mode === 'behavioral') {
+    return `# Behavioral / Offer Comp Modeling Scratchpad: ${title}
+# Compare offers across 4-year RSU vesting schedules (Year-1 cash vs annualized TC)
+
+def compare_offer(name: str, base: float, bonus_pct: float, signon: float, rsu_4yr: float, vest=(0.25, 0.25, 0.25, 0.25)):
+    y1 = base * (1 + bonus_pct) + signon + rsu_4yr * vest[0]
+    avg = base * (1 + bonus_pct) + (signon + rsu_4yr) / 4
+    print(f"{name:<14} | Year-1 TC: \${y1:,.0f} | 4-Yr Avg TC: \${avg:,.0f}")
+
+compare_offer("Offer A", 150_000, 0.15, 25_000, 200_000, (0.25, 0.25, 0.25, 0.25))
+compare_offer("Offer B", 145_000, 0.10, 40_000, 260_000, (0.05, 0.15, 0.40, 0.40))
 `;
   }
 

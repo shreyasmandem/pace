@@ -1088,7 +1088,11 @@ service cloud.firestore {
                     ? styles.signalLean
                     : styles.signalNoHire;
                 const modeLabel =
-                  card.mode === 'csfund'
+                  card.mode === 'behavioral'
+                    ? 'Behavioral'
+                    : card.mode === 'quant'
+                    ? 'Quant & OA'
+                    : card.mode === 'csfund'
                     ? 'CS Core'
                     : card.mode === 'mlcore'
                     ? 'ML & LLM'

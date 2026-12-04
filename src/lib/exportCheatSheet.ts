@@ -6,6 +6,8 @@ export type CheatSheetScope =
   | 'bookmarks_notes'
   | 'due_weak'
   | 'csfund'
+  | 'behavioral'
+  | 'quant'
   | 'mlcore'
   | 'aiml'
   | 'sysdesign';
@@ -25,6 +27,16 @@ export const CHEAT_SHEET_SCOPES: Array<{ id: CheatSheetScope; label: string; des
     id: 'csfund',
     label: 'CS Fundamentals Mastery',
     desc: 'Complete 101-item OS, DBMS, SQL, CN, OOP, Arch & Security guide',
+  },
+  {
+    id: 'behavioral',
+    label: 'Behavioral, HM & Project Deep-Dive',
+    desc: 'Complete 56-item STARL, Amazon 16 LPs, Deep-Dive & Negotiation playbook',
+  },
+  {
+    id: 'quant',
+    label: 'Probability, Puzzles & Quant / OA',
+    desc: 'Complete 64-item Stat 110, Markov, Game Theory, Puzzles & 80-in-8 guide',
   },
   {
     id: 'mlcore',
@@ -69,10 +81,11 @@ export function collectRevisionItems(
   const items: RevisionSheetItem[] = [];
   const seen = new Set<string>();
 
+  const studyTrackList: TrackId[] = ['csfund', 'behavioral', 'quant', 'mlcore', 'aiml', 'sysdesign'];
   const targetTracks: TrackId[] =
-    scope === 'csfund' || scope === 'mlcore' || scope === 'aiml' || scope === 'sysdesign'
-      ? [scope]
-      : ['csfund', 'mlcore', 'aiml', 'sysdesign', ...TRACK_ORDER.filter((t) => !['csfund', 'mlcore', 'aiml', 'sysdesign'].includes(t))];
+    studyTrackList.includes(scope as TrackId)
+      ? [scope as TrackId]
+      : [...studyTrackList, ...TRACK_ORDER.filter((t) => !studyTrackList.includes(t))];
 
   for (const trackId of targetTracks) {
     const track = ALL_TRACKS[trackId];

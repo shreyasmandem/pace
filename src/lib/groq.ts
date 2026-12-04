@@ -29,7 +29,7 @@ export interface TutorContext {
     sourceRef?: string;
   } | null;
   preferredLanguage?: string;
-  mode?: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
+  mode?: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant';
 }
 
 export interface ChatHistoryEntry {

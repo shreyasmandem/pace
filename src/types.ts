@@ -43,12 +43,12 @@ export interface A2ZData {
 }
 
 export interface GroupedTrackData {
-  trackId: 'nc150' | 'nc250' | 'blind75' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
+  trackId: 'nc150' | 'nc250' | 'blind75' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant';
   title: string;
   groups: TopicGroup[];
 }
 
-export type BuiltInTrackId = 'a2z' | 'nc150' | 'nc250' | 'blind75' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
+export type BuiltInTrackId = 'a2z' | 'nc150' | 'nc250' | 'blind75' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant';
 export type TrackId = BuiltInTrackId | `oa_${string}`;
 
 export type OAFocusMode = 'high_frequency' | 'balanced' | 'weakness_focus' | 'crash_course';
@@ -107,6 +107,8 @@ export interface TopicNotes {
   aiml: Record<string, string>;
   mlcore: Record<string, string>;
   csfund: Record<string, string>;
+  behavioral: Record<string, string>;
+  quant: Record<string, string>;
 }
 
 export interface CompanyMeta {
@@ -149,7 +151,7 @@ export interface MockScorecard {
   id: string;
   topicKey: string;
   title: string;
-  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund';
+  mode: 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant';
   durationSec: number;
   plannedMinutes: number;
   hiringSignal: HiringSignal;

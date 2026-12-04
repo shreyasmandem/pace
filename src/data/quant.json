@@ -1,0 +1,791 @@
+{
+  "trackId": "quant",
+  "title": "Probability, Puzzles & Quant / OA Prep",
+  "groups": [
+    {
+      "id": "qnt-01-combinatorics",
+      "title": "01 · Combinatorics, Counting Principles & Symmetry",
+      "videoUrl": "https://www.youtube.com/watch?v=KbB0FjPg0mw",
+      "problems": [
+        {
+          "id": "qnt-comb-foundations",
+          "title": "Counting Foundations, Sampling Table & Story Proofs (Vandermonde, Hockey-Stick)",
+          "difficulty": "Easy",
+          "sourceRef": "Harvard Stat 110 L1–L2 · Blitzstein & Hwang Ch. 1",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=KbB0FjPg0mw",
+            "article": "https://www.youtube.com/watch?v=FJd_1H3rZGg",
+            "doc": "https://probabilitybook.net/"
+          },
+          "studyNote": "## The 4-Cell Sampling Table (Memorize Cold!)\nWhen selecting $k$ items from $n$ distinct items:\n\n| | **Order Matters** | **Order Does NOT Matter** |\n| :--- | :---: | :---: |\n| **With Replacement** | $n^k$ | $\\binom{n+k-1}{k}$ (Bose-Einstein / Stars & Bars) |\n| **Without Replacement** | $\\frac{n!}{(n-k)!}$ | $\\binom{n}{k}$ |\n\n### Story Proofs (Instant Quant Interview Flex)\nNever grind ugly factorial algebra when a 2-sentence **bijective story** proves it cleanly:\n- **Vandermonde's Identity**: $\\sum_{j=0}^{k}\\binom{m}{j}\\binom{n}{k-j} = \\binom{m+n}{k}$ → Choose $k$ people from $m$ engineers and $n$ researchers by conditioning on $j$ engineers picked.\n- **Committee-Chair Identity**: $k\\binom{n}{k} = n\\binom{n-1}{k-1}$ → Pick a committee of $k$ then a chair, OR pick the chair first then $k-1$ members.\n- **Hockey-Stick Identity**: $\\sum_{i=r}^{n}\\binom{i}{r} = \\binom{n+1}{r+1}$ → Condition on the **largest** element chosen from $\\{1,\\dots,n+1\\}$."
+        },
+        {
+          "id": "qnt-comb-stars-bars",
+          "title": "Stars and Bars, Bounded Integer Compositions & Multinomial Coefficients",
+          "difficulty": "Easy",
+          "sourceRef": "Harvard Stat 110 L1 · CP-Algorithms Combinatorics",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=KbB0FjPg0mw",
+            "doc": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html"
+          },
+          "studyNote": "## Stars and Bars: Counting Non-Negative & Positive Splits\nHow many integer solutions exist to $x_1 + x_2 + \\dots + x_k = n$?\n- **Non-negative ($x_i \\ge 0$)**: Arrange $n$ identical stars and $k-1$ bars → $\\binom{n+k-1}{k-1}$.\n- **Strictly positive ($x_i \\ge 1$)**: Place $k-1$ bars in the $n-1$ gaps between stars → $\\binom{n-1}{k-1}$.\n- **Lower bounds ($x_i \\ge a_i$)**: Substitute $y_i = x_i - a_i \\ge 0$ so $\\sum y_i = n - \\sum a_i$.\n- **Upper bounds ($x_i \\le u_i$)**: Combine Stars & Bars with **Inclusion-Exclusion** over variables violating $x_i \\ge u_i + 1$!\n- **Inequality ($\\sum_{i=1}^k x_i \\le n$)**: Add a slack variable $x_{k+1} \\ge 0$ so $\\sum_{i=1}^{k+1} x_i = n \\implies \\binom{n+k}{k}$.\n\n### Multinomial Distribution Shortcut\nWays to partition $n$ labeled items into labeled buckets of sizes $n_1, \\dots, n_k$: $\\frac{n!}{n_1! n_2! \\cdots n_k!}$.\n- **Interview Trap**: If the buckets are **unlabeled** and sizes are equal (e.g., splitting 12 people into 3 unlabeled teams of 4), divide by $3!$ to avoid overcounting!"
+        },
+        {
+          "id": "qnt-comb-pie-derangements",
+          "title": "Inclusion-Exclusion (PIE), Derangements (n!/e) & Montmort's Matching Problem",
+          "difficulty": "Medium",
+          "sourceRef": "Harvard Stat 110 L3 · CP-Algorithms PIE",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=LZ5Wergp_PA",
+            "doc": "https://cp-algorithms.com/combinatorics/inclusion-exclusion.html",
+            "article": "https://en.wikipedia.org/wiki/Inclusion%E2%80%93exclusion_principle"
+          },
+          "studyNote": "## Inclusion-Exclusion Principle (PIE)\n$$P\\left(\\bigcup_{i=1}^n A_i\\right) = \\sum_i P(A_i) - \\sum_{i<j} P(A_i \\cap A_j) + \\sum_{i<j<k} P(A_i \\cap A_j \\cap A_k) - \\dots + (-1)^{n-1} P\\left(\\bigcap_{i=1}^n A_i\\right)$$\n\n### Classic Quant Prompt: Montmort's Matching / Hat-Check Problem\n*$n$ guests toss their hats into a bin and draw uniformly at random. What is the probability **at least one** person gets their own hat? What about **zero** matches (a derangement)?*\n- Let $A_i$ = person $i$ gets their own hat. For any $k$ people, $P(A_{i_1} \\cap \\dots \\cap A_{i_k}) = \\frac{(n-k)!}{n!}$, and there are $\\binom{n}{k}$ such subsets.\n- Every term simplifies to $\\binom{n}{k}\\frac{(n-k)!}{n!} = \\frac{1}{k!}$!\n- Therefore:\n  $$P(\\text{at least 1 match}) = 1 - \\frac{1}{2!} + \\frac{1}{3!} - \\dots + \\frac{(-1)^{n-1}}{n!} \\longrightarrow 1 - \\frac{1}{e} \\approx 63.21\\%$$\n  $$P(\\text{derangement / 0 matches}) = \\frac{D_n}{n!} \\longrightarrow \\frac{1}{e} \\approx 36.79\\%$$\n- **Mind-Blowing Quant Follow-Up**: What is the **expected number of fixed points**? By Linearity of Expectation, $E[\\sum I_i] = n \\cdot \\frac{1}{n} = \\mathbf{1}$ (independent of $n$!), and $\\text{Var}(X) = \\mathbf{1}$ for all $n \\ge 2$!"
+        },
+        {
+          "id": "qnt-comb-catalan",
+          "title": "Catalan Numbers, Reflection Principle & Bertrand's Ballot Problem",
+          "difficulty": "Hard",
+          "sourceRef": "CP-Algorithms Catalan · Brainstellar Discrete",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=FJd_1H3rZGg",
+            "doc": "https://cp-algorithms.com/combinatorics/catalan-numbers.html",
+            "article": "https://en.wikipedia.org/wiki/Catalan_number"
+          },
+          "studyNote": "## Catalan Numbers: $C_n = \\frac{1}{n+1}\\binom{2n}{n}$\nFirst values: $C_0=1, C_1=1, C_2=2, C_3=5, C_4=14, C_5=42, C_6=132$.\n\n### 6 Identical Interview Disguises for $C_n$\n1. Valid sequences of $n$ pairs of balanced parentheses.\n2. Grid paths from $(0,0)$ to $(n,n)$ never crossing above $y=x$ (Dyck paths).\n3. Structurally distinct binary trees with $n$ nodes.\n4. Triangulations of a convex $(n+2)$-gon.\n5. Stack-sortable permutations of $\\{1,\\dots,n\\}$.\n6. $2n$ people in line ($n$ with \\$5 bills, $n$ with \\$10 bills) where cashier starts with \\$0 and never runs out of change.\n\n### Bertrand's Ballot Problem (Must-Know Formula!)\nCandidate A gets $a$ votes, Candidate B gets $b$ votes ($a > b$). In a random order of counting, probability A stays **strictly ahead** the entire time:\n$$P(\\text{A strictly leads throughout}) = \\frac{a - b}{a + b}$$\n- **Proof via André's Reflection Principle**: Any bad path (starting with A or B) that ever touches $y=0$ can be reflected after its first hit to biject onto paths starting with a vote for B (prob $\\frac{b}{a+b}$), leaving $1 - \\frac{2b}{a+b} = \\frac{a-b}{a+b}$!"
+        },
+        {
+          "id": "qnt-comb-birthday-pigeon",
+          "title": "Birthday Paradox, Collision Scaling (√n) & Pigeonhole Principle Proofs",
+          "difficulty": "Easy",
+          "sourceRef": "Harvard Stat 110 L3 · MIT 18.05",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=LZ5Wergp_PA",
+            "doc": "https://probabilitybook.net/"
+          },
+          "studyNote": "## Why Only 23 People Give >50% Shared Birthday Probability\n- There are $\\binom{23}{2} = \\mathbf{253}$ pairs! Using $1 - x \\approx e^{-x}$:\n  $$P(\\text{no match}) = \\prod_{k=0}^{n-1}\\left(1 - \\frac{k}{d}\\right) \\approx \\exp\\left(-\\frac{n(n-1)}{2d}\\right)$$\n- Setting $\\exp(-n^2 / 2d) = 1/2$ gives the universal **Collision Threshold**:\n  $$n \\approx \\sqrt{2d \\ln 2} \\approx 1.177\\sqrt{d}$$\n  - For $d = 365$: $n \\approx 22.5 \\implies \\mathbf{23}$ people!\n  - For 64-bit hashes ($d = 2^{64}$): 50% collision at only $2^{32} \\approx 4.3 \\times 10^9$ items!\n- **Quant Follow-Up**: *How many people so **someone shares YOUR birthday**?* Now only $n$ pairs instead of $\\binom{n}{2}$ → $1 - (364/365)^n \\ge 0.5 \\implies n \\approx 365 \\ln 2 \\approx \\mathbf{253}$!\n\n### Pigeonhole Interview Classics\n- **Handshake Lemma**: At any party of $n \\ge 2$ people, at least 2 people have the exact same number of friends (degrees live in $\\{0,\\dots,n-1\\}$, but $0$ and $n-1$ cannot coexist!).\n- **Subset Sum mod $n$**: Given any $n$ integers, some non-empty contiguous subarray has sum divisible by $n$ (apply Pigeonhole to prefix sums mod $n$)."
+        },
+        {
+          "id": "qnt-comb-symmetry",
+          "title": "Symmetry & Exchangeability: 100 Passengers Airplane Seat, Last Red Card & Draws",
+          "difficulty": "Medium",
+          "sourceRef": "Brainstellar Easy/Medium · Harvard Stat 110",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=FJd_1H3rZGg",
+            "doc": "https://brainstellar.com/puzzles/easy",
+            "article": "https://brainstellar.com/puzzles/medium"
+          },
+          "studyNote": "## Symmetry Turns 20-Minute Inductions Into 10-Second Proofs\n### Classic 1: The 100 Passengers Airplane Seat Puzzle\n*100 passengers board a 100-seat plane. Passenger 1 loses their ticket and picks a random seat. Each subsequent passenger takes their assigned seat if free, else picks a random free seat. What is the probability Passenger 100 gets Seat 100?*\n- **Answer: $\\mathbf{1/2}$** (for EVERY $n \\ge 2$!).\n- **10-Second Proof**: Whenever a displaced passenger chooses randomly, Seat 1 and Seat 100 are completely symmetric! The game effectively ends the instant someone sits in Seat 1 (everyone after sits in their own seat → #100 gets #100) OR someone sits in Seat 100 (#100 loses #100). By pure symmetry, both happen with equal probability **$1/2$**!\n\n### Classic 2: Probability the Last Card Drawn Is Red (Or Ace of Spades Is 17th)\n- Every permutation of a shuffled deck is equally likely, so **every position** $k \\in \\{1,\\dots,52\\}$ has identical marginal distribution: $P(\\text{52nd card is Red}) = 26/52 = 1/2$, $P(\\text{17th card is Ace of Spades}) = 1/52$.\n\n### Classic 3: Who Draws the First Ace? (Cards Drawn Without Replacement)\n- **Order symmetry**: In a shuffled deck, all 4 Aces + 48 non-Aces partition into 5 symmetric gaps → expected number of non-Aces before the 1st Ace is $48 / 5 = 9.6$, so expected position of 1st Ace is **$10.6$**!"
+        },
+        {
+          "id": "qnt-comb-grid-paths",
+          "title": "Grid Walks, Diagonal Crossing & Bijective Counting in Quant OAs",
+          "difficulty": "Medium",
+          "sourceRef": "CP-Algorithms · Brainstellar Discrete",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=KbB0FjPg0mw",
+            "doc": "https://brainstellar.com/puzzles/discrete"
+          },
+          "studyNote": "## Essential Lattice Path Identities for OAs & Quant Interviews\n1. **Unrestricted $(0,0) \\to (m,n)$** moving Right/Up: $\\binom{m+n}{m}$.\n2. **Must pass through $(a,b)$**: $\\binom{a+b}{a}\\binom{(m-a)+(n-b)}{m-a}$.\n3. **Avoid 1 forbidden cell $(a,b)$**: Total minus paths through $(a,b)$. (For 2–3 forbidden cells, apply Inclusion-Exclusion!)\n4. **Stay strictly below $y = x + k$**: Apply the **Reflection Principle** across the line $y = x + k$ — reflect the prefix of any invalid path up to its first contact with $y = x + k$!\n   - Example: Paths from $(0,0)$ to $(n,n)$ never crossing $y = x$ = $\\binom{2n}{n} - \\binom{2n}{n-1} = \\frac{1}{n+1}\\binom{2n}{n} = C_n$.\n5. **Sum of Squares Identity**: $\\sum_{k=0}^n \\binom{n}{k}^2 = \\binom{2n}{n}$ (every path from $(0,0)$ to $(n,n)$ crosses the anti-diagonal $x+y=n$ at a unique point $(k, n-k)$!)."
+        }
+      ]
+    },
+    {
+      "id": "qnt-02-bayes-paradoxes",
+      "title": "02 · Conditional Probability, Bayes' Theorem & Paradoxes",
+      "videoUrl": "https://www.youtube.com/watch?v=P7NE4WF8j-Q",
+      "problems": [
+        {
+          "id": "qnt-cond-axioms-lotp",
+          "title": "Conditional Probability, Independence vs Disjointness & Law of Total Probability",
+          "difficulty": "Easy",
+          "sourceRef": "Harvard Stat 110 L4–L5 · MIT 6.041 L1",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=P7NE4WF8j-Q",
+            "article": "https://www.youtube.com/watch?v=JzDvVgNDxo8",
+            "doc": "https://probabilitybook.net/"
+          },
+          "studyNote": "## Core Conditioning Machinery\n- **Definition**: $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ (shrinks the sample space to $B$).\n- **Law of Total Probability (LOTP)**: For any partition $B_1, \\dots, B_k$ of $\\Omega$:\n  $$P(A) = \\sum_{i=1}^k P(A \\mid B_i)P(B_i)$$\n- **Classic Interview Traps**:\n  1. **Disjoint $\\neq$ Independent!** If $P(A) > 0, P(B) > 0$ and $A \\cap B = \\emptyset$, then $P(A \\mid B) = 0 \\neq P(A)$ — disjoint events are **maximally negatively dependent**!\n  2. **Pairwise independence $\\neq$ Mutual independence!** Flip 2 fair coins: $A$ = coin 1 is H, $B$ = coin 2 is H, $C$ = coins match. Pairwise independent, yet $P(A \\cap B \\cap C) = 1/4 \\neq 1/8$!\n  3. **Conditional independence $\\not\\Leftrightarrow$ Unconditional independence!** Two draws from an unknown biased coin are conditionally independent given the coin, but unconditionally **positively correlated** (seeing Heads raises the posterior that the coin favors Heads)."
+        },
+        {
+          "id": "qnt-bayes-odds",
+          "title": "Bayes' Theorem in Odds Form: Fast Mental Posterior Updates & Medical Testing",
+          "difficulty": "Easy",
+          "sourceRef": "3Blue1Brown Bayes · Harvard Stat 110 L5",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+            "article": "https://www.youtube.com/watch?v=U_85TaXbeIo",
+            "doc": "https://seeing-theory.brown.edu/"
+          },
+          "studyNote": "## Never Grind Fractions Under Pressure — Use Bayes in Odds Form!\n$$\\underbrace{\\frac{P(H \\mid E)}{P(\\neg H \\mid E)}}_{\\text{Posterior Odds}} = \\underbrace{\\frac{P(H)}{P(\\neg H)}}_{\\text{Prior Odds}} \\times \\underbrace{\\frac{P(E \\mid H)}{P(E \\mid \\neg H)}}_{\\text{Bayes Factor / Likelihood Ratio}}$$\n\n### Worked Example (5-Second Mental Math!)\n*Disease prevalence = $1/1000$. Test has $99\\%$ sensitivity ($P(+\\mid D)=0.99$) and $95\\%$ specificity ($P(+\\mid \\neg D)=0.05$). You test positive. What is $P(D \\mid +)$?*\n1. Prior odds = $1 : 999 \\approx 1 : 1000$.\n2. Bayes factor = $0.99 / 0.05 \\approx 20$.\n3. Posterior odds $\\approx 20 : 1000 = 1 : 50 \\implies P(D \\mid +) \\approx \\frac{1}{51} \\approx \\mathbf{1.94\\%}$!\n4. **If you test positive a SECOND independent time**: Just multiply odds by $20$ again → $400 : 1000 = 2 : 5 \\implies P(D \\mid ++)\\approx \\mathbf{28.6\\%}$!\n- **Why Quants Love Odds Form**: Sequential evidence updates (watching 4 Heads in a row from an unknown coin) become instant multiplication instead of nested denominators!"
+        },
+        {
+          "id": "qnt-paradox-monty",
+          "title": "Monty Hall Problem (3 Doors, 100 Doors & The Monty Fall / Ignorant Host Variant)",
+          "difficulty": "Easy",
+          "sourceRef": "Harvard Stat 110 L6 · Numberphile",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=fDcjhAKuhqQ",
+            "article": "https://www.youtube.com/watch?v=4Lb-6rxZxx0",
+            "doc": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+          },
+          "studyNote": "## Why Switching Wins 2/3 — And When It Drops Back to 1/2!\n### Standard Monty Hall (Host KNOWS where the car is and MUST reveal a goat)\n- Initial pick hits the car with prob $1/3$, goat with prob $2/3$.\n- Switching converts every initial goat into a car and every initial car into a goat → **$P(\\text{win by switching}) = 2/3$**.\n- **100-Door Intuition**: You pick Door 1 (prob $1/100$). Host opens 98 goat doors, leaving Door 73. All $99/100$ of the remaining probability collapses onto Door 73!\n\n### Quant Interview Twist: \"Monty Fall\" (Ignorant Host!)\n*Suppose Monty slips, accidentally opens one of the other 2 doors at random, and **by sheer luck** reveals a goat. Should you switch now?*\n- **Answer: Switching gives ONLY $\\mathbf{1/2}$!**\n- **Why?** Conditioning on *accidental* goat reveal: $P(\\text{accidentally goat} \\mid \\text{you picked car}) = 1$, while $P(\\text{accidentally goat} \\mid \\text{you picked goat}) = 1/2$.\n- By Odds Form: Prior odds (Car : Goat) $= 1 : 2$, Likelihood ratio $= 1 : \\frac{1}{2} = 2 : 1 \\implies$ Posterior odds $= 1 : 1 \\implies \\mathbf{1/2}$!\n- **Takeaway**: Always model the **data-generating process** of the observation, not just the event observed!"
+        },
+        {
+          "id": "qnt-paradox-boygirl",
+          "title": "Boy-or-Girl Paradox: \"At Least One Boy\" (1/3) vs \"Boy Born on Tuesday\" (13/27)",
+          "difficulty": "Medium",
+          "sourceRef": "Harvard Stat 110 L5–L6 · Brainstellar Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=JzDvVgNDxo8",
+            "doc": "https://brainstellar.com/puzzles/medium"
+          },
+          "studyNote": "## How One Seemingly Irrelevant Fact (\"Born on Tuesday\") Changes Probability!\nA family has 2 children (equally likely Boy/Girl, independent, 7 days equally likely):\n1. **\"The OLDER child is a boy\"** → Sample space $\\{BB, BG\\} \\implies P(BB) = \\mathbf{1/2}$.\n2. **\"At least ONE child is a boy\"** → Sample space $\\{BB, BG, GB\\} \\implies P(BB) = \\mathbf{1/3}$.\n3. **\"At least one child is a boy born on a TUESDAY\"** → $P(BB) = \\mathbf{13/27 \\approx 48.15\\%}$!\n\n### Crisp Counting Proof of 13/27\nEach child has $14$ equally likely `(gender, day)` states ($14 \\times 14 = 196$ pairs total):\n- Pairs with **at least one Tuesday Boy**:\n  - `(Tue Boy, any Girl)`: $1 \\times 7 = 7$\n  - `(any Girl, Tue Boy)`: $7 \\times 1 = 7$\n  - `(Tue Boy, any Boy)` or `(any Boy, Tue Boy)`: $7 + 7 - 1$ (avoid double-counting `(Tue Boy, Tue Boy)`) $= \\mathbf{13}$!\n- Total matching pairs = $7 + 7 + 13 = \\mathbf{27}$, of which $\\mathbf{13}$ are $BB \\implies \\mathbf{13/27}$!\n- **Intuition**: Adding a rare trait (\"Tuesday\") reduces the double-counting overlap `(Tue Boy, Tue Boy)` to almost 0, pushing $1/3$ back toward $1/2$!"
+        },
+        {
+          "id": "qnt-paradox-bertrand-simpson",
+          "title": "Bertrand's Box Paradox (2/3) & Simpson's Paradox in Data/Quant Loops",
+          "difficulty": "Medium",
+          "sourceRef": "Harvard Stat 110 L6 · Seeing Theory",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=fDcjhAKuhqQ",
+            "doc": "https://seeing-theory.brown.edu/"
+          },
+          "studyNote": "## 1. Bertrand's Box Paradox (Classic Screening Question!)\n*Three identical chests contain: (GG) 2 gold coins, (GS) 1 gold + 1 silver, (SS) 2 silver. You pick a chest uniformly at random, reach in, draw 1 coin — it is **Gold**. What is the probability the OTHER coin in the same chest is also Gold?*\n- **Trap Answer**: $1/2$ (thinking \"only GG and GS remain\").\n- **Correct Answer: $\\mathbf{2/3}$!**\n- **Reason**: There are **3 equally likely Gold coins** you could have drawn ($G_1$ from GG, $G_2$ from GG, $G_3$ from GS). In **2 of those 3** cases, the partner coin is Gold! (Formally: $P(\\text{Gold}\\mid GG)=1$ vs $P(\\text{Gold}\\mid GS)=1/2$, so GG has 2× the likelihood!)\n\n## 2. Simpson's Paradox\nAn association that holds in **every subgroup** can **reverse** when aggregated due to a **confounding variable** affecting group weights!\n- *Quant / ML Example*: Strategy A beats Strategy B in BOTH high-volatility regimes and low-volatility regimes, yet Strategy B has a higher overall Sharpe/win-rate because Strategy A traded mostly during tough regimes! Always check **stratified vs marginal** averages."
+        },
+        {
+          "id": "qnt-paradox-prosecutor",
+          "title": "Prosecutor's Fallacy, Base-Rate Neglect & Biased Coin Posterior Inference",
+          "difficulty": "Medium",
+          "sourceRef": "3Blue1Brown · Harvard Stat 110 L5",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+            "article": "https://www.youtube.com/watch?v=JzDvVgNDxo8",
+            "doc": "https://probabilitybook.net/"
+          },
+          "studyNote": "## Confusing $P(E \\mid H)$ With $P(H \\mid E)$ Costs Millions\n- **Prosecutor's Fallacy**: DNA matches an innocent person with probability $10^{-6}$ ($P(\\text{match} \\mid \\text{innocent})$). In a city of 10 million people, **~10 innocent people match**, so without other evidence $P(\\text{innocent} \\mid \\text{match}) \\approx 10/11 \\approx \\mathbf{91\\%}$ — NOT $0.0001\\%$!\n\n### Quant Classic: The 1,000-Coin Bag (1 Double-Headed Coin)\n*A bag has 999 fair coins and 1 double-headed (HH) coin. You pick a coin at random, flip it **10 times**, and get **10 Heads**. What is the probability you picked the HH coin? What is the probability the **11th flip** is Heads?*\n1. **Posterior $P(HH \\mid 10H)$**:\n   - Prior odds $(HH : \\text{Fair}) = 1 : 999$.\n   - Likelihood ratio $= 1 / (1/2)^{10} = 1024$.\n   - Posterior odds $= 1024 : 999 \\implies P(HH \\mid 10H) = \\frac{1024}{2023} \\approx \\mathbf{50.62\\%}$!\n2. **Predictive $P(H_{11} \\mid 10H)$**:\n   - $P(H_{11} \\mid 10H) = P(HH \\mid 10H)\\cdot 1 + P(\\text{Fair} \\mid 10H)\\cdot \\frac{1}{2} = \\frac{1024 + 499.5}{2023} \\approx \\mathbf{75.31\\%}$!"
+        },
+        {
+          "id": "qnt-paradox-sleeping-beauty",
+          "title": "Russian Roulette (Spin vs Shoot), Ace of Spades & Conditional Conditioning Puzzles",
+          "difficulty": "Medium",
+          "sourceRef": "Brainstellar Medium · QuantGuide Classics",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=ugbWqWCcxrg",
+            "doc": "https://brainstellar.com/puzzles/medium",
+            "article": "https://www.quantguide.io/"
+          },
+          "studyNote": "## Classic Quant Conditional Logic Warmups\n### 1. Russian Roulette With 2 Consecutive Bullets (6-Chamber Revolver)\n*2 bullets are loaded in **adjacent** chambers. The cylinder is spun once. Your opponent pulls the trigger — **CLICK** (empty!). Now it's your turn: should you **pull the trigger immediately** or **re-spin first**?*\n- **If you re-spin**: $P(\\text{survive}) = 4/6 = \\mathbf{2/3}$.\n- **If you pull immediately**: We know the first chamber was one of the **4 empty** chambers. Only **1** of those 4 empty chambers is immediately followed by a bullet (the empty slot just before the 2-bullet block); the other **3** are followed by another empty chamber! So $P(\\text{survive}) = \\mathbf{3/4} > 2/3$ → **DO NOT RE-SPIN!**\n- **Follow-Up**: What if the 2 bullets were loaded in **2 random (not necessarily adjacent)** chambers? Then 4 empty chambers remain, and of the remaining 5 chambers, 2 have bullets → pulling gives $3/5 = 60\\% < 2/3$ → **RE-SPIN!**\n\n### 2. Two-Card Conditional Deck Puzzle\n*You draw 2 cards from a 52-card deck. Given at least one is an Ace, $P(\\text{both Aces}) = \\frac{\\binom{4}{2}}{\\binom{4}{2} + 4\\cdot 48} = \\frac{6}{198} = \\frac{1}{33}$. Given at least one is the **Ace of Spades**, $P(\\text{both Aces}) = \\frac{3}{51} = \\frac{1}{17}$!* (Exact same mechanism as Boy Born on Tuesday!)"
+        }
+      ]
+    },
+    {
+      "id": "qnt-03-rvs-distributions",
+      "title": "03 · Random Variables, Expectation, Distributions & Limit Theorems",
+      "videoUrl": "https://www.youtube.com/watch?v=LX2q356N2rU",
+      "problems": [
+        {
+          "id": "qnt-rv-indicator-linearity",
+          "title": "Linearity of Expectation & Indicator RVs: The #1 Superpower in Quant Interviews",
+          "difficulty": "Easy",
+          "sourceRef": "Harvard Stat 110 L9 · Blitzstein Ch. 4",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=LX2q356N2rU",
+            "doc": "https://probabilitybook.net/"
+          },
+          "studyNote": "## Linearity Holds EVEN WHEN VARIABLES ARE DEPENDENT!\n$$E\\left[\\sum_{i=1}^n X_i\\right] = \\sum_{i=1}^n E[X_i] \\quad \\text{(ZERO independence assumption needed!)}$$\nCombine with the **Fundamental Bridge** $E[I_A] = P(A)$ to demolish complex expectations in 15 seconds:\n\n### 4 Classic Indicator RV Demolitions\n1. **Expected Fixed Points in Random Permutation**: $I_i = \\mathbf{1}\\{\\pi(i)=i\\} \\implies E[\\sum I_i] = n \\cdot \\frac{1}{n} = \\mathbf{1}$.\n2. **Expected Adjacent Pairs of Same Color in a Shuffled Deck**: $51$ adjacent slots; $P(\\text{slot } i \\text{ matches}) = \\frac{25}{51} \\implies E = 51 \\cdot \\frac{25}{51} = \\mathbf{25}$!\n3. **Expected Number of Local Peaks in a Random Permutation of $1\\dots n$**: Each interior element ($n-2$ of them) is larger than both neighbors with prob $1/3$; each of the 2 endpoints beats its 1 neighbor with prob $1/2 \\implies E = \\frac{n-2}{3} + 1 = \\mathbf{\\frac{n+1}{3}}$.\n4. **Expected Distinct Birthdays Among $k$ People**: $I_d = \\mathbf{1}\\{\\text{day } d \\text{ has } \\ge 1 \\text{ person}\\} \\implies E = 365\\left(1 - \\left(\\frac{364}{365}\\right)^k\\right)$."
+        },
+        {
+          "id": "qnt-rv-lotus-var-cov",
+          "title": "LOTUS, Variance, Covariance, Correlation & Cauchy-Schwarz Portfolio Bounds",
+          "difficulty": "Medium",
+          "sourceRef": "Harvard Stat 110 L14 & L21 · MIT 18.05",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=9vp1Ll2NpRw",
+            "article": "https://www.youtube.com/watch?v=IujCYxtpszU",
+            "doc": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+          },
+          "studyNote": "## Essential Second-Moment Identities\n- **LOTUS**: $E[g(X)] = \\sum_x g(x) P(X=x)$ or $\\int g(x)f_X(x)\\,dx$ (no need to derive the distribution of $g(X)$!).\n- **Variance Shortcut**: $\\text{Var}(X) = E[X^2] - (E[X])^2 \\ge 0$ (which immediately proves $E[X^2] \\ge (E[X])^2$, a special case of **Jensen's Inequality**: for convex $g$, $E[g(X)] \\ge g(E[X])$!).\n- **Bilinearity of Covariance**:\n  $$\\text{Var}\\left(\\sum_{i=1}^n X_i\\right) = \\sum_{i=1}^n \\text{Var}(X_i) + 2\\sum_{i<j}\\text{Cov}(X_i, X_j)$$\n\n### Classic Quant Question: Correlation Matrix Validity!\n*Can 3 random variables $X, Y, Z$ all have pairwise correlation $\\rho = -0.6$?*\n- **NO!** Look at $\\text{Var}(X + Y + Z) \\ge 0$ (assuming unit variances):\n  $$0 \\le \\text{Var}(X+Y+Z) = 3 + 6\\rho \\implies \\rho \\ge -\\frac{1}{2}$$\n- In general, for $n$ equicorrelated RVs, the **minimum possible pairwise correlation** is $\\rho \\ge \\mathbf{-\\frac{1}{n-1}}$! (Equivalently, the correlation matrix must be **Positive Semi-Definite**!)"
+        },
+        {
+          "id": "qnt-rv-binomial-hypergeom",
+          "title": "Bernoulli, Binomial, Hypergeometric & Negative Binomial Distributions",
+          "difficulty": "Easy",
+          "sourceRef": "3Blue1Brown Binomial · Harvard Stat 110 L9",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8idr1WZ1A7Q",
+            "doc": "https://probabilitybook.net/"
+          },
+          "studyNote": "## Core Discrete Distributions Cheat Sheet\n| Distribution | Story | PMF | Mean | Variance |\n| :--- | :--- | :---: | :---: | :---: |\n| $\\text{Bin}(n, p)$ | Successes in $n$ indep. trials | $\\binom{n}{k}p^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ |\n| $\\text{HGeom}(w, b, n)$ | White balls in $n$ draws **without** replacement | $\\frac{\\binom{w}{k}\\binom{b}{n-k}}{\\binom{w+b}{n}}$ | $n\\frac{w}{w+b}$ | $np(1-p)\\frac{N-n}{N-1}$ |\n| $\\text{Geom}(p)$ | Trials **until** 1st success (1-indexed) | $(1-p)^{k-1}p$ | $\\frac{1}{p}$ | $\\frac{1-p}{p^2}$ |\n| $\\text{NBin}(r, p)$ | Failures before $r$-th success | $\\binom{k+r-1}{r-1}p^r(1-p)^k$ | $\\frac{r(1-p)}{p}$ | $\\frac{r(1-p)}{p^2}$ |\n\n### Quant Favorite: Flipping Fair Coins — $n+1$ vs $n$ Coins!\n*Alice flips $n+1$ fair coins; Bob flips $n$ fair coins. What is the probability Alice gets **strictly more Heads** than Bob?*\n- **Answer: $\\mathbf{1/2}$!**\n- **3-Second Symmetry Proof**: After $n$ flips each, either Alice leads ($p$), Bob leads ($p$), or they tie ($1-2p$). On Alice's $(n+1)$-th flip, she wins if she already led ($p$) OR if they tied and she flips Heads ($\\frac{1}{2}(1-2p)$). Total $= p + \\frac{1}{2} - p = \\mathbf{1/2}$!"
+        },
+        {
+          "id": "qnt-rv-geometric-coupon",
+          "title": "Geometric Memorylessness & The Coupon Collector's Problem (n ln n)",
+          "difficulty": "Medium",
+          "sourceRef": "Stand-up Maths Coupon Collector · Harvard Stat 110",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=BstloCx8KDk",
+            "doc": "https://en.wikipedia.org/wiki/Coupon_collector%27s_problem",
+            "article": "https://probabilitybook.net/"
+          },
+          "studyNote": "## The Coupon Collector's Problem (Asked Constantly at Jane Street, Citadel & Google!)\n*Each cereal box contains 1 of $n$ distinct toys uniformly at random. What is the expected number of boxes $E[T]$ needed to collect all $n$ toys?*\n\n### Decomposition Into Independent Geometric Phases\nLet $T_k$ = boxes needed to go from $k-1$ distinct toys to $k$ distinct toys.\n- At stage $k$, there are $n - (k-1)$ unseen toys left, so each box succeeds with probability $p_k = \\frac{n-k+1}{n}$.\n- Thus $T_k \\sim \\text{Geom}(p_k)$ with $E[T_k] = \\frac{n}{n-k+1}$!\n- By Linearity of Expectation:\n  $$E[T] = \\sum_{k=1}^n \\frac{n}{n-k+1} = n \\sum_{j=1}^n \\frac{1}{j} = n H_n \\approx n(\\ln n + \\gamma), \\quad \\gamma \\approx 0.5772$$\n- **Concrete Numbers to Know**:\n  - Die ($n=6$ faces): $6\\left(1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{5} + \\frac{1}{6}\\right) = \\mathbf{14.7}$ rolls!\n  - Full deck ($n=52$): $52 H_{52} \\approx \\mathbf{235.98}$ draws!\n- **Variance**: Since $T_k$ are independent, $\\text{Var}(T) = \\sum \\frac{1-p_k}{p_k^2} < \\frac{\\pi^2}{6} n^2$, so the standard deviation is only $\\Theta(n)$ — $T$ concentrates sharply around $n \\ln n$!"
+        },
+        {
+          "id": "qnt-rv-poisson-exp",
+          "title": "Poisson Processes, Exponential Memorylessness, Merging/Splitting & Race of Clocks",
+          "difficulty": "Medium",
+          "sourceRef": "Harvard Stat 110 L11, L16 & L24",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=TD1N4hxqMzY",
+            "article": "https://www.youtube.com/watch?v=bM6nFDjvEns",
+            "doc": "https://www.youtube.com/watch?v=Qjeswpm0cWY"
+          },
+          "studyNote": "## The Exponential–Poisson–Gamma Trinity\n- **Memorylessness**: $T \\sim \\text{Exp}(\\lambda)$ is the **unique** continuous distribution satisfying $P(T > s + t \\mid T > s) = P(T > t)$.\n- **Race of Independent Exponential Clocks** (HUGE interview shortcut!):\n  If $T_1 \\sim \\text{Exp}(\\lambda_1)$ and $T_2 \\sim \\text{Exp}(\\lambda_2)$ are independent:\n  1. $\\min(T_1, T_2) \\sim \\text{Exp}(\\lambda_1 + \\lambda_2)$ (so $E[\\min] = \\frac{1}{\\lambda_1+\\lambda_2}$).\n  2. $P(T_1 < T_2) = \\frac{\\lambda_1}{\\lambda_1 + \\lambda_2}$.\n  3. $\\min(T_1, T_2)$ is **independent** of which clock rang first!\n\n### Classic Quant Prompt: The Two-Teller Bank Problem\n*You enter a bank with 2 tellers (both busy, service times $\\text{Exp}(\\mu)$) and 0 people ahead of you. You start when either finishes. What is the probability you finish **LAST** of the three?*\n- **Answer: $\\mathbf{1/2}$!** The moment one customer finishes and you step up, by **memorylessness** the other customer's remaining time is STILL $\\text{Exp}(\\mu)$ — identical to yours! By symmetry, you lose the race with prob $1/2$.\n- **Poisson Merging/Splitting**: Sum of independent $\\text{Pois}(\\lambda_1) + \\text{Pois}(\\lambda_2) \\sim \\text{Pois}(\\lambda_1 + \\lambda_2)$; thinning each arrival with prob $p$ yields two **independent** Poisson processes $\\text{Pois}(p\\lambda)$ and $\\text{Pois}((1-p)\\lambda)$!"
+        },
+        {
+          "id": "qnt-rv-normal-clt",
+          "title": "Normal Distribution, Convolutions (X+Y), LLN & Central Limit Theorem Bounds",
+          "difficulty": "Medium",
+          "sourceRef": "3Blue1Brown CLT & Convolutions · Harvard Stat 110 L22 & L29",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=zeJD6dqJ5lo",
+            "article": "https://www.youtube.com/watch?v=IaSGqQa5O-M",
+            "doc": "https://www.youtube.com/watch?v=OprNqnHsVIA"
+          },
+          "studyNote": "## Quant Interview Mental-Math Normal Rules\nFor $Z \\sim \\mathcal{N}(0, 1)$, memorize the **68–95–99.7** rule PLUS two exact quantiles:\n- $P(|Z| \\le 1) \\approx 68.3\\%$, $P(|Z| \\le 1.645) = 90\\%$, $P(|Z| \\le 1.96) = 95\\%$, $P(|Z| \\le 2.58) = 99\\%$.\n- **Sum of Independent Normals**: $X \\sim \\mathcal{N}(\\mu_1, \\sigma_1^2), Y \\sim \\mathcal{N}(\\mu_2, \\sigma_2^2) \\implies aX + bY \\sim \\mathcal{N}(a\\mu_1 + b\\mu_2, a^2\\sigma_1^2 + b^2\\sigma_2^2)$.\n- **Expected Maximum of Two Standard Normals** (Citadel/Jane Street Classic!):\n  $$\\max(Z_1, Z_2) = \\frac{Z_1 + Z_2 + |Z_1 - Z_2|}{2}$$\n  Since $Z_1 - Z_2 \\sim \\mathcal{N}(0, 2)$ and $E[|Z|] = \\sqrt{\\frac{2}{\\pi}}$:\n  $$E[\\max(Z_1, Z_2)] = 0 + \\frac{1}{2}\\sqrt{2} \\cdot \\sqrt{\\frac{2}{\\pi}} = \\mathbf{\\frac{1}{\\sqrt{\\pi}} \\approx 0.564}$$\n\n### CLT in Trading Interviews\n*You play 10,000 independent coin-flip bets (+1 / -1). Approximate $P(S_{10000} \\ge 200)$:*\n- $\\mu = 0, \\sigma = \\sqrt{10000} = 100 \\implies Z = 200/100 = 2 \\implies P(Z \\ge 2) \\approx \\mathbf{2.28\\%}$!"
+        },
+        {
+          "id": "qnt-rv-uniform-order",
+          "title": "Uniform Order Statistics (k/(n+1)), Spacings & Quant Max/Min Puzzles",
+          "difficulty": "Hard",
+          "sourceRef": "Harvard Stat 110 L25 · Wikipedia Order Statistics",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=2LR5JYbhyjg",
+            "doc": "https://en.wikipedia.org/wiki/Order_statistic",
+            "article": "https://probabilitybook.net/"
+          },
+          "studyNote": "## The Golden Order Statistics Formula (Saves Minutes in Quant Loops!)\nLet $U_1, \\dots, U_n \\stackrel{\\text{iid}}{\\sim} \\text{Unif}(0, 1)$, sorted as $U_{(1)} < U_{(2)} < \\dots < U_{(n)}$.\n- **Exact Distribution**: $U_{(k)} \\sim \\text{Beta}(k, n - k + 1)$.\n- **Expected Value (Symmetry Proof!)**: Drop $n+1$ points uniformly on a circle of circumference 1; cut at the $(n+1)$-th point. By symmetry, the $n+1$ gaps have identical mean $\\frac{1}{n+1}$! Therefore:\n  $$E[U_{(k)}] = \\frac{k}{n+1}, \\qquad E[\\min] = \\frac{1}{n+1}, \\qquad E[\\max] = \\frac{n}{n+1}$$\n\n### Classic Quant Follow-Ups Demolished Instantly\n1. **Expected number of draws from $\\text{Unif}(0,1)$ until their sum exceeds $1$**:\n   - $P(U_1 + \\dots + U_n \\le 1) = \\frac{1}{n!}$ (volume of the $n$-simplex!).\n   - By tail-sum formula: $E[N] = \\sum_{n=0}^{\\infty} P(N > n) = \\sum_{n=0}^{\\infty} \\frac{1}{n!} = \\mathbf{e \\approx 2.71828}$!\n2. **Average distance between 2 random points on $[0, 1]$**:\n   - $|U_1 - U_2| = U_{(2)} - U_{(1)} \\implies E[|U_1 - U_2|] = \\frac{2}{3} - \\frac{1}{3} = \\mathbf{\\frac{1}{3}}$!"
+        },
+        {
+          "id": "qnt-rv-tower-eve",
+          "title": "Joint Distributions, Law of Total Expectation (Adam's Law) & Total Variance (Eve's Law)",
+          "difficulty": "Hard",
+          "sourceRef": "Harvard Stat 110 L19 & L25",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=J70dP_AECzQ",
+            "article": "https://www.youtube.com/watch?v=2LR5JYbhyjg",
+            "doc": "https://probabilitybook.net/"
+          },
+          "studyNote": "## Adam's Law & Eve's Law (Condition on What You Wish You Knew!)\n- **Adam's Law (Tower Property)**:\n  $$E[Y] = E\\big[\\,E[Y \\mid X]\\,\\big]$$\n- **Eve's Law (Law of Total Variance)**:\n  $$\\text{Var}(Y) = \\underbrace{E\\big[\\text{Var}(Y \\mid X)\\big]}_{\\text{within-group variance}} + \\underbrace{\\text{Var}\\big(E[Y \\mid X]\\big)}_{\\text{between-group variance}}$$\n\n### Worked Quant Example: Random Sum $S = \\sum_{i=1}^N X_i$ (Compound Process)\n*Each day a random number $N$ of trades arrive (mean $\\mu_N$, var $\\sigma_N^2$), each with independent PnL $X_i$ (mean $\\mu_X$, var $\\sigma_X^2$). Find $E[S]$ and $\\text{Var}(S)$:*\n1. $E[S \\mid N] = N \\mu_X \\implies E[S] = \\mu_N \\mu_X$ (Wald's Identity).\n2. $\\text{Var}(S \\mid N) = N \\sigma_X^2$.\n3. By Eve's Law:\n   $$\\text{Var}(S) = E[N\\sigma_X^2] + \\text{Var}(N\\mu_X) = \\mathbf{\\mu_N \\sigma_X^2 + \\mu_X^2 \\sigma_N^2}$$\n- **Check**: If $N$ is constant ($\\sigma_N^2=0$), collapses to $N\\sigma_X^2$. If $N \\sim \\text{Pois}(\\lambda)$, $\\text{Var}(S) = \\lambda E[X^2]$!"
+        },
+        {
+          "id": "qnt-rv-geometric-prob",
+          "title": "Geometric Probability: Broken Stick Triangle (1/4), Meeting Problem & Sphere/Circle Tricks",
+          "difficulty": "Medium",
+          "sourceRef": "Broken Stick Problem · Brainstellar Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=EMuWbtNg28I",
+            "doc": "https://brainstellar.com/puzzles/medium"
+          },
+          "studyNote": "## When Continuous RVs Turn Into 2D Area Ratios\n### 1. The Broken Stick Problem (Classic!)\n*Break a stick of length $1$ at 2 independent uniform points $X, Y \\sim \\text{Unif}(0,1)$. What is the probability the 3 pieces form a triangle?*\n- Triangle inequality holds iff **every piece has length $< 1/2$**!\n- Assume $X < Y$ (upper triangle of unit square, area $1/2$). Constraints: $X < 1/2$, $Y > 1/2$, and $Y - X < 1/2$.\n- This carves a small right triangle of legs $1/2 \\times 1/2 \\implies \\text{area } 1/8$.\n- Symmetry for $Y < X$ adds another $1/8 \\implies \\text{Total probability} = \\mathbf{1/4}$!\n- **Quant Twist**: What if you break the stick once uniformly, then break the **LONGER** piece uniformly?\n  - Let first cut be $X \\in (0, 1/2)$ w.l.o.g. Second cut $Y \\sim \\text{Unif}(X, 1)$ must satisfy $1 - Y < 1/2$ and $Y - X < 1/2 \\implies Y \\in (\\tfrac{1}{2},\\, X + \\tfrac{1}{2})$.\n  - Conditional prob $= \\frac{X}{1 - X}$. Integrating $\\frac{1}{1/2}\\int_0^{1/2}\\frac{x}{1-x}\\,dx = \\mathbf{2\\ln 2 - 1 \\approx 38.63\\%}$!\n\n### 2. The Meeting Problem (Romeo & Juliet)\n*Two people arrive independently $\\text{Unif}(0, 60)$ and wait 15 minutes. $P(|X-Y| \\le 15) = 1 - \\left(\\frac{45}{60}\\right)^2 = 1 - \\frac{9}{16} = \\mathbf{\\frac{7}{16}}$!*"
+        }
+      ]
+    },
+    {
+      "id": "qnt-04-markov-stochastic",
+      "title": "04 · Markov Chains, Random Walks, Stopping Times & Martingales",
+      "videoUrl": "https://www.youtube.com/watch?v=8AJPs3gvNlY",
+      "problems": [
+        {
+          "id": "qnt-mc-first-step",
+          "title": "First-Step Analysis & State Conditioning: Expected Flips to HH (6) vs HT (4)",
+          "difficulty": "Easy",
+          "sourceRef": "Harvard Stat 110 L31 · MIT 6.041 L16",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=8AJPs3gvNlY",
+            "article": "https://www.youtube.com/watch?v=IkbkEtOOC1Y",
+            "doc": "https://probabilitybook.net/"
+          },
+          "studyNote": "## Why `HH` Takes 6 Flips on Average, While `HT` Takes Only 4!\nModel progress as states of the **longest prefix matched so far**, then write a 1-step linear system:\n\n```mermaid\nstateDiagram-v2\n    [*] --> S0\n    S0 --> S0: T (1/2)\n    S0 --> H: H (1/2)\n    H --> S0: T (1/2) [HH]\n    H --> HH: H (1/2)\n```\n\n### Case 1: Target `HH`\n- $E_0 = 1 + \\frac{1}{2}E_0 + \\frac{1}{2}E_H \\implies E_0 = 2 + E_H$\n- $E_H = 1 + \\frac{1}{2}(0) + \\frac{1}{2}E_0$ (a Tail resets completely to $S_0$!)\n- Solving: $E_0 = 2 + 1 + \\frac{1}{2}E_0 \\implies \\mathbf{E_0 = 6}$!\n\n### Case 2: Target `HT`\n- $E_0 = 1 + \\frac{1}{2}E_0 + \\frac{1}{2}E_H \\implies E_0 = 2 + E_H$\n- $E_H = 1 + \\frac{1}{2}(0) + \\frac{1}{2}E_H$ (another Head **stays in state $H$** — no reset!) $\\implies E_H = 2$!\n- Therefore $\\mathbf{E_0 = 4}$!\n- **Universal Formula for $k$ consecutive Heads**: $E[H^k] = 2^{k+1} - 2$ (for fair coin; for biased coin $p$, $\\frac{1-p^k}{p^k(1-p)}$)."
+        },
+        {
+          "id": "qnt-mc-patterns-hth",
+          "title": "Pattern Waiting Times (HTH = 10 vs HHH = 14) & Penney's Non-Transitive Game",
+          "difficulty": "Medium",
+          "sourceRef": "TED-Ed Po-Shen Loh · Quant Interview Classics",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=IAiNqQi30-Y",
+            "doc": "https://brainstellar.com/puzzles/hard"
+          },
+          "studyNote": "## Expected Waiting Times & The Surprising Non-Transitivity of Coin Flips\n### 1. Comparing `HTH` vs `HTT` vs `HHH`\n- **`HHH`**: $E = 2^3 + 2^2 + 2^1 = \\mathbf{14}$ (overlap with itself at lengths 3, 2, 1!).\n- **`HTH`**: $E = 2^3 + 2^1 = \\mathbf{10}$ (suffix `H` overlaps prefix `H`!).\n- **`HTT`**: $E = 2^3 = \\mathbf{8}$ (zero self-overlap!).\n*(Check out our Martingale Casino proof in Topic 4.7 — it computes ANY pattern's expected time in 5 seconds!)*\n\n### 2. Penney's Game (Non-Transitive Quant Trap!)\n*Player A picks a length-3 pattern (e.g., `HHT`). Player B sees it and picks another pattern. First to appear wins!*\n- **Even though `HTT` has shorter expected time (8) than `HTH` (10), head-to-head `HTT` beats `HHT` 3:1!**\n- **Player B's Guaranteed Optimal Counter**: Take Player A's `[X, Y, Z]` and pick **`[not Y, X, Y]`**!\n  - Against `HHH` → pick `THH` (wins **7/8**!).\n  - Against `HHT` → pick `THH` (wins **3/4**!).\n  - Against `HTH` → pick `HHT` (wins **2/3**!).\n  - Creates a rock-paper-scissors cycle where Player B ALWAYS has $\\ge 2/3$ win probability!"
+        },
+        {
+          "id": "qnt-mc-transition-stationary",
+          "title": "Transition Matrices, Ergodicity, Detailed Balance & Stationary Distributions (πP = π)",
+          "difficulty": "Medium",
+          "sourceRef": "Normalized Nerd Markov Chains Parts 1–3 · MIT 6.041",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=i3AkTO9HLXo",
+            "article": "https://www.youtube.com/watch?v=VNHeFp6zXKU",
+            "doc": "https://www.youtube.com/watch?v=Zo3ieESzr4E"
+          },
+          "studyNote": "## Stationary Distributions & Detailed Balance Shortcut\nA finite **irreducible** (all states communicate) and **aperiodic** (gcd of return times = 1) Markov chain converges to a **unique stationary distribution** $\\pi$ satisfying:\n$$\\pi P = \\pi, \\qquad \\sum_i \\pi_i = 1$$\n\n### The Reversibility / Detailed Balance Shortcut (Instant on Undirected Graphs!)\nIf $\\pi_i P_{ij} = \\pi_j P_{ji}$ for all $i, j$, then $\\pi$ is guaranteed to be stationary!\n- **Random Walk on ANY Undirected Graph $G = (V, E)$**:\n  - $\\pi_v = \\frac{\\deg(v)}{2|E|}$!\n  - **Expected Return Time** to vertex $v$: $E[T_v^+] = \\frac{1}{\\pi_v} = \\mathbf{\\frac{2|E|}{\\deg(v)}}$!\n- **Chessboard Quant Classic**: *A knight starts in the corner of an $8 \\times 8$ chessboard and makes random legal moves. Expected moves until it returns to the corner?*\n  - Corner has degree $2$. Total sum of degrees across 64 squares ($2|E|$): $4(2) + 8(3) + 20(4) + 16(6) + 16(8) = \\mathbf{336}$.\n  - Expected return time $= \\frac{336}{2} = \\mathbf{168}$ moves — solved in 20 seconds without matrices!"
+        },
+        {
+          "id": "qnt-mc-absorbing",
+          "title": "Absorbing Chains, Hitting Times on Graphs/Cubes & Fundamental Matrix (I−Q)⁻¹",
+          "difficulty": "Hard",
+          "sourceRef": "MIT 6.041 · Harvard Stat 110 L31",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=IkbkEtOOC1Y",
+            "article": "https://www.youtube.com/watch?v=G7FIQ9fXl6U",
+            "doc": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/"
+          },
+          "studyNote": "## Canonical Form of an Absorbing Markov Chain\nReorder states into Transient ($T$) and Absorbing ($A$):\n$$P = \\begin{pmatrix} Q & R \\\\ 0 & I \\end{pmatrix}, \\qquad N = (I - Q)^{-1} = I + Q + Q^2 + \\dots$$\n- **$N_{ij}$**: Expected number of visits to transient state $j$ starting from $i$ before absorption.\n- **Expected steps to absorption**: $t = N \\mathbf{1}$.\n- **Absorption probability matrix**: $B = N R$.\n\n### Classic Quant Cube Puzzle: Ant Walking on a 3D Cube!\n*An ant starts at vertex $A$ of a cube and walks randomly along edges. Expected steps to reach the **opposite** corner $B$?*\n- Collapse symmetric vertices by distance from $B$: $d \\in \\{3, 2, 1, 0\\}$ ($E_0 = 0$).\n  - $E_3 = 1 + E_2$\n  - $E_2 = 1 + \\frac{1}{3}E_3 + \\frac{2}{3}E_1$\n  - $E_1 = 1 + \\frac{2}{3}E_2 + \\frac{1}{3}(0)$\n- Substitute $E_3 = 1 + E_2$ and $E_1 = 1 + \\frac{2}{3}E_2$ into $E_2$:\n  $$E_2 = 1 + \\frac{1}{3}(1 + E_2) + \\frac{2}{3}\\left(1 + \\frac{2}{3}E_2\\right) = 2 + \\frac{7}{9}E_2 \\implies E_2 = 9 \\implies \\mathbf{E_3 = 10}\\text{ steps!}$$"
+        },
+        {
+          "id": "qnt-mc-gamblers-ruin",
+          "title": "Gambler's Ruin: Fair & Biased Win Probabilities & Expected Game Duration",
+          "difficulty": "Medium",
+          "sourceRef": "Harvard Stat 110 L7 · Wikipedia Gambler's Ruin",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=PNrqCdslGi4",
+            "doc": "https://en.wikipedia.org/wiki/Gambler%27s_ruin"
+          },
+          "studyNote": "## Gambler's Ruin Formulas (Memorize Both Fair & Biased Cases!)\nStart with \\$i, play ±\\$1 per round with win prob $p$ (loss prob $q = 1-p$), stop at \\$0 (ruin) or \\$N (target):\n\n### 1. Symmetric / Fair Case ($p = q = 1/2$)\n- **Probability of hitting $N$ before $0$**:\n  $$P_i = \\frac{i}{N}$$\n- **Expected number of rounds until termination**:\n  $$E[T_i] = i(N - i)$$\n  *(Quick sanity check: if $i=1, N=2$, $E[T_1] = 1\\cdot 1 = 1$ flip! If $i=50, N=100$, expected **2,500** flips!)*\n\n### 2. Biased Case ($p \\neq q$, let $r = q/p$)\n- **Probability of hitting $N$ before $0$**:\n  $$P_i = \\frac{1 - r^i}{1 - r^N}$$\n- **Infinite house ($N \\to \\infty$)**:\n  - If $p \\le 1/2$: ruin is **certain** ($P(\\text{ruin}) = 1$)!\n  - If $p > 1/2$: $P(\\text{ruin}) = (q/p)^i$ — even with a positive edge, finite bankroll carries nonzero ruin risk!"
+        },
+        {
+          "id": "qnt-mc-random-walks",
+          "title": "1D/2D/3D Random Walks, Pólya's Recurrence & Reflection Principle",
+          "difficulty": "Hard",
+          "sourceRef": "MIT 6.041 · Brainstellar Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=PNrqCdslGi4",
+            "doc": "https://brainstellar.com/puzzles/hard"
+          },
+          "studyNote": "## High-Yield Random Walk Facts Asked in Quant Research Loops\n1. **Pólya's Recurrence Theorem**: *\"A drunk man will find his way home, but a drunk bird may get lost forever.\"*\n   - **1D & 2D symmetric random walks are RECURRENT**: Return to origin with probability **$1$** (though **expected return time is $\\infty$** — null recurrent!).\n   - **3D symmetric random walk is TRANSIENT**: Returns to origin with probability only **$\\approx 34.05\\%$**!\n2. **Maximum of a 1D Walk (Reflection Principle)**:\n   For symmetric walk $S_n$ starting at 0, for any $m > 0$:\n   $$P\\left(\\max_{0 \\le k \\le n} S_k \\ge m\\right) = 2P(S_n > m) + P(S_n = m)$$\n3. **Last-Visit / Arcsine Surprise**: In a long fair coin-flipping game, the fraction of time you spend in the lead does **NOT** concentrate around $1/2$ — it follows the U-shaped **Arcsine Law**! Being ahead 95% of the time is much MORE likely than being ahead 50% of the time!"
+        },
+        {
+          "id": "qnt-mc-martingales",
+          "title": "Martingales & Optional Stopping Theorem (OST): 10-Second Abracadabra & Ruin Proofs",
+          "difficulty": "Hard",
+          "sourceRef": "Wikipedia Martingale · Quant Research Prep",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=gQJTkuEVPrU",
+            "doc": "https://en.wikipedia.org/wiki/Martingale_(probability_theory)"
+          },
+          "studyNote": "## Martingales: The Ultimate Quant Weapon\nA process $M_n$ is a **martingale** if $E[M_{n+1} \\mid \\mathcal{F}_n] = M_n$ (fair game!).\n**Optional Stopping Theorem (OST)**: Under bounded increments or bounded stopping time $\\tau$ (with $E[\\tau] < \\infty$), $E[M_\\tau] = E[M_0]$!\n\n### 1. 3-Line Proof of Gambler's Ruin Duration!\n- $S_n$ is a martingale → $E[S_\\tau] = i \\implies N\\cdot P_i + 0 = i \\implies P_i = i/N$.\n- **$M_n = S_n^2 - n$ is ALSO a martingale!** (Check: $E[(S_n \\pm 1)^2 - (n+1) \\mid \\mathcal{F}_n] = S_n^2 + 1 - n - 1 = S_n^2 - n$.)\n- Apply OST: $E[S_\\tau^2 - \\tau] = i^2 \\implies N^2(i/N) - E[\\tau] = i^2 \\implies \\mathbf{E[\\tau] = i(N-i)}$!\n\n### 2. The ABRACADABRA Monkey Trick (Li's Martingale Casino!)\n*A monkey types random letters (alphabet $26$). Expected keystrokes until `ABRACADABRA`?*\n- Before each keystroke $t$, a new gambler arrives with \\$1 and bets everything sequentially on `A`, `B`, `R`, ... at $26:1$ fair odds.\n- Total net payout is a martingale, so $E[\\text{total wealth at }\\tau] = E[\\tau]$!\n- At stop time $\\tau$, only gamblers matching a **prefix that is also a suffix** of `ABRACADABRA` survive: lengths 11 (`ABRACADABRA`), 4 (`ABRA`), and 1 (`A`)!\n- Instant answer: $E[\\tau] = \\mathbf{26^{11} + 26^4 + 26^1}$! (Works identically for coin flips: `HTH` $\\to 2^3 + 2^1 = \\mathbf{10}$, `HHH` $\\to 2^3 + 2^2 + 2^1 = \\mathbf{14}$!)"
+        },
+        {
+          "id": "qnt-mc-card-shuffling",
+          "title": "Waiting Time & Stopping Puzzles: Frog on Lilies, Drawing Until All Suits & Coin Races",
+          "difficulty": "Medium",
+          "sourceRef": "QuantGuide · Brainstellar Medium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=A-oiGlFepXc",
+            "doc": "https://www.quantguide.io/",
+            "article": "https://brainstellar.com/puzzles/medium"
+          },
+          "studyNote": "## 3 High-Frequency Stopping-Time Interview Puzzles\n### 1. The Jumping Frog Puzzle (Classic Jane Street / Citadel!)\n*A frog sits on lily pad $0$ and wants to reach pad $n$. From pad $k$, it jumps uniformly to one of $\\{k+1, k+2, \\dots, n\\}$. Expected jumps $E_n$?*\n- Let $E_k$ = expected jumps from $k$ pads away ($E_0=0, E_1=1$):\n  $$E_n = 1 + \\frac{1}{n}(E_{n-1} + E_{n-2} + \\dots + E_0)$$\n- Compute small values: $E_1 = 1$, $E_2 = 1 + \\frac{1}{2}(1) = \\frac{3}{2}$, $E_3 = 1 + \\frac{1}{3}(1 + \\frac{3}{2}) = \\frac{11}{6} = H_3$!\n- **Exact Answer**: $E_n = \\mathbf{H_n = 1 + \\frac{1}{2} + \\dots + \\frac{1}{n}}$!\n- *(Shortcut via Indicators)*: Pad $j \\in \\{1,\\dots,n-1\\}$ is visited with prob $\\frac{1}{n-j+1}$ (independent of earlier history!), so $E[\\text{jumps}] = 1 + \\sum_{k=2}^n \\frac{1}{k} = H_n$!\n\n### 2. Expected Cards Drawn Until First Ace (Without Replacement)\n- 4 Aces divide 48 non-Aces into 5 symmetric bins → $48/5 + 1 = \\mathbf{10.6}$ cards.\n- **Expected cards until ALL 4 Aces are seen**: $52 - 48/5 = \\mathbf{42.4}$ cards!"
+        }
+      ]
+    },
+    {
+      "id": "qnt-05-ev-gametheory-trading",
+      "title": "05 · Expected Value, Optimal Stopping, Game Theory & Market Making",
+      "videoUrl": "https://www.youtube.com/watch?v=NT_I1MjckaU",
+      "problems": [
+        {
+          "id": "qnt-ev-dice-reroll",
+          "title": "Dice Re-Roll Games & Option Value: 1 Re-Roll (4.25), 2 Re-Rolls (4.67) & Infinite Paid Re-Rolls",
+          "difficulty": "Easy",
+          "sourceRef": "TINY UNI Quant EV · Jane Street Guide",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=A-oiGlFepXc",
+            "doc": "https://www.janestreet.com/static/pdfs/trading-interview.pdf"
+          },
+          "studyNote": "## Backward Induction & Option Value (Guaranteed Quant Screen Topic!)\nRoll a fair 6-sided die, win \\$face value:\n1. **1 Roll ($V_1$)**: $V_1 = 3.5$.\n2. **Up to 2 Rolls ($V_2$, 1 optional free re-roll)**:\n   - Keep if roll $> V_1 = 3.5$ (keep $\\{4,5,6\\}$, mean $5$); re-roll $\\{1,2,3\\}$ (value $3.5$).\n   - $V_2 = \\frac{3}{6}(5) + \\frac{3}{6}(3.5) = \\mathbf{4.25}$!\n3. **Up to 3 Rolls ($V_3$, 2 optional free re-rolls)**:\n   - Keep if roll $> V_2 = 4.25$ (keep $\\{5,6\\}$, mean $5.5$); re-roll $\\{1,2,3,4\\}$ (value $4.25$).\n   - $V_3 = \\frac{2}{6}(5.5) + \\frac{4}{6}(4.25) = \\frac{14}{3} \\approx \\mathbf{4.667}$!\n4. **Infinite Re-Rolls Paying \\$1 Per Re-Roll (First Roll Free)**:\n   - Keep iff face $\\ge V - 1$ (your continuation value after paying \\$1). Testing threshold $k=4$ (keep $\\{4,5,6\\}$, mean $5$):\n     $$V = \\frac{3}{6}(5) + \\frac{3}{6}(V - 1) \\implies \\frac{1}{2}V = 2 \\implies \\mathbf{V = 4.00}$$\n   - **Self-consistency check**: $V - 1 = 3.00$, so keeping $\\{4,5,6\\}$ ($>3$) and re-rolling $\\{1,2,3\\}$ ($\\le 3$) is exact! (If you also paid \\$1 for the initial roll, net value $= V - 1 = \\mathbf{3.00}$.)\n   - **Pro Tip**: ALWAYS verify self-consistency of your stopping threshold ($x \\ge V - c$)!"
+        },
+        {
+          "id": "qnt-ev-red-black-cards",
+          "title": "Optimal Stopping on a Deck of Cards (Red/Black DP) & St. Petersburg Paradox",
+          "difficulty": "Hard",
+          "sourceRef": "Quant Interview Questions · Jane Street Trading Guide",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=p40W1Us1Iic",
+            "doc": "https://www.janestreet.com/static/pdfs/trading-interview.pdf"
+          },
+          "studyNote": "## The Jane Street / Citadel Red-Black Card Game\n*Deck of $r$ Red (+1) and $b$ Black (-1) cards. Draw one-by-one without replacement; you may stop anytime and collect your net score. What is the value $V(r, b)$ of this game?*\n\n### Dynamic Programming Recurrence\n- Base cases: $V(r, 0) = r$ (draw all reds!), $V(0, b) = 0$ (stop immediately!).\n- Transition:\n  $$V(r, b) = \\max\\left(0,\\; \\frac{r}{r+b}\\big(1 + V(r-1, b)\\big) + \\frac{b}{r+b}\\big(-1 + V(r, b-1)\\big)\\right)$$\n- Small exact values: $V(1,1) = \\mathbf{0.5}$, $V(2,2) = \\mathbf{5/6 \\approx 0.833}$, $V(3,3) = \\mathbf{1.10}$, $V(26, 26) \\approx \\mathbf{2.624}$!\n- **Crucial Insight**: Even at $r = b$ (zero expected value if forced to play to the end!), the **option to stop early** makes the game strictly positive EV!\n\n### St. Petersburg Paradox\n*Flip a fair coin until Heads on flip $k$; win $\\$2^{k-1}$. Expected value = $\\sum_{k=1}^\\infty \\frac{1}{2^k}2^{k-1} = \\mathbf{\\infty}$, yet nobody pays \\$100!*\n- **Resolutions Quants Expect**: (1) Concave utility $U(W) = \\ln W$ (Bernoulli/Kelly), (2) Counterparty finite bankroll $M$ caps EV at $\\approx \\frac{1}{2}\\log_2 M$!"
+        },
+        {
+          "id": "qnt-ev-secretary",
+          "title": "The Secretary Problem (1/e ≈ 37% Rule) & Optimal Stopping Proofs",
+          "difficulty": "Medium",
+          "sourceRef": "MathMax Secretary Problem · Wikipedia",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=vuPszsIPbUA",
+            "doc": "https://en.wikipedia.org/wiki/Secretary_problem"
+          },
+          "studyNote": "## The Secretary Problem: Reject First $n/e$, Pick Next Record!\nYou inspect $n$ candidates sequentially, seeing only relative ranks, with irrevocable hire/reject decisions. Goal: maximize $P(\\text{pick the \\#1 best})$.\n\n### Clean Asymptotic Derivation\nSuppose you reject the first $r$ candidates (training set) and hire the first candidate after $r$ who beats everyone in $1\\dots r$:\n$$P(\\text{win}) = \\sum_{k=r+1}^{n} P(\\text{best is at } k) \\cdot P(\\text{max of first } k-1 \\text{ lies in } 1\\dots r) = \\sum_{k=r+1}^{n} \\frac{1}{n} \\cdot \\frac{r}{k-1}$$\nLet $x = r/n$. As $n \\to \\infty$, the Riemann sum becomes:\n$$P(x) = x \\int_x^1 \\frac{dt}{t} = -x \\ln x$$\nMaximize by setting $\\frac{d}{dx}(-x \\ln x) = -\\ln x - 1 = 0 \\implies \\mathbf{x^* = \\frac{1}{e} \\approx 36.79\\%}$, yielding maximum win probability **$P(x^*) = \\frac{1}{e} \\approx 36.79\\%$**!\n\n- **Quant Variant (Maximizing Expected Rank / Value instead of Top-1 Probability)**: If you observe true values $U_i \\sim \\text{Unif}(0,1)$, the **full-information** problem wins Top-1 with prob **$\\approx 58.0\\%$** (not $36.8\\%$!), and maximizing $E[U_{\\text{picked}}]$ stops much later with threshold $1 - O(1/n)$!"
+        },
+        {
+          "id": "qnt-gt-nash-mixed",
+          "title": "Game Theory: Nash Equilibrium, Dominance, Indifference Principle & Bluffing",
+          "difficulty": "Medium",
+          "sourceRef": "Veritasium Game Theory · Wikipedia Nash Equilibrium",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=mScpHTIi-kM",
+            "doc": "https://en.wikipedia.org/wiki/Nash_equilibrium"
+          },
+          "studyNote": "## Finding Mixed-Strategy Nash Equilibria in 30 Seconds\n**Core Principle (Indifference Principle)**: In a mixed-strategy Nash Equilibrium, **you randomize your probabilities specifically to make YOUR OPPONENT indifferent** between their pure strategies (not to maximize your own payoff directly!).\n\n### Classic Quant Game: Simplified Poker / High-Low Bluffing\n*Player A gets a card $x \\in \\{0, 1\\}$ (50/50). Pot = \\$2. A can Check (showdown) or Bet \\$1. If A bets, B can Fold (A wins \\$2) or Call (winner takes \\$4).*\n- With $x=1$ (high card): A ALWAYS bets (strictly dominates checking!).\n- With $x=0$ (bluff): Suppose A bluffs with prob $p$.\n  - Make **B indifferent** between Calling and Folding when facing a bet:\n    - If B folds: EV(B) = $0$.\n    - If B calls \\$1 into the \\$3 pot (original \\$2 + A's \\$1 bet): B wins $+\\$3$ when A bluffs ($x=0$) and loses $-\\$1$ when A has value ($x=1$).\n    - $E[\\text{B calls}] = \\frac{p}{1+p}(+3) + \\frac{1}{1+p}(-1) = 0 \\implies \\mathbf{p^* = 1/3}$!\n- Make **A indifferent** between bluffing and checking with $x=0$:\n  - Suppose B calls with prob $q$: $E[\\text{A bluffs}] = (1-q)(+2) + q(-1) = 0 \\implies \\mathbf{q^* = 2/3}$!\n- **Universal Pot-Odds Formula**: Optimal bluff-to-value ratio $= \\frac{B}{P + B}$; optimal call frequency $= \\frac{P}{P + B}$!"
+        },
+        {
+          "id": "qnt-gt-auctions",
+          "title": "Auction Theory: First-Price, Second-Price (Vickrey) & The Winner's Curse",
+          "difficulty": "Hard",
+          "sourceRef": "Jane Street Interview Prep · Brainstellar Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=NT_I1MjckaU",
+            "doc": "https://www.janestreet.com/static/pdfs/trading-interview.pdf"
+          },
+          "studyNote": "## 3 Auction Problems Every Quant Interviewer Loves\n### 1. Second-Price Sealed-Bid (Vickrey) Auction (Independent Private Values)\n- **Dominant Strategy**: Bid your **EXACT true valuation** $b_i = v_i$! Overbidding risks paying $>v_i$; underbidding forfeits profitable wins without lowering the price you pay.\n\n### 2. First-Price Sealed-Bid Auction ($N$ Bidders, $V_i \\stackrel{\\text{iid}}{\\sim} \\text{Unif}(0, 1)$)\n- **Optimal Bid Shading**: Bid $b(v) = \\mathbf{\\frac{N-1}{N} v}$!\n  - For $N=2$ bidders: bid **half your value** ($v/2$)!\n  - Check **Revenue Equivalence**: Expected payment of winner in 1st-price $= E[\\frac{N-1}{N} V_{(N)}] = \\frac{N-1}{N}\\frac{N}{N+1} = \\frac{N-1}{N+1}$, which equals $E[V_{(N-1)}]$ in a 2nd-price auction!\n\n### 3. The Acquiring-a-Company / Winner's Curse Paradox! (HUGE Quant Classic!)\n*Company value $V \\sim \\text{Unif}(0, 100)$ is known to Seller, unknown to Buyer. Under Buyer, company is worth **$1.5 V$**. Buyer submits one take-it-or-leave-it bid $B$; Seller accepts iff $B \\ge V$. What is Buyer's optimal bid $B$?*\n- **Answer: $\\mathbf{B = 0}$!!**\n- **Proof**: Conditional on Seller accepting ($V \\le B$), $V \\sim \\text{Unif}(0, B) \\implies E[V \\mid V \\le B] = B/2$.\n- Buyer's expected value $= 1.5(B/2) = 0.75 B < B \\implies \\mathbf{E[\\text{Profit}] = -0.25B < 0}$ for EVERY $B > 0$!\n- **Lesson**: Never forget **adverse selection** — winning a trade means the informed counterparty WANTED to take the other side!"
+        },
+        {
+          "id": "qnt-gt-nim-invariants",
+          "title": "Combinatorial Games: Nim-Sum (XOR), Symmetry Mirroring & Backward Induction",
+          "difficulty": "Medium",
+          "sourceRef": "Brainstellar Discrete · Quant Logic Games",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=p40W1Us1Iic",
+            "doc": "https://brainstellar.com/puzzles/discrete"
+          },
+          "studyNote": "## Winning Combinatorial Game Theory Patterns\n1. **Subtraction Game** (Take $1\\dots k$ stones from $N$): Losing positions ($P$-states) are multiples of $k+1$. Always leave opponent on $N \\equiv 0 \\pmod{k+1}$.\n2. **Game of Nim** (Piles $a_1, a_2, \\dots, a_m$; take any positive number from 1 pile):\n   - **Bouton's Theorem**: First player wins iff the **XOR sum (Nim-sum)** $a_1 \\oplus a_2 \\oplus \\dots \\oplus a_m \\neq 0$!\n3. **Symmetry / Mirroring Strategy** (Round Table Coin Placement):\n   - *Two players alternate placing identical quarters on a circular table without overlap. Last legal move wins. Who wins?*\n   - **First player ALWAYS wins**: Place the 1st coin at the **exact center** of the table, then mirror every opponent move across the center!\n4. **Strategy-Stealing Proof (Chomp / Hex)**:\n   - On an $m \\times n$ chocolate bar where the top-right square is poisoned (eating a square eats everything below/left), **Player 1 ALWAYS has a winning strategy**! Proof: Suppose eating only the bottom-left corner were losing; then Player 2 has a winning reply $M$ — so Player 1 could simply play $M$ on Move 1 instead! (Non-constructive proof — interviewers love this!)"
+        },
+        {
+          "id": "qnt-tr-market-making",
+          "title": "Jane Street Market Making: Making Tight Two-Sided Markets, Edge & Inventory Skew",
+          "difficulty": "Hard",
+          "sourceRef": "Jane Street Official Trading Mock · QuantIntuition",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=NT_I1MjckaU",
+            "article": "https://www.youtube.com/watch?v=mijiAJ7y1bA",
+            "doc": "https://www.janestreet.com/join-jane-street/interviewing/"
+          },
+          "studyNote": "## How to Crush a Live Market-Making Mock Game!\nIn Jane Street / Optiver / Citadel trading loops, the interviewer says: **\"Make me a market on the sum of 5 cards drawn from a deck (or the number of piano tuners in Chicago).\"**\n\n### The 5 Rules of Winning Live Market Making\n1. **Quote `Bid @ Ask` cleanly** (e.g., *\"I'm 32 at 38, size 1\"*) — **Bid < Fair Value < Ask**. Never invert your quote!\n2. **Set Spread Width Proportional to Uncertainty**:\n   - Known mathematical EV (e.g., sum of 3 dice = $10.5$, $\\sigma \\approx 3$): quote tight, e.g., `10 @ 11`.\n   - High-uncertainty Fermi / hidden card info: start wide (e.g., `±15–20%`) to protect against **adverse selection**!\n3. **Update BOTH Midpoint AND Skew When Hit!**\n   - If the interviewer immediately **BUYS** your Ask (*\"Lift you at 38!\"*), two things just happened:\n     1. **Information signal**: They may think fair value is higher → **shift your midpoint UP**!\n     2. **Inventory risk**: You are now **short -1** → **skew your bid higher** to attract buyers/flatten risk!\n4. **Think in Risk Limits, Not Just EV**: Never bet your entire bankroll on a single +EV trade if you can be wiped out.\n5. **Narrate Your Math Out Loud**: Explain your base case, variance, and how each piece of revealed information updates your fair value!"
+        },
+        {
+          "id": "qnt-tr-kelly-sizing",
+          "title": "The Kelly Criterion (f* = (pb−q)/b), Fractional Kelly & Volatility Drag",
+          "difficulty": "Hard",
+          "sourceRef": "Roman Paolucci Kelly · Wikipedia Kelly Criterion",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7tvW3NvRnPk",
+            "doc": "https://en.wikipedia.org/wiki/Kelly_criterion"
+          },
+          "studyNote": "## Maximizing Long-Term Compounding Growth (Not Single-Step EV!)\nSuppose you repeatedly wager fraction $f \\in [0, 1]$ of your bankroll on a favorable bet: win $b \\cdot fW$ with prob $p$, lose $fW$ with prob $q = 1-p$ ($pb > q$).\n- Expected single-step wealth is maximized at $f = 1$, which guarantees **eventual bankruptcy**!\n- Instead, maximize **expected log-wealth** $g(f) = p\\ln(1 + bf) + q\\ln(1 - f)$:\n  $$g'(f) = \\frac{pb}{1 + bf} - \\frac{q}{1 - f} = 0 \\implies \\mathbf{f^* = \\frac{pb - q}{b} = p - \\frac{q}{b}}$$\n- **Even-money bet ($b = 1$)**: $f^* = \\mathbf{2p - 1}$ (e.g., $60\\%$ coin → bet $20\\%$ of bankroll!).\n- **Continuous / Portfolio Form (Gaussian returns $\\mu, \\sigma^2$)**: $f^* = \\frac{\\mu - r}{\\sigma^2}$, and max growth rate $= r + \\frac{1}{2}\\text{Sharpe}^2$!\n\n### Crucial Quant Follow-Up: Why Firms Trade **Half-Kelly ($f^*/2$)**!\n- Betting **$2f^*$** yields **ZERO** long-term growth rate (and $>2f^*$ causes exponential ruin!).\n- Betting **Half-Kelly ($f^*/2$)** captures **75% of the optimal log growth rate** while slashing variance by **75%** (4× lower variance!) and protecting against estimation error in $p$!"
+        }
+      ]
+    },
+    {
+      "id": "qnt-06-classic-puzzles",
+      "title": "06 · Classic Logic Puzzles, Brainteasers & Information Theory",
+      "videoUrl": "https://www.youtube.com/watch?v=iSNsgj1OCLA",
+      "problems": [
+        {
+          "id": "qnt-puz-pirate-gold",
+          "title": "5 Pirates & 100 Gold Coins: Backward Induction & Generalized N-Pirate Twist",
+          "difficulty": "Medium",
+          "sourceRef": "TED-Ed Pirate Riddle · Brainstellar Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Mc6VA7Q1vXQ",
+            "doc": "https://en.wikipedia.org/wiki/Pirate_game",
+            "article": "https://brainstellar.com/puzzles/easy"
+          },
+          "studyNote": "## Backward Induction: Solve From $N=1$ Upward!\n5 rational, greedy, bloodthirsty (prefer throwing overboard on ties) pirates $P_5 > P_4 > P_3 > P_2 > P_1$ split 100 gold coins. Proposal passes with **$\\ge 50\\%$** votes (including proposer).\n\n| Remaining Pirates | Winning Split `(P5, P4, P3, P2, P1)` | Key Logic |\n| :---: | :---: | :--- |\n| **1 (`P1`)** | `( -, -, -, -, 100 )` | Automatic 100% vote |\n| **2 (`P2, P1`)** | `( -, -, -, 100, 0 )` | `P2` has 1/2 = 50% alone! |\n| **3 (`P3..P1`)** | `( -, -, 99, 0, 1 )` | `P3` buys `P1` (who'd get 0 under `P2`) for 1 coin! |\n| **4 (`P4..P1`)** | `( -, 99, 0, 1, 0 )` | `P4` needs 1 ally → buys `P2` (who'd get 0 under `P3`) for 1 coin! |\n| **5 (`P5..P1`)** | **`( 98, 0, 1, 0, 1 )`** | `P5` needs 2 allies → buys `P3` & `P1` for 1 coin each! |\n\n- **Quant Twist (205 Pirates, 100 Coins!)**: Once $N > 200$, $P_{201}$ can give 1 coin to 100 pirates (getting 101/201) keeping 0; $P_{202}$ survives by giving 0 to self + 1 to 100 pirates (101/202); $P_{203}$ DIES because they need 102 votes; $P_{204}$ survives ONLY because $P_{203}$ votes yes to stay alive! Survivors above 200 occur at **$200 + 2^k$** ($201, 202, 204, 208, 216, \\dots$)!"
+        },
+        {
+          "id": "qnt-puz-100-prisoners",
+          "title": "The 100 Prisoners & Boxes Loop Strategy (1 − ln 2 ≈ 31.18% Survival Proof!)",
+          "difficulty": "Hard",
+          "sourceRef": "Veritasium 100 Prisoners · Wikipedia",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=iSNsgj1OCLA",
+            "doc": "https://en.wikipedia.org/wiki/100_prisoners_problem"
+          },
+          "studyNote": "## Turning $(1/2)^{100} \\approx 10^{-30}$ Into $31.18\\%$ via Permutation Cycles!\n100 prisoners enter a room one-by-one containing 100 numbered boxes holding a random permutation of numbers $1\\dots 100$. Each may open at most **50 boxes** to find their own number. No communication after entering. ALL 100 must succeed!\n\n### The Loop-Following Strategy\nPrisoner $k$ opens Box $k$. If it contains $x \\neq k$, they next open Box $x$, following the **permutation cycle** containing $k$!\n- **All 100 succeed $\\iff$ the random permutation has NO cycle of length $L > 50$!**\n- **Exact Probability a Random Permutation of $n$ Has a Cycle of Length $L > n/2$**:\n  - At most **ONE** cycle can have length $L > n/2$ (disjoint events!).\n  - Number of permutations containing a specific $L$-cycle: $\\binom{n}{L}(L-1)!(n-L)! = \\frac{n!}{L}$!\n  - Thus $P(\\exists \\text{ cycle of length } L) = \\mathbf{\\frac{1}{L}}$!\n- Summing over all $L \\in \\{51, \\dots, 100\\}$:\n  $$P(\\text{all survive}) = 1 - \\sum_{L=51}^{100}\\frac{1}{L} \\approx 1 - \\ln 2 \\approx \\mathbf{31.18\\%}!$$\n*(Run our interactive Python simulation lab in Module 8 to verify 31.18% empirically!)*"
+        },
+        {
+          "id": "qnt-puz-two-eggs",
+          "title": "Two Eggs & 100 Floors: Balancing Worst-Case Drops (14) & k-Egg DP Generalization",
+          "difficulty": "Medium",
+          "sourceRef": "TED-Ed Egg Drop · Brainstellar Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=NGtt7GJ1uiM",
+            "doc": "https://brainstellar.com/puzzles/easy"
+          },
+          "studyNote": "## Minimax Risk Balancing (Classic Google / Microsoft / Quant Puzzle)\nGiven **2 identical eggs** and a **100-floor building**, find the minimum worst-case drops $x$ guaranteed to identify the critical breaking floor:\n- Drop Egg 1 at floor $x$:\n  - If it **breaks**: Egg 2 must scan floors $1, 2, \\dots, x-1$ linearly → total drops $= 1 + (x-1) = x$.\n  - If it **survives**: We have $x-1$ drops left, so jump up by **$x-1$** floors to floor $x + (x-1)$!\n- Continuing down to jump size $1$, total floors covered in $x$ drops is the triangular number:\n  $$x + (x-1) + \\dots + 1 = \\frac{x(x+1)}{2} \\ge 100 \\implies \\mathbf{x = 14} \\quad \\left(\\frac{14 \\times 15}{2} = 105\\right)$$\n- **Drop sequence**: Floors `14, 27, 39, 50, 60, 69, 77, 84, 90, 95, 99, 100`.\n- **Generalization ($e$ eggs, $d$ drops)**: Max floors testable satisfies $F(e, d) = 1 + F(e-1, d-1) + F(e, d-1) = \\sum_{i=1}^e \\binom{d}{i}$!\n  - For 3 eggs & 100 floors: $\\binom{9}{1} + \\binom{9}{2} + \\binom{9}{3} = 9 + 36 + 84 = 129 \\ge 100 \\implies \\mathbf{9}$ drops!"
+        },
+        {
+          "id": "qnt-puz-25-horses",
+          "title": "25 Horses, 5 Tracks, No Stopwatch: Proving Minimum 7 Races for Top 3",
+          "difficulty": "Easy",
+          "sourceRef": "MindYourDecisions · Google / Goldman Classic",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=i-xqRDwpilM",
+            "doc": "https://brainstellar.com/puzzles/easy"
+          },
+          "studyNote": "## Tournament Elimination Proof (Minimum = 7 Races)\n1. **Races 1–5**: Split 25 horses into 5 groups (`A, B, C, D, E`) of 5 and race each group → gives ordering $A_1 > A_2 > A_3 > A_4 > A_5$, etc.\n2. **Race 6**: Race the 5 winners ($A_1, B_1, C_1, D_1, E_1$). Relabel groups so $A_1 > B_1 > C_1 > D_1 > E_1$.\n   - **$A_1$ is GUARANTEED #1 overall!**\n   - Entire groups $D$ and $E$ are eliminated (at least 3 horses beat $D_1$).\n   - Within group $C$, only $C_1$ can place 3rd ($A_1, B_1$ already beat $C_1$).\n   - Within group $B$, only $B_1, B_2$ can place 2nd/3rd.\n   - Within group $A$, only $A_2, A_3$ can place 2nd/3rd.\n3. **Race 7**: Race the **5 remaining candidates**: `{A2, A3, B1, B2, C1}`!\n   - Winner = **#2 overall**, runner-up = **#3 overall**!\n- **Lower-Bound Proof**: All 25 horses must run at least once ($\\ge 5$ races). Winners must compare against each other ($\\ge 6$). Even after Race 6, we have zero comparison between $A_2$ and $B_1$, forcing Race 7!"
+        },
+        {
+          "id": "qnt-puz-poisoned-wine",
+          "title": "1,000 Poisoned Wine Bottles & 10 Prisoners: Binary Information Encoding",
+          "difficulty": "Easy",
+          "sourceRef": "Information Theory Classic · Brainstellar Easy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=pnSw8g3DPHw",
+            "doc": "https://brainstellar.com/puzzles/easy"
+          },
+          "studyNote": "## Information Theory: 1 Bit Per Test Subject = $2^{10} = 1,024$ Outcomes!\n- **Setup**: 1,000 wine bottles, 1 poisoned (kills in 24 hours). You have 24 hours (1 round). Minimum prisoners needed?\n- **Answer**: $\\lceil \\log_2(1000) \\rceil = \\mathbf{10}$ prisoners!\n- **Construction**: Assign each bottle a 10-bit binary ID `0000000001` to `1111101000`. Prisoner $i$ drinks a drop from every bottle whose $i$-th bit is `1`. After 24h, the subset of dead prisoners literally spells the binary ID of the poisoned bottle!\n\n### Quant Follow-Up Twist: What If You Have **2 Rounds (48 Hours)**?\n- Now each prisoner has **3 possible outcomes**: `{dies in Round 1, dies in Round 2, survives both}`!\n- Information bound jumps from $2^p$ to **$3^p \\ge 1000 \\implies p = \\lceil \\log_3 1000 \\rceil = \\mathbf{7}$** prisoners (since $3^7 = 2,187$)!\n- **Construction**: Encode bottles in **base-3**! Bit $i = 0$ → never drink; Bit $i = 1$ → drink Round 1; Bit $i = 2$ → drink Round 2 (if still alive)!"
+        },
+        {
+          "id": "qnt-puz-12-coins",
+          "title": "12 Coins & 3 Balance Weighings: Ternary Information Bound & Exact Decision Tree",
+          "difficulty": "Hard",
+          "sourceRef": "Classic Balance Scale Puzzle · Brainstellar Hard",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=YeIPSiQhXlU",
+            "doc": "https://brainstellar.com/puzzles/hard"
+          },
+          "studyNote": "## Information Bound Check First!\nEach balance weighing yields **3 outcomes** (`Left Heavy`, `Right Heavy`, `Equal`), so 3 weighings distinguish at most $3^3 = \\mathbf{27}$ states.\n- Identifying which of 12 coins is fake AND whether it is Heavy or Light = $12 \\times 2 = \\mathbf{24} \\le 27$ states! (Notice 13 coins = 26 states is ONLY possible if you have 1 extra known-good coin, because the 1st weighing can't split 26 into $\\le 9, \\le 9, \\le 9$ evenly without a reference coin!)\n\n### Exact 3-Weighing Solution for 12 Coins (`1..12`)\n1. **Weighing 1**: `1,2,3,4` vs `5,6,7,8`.\n   - **If EQUAL**: Fake is in `{9,10,11,12}` (8 states) and `1..8` are **GOOD**!\n     - **W2**: `9,10,11` vs `1,2,3` (known good).\n       - If Equal → `12` is fake; **W3** `12` vs `1` finds H/L!\n       - If Heavy/Light → fake is in `{9,10,11}` with **KNOWN polarity**; **W3** `9` vs `10` solves it!\n   - **If LEFT HEAVY** (symmetric for Right): `1,2,3,4` are suspect-Heavy (`H`), `5,6,7,8` are suspect-Light (`L`), `9..12` are **GOOD**.\n     - **W2 (The Magic Rotation!)**: `1H, 2H, 5L` vs `3H, 6L, 9G` (leave `4H, 7L, 8L` off!).\n       - **Equal**: Fake in `{4H, 7L, 8L}` → **W3**: `7L` vs `8L` (if equal, `4` is Heavy; else lighter pan is Light!).\n       - **Left Heavy**: Fake in `{1H, 2H, 6L}` → **W3**: `1H` vs `2H` (if equal, `6` is Light; else heavier pan is Heavy!).\n       - **Right Heavy**: Fake in `{3H, 5L}` → **W3**: `3H` vs `9G` (if equal, `5` is Light; else `3` is Heavy!)."
+        },
+        {
+          "id": "qnt-puz-bridge-torch",
+          "title": "Bridge & Torch (1, 2, 5, 10 → 17 Min): Pairing Slowest Bottlenecks Together",
+          "difficulty": "Easy",
+          "sourceRef": "TED-Ed Bridge Riddle · Classic Google / Amazon Puzzle",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7yDmGnA8Hw0",
+            "doc": "https://brainstellar.com/puzzles/easy"
+          },
+          "studyNote": "## Why Greedy Shuttle Fails (19 Min) & Optimal Grouping Wins (17 Min)\nFour people cross in `1, 2, 5, 10` minutes with 1 flashlight, max 2 per crossing:\n- **Naive Greedy (19 min)**: `1+10 (10), 1 back (1), 1+5 (5), 1 back (1), 1+2 (2) = 19`. Waste: `5` and `10` crossed **separately**, paying BOTH penalties!\n- **Optimal Strategy (17 min — Pair the 2 Slowest Together!)**:\n  1. `1 + 2` cross → **2 min** (total 2)\n  2. `1` returns → **1 min** (total 3)\n  3. **`5 + 10` cross together** → **10 min** (total 13)\n  4. `2` returns → **2 min** (total 15)\n  5. `1 + 2` cross → **2 min** (total **17 min**!)\n- **General $N$-Person Recurrence**: To move the two slowest ($t_{n-1}, t_n$), compare the 2 candidate strategies at each step: $\\min(2t_1 + t_{n-1} + t_n,\\; t_1 + 2t_2 + t_n)$!"
+        },
+        {
+          "id": "qnt-puz-blue-eyes",
+          "title": "Blue-Eyed / Green-Eyed Islanders: Common Knowledge & Epistemic Induction",
+          "difficulty": "Hard",
+          "sourceRef": "TED-Ed Green-Eyed Logic · Terence Tao Classic",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=98TQv5IAtY8",
+            "doc": "https://brainstellar.com/puzzles/hard"
+          },
+          "studyNote": "## Why Announcing Something \"Everyone Already Knows\" Triggers Mass Departure!\n100 blue-eyed + 100 brown-eyed perfect logicians on an island, no mirrors, no talking. If anyone deduces their eye color, they leave at midnight. A visitor publicly announces: **\"At least one of you has blue eyes.\"**\n\n### Induction on $k$ = Number of Blue-Eyed Islanders\n- **$k = 1$**: Sees 0 blue eyes → knows immediately *they* are blue → leaves **Night 1**.\n- **$k = 2$**: Each blue sees 1 blue ($B_2$). Thinks: *\"If I'm brown, $B_2$ sees 0 blues and will leave Night 1.\"* When nobody leaves Night 1, both deduce they are blue → both leave **Night 2**!\n- **$k = 100$**: All 100 blue-eyed islanders leave simultaneously on **Night 100**! (Brown-eyed islanders still never know if they are brown or hazel/green, so they never leave!)\n- **The Deep Philosophy Question Interviewers Ask**: *\"Everyone already saw 99 blue eyes — what NEW information did the visitor add?\"*\n  - **Answer**: **Common Knowledge** ($C(\\phi)$: everyone knows $\\phi$, everyone knows everyone knows $\\phi$, ad infinitum)! Before the announcement, with $k=3$, everyone knew $k \\ge 1$ and everyone knew everyone knew $k \\ge 1$, **but** Alice couldn't be sure Bob knew Charlie knew $k \\ge 1$!"
+        },
+        {
+          "id": "qnt-puz-ants-stick",
+          "title": "Ants on a 1-Meter Stick: Identity-Swap Invariant & Extended Position Tracking",
+          "difficulty": "Easy",
+          "sourceRef": "Classic Google / Jane Street / LeetCode 1503 Invariant",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=SDqNoIFlz1I",
+            "doc": "https://brainstellar.com/puzzles/easy"
+          },
+          "studyNote": "## The Invariant Trick: Relabel Colliding Ants As Passing Straight Through!\n*100 ants are placed anywhere on a 1-meter stick, facing Left or Right, walking at 1 m/min. When two ants collide, both reverse direction instantly. Max time until the stick is empty?*\n- **Answer**: **1 minute**!\n- **Proof**: Since all ants are identical, two ants bouncing off each other is **physically indistinguishable** from them walking straight through each other and swapping name tags! Every ant reaches an end in $\\le 1$ minute.\n\n### The Killer Quant Follow-Up!\n*\"Wait — now suppose the 37th ant from the left is painted RED. After all collisions, how do you know **which end** the RED ant falls off, and **when**?\"*\n- **Order-Preservation Invariant**: Ants NEVER actually overtake each other! So if $L$ ants initially face Left and $R = n - L$ face Right:\n  - The leftmost $L$ ants **MUST** fall off the Left end, and the rightmost $R$ ants **MUST** fall off the Right end!\n  - Even better: the $k$-th ant to fall off the Left end is the $k$-th ant from the left, falling at the exact time of the $k$-th **initially left-facing** ant's straight-line walk!"
+        },
+        {
+          "id": "qnt-puz-ropes-switches-hats",
+          "title": "Classic Campus & Quant Trio: Burning 2 Ropes (45m), 3 Light Bulbs & Prisoner Hat Parity",
+          "difficulty": "Easy",
+          "sourceRef": "Brainstellar Easy · Top Campus Interview Classics",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=pnSw8g3DPHw",
+            "doc": "https://brainstellar.com/puzzles/easy"
+          },
+          "studyNote": "## 3 Guaranteed Campus & Technical-Screen Brainteasers\n### 1. Measure 45 Minutes With 2 Non-Uniform 60-Min Ropes\n- At $t=0$: Light **BOTH ends** of Rope A + **ONE end** of Rope B.\n- At $t=30\\text{m}$: Rope A finishes completely! Immediately light the **other end** of Rope B.\n- At $t=45\\text{m}$: Rope B burns its remaining 30 min at 2× speed → **15 min later = 45 min exact**!\n\n### 2. 3 Switches Outside, 3 Light Bulbs Inside (1 Room Visit Only)\n- Use **2 dimensions of information (Light + Heat!)**:\n  1. Turn Switch 1 ON for 5 minutes, then turn it OFF.\n  2. Turn Switch 2 ON and enter the room immediately.\n  3. **ON** = Switch 2; **OFF & WARM** = Switch 1; **OFF & COLD** = Switch 3!\n\n### 3. 100 Prisoners in a Line Wearing Black/White Hats (Save 99 Guaranteed!)\n- Back prisoner ($P_{100}$) sees all 99 hats ahead and announces `\"Black\"` iff the count of Black hats ahead is **ODD** (parity bit!).\n- $P_{99}$ compares $P_{100}$'s parity against the 98 hats ahead to deduce their own hat with 100% certainty; every subsequent prisoner tracks announced hats + visible hats → **99 guaranteed saved**, $P_{100}$ has $50\\%$ chance!\n- **Follow-Up (With $k$ Hat Colors!)**: Use sum **modulo $k$** instead of parity mod 2!"
+        }
+      ]
+    },
+    {
+      "id": "qnt-07-mental-math-oa",
+      "title": "07 · Mental Math Speed (Optiver 80-in-8), Fermi & Campus OA Quant",
+      "videoUrl": "https://www.youtube.com/watch?v=m93pOEm-hQY",
+      "problems": [
+        {
+          "id": "qnt-oa-optiver-80in8",
+          "title": "Optiver 80-in-8 & Zetamac Speed Playbook: Left-to-Right Math & Negative Marking",
+          "difficulty": "Easy",
+          "sourceRef": "Zetamac Official · Optiver 80-in-8 Strategy",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=m93pOEm-hQY",
+            "doc": "https://arithmetic.zetamac.com/"
+          },
+          "studyNote": "## Beating Optiver 80-in-8 (80 Questions in 8 Min, +1 Correct / −1 Wrong)\nTarget score: **65–72+** (pass threshold ~55). **NEVER guess blindly** because $+1/-1$ makes random 4-choice guessing **$-0.5$ EV**!\n\n### 6 Mental Math Shortcuts That Double Your Speed\n1. **Compute Left-to-Right (NOT paper right-to-left!)**:\n   - $47 \\times 68 = 47 \\times 70 - 47 \\times 2 = 3290 - 94 = \\mathbf{3196}$.\n2. **Difference of Squares** ($a^2 - b^2$):\n   - $47 \\times 53 = 50^2 - 3^2 = 2500 - 9 = \\mathbf{2491}$.\n   - Squaring near 50: $47^2 = (50-3)^2 = 2500 - 300 + 9 = \\mathbf{2209}$; or $a^2 = (a+d)(a-d) + d^2$.\n3. **Multiply/Divide by 5, 25, 125**:\n   - $\\times 25 \\iff \\div 4 \\times 100$; $\\div 125 \\iff \\times 8 \\div 1000$.\n4. **Multiply by 11**: $63 \\times 11 = 6(6+3)3 = \\mathbf{693}$; $78 \\times 11 = 858$.\n5. **Last-Digit & Order-of-Magnitude Elimination (MCQ Hack!)**:\n   - On $3.7 \\times 4.8$, exact last digit is $6$ and magnitude $\\approx 18$ → eliminates 3 of 4 options in 1.5 seconds!\n6. **Daily Conditioning**: Hit **50+ on Zetamac** (default 120s) consistently for 2 weeks before OA season!"
+        },
+        {
+          "id": "qnt-oa-fractions-pct",
+          "title": "Fraction–Decimal–Percentage Fluency, Rule of 72 & Rapid Modulo Checks",
+          "difficulty": "Easy",
+          "sourceRef": "Zetamac · Quant Trading Mental Math",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=m93pOEm-hQY",
+            "doc": "https://arithmetic.zetamac.com/"
+          },
+          "studyNote": "## Memorize Fractions Up to 16ths Cold!\n| Fraction | Decimal | % | Trick |\n| :---: | :---: | :---: | :--- |\n| $1/7$ | $0.\\overline{142857}$ | $14.29\\%$ | Cyclic shift for $2/7, 3/7, \\dots, 6/7$! |\n| $1/8, 3/8, 5/8, 7/8$ | $.125, .375, .625, .875$ | $12.5\\%, 37.5\\%, \\dots$ | Instant on `$37.5% of 96 = 3/8 * 96 = 36$`! |\n| $1/9, k/9$ | $0.\\overline{k}$ | $11.11\\% \\times k$ | $1/11 = 0.\\overline{09}$, $k/11 = 0.\\overline{09k}$! |\n| $1/12, 1/15, 1/16$ | $.0833, .0667, .0625$ | $8.33\\%, 6.67\\%, 6.25\\%$ | $1/16 = 1/8 \\div 2$ |\n\n### Essential Trading & OA Compounding Rules\n- **Symmetry of Percentages**: $x\\%$ of $y \\equiv y\\%$ of $x$! (*$16\\%$ of $25 = 25\\%$ of $16 = \\mathbf{4}$!*)\n- **Successive Changes**: $+x\\%$ followed by $-x\\%$ is ALWAYS a **net loss of $\\frac{x^2}{100}\\%$**! ($+20\\%$ then $-20\\% = -4\\%$!)\n- **Rule of 72**: Doubling time at $r\\%$ annual growth $\\approx \\frac{72}{r}$ years ($8\\%$ doubles in $\\sim 9$ years; exact $\\ln 2 \\approx 0.693$).\n- **Casting Out Nines (Mod 9 Check)**: Sum of digits mod 9 is preserved under $+, -, \\times$ — catches careless arithmetic slips in 2 seconds!"
+        },
+        {
+          "id": "qnt-oa-fermi-estimation",
+          "title": "Fermi Estimation Playbook: Clean Tree Decomposition, Bounds & Sanity Checks",
+          "difficulty": "Easy",
+          "sourceRef": "Jane Street / Google / Consulting Fermi Rounds",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=NT_I1MjckaU",
+            "doc": "https://en.wikipedia.org/wiki/Fermi_problem"
+          },
+          "studyNote": "## Nobody Cares About the Exact Answer — They Grade Your Decomposition & Calibration!\n*Example: \"How many tennis balls fit inside a Boeing 747?\" or \"Estimate Uber's daily rides in Bengaluru.\"*\n\n### The 5-Step Fermi Framework\n1. **Clarify Scope & Units** (15s): *\"Are we counting cargo hold + cabin, or passenger cabin only? Packing efficiency included?\"*\n2. **State the Multiplicative Equation Upfront** (before guessing numbers!):\n   $$\\text{Daily Rides} = \\text{City Pop} \\times \\text{\\% Smartphone/Urban Active} \\times \\text{Avg Rides/Day} \\times \\text{Uber Market Share}$$\n3. **Anchor Every Number With Reference Facts**:\n   - US Pop $\\approx 330\\text{M}$ (~130M households); India $\\approx 1.4\\text{B}$; World $\\approx 8\\text{B}$; Bengaluru $\\approx 13\\text{M}$; NYC $\\approx 8.5\\text{M}$.\n   - Seconds/day $= 86{,}400 \\approx 10^5$; Seconds/year $\\approx \\pi \\times 10^7$.\n   - Sphere packing density $\\approx 0.64$ (random) to $0.74$ (hexagonal close-packed).\n4. **Top-Down + Bottom-Up Cross-Check** (HUGE differentiator!): Check demand-side (riders) against supply-side (active drivers × rides/driver/day)!\n5. **Quote a Calibrated Confidence Interval**: *\"My point estimate is ~800k/day, with a 90% confidence interval of 400k to 1.5M — the biggest sensitivity is driver utilization during off-peak hours.\"*"
+        },
+        {
+          "id": "qnt-oa-number-theory",
+          "title": "Campus OA Number Theory: Modular Arithmetic, Last Digits, Trailing Zeros & Divisors",
+          "difficulty": "Medium",
+          "sourceRef": "CP-Algorithms Algebra · Campus Quant OAs",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=j9WZyLZCBzs",
+            "doc": "https://cp-algorithms.com/algebra/binary-exp.html"
+          },
+          "studyNote": "## Must-Know Number Theory Shortcuts for Quant & Tech OAs\n1. **Trailing Zeros in $n!$ (Legendre's Formula)**:\n   $$v_p(n!) = \\left\\lfloor\\frac{n}{p}\\right\\rfloor + \\left\\lfloor\\frac{n}{p^2}\\right\\rfloor + \\left\\lfloor\\frac{n}{p^3}\\right\\rfloor + \\dots$$\n   - Trailing zeros of $1000!$: $200 + 40 + 8 + 1 = \\mathbf{249}$!\n2. **Number & Sum of Divisors** for $N = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}$:\n   - Count of divisors: $\\tau(N) = \\prod (a_i + 1)$.\n   - Sum of divisors: $\\sigma(N) = \\prod \\frac{p_i^{a_i+1}-1}{p_i - 1}$.\n   - **Perfect Squares Have an ODD Number of Divisors!** (Solves the **100 Lockers Puzzle** instantly: after 100 toggling passes, ONLY doors $\\{1, 4, 9, \\dots, 100\\}$ remain open — exact count = $\\lfloor\\sqrt{n}\\rfloor = 10$!)\n3. **Fast Modular Exponentiation & Euler's Theorem**:\n   - Last digit of $a^b$: unit digits repeat in cycles of length dividing **4**!\n   - Fermat's Little Theorem: For prime $p \\nmid a$, $a^{p-1} \\equiv 1 \\pmod p$, so $a^{-1} \\equiv a^{p-2} \\pmod p$.\n   - Euler's Totient: $a^{\\phi(m)} \\equiv 1 \\pmod m$ when $\\gcd(a,m)=1$ (e.g., last 2 digits = mod 100, $\\phi(100) = 40$!)."
+        },
+        {
+          "id": "qnt-oa-tsd-work-mix",
+          "title": "Campus OA Aptitude Speed: Relative Speed, Circular Tracks, Work Rates & Mixtures",
+          "difficulty": "Easy",
+          "sourceRef": "Campus Placement OA Aptitude Mastery",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=m93pOEm-hQY",
+            "doc": "https://arithmetic.zetamac.com/"
+          },
+          "studyNote": "## High-Frequency Campus OA Formulas (Solve in <45 Seconds!)\n1. **Average Speed Over Equal Distances**: **Harmonic Mean**, NOT arithmetic mean!\n   $$v_{\\text{avg}} = \\frac{2 v_1 v_2}{v_1 + v_2}$$\n   *(Drive up a hill at 30 km/h; can you average 60 km/h for the round trip? **IMPOSSIBLE** — you already used 100% of the total time budget going uphill!)*\n2. **Circular Track of Length $L$ (Speeds $v_1 > v_2$)**:\n   - First meeting (same dir): $\\frac{L}{v_1 - v_2}$; (opposite dir): $\\frac{L}{v_1 + v_2}$.\n   - First meeting back at **start**: $\\text{LCM}\\left(\\frac{L}{v_1}, \\frac{L}{v_2}\\right)$.\n   - **Distinct meeting points** (reduced ratio $v_1 : v_2 = a : b$): $|a - b|$ (same dir), $a + b$ (opposite dir)!\n3. **Pipes & Work (LCM Unit Method)**: Never use messy fractions $1/12 + 1/15$! Set Total Work $= \\text{LCM}(12, 15) = 60$ units → rates are $5$/hr and $4$/hr → combined $= 9$/hr → $60/9 = 6\\frac{2}{3}$ hrs!\n4. **Repeated Replacement Mixture**: Start with $V$ liters pure milk; remove $x$ and replace with water $n$ times → milk remaining $= V\\left(1 - \\frac{x}{V}\\right)^n$!\n5. **Clock Hands Angle**: $\\theta = \\left|30H - 5.5M\\right|$ (hands overlap every $\\frac{720}{11} = 65\\frac{5}{11}$ minutes, **22 times** in 24 hours!)."
+        },
+        {
+          "id": "qnt-oa-sequences-di",
+          "title": "Telescoping Series, Log/Exponent Inequalities (e^π vs π^e) & Quant Inequalities",
+          "difficulty": "Medium",
+          "sourceRef": "Quant Interview Math Warmups · Brainstellar",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=A-oiGlFepXc",
+            "doc": "https://brainstellar.com/puzzles/medium"
+          },
+          "studyNote": "## Classic Quant Calculus & Algebra Quick-Kills\n### 1. Which Is Larger: $e^\\pi$ or $\\pi^e$? (Asked Everywhere!)\n- Take logs: compare $\\pi \\ln e$ vs $e \\ln \\pi \\iff \\frac{\\ln e}{e}$ vs $\\frac{\\ln \\pi}{\\pi}$.\n- Analyze $f(x) = \\frac{\\ln x}{x}$: $f'(x) = \\frac{1 - \\ln x}{x^2} = 0$ at $x = e$ (**global maximum**!).\n- Therefore $\\frac{\\ln e}{e} > \\frac{\\ln \\pi}{\\pi} \\implies \\mathbf{e^\\pi > \\pi^e}$! (Also proves $99^{100} > 100^{99}$ instantly!)\n\n### 2. Must-Know Series & Inequalities\n- **Arithmetico-Geometric Series**: $\\sum_{k=1}^\\infty k r^{k-1} = \\frac{1}{(1-r)^2}$ for $|r| < 1$ (differentiate $\\frac{1}{1-r}$!).\n- **Telescoping**: $\\sum_{k=1}^n \\frac{1}{k(k+1)} = 1 - \\frac{1}{n+1}$.\n- **AM–GM–HM**: $\\frac{a+b}{2} \\ge \\sqrt{ab} \\ge \\frac{2ab}{a+b}$ (equality iff $a = b$).\n- **Linearity Bound**: $1 + x \\le e^x$ for ALL $x \\in \\mathbb{R}$ (tight near $x=0$ — powers almost every quant bound!)."
+        },
+        {
+          "id": "qnt-oa-python-montecarlo",
+          "title": "Monte Carlo Verification in Python: Empirically Checking ANY Puzzle in 15 Lines",
+          "difficulty": "Easy",
+          "sourceRef": "Normalized Nerd Python · Pace In-Browser Scratchpad",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=G7FIQ9fXl6U",
+            "doc": "https://seeing-theory.brown.edu/"
+          },
+          "studyNote": "## Open Pace's Built-In Python Scratchpad & Simulate Any Probability Puzzle Live!\nWhen practicing probability & quant puzzles, running a 100,000-trial Monte Carlo simulation in 10 lines of Python catches subtle conditioning bugs immediately!\n\n```python\nimport random\n\n# Verify Broken Stick Triangle Probability (exact = 0.25)\nN = 100_000\nwins = 0\nfor _ in range(N):\n    x, y = sorted((random.random(), random.random()))\n    a, b, c = x, y - x, 1 - y\n    if a < 0.5 and b < 0.5 and c < 0.5:\n        wins += 1\nprint(f\"Empirical: {wins/N:.4f} (Exact: 0.2500)\")\n```\n- **Standard Error of Monte Carlo**: $\\text{SE} = \\sqrt{\\frac{p(1-p)}{N}} \\le \\frac{1}{2\\sqrt{N}}$ — so $N = 10{,}000$ gives $\\pm 0.5\\%$ accuracy, and $N = 100{,}000$ gives $\\pm 0.16\\%$ accuracy!\n- **Quant Interview Bonus**: Mention **Antithetic Variates** (pairing $U$ and $1-U$) and **Control Variates** when asked how to reduce Monte Carlo variance without increasing $N$!"
+        }
+      ]
+    },
+    {
+      "id": "qnt-08-rapid-fire-mocks",
+      "title": "08 · 50-Question Quant Rapid-Fire Bank, Python Labs & Timed Mocks",
+      "videoUrl": "https://www.youtube.com/watch?v=gQJTkuEVPrU",
+      "problems": [
+        {
+          "id": "qnt-bank-prob-ev",
+          "title": "Rapid-Fire Bank 1: Probability, Bayes & Expected Value (15 Must-Know Prompts)",
+          "difficulty": "Medium",
+          "sourceRef": "Jane Street / Citadel / Brainstellar Top 15",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=A-oiGlFepXc",
+            "doc": "https://brainstellar.com/puzzles/medium",
+            "article": "https://www.quantguide.io/"
+          },
+          "studyNote": "## Solve Each in Under 90 Seconds (Hover/Verify With Pacer AI Quant Coach!)\n1. **3-Ants on a Triangle**: 3 ants on corners of a triangle walk along random edges. $P(\\text{no collision}) = 2/8 = \\mathbf{1/4}$.\n2. **2 Dice Sum = 7 vs 8**: Sum 7 has 6/36; sum 8 has 5/36.\n3. **Expected Rolls to See All 6 Faces**: $6 H_6 = \\mathbf{14.7}$.\n4. **Expected Rolls of a Die Until First 6, GIVEN All Rolls Were Even**: **CLASSIC TRAP!** Conditioning on the *entire sequence* being even gives $P(T=k \\mid \\text{all even}) \\propto (2/6)^{k-1}(1/6) = (1/3)^{k-1}(1/6)$, which is $\\text{Geom}(2/3)$, so $E = \\mathbf{1.5}$ (NOT $3$!) — longer sequences are exponentially penalized for risking an odd roll!\n5. **100 Coins on Table, 10 Heads (Blindfolded)**: Split into pile of 10 and pile of 90; flip every coin in the pile of 10 → **equal number of Heads guaranteed**!\n6. **1000-Coin Bag (1 HH), 10 Heads**: $P(HH \\mid 10H) = 1024/2023 \\approx \\mathbf{50.62\\%}$.\n7. **2nd-Highest of $n$ Uniforms**: $E[U_{(n-1)}] = \\frac{n-1}{n+1}$.\n8. **Expected Max of 2 Standard Normals**: $1/\\sqrt{\\pi} \\approx \\mathbf{0.564}$.\n9. **Expected Draws of $\\text{Unif}(0,1)$ Until Sum $> 1$**: $\\mathbf{e \\approx 2.718}$.\n10. **Flip $n+1$ vs $n$ Fair Coins**: $P(\\text{strictly more Heads}) = \\mathbf{1/2}$.\n11. **100 Airplane Passengers**: $P(\\text{last gets own seat}) = \\mathbf{1/2}$.\n12. **Expected Fixed Points of Random Permutation**: $\\mathbf{1}$ (variance = $1$).\n13. **2 Consecutive Bullets Russian Roulette (Click)**: Pull without spinning → **$3/4$** survival!\n14. **Bertrand's Box (Gold drawn)**: $P(\\text{other is Gold}) = \\mathbf{2/3}$.\n15. **Boy Born on Tuesday**: $P(\\text{both boys}) = \\mathbf{13/27}$."
+        },
+        {
+          "id": "qnt-bank-markov-game",
+          "title": "Rapid-Fire Bank 2: Markov Chains, Optimal Stopping & Game Theory (15 Prompts)",
+          "difficulty": "Hard",
+          "sourceRef": "Jane Street / HRT / Optiver / Two Sigma Top 15",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=gQJTkuEVPrU",
+            "doc": "https://brainstellar.com/puzzles/hard",
+            "article": "https://www.janestreet.com/static/pdfs/trading-interview.pdf"
+          },
+          "studyNote": "## Solve Each Before Checking the Solution Key!\n16. **Expected Fair Flips to `HH` vs `HT`**: `HH` = **6**, `HT` = **4**.\n17. **Expected Fair Flips to `HHH` vs `HTH` vs `HTT`**: `HHH` = **14**, `HTH` = **10**, `HTT` = **8**.\n18. **Beat `HHT` in Penney's Game**: Pick **`THH`** (wins $3/4$!).\n19. **Gambler's Ruin ($p=1/2$, start \\$20, goal \\$100)**: Win prob = **$20\\%$**, expected steps = $20 \\times 80 = \\mathbf{1600}$.\n20. **Random Walk on 3D Cube (Opposite Corner)**: Expected **10** steps.\n21. **Knight Returning to Corner of Chessboard**: Expected **168** moves.\n22. **Frog Jumping Uniformly Ahead to Pad $n$**: Expected **$H_n$** jumps.\n23. **1 Optional Free Die Re-Roll**: Keep $\\{4,5,6\\}$, EV = **$4.25$**.\n24. **2 Optional Free Die Re-Rolls**: Keep $\\{5,6\\}$ on roll 1, EV = **$4.667$**.\n25. **Secretary Problem Optimal Threshold**: Reject first **$1/e \\approx 36.8\\%$**, wins with prob **$36.8\\%$**.\n26. **First-Price Auction ($N$ iid Uniform Bidders)**: Bid $\\frac{N-1}{N}v$.\n27. **Acquiring a Company ($1.5V$, Seller knows $V$)**: Optimal bid = **\\$0** (Winner's Curse!).\n28. **Kelly Fraction for 60% Even-Money Coin**: $f^* = 2(0.6)-1 = \\mathbf{20\\%}$ of bankroll.\n29. **Half-Kelly Trade-Off**: **75%** of max growth rate at **25%** of the variance!\n30. **Min Pairwise Correlation of $n$ Equal-Variance RVs**: $\\rho \\ge \\mathbf{-\\frac{1}{n-1}}$."
+        },
+        {
+          "id": "qnt-bank-puzzles-oa",
+          "title": "Rapid-Fire Bank 3: Classic Brainteasers, Logic & OA Quant Traps (20 Prompts)",
+          "difficulty": "Medium",
+          "sourceRef": "Google / Goldman / DE Shaw / Campus OA Top 20",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=Mc6VA7Q1vXQ",
+            "doc": "https://brainstellar.com/puzzles/easy"
+          },
+          "studyNote": "## Master Every Classic Campus & SWE Brainteaser Cold!\n31. **5 Pirates & 100 Gold Coins**: `[98, 0, 1, 0, 1]`.\n32. **100 Prisoners Loop Survival**: $1 - \\ln 2 \\approx \\mathbf{31.18\\%}$.\n33. **2 Eggs & 100 Floors**: **14** drops (`14, 27, 39, 50, ...`).\n34. **25 Horses, 5 Tracks (Top 3)**: **7** races.\n35. **1,000 Wine Bottles (1 Round)**: **10** prisoners ($2^{10}=1024$); (2 Rounds): **7** prisoners ($3^7=2187$).\n36. **12 Coins & Balance Scale**: **3** weighings (4v4, then rotated 3v3).\n37. **Bridge & Torch (`1,2,5,10`)**: **17** minutes.\n38. **100 Blue-Eyed Islanders**: All 100 leave on **Night 100**.\n39. **Ants on 1m Stick (1 m/min)**: Max **1 minute** (collisions = pass-through).\n40. **2 Non-Uniform 60m Ropes (45m)**: Both ends of A + one end of B → light other end of B at 30m.\n41. **3 Switches, 3 Bulbs**: Heat + Light (ON 5m → OFF, 2nd ON, enter).\n42. **100 Hat-Line Prisoners**: Back person announces parity → **99 guaranteed saved**.\n43. **100 Lockers Toggled 1..100**: Perfect squares open → **10 lockers**.\n44. **Broken Stick Forms Triangle**: **$1/4$**; breaking longer piece again → **$2\\ln 2 - 1 \\approx 38.6\\%$**.\n45. **Square Chessboard Missing 2 Opposite Corners (Domino Tiling)**: **IMPOSSIBLE** — opposite corners share the same color (32 vs 30 squares)!\n46. **Round Table Coin Placement**: **1st player wins** (center + mirror symmetry).\n47. **$e^\\pi$ vs $\\pi^e$**: **$e^\\pi > \\pi^e$** ($\\frac{\\ln x}{x}$ peaks at $e$).\n48. **Trailing Zeros in $1000!$**: $200+40+8+1 = \\mathbf{249}$.\n49. **Average Speed 30 km/h Up, Goal 60 km/h Round Trip**: **IMPOSSIBLE** (time budget already exhausted).\n50. **Clock Hands Overlap in 24 Hours**: **22 times** (every $65\\frac{5}{11}$ min)."
+        },
+        {
+          "id": "qnt-sim-100-prisoners",
+          "title": "Python Monte Carlo Lab 1: Simulate 100 Prisoners Loop Strategy & Verify 1 − ln 2",
+          "difficulty": "Medium",
+          "sourceRef": "Pace Interactive Pyodide Lab · Veritasium 100 Prisoners",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=iSNsgj1OCLA",
+            "doc": "https://en.wikipedia.org/wiki/100_prisoners_problem"
+          },
+          "studyNote": "## Run Live in Pace's Python Scratchpad!\nClick **Open Scratchpad (Code)** in the drawer to run the preloaded **100 Prisoners Monte Carlo simulator** in WebAssembly Python!\n- Compare **Random Strategy** (0% survival in 10,000 trials) vs **Loop-Following Strategy** ($\\approx 31.18\\%$, matching exact $1 - \\sum_{L=51}^{100} \\frac{1}{L} = 0.3118278$).\n- **Extension Challenge**: Modify the script to test what happens if the guard **intentionally** swaps 2 boxes after peeking, OR if prisoners only get 60 tries instead of 50 (hint: $1 - \\sum_{61}^{100} 1/L \\approx 49.4\\%$!)."
+        },
+        {
+          "id": "qnt-sim-markov-hth",
+          "title": "Python Monte Carlo Lab 2: Verify HTH (10) vs HHH (14), Penney's Game & Kelly Growth",
+          "difficulty": "Medium",
+          "sourceRef": "Pace Interactive Pyodide Lab · Markov & Kelly",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=7tvW3NvRnPk",
+            "article": "https://www.youtube.com/watch?v=IAiNqQi30-Y",
+            "doc": "https://en.wikipedia.org/wiki/Kelly_criterion"
+          },
+          "studyNote": "## Run Live in Pace's Python Scratchpad!\nClick **Open Scratchpad (Code)** to run the preloaded simulator verifying:\n1. Expected waiting time for `HHH` ($\\approx 14.0$), `HTH` ($\\approx 10.0$), and `HTT` ($\\approx 8.0$).\n2. Head-to-head Penney's Game win rate of `THH` over `HHT` ($\\approx 75\\%$).\n3. Median terminal wealth of **Full Kelly ($f^* = 0.20$)** vs **Half-Kelly ($0.10$)** vs **Overbetting ($0.45$ — exponential ruin!)** on a 60% even-money coin over 200 bets!"
+        },
+        {
+          "id": "qnt-mock-janestreet",
+          "title": "Mock 1 (45m): Jane Street / Citadel Quant Trading Loop (Probability + EV + Market Making)",
+          "difficulty": "Hard",
+          "sourceRef": "Pace Timed Mock Studio · Jane Street Trading Loop",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=NT_I1MjckaU",
+            "doc": "https://www.janestreet.com/static/pdfs/trading-interview.pdf"
+          },
+          "studyNote": "## Timed Mock Protocol — Launch \"Mock\" in Pacer AI Drawer!\n- **0–15m (Probability & Conditioning)**: 2 crisp probability/Bayes/Markov puzzles with live hints and follow-up twists.\n- **15–30m (Expected Value & Optimal Stopping)**: Multi-stage dice/card game with option pricing & Kelly bet-sizing follow-up.\n- **30–45m (Live Market Making Game)**: Quote two-sided `Bid @ Ask` markets on an uncertain quantity while Pacer trades against you, tests adverse selection, and checks how you shift midpoints & manage inventory!"
+        },
+        {
+          "id": "qnt-mock-optiver-oa",
+          "title": "Mock 2 (45m): Optiver / HRT / DE Shaw Quantitative Assessment (Mental Math + Probability)",
+          "difficulty": "Hard",
+          "sourceRef": "Pace Timed Mock Studio · Quant OA + Screening",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=m93pOEm-hQY",
+            "doc": "https://arithmetic.zetamac.com/",
+            "article": "https://www.quantguide.io/"
+          },
+          "studyNote": "## Timed Mock Protocol — Speed + Zero Careless Errors!\n- **Part 1 (10m)**: Rapid-fire mental math & fraction/percentage estimation sprint (+1 / -1 penalty!).\n- **Part 2 (20m)**: 3 timed probability / expectation / Markov chain problems (no calculator!).\n- **Part 3 (15m)**: 2 game-theory / combinatorial logic puzzles with formal proof verification."
+        },
+        {
+          "id": "qnt-mock-campus-oa",
+          "title": "Mock 3 (45m): Campus Quant & SWE Puzzle Round (Brainteasers + Fermi + OA Aptitude)",
+          "difficulty": "Medium",
+          "sourceRef": "Pace Timed Mock Studio · Goldman / DE Shaw / Google Campus",
+          "links": {
+            "youtube": "https://www.youtube.com/watch?v=A-oiGlFepXc",
+            "doc": "https://brainstellar.com/puzzles/medium"
+          },
+          "studyNote": "## Timed Mock Protocol — Full Campus Quant/SWE Non-DSA Round\n- **Part 1 (15m)**: 2 classic logic brainteasers (e.g., 12 coins / pirates / eggs / ants) with exact lower-bound justification.\n- **Part 2 (15m)**: 1 live Fermi estimation problem with top-down + bottom-up cross-check and calibrated 90% interval.\n- **Part 3 (15m)**: 5 rapid campus OA aptitude & probability traps (modular arithmetic, harmonic mean, conditional paradoxes)."
+        }
+      ]
+    }
+  ]
+}
