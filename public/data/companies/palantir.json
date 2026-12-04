@@ -1,1 +1,706 @@
-[{"id":"comp-palantir-utf-8-validation","slug":"utf-8-validation","title":"UTF-8 Validation","difficulty":"Medium","acceptance":"46.9%","frequency":5.3,"topics":["Array","Bit Manipulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/utf-8-validation/"}},{"id":"comp-palantir-minimum-time-difference","slug":"minimum-time-difference","title":"Minimum Time Difference","difficulty":"Medium","acceptance":"62.8%","frequency":4.5,"topics":["Array","Math","String","Sorting"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/minimum-time-difference/"}},{"id":"comp-palantir-merge-intervals","slug":"merge-intervals","title":"Merge Intervals","difficulty":"Medium","acceptance":"53.0%","frequency":2.8,"topics":["Array","Sorting","Quicksort"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/merge-intervals/"}},{"id":"comp-palantir-integer-to-english-words","slug":"integer-to-english-words","title":"Integer to English Words","difficulty":"Hard","acceptance":"35.3%","frequency":1.1,"topics":["Math","String","Recursion"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/integer-to-english-words/"}},{"id":"comp-palantir-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":1,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-palantir-number-of-islands","slug":"number-of-islands","title":"Number of Islands","difficulty":"Medium","acceptance":"65.3%","frequency":0.5,"topics":["Array","Depth-First Search","Breadth-First Search","Union-Find","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/number-of-islands/"}},{"id":"comp-palantir-find-the-celebrity","slug":"find-the-celebrity","title":"Find the Celebrity","difficulty":"Medium","acceptance":"49.1%","frequency":0.3,"topics":["Two Pointers","Graph Theory","Interactive"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/find-the-celebrity/"}},{"id":"comp-palantir-contains-duplicate-iii","slug":"contains-duplicate-iii","title":"Contains Duplicate III","difficulty":"Medium","acceptance":"25.4%","frequency":0.2,"topics":["Array","Sliding Window","Sorting","Bucket Sort","Ordered Set"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/contains-duplicate-iii/"}},{"id":"comp-palantir-flood-fill","slug":"flood-fill","title":"Flood Fill","difficulty":"Easy","acceptance":"69.0%","frequency":0.2,"topics":["Array","Depth-First Search","Breadth-First Search","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/flood-fill/"}},{"id":"comp-palantir-inorder-successor-in-bst","slug":"inorder-successor-in-bst","title":"Inorder Successor in BST","difficulty":"Medium","acceptance":"51.3%","frequency":0.1,"topics":["Tree","Depth-First Search","Binary Search Tree","Binary Tree"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/inorder-successor-in-bst/"}},{"id":"comp-palantir-trapping-rain-water","slug":"trapping-rain-water","title":"Trapping Rain Water","difficulty":"Hard","acceptance":"68.4%","frequency":0.1,"topics":["Array","Two Pointers","Dynamic Programming","Stack","Monotonic Stack"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/trapping-rain-water/"}},{"id":"comp-palantir-check-if-it-is-a-straight-line","slug":"check-if-it-is-a-straight-line","title":"Check If It Is a Straight Line","difficulty":"Easy","acceptance":"40.4%","frequency":0,"topics":["Array","Math","Geometry"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/check-if-it-is-a-straight-line/"}},{"id":"comp-palantir-contains-duplicate","slug":"contains-duplicate","title":"Contains Duplicate","difficulty":"Easy","acceptance":"64.8%","frequency":0,"topics":["Array","Hash Table","Sorting"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/contains-duplicate/"}},{"id":"comp-palantir-contains-duplicate-ii","slug":"contains-duplicate-ii","title":"Contains Duplicate II","difficulty":"Easy","acceptance":"52.1%","frequency":0,"topics":["Array","Hash Table","Sliding Window"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/contains-duplicate-ii/"}},{"id":"comp-palantir-max-area-of-island","slug":"max-area-of-island","title":"Max Area of Island","difficulty":"Medium","acceptance":"74.3%","frequency":0,"topics":["Array","Depth-First Search","Breadth-First Search","Union-Find","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/max-area-of-island/"}},{"id":"comp-palantir-maximum-size-subarray-sum-equals-k","slug":"maximum-size-subarray-sum-equals-k","title":"Maximum Size Subarray Sum Equals k","difficulty":"Medium","acceptance":"51.0%","frequency":0,"topics":["Array","Hash Table","Prefix Sum"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/"}},{"id":"comp-palantir-maximum-subarray","slug":"maximum-subarray","title":"Maximum Subarray","difficulty":"Easy","acceptance":"54.0%","frequency":0,"topics":["Array","Divide and Conquer","Dynamic Programming"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximum-subarray/"}},{"id":"comp-palantir-range-sum-query-immutable","slug":"range-sum-query-immutable","title":"Range Sum Query - Immutable","difficulty":"Easy","acceptance":"73.8%","frequency":0,"topics":["Array","Design","Prefix Sum"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/range-sum-query-immutable/"}},{"id":"comp-palantir-regular-expression-matching","slug":"regular-expression-matching","title":"Regular Expression Matching","difficulty":"Hard","acceptance":"32.0%","frequency":0,"topics":["String","Dynamic Programming","Recursion"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/regular-expression-matching/"}},{"id":"comp-palantir-rotate-image","slug":"rotate-image","title":"Rotate Image","difficulty":"Medium","acceptance":"80.8%","frequency":0,"topics":["Array","Math","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/rotate-image/"}},{"id":"comp-palantir-single-number","slug":"single-number","title":"Single Number","difficulty":"Easy","acceptance":"78.4%","frequency":0,"topics":["Array","Bit Manipulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/single-number/"}}]
+[
+  {
+    "id": "comp-palantir-find-beautiful-indices-in-the-given-array-i",
+    "slug": "find-beautiful-indices-in-the-given-array-i",
+    "title": "Find Beautiful Indices in the Given Array I",
+    "difficulty": "Medium",
+    "acceptance": "41.1%",
+    "frequency": 100,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Binary Search",
+      "Rolling Hash",
+      "String Matching",
+      "Hash Function",
+      "Z Algorithm",
+      "Knuth–Morris–Pratt Algorithm",
+      "Boyer–Moore String-Search Algorithm"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-i/"
+    }
+  },
+  {
+    "id": "comp-palantir-find-beautiful-indices-in-the-given-array-ii",
+    "slug": "find-beautiful-indices-in-the-given-array-ii",
+    "title": "Find Beautiful Indices in the Given Array II",
+    "difficulty": "Hard",
+    "acceptance": "28.2%",
+    "frequency": 75,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Binary Search",
+      "Rolling Hash",
+      "String Matching",
+      "Hash Function",
+      "Z Algorithm",
+      "Knuth–Morris–Pratt Algorithm",
+      "Boyer–Moore String-Search Algorithm"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-ii/"
+    }
+  },
+  {
+    "id": "comp-palantir-minimum-time-difference",
+    "slug": "minimum-time-difference",
+    "title": "Minimum Time Difference",
+    "difficulty": "Medium",
+    "acceptance": "62.8%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Math",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-time-difference/"
+    }
+  },
+  {
+    "id": "comp-palantir-shortest-word-distance-ii",
+    "slug": "shortest-word-distance-ii",
+    "title": "Shortest Word Distance II",
+    "difficulty": "Medium",
+    "acceptance": "62.9%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Two Pointers",
+      "String",
+      "Design"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-word-distance-ii/"
+    }
+  },
+  {
+    "id": "comp-palantir-string-compression",
+    "slug": "string-compression",
+    "title": "String Compression",
+    "difficulty": "Medium",
+    "acceptance": "60.3%",
+    "frequency": 63,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/string-compression/"
+    }
+  },
+  {
+    "id": "comp-palantir-smallest-string-with-swaps",
+    "slug": "smallest-string-with-swaps",
+    "title": "Smallest String With Swaps",
+    "difficulty": "Medium",
+    "acceptance": "60.8%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/smallest-string-with-swaps/"
+    }
+  },
+  {
+    "id": "comp-palantir-check-if-it-is-a-straight-line",
+    "slug": "check-if-it-is-a-straight-line",
+    "title": "Check If It Is a Straight Line",
+    "difficulty": "Easy",
+    "acceptance": "40.4%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Math",
+      "Geometry"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/check-if-it-is-a-straight-line/"
+    }
+  },
+  {
+    "id": "comp-palantir-contains-duplicate",
+    "slug": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "difficulty": "Easy",
+    "acceptance": "64.8%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/contains-duplicate/"
+    }
+  },
+  {
+    "id": "comp-palantir-contains-duplicate-ii",
+    "slug": "contains-duplicate-ii",
+    "title": "Contains Duplicate II",
+    "difficulty": "Easy",
+    "acceptance": "52.1%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/contains-duplicate-ii/"
+    }
+  },
+  {
+    "id": "comp-palantir-contains-duplicate-iii",
+    "slug": "contains-duplicate-iii",
+    "title": "Contains Duplicate III",
+    "difficulty": "Medium",
+    "acceptance": "25.4%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Sliding Window",
+      "Sorting",
+      "Bucket Sort",
+      "Ordered Set"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/contains-duplicate-iii/"
+    }
+  },
+  {
+    "id": "comp-palantir-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 63,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-palantir-maximum-size-subarray-sum-equals-k",
+    "slug": "maximum-size-subarray-sum-equals-k",
+    "title": "Maximum Size Subarray Sum Equals k",
+    "difficulty": "Medium",
+    "acceptance": "51.0%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/"
+    }
+  },
+  {
+    "id": "comp-palantir-range-sum-query-immutable",
+    "slug": "range-sum-query-immutable",
+    "title": "Range Sum Query - Immutable",
+    "difficulty": "Easy",
+    "acceptance": "73.8%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Design",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/range-sum-query-immutable/"
+    }
+  },
+  {
+    "id": "comp-palantir-selling-pieces-of-wood",
+    "slug": "selling-pieces-of-wood",
+    "title": "Selling Pieces of Wood",
+    "difficulty": "Hard",
+    "acceptance": "53.1%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Memoization"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/selling-pieces-of-wood/"
+    }
+  },
+  {
+    "id": "comp-palantir-single-number",
+    "slug": "single-number",
+    "title": "Single Number",
+    "difficulty": "Easy",
+    "acceptance": "78.4%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/single-number/"
+    }
+  },
+  {
+    "id": "comp-palantir-minimum-cost-path-with-edge-reversals",
+    "slug": "minimum-cost-path-with-edge-reversals",
+    "title": "Minimum Cost Path with Edge Reversals",
+    "difficulty": "Medium",
+    "acceptance": "61.8%",
+    "frequency": 63,
+    "topics": [
+      "Graph Theory",
+      "Heap (Priority Queue)",
+      "Shortest Path"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/"
+    }
+  },
+  {
+    "id": "comp-palantir-accounts-merge",
+    "slug": "accounts-merge",
+    "title": "Accounts Merge",
+    "difficulty": "Medium",
+    "acceptance": "61.6%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/accounts-merge/"
+    }
+  },
+  {
+    "id": "comp-palantir-construct-quad-tree",
+    "slug": "construct-quad-tree",
+    "title": "Construct Quad Tree",
+    "difficulty": "Medium",
+    "acceptance": "78.5%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Tree",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/construct-quad-tree/"
+    }
+  },
+  {
+    "id": "comp-palantir-count-the-number-of-good-subsequences",
+    "slug": "count-the-number-of-good-subsequences",
+    "title": "Count the Number of Good Subsequences",
+    "difficulty": "Medium",
+    "acceptance": "48.5%",
+    "frequency": 50,
+    "topics": [
+      "Hash Table",
+      "Math",
+      "String",
+      "Combinatorics",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-the-number-of-good-subsequences/"
+    }
+  },
+  {
+    "id": "comp-palantir-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule II",
+    "difficulty": "Medium",
+    "acceptance": "55.9%",
+    "frequency": 50,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-palantir-integer-to-english-words",
+    "slug": "integer-to-english-words",
+    "title": "Integer to English Words",
+    "difficulty": "Hard",
+    "acceptance": "35.3%",
+    "frequency": 50,
+    "topics": [
+      "Math",
+      "String",
+      "Recursion"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/integer-to-english-words/"
+    }
+  },
+  {
+    "id": "comp-palantir-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-palantir-merge-k-sorted-lists",
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "acceptance": "60.0%",
+    "frequency": 50,
+    "topics": [
+      "Linked List",
+      "Divide and Conquer",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Tournament Sort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-palantir-shortest-word-distance-iii",
+    "slug": "shortest-word-distance-iii",
+    "title": "Shortest Word Distance III",
+    "difficulty": "Medium",
+    "acceptance": "59.5%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-word-distance-iii/"
+    }
+  },
+  {
+    "id": "comp-palantir-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.0%",
+    "frequency": 50,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-palantir-find-players-with-zero-or-one-losses",
+    "slug": "find-players-with-zero-or-one-losses",
+    "title": "Find Players With Zero or One Losses",
+    "difficulty": "Medium",
+    "acceptance": "72.4%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sorting",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-players-with-zero-or-one-losses/"
+    }
+  },
+  {
+    "id": "comp-palantir-longest-palindromic-substring",
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "acceptance": "38.2%",
+    "frequency": 38,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming",
+      "Manacher"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/"
+    }
+  },
+  {
+    "id": "comp-palantir-maximum-length-of-repeated-subarray",
+    "slug": "maximum-length-of-repeated-subarray",
+    "title": "Maximum Length of Repeated Subarray",
+    "difficulty": "Medium",
+    "acceptance": "51.5%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Sliding Window",
+      "Rolling Hash",
+      "Hash Function"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-length-of-repeated-subarray/"
+    }
+  },
+  {
+    "id": "comp-palantir-number-of-divisible-triplet-sums",
+    "slug": "number-of-divisible-triplet-sums",
+    "title": "Number of Divisible Triplet Sums",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-divisible-triplet-sums/"
+    }
+  },
+  {
+    "id": "comp-palantir-utf-8-validation",
+    "slug": "utf-8-validation",
+    "title": "UTF-8 Validation",
+    "difficulty": "Medium",
+    "acceptance": "46.9%",
+    "frequency": 5.3,
+    "topics": [
+      "Array",
+      "Bit Manipulation"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/utf-8-validation/"
+    }
+  },
+  {
+    "id": "comp-palantir-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 0.5,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  },
+  {
+    "id": "comp-palantir-find-the-celebrity",
+    "slug": "find-the-celebrity",
+    "title": "Find the Celebrity",
+    "difficulty": "Medium",
+    "acceptance": "49.1%",
+    "frequency": 0.3,
+    "topics": [
+      "Two Pointers",
+      "Graph Theory",
+      "Interactive"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-celebrity/"
+    }
+  },
+  {
+    "id": "comp-palantir-flood-fill",
+    "slug": "flood-fill",
+    "title": "Flood Fill",
+    "difficulty": "Easy",
+    "acceptance": "69.0%",
+    "frequency": 0.2,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/flood-fill/"
+    }
+  },
+  {
+    "id": "comp-palantir-inorder-successor-in-bst",
+    "slug": "inorder-successor-in-bst",
+    "title": "Inorder Successor in BST",
+    "difficulty": "Medium",
+    "acceptance": "51.3%",
+    "frequency": 0.1,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Search Tree",
+      "Binary Tree"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/inorder-successor-in-bst/"
+    }
+  },
+  {
+    "id": "comp-palantir-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 0.1,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-palantir-max-area-of-island",
+    "slug": "max-area-of-island",
+    "title": "Max Area of Island",
+    "difficulty": "Medium",
+    "acceptance": "74.3%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/max-area-of-island/"
+    }
+  },
+  {
+    "id": "comp-palantir-maximum-subarray",
+    "slug": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "difficulty": "Easy",
+    "acceptance": "54.0%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Dynamic Programming"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-subarray/"
+    }
+  },
+  {
+    "id": "comp-palantir-regular-expression-matching",
+    "slug": "regular-expression-matching",
+    "title": "Regular Expression Matching",
+    "difficulty": "Hard",
+    "acceptance": "32.0%",
+    "frequency": 0,
+    "topics": [
+      "String",
+      "Dynamic Programming",
+      "Recursion"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/regular-expression-matching/"
+    }
+  },
+  {
+    "id": "comp-palantir-rotate-image",
+    "slug": "rotate-image",
+    "title": "Rotate Image",
+    "difficulty": "Medium",
+    "acceptance": "80.8%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Math",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotate-image/"
+    }
+  }
+]

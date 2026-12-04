@@ -1,1 +1,322 @@
-[{"id":"comp-inmobi-cherry-pickup","slug":"cherry-pickup","title":"Cherry Pickup","difficulty":"Hard","acceptance":"40.7%","frequency":100,"topics":["Array","Dynamic Programming","Matrix"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/cherry-pickup/"}},{"id":"comp-inmobi-reach-a-number","slug":"reach-a-number","title":"Reach a Number","difficulty":"Medium","acceptance":"45.8%","frequency":100,"topics":["Math","Binary Search"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/reach-a-number/"}},{"id":"comp-inmobi-strange-printer","slug":"strange-printer","title":"Strange Printer","difficulty":"Hard","acceptance":"61.0%","frequency":100,"topics":["String","Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/strange-printer/"}},{"id":"comp-inmobi-trionic-array-ii","slug":"trionic-array-ii","title":"Trionic Array II","difficulty":"Hard","acceptance":"47.1%","frequency":100,"topics":["Array","Dynamic Programming"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/trionic-array-ii/"}},{"id":"comp-inmobi-zuma-game","slug":"zuma-game","title":"Zuma Game","difficulty":"Hard","acceptance":"28.9%","frequency":94.5,"topics":["String","Dynamic Programming","Stack","Breadth-First Search","Memoization"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/zuma-game/"}},{"id":"comp-inmobi-count-number-of-nice-subarrays","slug":"count-number-of-nice-subarrays","title":"Count Number of Nice Subarrays","difficulty":"Medium","acceptance":"75.8%","frequency":94.4,"topics":["Array","Hash Table","Math","Sliding Window","Prefix Sum"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/count-number-of-nice-subarrays/"}},{"id":"comp-inmobi-frog-position-after-t-seconds","slug":"frog-position-after-t-seconds","title":"Frog Position After T Seconds","difficulty":"Hard","acceptance":"38.9%","frequency":94.3,"topics":["Tree","Depth-First Search","Breadth-First Search","Graph Theory"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/frog-position-after-t-seconds/"}},{"id":"comp-inmobi-critical-connections-in-a-network","slug":"critical-connections-in-a-network","title":"Critical Connections in a Network","difficulty":"Hard","acceptance":"60.7%","frequency":93.4,"topics":["Depth-First Search","Graph Theory","Biconnected Component","Bridge (Graph)"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/critical-connections-in-a-network/"}},{"id":"comp-inmobi-lexicographically-maximum-mex-array","slug":"lexicographically-maximum-mex-array","title":"Lexicographically Maximum MEX Array","difficulty":"Hard","acceptance":"53.8%","frequency":84,"topics":["Array","Hash Table","Greedy","Queue"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/lexicographically-maximum-mex-array/"}},{"id":"comp-inmobi-koko-eating-bananas","slug":"koko-eating-bananas","title":"Koko Eating Bananas","difficulty":"Medium","acceptance":"50.7%","frequency":76.5,"topics":["Array","Binary Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/koko-eating-bananas/"}},{"id":"comp-inmobi-longest-valid-parentheses","slug":"longest-valid-parentheses","title":"Longest Valid Parentheses","difficulty":"Hard","acceptance":"41.4%","frequency":76.5,"topics":["String","Dynamic Programming","Stack","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-valid-parentheses/"}},{"id":"comp-inmobi-maximum-number-of-robots-within-budget","slug":"maximum-number-of-robots-within-budget","title":"Maximum Number of Robots Within Budget","difficulty":"Hard","acceptance":"39.3%","frequency":76.5,"topics":["Array","Binary Search","Queue","Sliding Window","Heap (Priority Queue)","Prefix Sum","Monotonic Queue"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/maximum-number-of-robots-within-budget/"}},{"id":"comp-inmobi-partition-labels","slug":"partition-labels","title":"Partition Labels","difficulty":"Medium","acceptance":"82.1%","frequency":76.5,"topics":["Hash Table","Two Pointers","String","Greedy"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/partition-labels/"}},{"id":"comp-inmobi-redundant-connection","slug":"redundant-connection","title":"Redundant Connection","difficulty":"Medium","acceptance":"68.4%","frequency":76.5,"topics":["Depth-First Search","Breadth-First Search","Union-Find","Graph Theory"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/redundant-connection/"}},{"id":"comp-inmobi-trapping-rain-water","slug":"trapping-rain-water","title":"Trapping Rain Water","difficulty":"Hard","acceptance":"68.4%","frequency":76.5,"topics":["Array","Two Pointers","Dynamic Programming","Stack","Monotonic Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/trapping-rain-water/"}},{"id":"comp-inmobi-capacity-to-ship-packages-within-d-days","slug":"capacity-to-ship-packages-within-d-days","title":"Capacity To Ship Packages Within D Days","difficulty":"Medium","acceptance":"74.8%","frequency":62.2,"topics":["Array","Binary Search"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"}},{"id":"comp-inmobi-longest-repeating-character-replacement","slug":"longest-repeating-character-replacement","title":"Longest Repeating Character Replacement","difficulty":"Medium","acceptance":"60.9%","frequency":62.2,"topics":["Hash Table","String","Sliding Window"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-repeating-character-replacement/"}},{"id":"comp-inmobi-minimum-time-to-transport-all-individuals","slug":"minimum-time-to-transport-all-individuals","title":"Minimum Time to Transport All Individuals","difficulty":"Hard","acceptance":"28.7%","frequency":62.2,"topics":["Array","Bit Manipulation","Graph Theory","Heap (Priority Queue)","Shortest Path","Bitmask"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/minimum-time-to-transport-all-individuals/"}}]
+[
+  {
+    "id": "comp-inmobi-cherry-pickup",
+    "slug": "cherry-pickup",
+    "title": "Cherry Pickup",
+    "difficulty": "Hard",
+    "acceptance": "40.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/cherry-pickup/"
+    }
+  },
+  {
+    "id": "comp-inmobi-trionic-array-ii",
+    "slug": "trionic-array-ii",
+    "title": "Trionic Array II",
+    "difficulty": "Hard",
+    "acceptance": "47.1%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trionic-array-ii/"
+    }
+  },
+  {
+    "id": "comp-inmobi-reach-a-number",
+    "slug": "reach-a-number",
+    "title": "Reach a Number",
+    "difficulty": "Medium",
+    "acceptance": "45.8%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reach-a-number/"
+    }
+  },
+  {
+    "id": "comp-inmobi-strange-printer",
+    "slug": "strange-printer",
+    "title": "Strange Printer",
+    "difficulty": "Hard",
+    "acceptance": "61.0%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/strange-printer/"
+    }
+  },
+  {
+    "id": "comp-inmobi-zuma-game",
+    "slug": "zuma-game",
+    "title": "Zuma Game",
+    "difficulty": "Hard",
+    "acceptance": "28.9%",
+    "frequency": 94.5,
+    "topics": [
+      "String",
+      "Dynamic Programming",
+      "Stack",
+      "Breadth-First Search",
+      "Memoization"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/zuma-game/"
+    }
+  },
+  {
+    "id": "comp-inmobi-count-number-of-nice-subarrays",
+    "slug": "count-number-of-nice-subarrays",
+    "title": "Count Number of Nice Subarrays",
+    "difficulty": "Medium",
+    "acceptance": "75.8%",
+    "frequency": 94.4,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-number-of-nice-subarrays/"
+    }
+  },
+  {
+    "id": "comp-inmobi-frog-position-after-t-seconds",
+    "slug": "frog-position-after-t-seconds",
+    "title": "Frog Position After T Seconds",
+    "difficulty": "Hard",
+    "acceptance": "38.9%",
+    "frequency": 94.3,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/frog-position-after-t-seconds/"
+    }
+  },
+  {
+    "id": "comp-inmobi-critical-connections-in-a-network",
+    "slug": "critical-connections-in-a-network",
+    "title": "Critical Connections in a Network",
+    "difficulty": "Hard",
+    "acceptance": "60.7%",
+    "frequency": 93.4,
+    "topics": [
+      "Depth-First Search",
+      "Graph Theory",
+      "Biconnected Component",
+      "Bridge (Graph)"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/critical-connections-in-a-network/"
+    }
+  },
+  {
+    "id": "comp-inmobi-lexicographically-maximum-mex-array",
+    "slug": "lexicographically-maximum-mex-array",
+    "title": "Lexicographically Maximum MEX Array",
+    "difficulty": "Hard",
+    "acceptance": "53.8%",
+    "frequency": 84,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Greedy",
+      "Queue"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lexicographically-maximum-mex-array/"
+    }
+  },
+  {
+    "id": "comp-inmobi-koko-eating-bananas",
+    "slug": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "acceptance": "50.7%",
+    "frequency": 76.5,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/koko-eating-bananas/"
+    }
+  },
+  {
+    "id": "comp-inmobi-longest-valid-parentheses",
+    "slug": "longest-valid-parentheses",
+    "title": "Longest Valid Parentheses",
+    "difficulty": "Hard",
+    "acceptance": "41.4%",
+    "frequency": 76.5,
+    "topics": [
+      "String",
+      "Dynamic Programming",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-inmobi-maximum-number-of-robots-within-budget",
+    "slug": "maximum-number-of-robots-within-budget",
+    "title": "Maximum Number of Robots Within Budget",
+    "difficulty": "Hard",
+    "acceptance": "39.3%",
+    "frequency": 76.5,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Prefix Sum",
+      "Monotonic Queue"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-number-of-robots-within-budget/"
+    }
+  },
+  {
+    "id": "comp-inmobi-partition-labels",
+    "slug": "partition-labels",
+    "title": "Partition Labels",
+    "difficulty": "Medium",
+    "acceptance": "82.1%",
+    "frequency": 76.5,
+    "topics": [
+      "Hash Table",
+      "Two Pointers",
+      "String",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/partition-labels/"
+    }
+  },
+  {
+    "id": "comp-inmobi-redundant-connection",
+    "slug": "redundant-connection",
+    "title": "Redundant Connection",
+    "difficulty": "Medium",
+    "acceptance": "68.4%",
+    "frequency": 76.5,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Graph Theory"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/redundant-connection/"
+    }
+  },
+  {
+    "id": "comp-inmobi-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 76.5,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-inmobi-capacity-to-ship-packages-within-d-days",
+    "slug": "capacity-to-ship-packages-within-d-days",
+    "title": "Capacity To Ship Packages Within D Days",
+    "difficulty": "Medium",
+    "acceptance": "74.8%",
+    "frequency": 62.2,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"
+    }
+  },
+  {
+    "id": "comp-inmobi-longest-repeating-character-replacement",
+    "slug": "longest-repeating-character-replacement",
+    "title": "Longest Repeating Character Replacement",
+    "difficulty": "Medium",
+    "acceptance": "60.9%",
+    "frequency": 62.2,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+    }
+  },
+  {
+    "id": "comp-inmobi-minimum-time-to-transport-all-individuals",
+    "slug": "minimum-time-to-transport-all-individuals",
+    "title": "Minimum Time to Transport All Individuals",
+    "difficulty": "Hard",
+    "acceptance": "28.7%",
+    "frequency": 62.2,
+    "topics": [
+      "Array",
+      "Bit Manipulation",
+      "Graph Theory",
+      "Heap (Priority Queue)",
+      "Shortest Path",
+      "Bitmask"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-time-to-transport-all-individuals/"
+    }
+  }
+]

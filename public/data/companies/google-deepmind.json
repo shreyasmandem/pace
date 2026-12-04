@@ -1,0 +1,737 @@
+[
+  {
+    "id": "comp-google-deepmind-snapshot-array",
+    "slug": "snapshot-array",
+    "title": "Snapshot Array",
+    "difficulty": "Medium",
+    "acceptance": "36.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Binary Search",
+      "Design",
+      "Persistent Data Structure"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/snapshot-array/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-random-pick-with-weight",
+    "slug": "random-pick-with-weight",
+    "title": "Random Pick with Weight",
+    "difficulty": "Medium",
+    "acceptance": "49.3%",
+    "frequency": 86,
+    "topics": [
+      "Array",
+      "Math",
+      "Binary Search",
+      "Prefix Sum",
+      "Randomized"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/random-pick-with-weight/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-dot-product-of-two-sparse-vectors",
+    "slug": "dot-product-of-two-sparse-vectors",
+    "title": "Dot Product of Two Sparse Vectors",
+    "difficulty": "Medium",
+    "acceptance": "89.9%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Two Pointers",
+      "Design",
+      "Linear Algebra"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/dot-product-of-two-sparse-vectors/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-sparse-matrix-multiplication",
+    "slug": "sparse-matrix-multiplication",
+    "title": "Sparse Matrix Multiplication",
+    "difficulty": "Medium",
+    "acceptance": "69.4%",
+    "frequency": 84,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Matrix",
+      "Linear Algebra"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sparse-matrix-multiplication/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-shortest-path-in-a-grid-with-obstacles-elimination",
+    "slug": "shortest-path-in-a-grid-with-obstacles-elimination",
+    "title": "Shortest Path in a Grid with Obstacles Elimination",
+    "difficulty": "Hard",
+    "acceptance": "46.8%",
+    "frequency": 83,
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-word-ladder",
+    "slug": "word-ladder",
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "acceptance": "46.8%",
+    "frequency": 82,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Breadth-First Search",
+      "Bidirectional Search"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-ladder/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-evaluate-division",
+    "slug": "evaluate-division",
+    "title": "Evaluate Division",
+    "difficulty": "Medium",
+    "acceptance": "64.7%",
+    "frequency": 81,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Graph Theory",
+      "Shortest Path",
+      "Bellman–Ford Algorithm",
+      "Floyd–Warshall Algorithm"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/evaluate-division/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-cheapest-flights-within-k-stops",
+    "slug": "cheapest-flights-within-k-stops",
+    "title": "Cheapest Flights Within K Stops",
+    "difficulty": "Medium",
+    "acceptance": "42.7%",
+    "frequency": 80,
+    "topics": [
+      "Dynamic Programming",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Heap (Priority Queue)",
+      "Shortest Path"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-network-delay-time",
+    "slug": "network-delay-time",
+    "title": "Network Delay Time",
+    "difficulty": "Medium",
+    "acceptance": "61.8%",
+    "frequency": 79,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Heap (Priority Queue)",
+      "Shortest Path",
+      "Dijkstra's Algorithm"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/network-delay-time/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-swim-in-rising-water",
+    "slug": "swim-in-rising-water",
+    "title": "Swim in Rising Water",
+    "difficulty": "Hard",
+    "acceptance": "68.3%",
+    "frequency": 78,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Minimax",
+      "Heap (Priority Queue)",
+      "Matrix",
+      "Dijkstra's Algorithm"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/swim-in-rising-water/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule Ii",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 77,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-alien-dictionary",
+    "slug": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "difficulty": "Hard",
+    "acceptance": "37.4%",
+    "frequency": 76,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort",
+      "Directed Acyclic Graph"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/alien-dictionary/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-longest-increasing-path-in-a-matrix",
+    "slug": "longest-increasing-path-in-a-matrix",
+    "title": "Longest Increasing Path in a Matrix",
+    "difficulty": "Hard",
+    "acceptance": "57.2%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort",
+      "Memoization",
+      "Matrix",
+      "Directed Acyclic Graph"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-serialize-and-deserialize-binary-tree",
+    "slug": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "acceptance": "61.3%",
+    "frequency": 74,
+    "topics": [
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Design",
+      "Binary Tree"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-binary-tree-maximum-path-sum",
+    "slug": "binary-tree-maximum-path-sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "difficulty": "Hard",
+    "acceptance": "42.9%",
+    "frequency": 73,
+    "topics": [
+      "Dynamic Programming",
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree",
+      "DP on Trees"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-lowest-common-ancestor-of-a-binary-tree",
+    "slug": "lowest-common-ancestor-of-a-binary-tree",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "70.3%",
+    "frequency": 72,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree",
+      "Binary Lifting",
+      "Lowest Common Ancestor"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-edit-distance",
+    "slug": "edit-distance",
+    "title": "Edit Distance",
+    "difficulty": "Hard",
+    "acceptance": "61.5%",
+    "frequency": 71,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/edit-distance/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-regular-expression-matching",
+    "slug": "regular-expression-matching",
+    "title": "Regular Expression Matching",
+    "difficulty": "Hard",
+    "acceptance": "32.0%",
+    "frequency": 70,
+    "topics": [
+      "String",
+      "Dynamic Programming",
+      "Recursion"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/regular-expression-matching/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-burst-balloons",
+    "slug": "burst-balloons",
+    "title": "Burst Balloons",
+    "difficulty": "Hard",
+    "acceptance": "64.6%",
+    "frequency": 69,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/burst-balloons/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-stone-game-ii",
+    "slug": "stone-game-ii",
+    "title": "Stone Game II",
+    "difficulty": "Medium",
+    "acceptance": "75.7%",
+    "frequency": 68,
+    "topics": [
+      "Array",
+      "Math",
+      "Dynamic Programming",
+      "Minimax",
+      "Prefix Sum",
+      "Game Theory",
+      "Zero-Sum Game"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/stone-game-ii/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-predict-the-winner",
+    "slug": "predict-the-winner",
+    "title": "Predict the Winner",
+    "difficulty": "Medium",
+    "acceptance": "60.0%",
+    "frequency": 67,
+    "topics": [
+      "Array",
+      "Math",
+      "Dynamic Programming",
+      "Recursion",
+      "Minimax",
+      "Game Theory",
+      "Zero-Sum Game"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/predict-the-winner/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-knight-probability-in-chessboard",
+    "slug": "knight-probability-in-chessboard",
+    "title": "Knight Probability in Chessboard",
+    "difficulty": "Medium",
+    "acceptance": "57.4%",
+    "frequency": 66,
+    "topics": [
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/knight-probability-in-chessboard/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-soup-servings",
+    "slug": "soup-servings",
+    "title": "Soup Servings",
+    "difficulty": "Medium",
+    "acceptance": "59.5%",
+    "frequency": 65,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Probability and Statistics"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/soup-servings/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-new-21-game",
+    "slug": "new-21-game",
+    "title": "New 21 Game",
+    "difficulty": "Medium",
+    "acceptance": "52.0%",
+    "frequency": 64,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Sliding Window",
+      "Probability and Statistics"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/new-21-game/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-median-of-two-sorted-arrays",
+    "slug": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "Hard",
+    "acceptance": "47.9%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 62,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-merge-k-sorted-lists",
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "acceptance": "60.8%",
+    "frequency": 61,
+    "topics": [
+      "Linked List",
+      "Divide and Conquer",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Tournament Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 60,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.4%",
+    "frequency": 59,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-minimum-window-substring",
+    "slug": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "acceptance": "48.7%",
+    "frequency": 58,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-window-substring/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 57,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 56,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-insert-delete-getrandom-o1",
+    "slug": "insert-delete-getrandom-o1",
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "acceptance": "55.6%",
+    "frequency": 55,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Design",
+      "Randomized"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-text-justification",
+    "slug": "text-justification",
+    "title": "Text Justification",
+    "difficulty": "Medium",
+    "acceptance": "52.5%",
+    "frequency": 54,
+    "topics": [
+      "Array",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/text-justification/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-range-sum-query-2d-mutable",
+    "slug": "range-sum-query-2d-mutable",
+    "title": "Range Sum Query 2D - Mutable",
+    "difficulty": "Medium",
+    "acceptance": "46.0%",
+    "frequency": 53,
+    "topics": [
+      "Array",
+      "Design",
+      "Binary Indexed Tree",
+      "Segment Tree",
+      "Matrix",
+      "Sqrt Decomposition"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/range-sum-query-2d-mutable/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-count-of-smaller-numbers-after-self",
+    "slug": "count-of-smaller-numbers-after-self",
+    "title": "Count of Smaller Numbers After Self",
+    "difficulty": "Hard",
+    "acceptance": "44.2%",
+    "frequency": 52,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer",
+      "Binary Indexed Tree",
+      "Segment Tree",
+      "Merge Sort",
+      "Ordered Set",
+      "Treap"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-maximum-profit-in-job-scheduling",
+    "slug": "maximum-profit-in-job-scheduling",
+    "title": "Maximum Profit in Job Scheduling",
+    "difficulty": "Hard",
+    "acceptance": "54.9%",
+    "frequency": 51,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-split-array-largest-sum",
+    "slug": "split-array-largest-sum",
+    "title": "Split Array Largest Sum",
+    "difficulty": "Hard",
+    "acceptance": "61.6%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Greedy",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/split-array-largest-sum/"
+    }
+  },
+  {
+    "id": "comp-google-deepmind-koko-eating-bananas",
+    "slug": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "acceptance": "50.7%",
+    "frequency": 49,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/koko-eating-bananas/"
+    }
+  }
+]

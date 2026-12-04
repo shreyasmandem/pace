@@ -1,1 +1,87 @@
-[{"id":"comp-earnin-add-two-numbers","slug":"add-two-numbers","title":"Add Two Numbers","difficulty":"Medium","acceptance":"49.6%","frequency":100,"topics":["Linked List","Math","Recursion"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/add-two-numbers/"}},{"id":"comp-earnin-longest-palindromic-substring","slug":"longest-palindromic-substring","title":"Longest Palindromic Substring","difficulty":"Medium","acceptance":"38.9%","frequency":100,"topics":["Two Pointers","String","Dynamic Programming","Manacher"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-palindromic-substring/"}},{"id":"comp-earnin-merge-intervals","slug":"merge-intervals","title":"Merge Intervals","difficulty":"Medium","acceptance":"53.0%","frequency":100,"topics":["Array","Sorting","Quicksort"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/merge-intervals/"}},{"id":"comp-earnin-valid-sudoku","slug":"valid-sudoku","title":"Valid Sudoku","difficulty":"Medium","acceptance":"65.3%","frequency":100,"topics":["Array","Hash Table","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-sudoku/"}}]
+[
+  {
+    "id": "comp-earnin-add-two-numbers",
+    "slug": "add-two-numbers",
+    "title": "Add Two Numbers",
+    "difficulty": "Medium",
+    "acceptance": "49.6%",
+    "frequency": 100,
+    "topics": [
+      "Linked List",
+      "Math",
+      "Recursion"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/add-two-numbers/"
+    }
+  },
+  {
+    "id": "comp-earnin-longest-palindromic-substring",
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "acceptance": "38.9%",
+    "frequency": 100,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming",
+      "Manacher"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/"
+    }
+  },
+  {
+    "id": "comp-earnin-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-earnin-valid-sudoku",
+    "slug": "valid-sudoku",
+    "title": "Valid Sudoku",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-sudoku/"
+    }
+  },
+  {
+    "id": "comp-earnin-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "57.8%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  }
+]

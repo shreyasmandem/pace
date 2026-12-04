@@ -1,0 +1,104 @@
+[
+  {
+    "id": "comp-couchbase-differences-between-two-objects",
+    "slug": "differences-between-two-objects",
+    "title": "Differences Between Two Objects",
+    "difficulty": "Medium",
+    "acceptance": "74.5%",
+    "frequency": 100,
+    "topics": [
+      "JavaScript"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/differences-between-two-objects/"
+    }
+  },
+  {
+    "id": "comp-couchbase-design-hashmap",
+    "slug": "design-hashmap",
+    "title": "Design HashMap",
+    "difficulty": "Easy",
+    "acceptance": "66.7%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Hash Function"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-hashmap/"
+    }
+  },
+  {
+    "id": "comp-couchbase-remove-all-adjacent-duplicates-in-string-ii",
+    "slug": "remove-all-adjacent-duplicates-in-string-ii",
+    "title": "Remove All Adjacent Duplicates in String II",
+    "difficulty": "Medium",
+    "acceptance": "61.6%",
+    "frequency": 75,
+    "topics": [
+      "String",
+      "Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/"
+    }
+  },
+  {
+    "id": "comp-couchbase-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "47.6%",
+    "frequency": 63,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-couchbase-sort-array-by-parity",
+    "slug": "sort-array-by-parity",
+    "title": "Sort Array By Parity",
+    "difficulty": "Easy",
+    "acceptance": "76.6%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sort-array-by-parity/"
+    }
+  },
+  {
+    "id": "comp-couchbase-sort-array-by-parity-ii",
+    "slug": "sort-array-by-parity-ii",
+    "title": "Sort Array By Parity II",
+    "difficulty": "Easy",
+    "acceptance": "71.3%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sort-array-by-parity-ii/"
+    }
+  }
+]

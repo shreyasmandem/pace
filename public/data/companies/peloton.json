@@ -1,1 +1,40 @@
-[{"id":"comp-peloton-insert-delete-getrandom-o1-duplicates-allowed","slug":"insert-delete-getrandom-o1-duplicates-allowed","title":"Insert Delete GetRandom O(1) - Duplicates allowed","difficulty":"Hard","acceptance":"37.2%","frequency":100,"topics":["Array","Hash Table","Math","Design","Randomized"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/"}},{"id":"comp-peloton-insert-delete-getrandom-o1","slug":"insert-delete-getrandom-o1","title":"Insert Delete GetRandom O(1)","difficulty":"Medium","acceptance":"55.6%","frequency":95.1,"topics":["Array","Hash Table","Math","Design","Randomized"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/insert-delete-getrandom-o1/"}}]
+[
+  {
+    "id": "comp-peloton-insert-delete-getrandom-o1",
+    "slug": "insert-delete-getrandom-o1",
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "acceptance": "55.6%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Design",
+      "Randomized"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/"
+    }
+  },
+  {
+    "id": "comp-peloton-insert-delete-getrandom-o1-duplicates-allowed",
+    "slug": "insert-delete-getrandom-o1-duplicates-allowed",
+    "title": "Insert Delete GetRandom O(1) - Duplicates allowed",
+    "difficulty": "Hard",
+    "acceptance": "37.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Design",
+      "Randomized"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/"
+    }
+  }
+]

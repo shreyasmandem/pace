@@ -1,1 +1,580 @@
-[{"id":"comp-scale-ai-gas-station","slug":"gas-station","title":"Gas Station","difficulty":"Medium","acceptance":"48.9%","frequency":100,"topics":["Array","Greedy"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/gas-station/"}}]
+[
+  {
+    "id": "comp-scale-ai-gas-station",
+    "slug": "gas-station",
+    "title": "Gas Station",
+    "difficulty": "Medium",
+    "acceptance": "48.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Greedy"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/gas-station/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 86,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 85,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 84,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-insert-interval",
+    "slug": "insert-interval",
+    "title": "Insert Interval",
+    "difficulty": "Hard",
+    "acceptance": "46.2%",
+    "frequency": 83,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-interval/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-meeting-rooms-ii",
+    "slug": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "difficulty": "Medium",
+    "acceptance": "52.8%",
+    "frequency": 82,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Prefix Sum"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule Ii",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 81,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-alien-dictionary",
+    "slug": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "difficulty": "Hard",
+    "acceptance": "37.4%",
+    "frequency": 80,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort",
+      "Directed Acyclic Graph"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/alien-dictionary/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 79,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-accounts-merge",
+    "slug": "accounts-merge",
+    "title": "Accounts Merge",
+    "difficulty": "Medium",
+    "acceptance": "62.2%",
+    "frequency": 78,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Sorting"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/accounts-merge/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-evaluate-division",
+    "slug": "evaluate-division",
+    "title": "Evaluate Division",
+    "difficulty": "Medium",
+    "acceptance": "64.7%",
+    "frequency": 77,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Graph Theory",
+      "Shortest Path",
+      "Bellman–Ford Algorithm",
+      "Floyd–Warshall Algorithm"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/evaluate-division/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-implement-trie-prefix-tree",
+    "slug": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Medium",
+    "acceptance": "70.2%",
+    "frequency": 76,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-design-search-autocomplete-system",
+    "slug": "design-search-autocomplete-system",
+    "title": "Design Search Autocomplete System",
+    "difficulty": "Hard",
+    "acceptance": "50.1%",
+    "frequency": 75,
+    "topics": [
+      "String",
+      "Depth-First Search",
+      "Design",
+      "Trie",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-search-autocomplete-system/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-top-k-frequent-elements",
+    "slug": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 74,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting",
+      "Quickselect"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-merge-k-sorted-lists",
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "acceptance": "60.8%",
+    "frequency": 73,
+    "topics": [
+      "Linked List",
+      "Divide and Conquer",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Tournament Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 72,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.4%",
+    "frequency": 71,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-minimum-window-substring",
+    "slug": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "acceptance": "48.7%",
+    "frequency": 70,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-window-substring/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "40.0%",
+    "frequency": 69,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-task-scheduler",
+    "slug": "task-scheduler",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "acceptance": "64.0%",
+    "frequency": 68,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Counting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/task-scheduler/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-word-break",
+    "slug": "word-break",
+    "title": "Word Break",
+    "difficulty": "Medium",
+    "acceptance": "50.0%",
+    "frequency": 67,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Dynamic Programming",
+      "Trie",
+      "Memoization",
+      "Brute-Force Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-break/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-word-ladder",
+    "slug": "word-ladder",
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "acceptance": "46.8%",
+    "frequency": 66,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Breadth-First Search",
+      "Bidirectional Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-ladder/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-serialize-and-deserialize-binary-tree",
+    "slug": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "acceptance": "61.3%",
+    "frequency": 65,
+    "topics": [
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Design",
+      "Binary Tree"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-lowest-common-ancestor-of-a-binary-tree",
+    "slug": "lowest-common-ancestor-of-a-binary-tree",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "70.3%",
+    "frequency": 64,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree",
+      "Binary Lifting",
+      "Lowest Common Ancestor"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-koko-eating-bananas",
+    "slug": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "acceptance": "50.7%",
+    "frequency": 62,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/koko-eating-bananas/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-design-hit-counter",
+    "slug": "design-hit-counter",
+    "title": "Design Hit Counter",
+    "difficulty": "Medium",
+    "acceptance": "69.8%",
+    "frequency": 61,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Design",
+      "Queue",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-hit-counter/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-logger-rate-limiter",
+    "slug": "logger-rate-limiter",
+    "title": "Logger Rate Limiter",
+    "difficulty": "Easy",
+    "acceptance": "76.9%",
+    "frequency": 60,
+    "topics": [
+      "Hash Table",
+      "Design",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/logger-rate-limiter/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-web-crawler-multithreaded",
+    "slug": "web-crawler-multithreaded",
+    "title": "Web Crawler Multithreaded",
+    "difficulty": "Medium",
+    "acceptance": "51.5%",
+    "frequency": 59,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Concurrency"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/web-crawler-multithreaded/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-text-justification",
+    "slug": "text-justification",
+    "title": "Text Justification",
+    "difficulty": "Medium",
+    "acceptance": "52.5%",
+    "frequency": 58,
+    "topics": [
+      "Array",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/text-justification/"
+    }
+  },
+  {
+    "id": "comp-scale-ai-edit-distance",
+    "slug": "edit-distance",
+    "title": "Edit Distance",
+    "difficulty": "Hard",
+    "acceptance": "61.5%",
+    "frequency": 57,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/edit-distance/"
+    }
+  }
+]

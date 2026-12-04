@@ -1,0 +1,697 @@
+[
+  {
+    "id": "comp-anthropic-web-crawler-multithreaded",
+    "slug": "web-crawler-multithreaded",
+    "title": "Web Crawler Multithreaded",
+    "difficulty": "Medium",
+    "acceptance": "51.3%",
+    "frequency": 100,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Concurrency"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/web-crawler-multithreaded/"
+    }
+  },
+  {
+    "id": "comp-anthropic-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 82,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-anthropic-lfu-cache",
+    "slug": "lfu-cache",
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "acceptance": "50.5%",
+    "frequency": 81,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lfu-cache/"
+    }
+  },
+  {
+    "id": "comp-anthropic-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 80,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-anthropic-design-in-memory-file-system",
+    "slug": "design-in-memory-file-system",
+    "title": "Design In-Memory File System",
+    "difficulty": "Hard",
+    "acceptance": "48.3%",
+    "frequency": 79,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie",
+      "Sorting"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-in-memory-file-system/"
+    }
+  },
+  {
+    "id": "comp-anthropic-design-hit-counter",
+    "slug": "design-hit-counter",
+    "title": "Design Hit Counter",
+    "difficulty": "Medium",
+    "acceptance": "69.8%",
+    "frequency": 78,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Design",
+      "Queue",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-hit-counter/"
+    }
+  },
+  {
+    "id": "comp-anthropic-logger-rate-limiter",
+    "slug": "logger-rate-limiter",
+    "title": "Logger Rate Limiter",
+    "difficulty": "Easy",
+    "acceptance": "76.9%",
+    "frequency": 77,
+    "topics": [
+      "Hash Table",
+      "Design",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/logger-rate-limiter/"
+    }
+  },
+  {
+    "id": "comp-anthropic-design-sql",
+    "slug": "design-sql",
+    "title": "Design SQL",
+    "difficulty": "Medium",
+    "acceptance": "63.4%",
+    "frequency": 76,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Design"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-sql/"
+    }
+  },
+  {
+    "id": "comp-anthropic-simple-bank-system",
+    "slug": "simple-bank-system",
+    "title": "Simple Bank System",
+    "difficulty": "Medium",
+    "acceptance": "69.4%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Design",
+      "Simulation"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/simple-bank-system/"
+    }
+  },
+  {
+    "id": "comp-anthropic-exclusive-time-of-functions",
+    "slug": "exclusive-time-of-functions",
+    "title": "Exclusive Time of Functions",
+    "difficulty": "Medium",
+    "acceptance": "66.3%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/exclusive-time-of-functions/"
+    }
+  },
+  {
+    "id": "comp-anthropic-find-duplicate-file-in-system",
+    "slug": "find-duplicate-file-in-system",
+    "title": "Find Duplicate File in System",
+    "difficulty": "Medium",
+    "acceptance": "67.5%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-duplicate-file-in-system/"
+    }
+  },
+  {
+    "id": "comp-anthropic-web-crawler",
+    "slug": "web-crawler",
+    "title": "Web Crawler",
+    "difficulty": "Medium",
+    "acceptance": "68.8%",
+    "frequency": 75,
+    "topics": [
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Interactive"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/web-crawler/"
+    }
+  },
+  {
+    "id": "comp-anthropic-snapshot-array",
+    "slug": "snapshot-array",
+    "title": "Snapshot Array",
+    "difficulty": "Medium",
+    "acceptance": "36.8%",
+    "frequency": 74,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Binary Search",
+      "Design",
+      "Persistent Data Structure"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/snapshot-array/"
+    }
+  },
+  {
+    "id": "comp-anthropic-design-file-system",
+    "slug": "design-file-system",
+    "title": "Design File System",
+    "difficulty": "Medium",
+    "acceptance": "65.2%",
+    "frequency": 73,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-file-system/"
+    }
+  },
+  {
+    "id": "comp-anthropic-design-memory-allocator",
+    "slug": "design-memory-allocator",
+    "title": "Design Memory Allocator",
+    "difficulty": "Medium",
+    "acceptance": "51.0%",
+    "frequency": 72,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Design",
+      "Simulation"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-memory-allocator/"
+    }
+  },
+  {
+    "id": "comp-anthropic-task-scheduler",
+    "slug": "task-scheduler",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "acceptance": "64.0%",
+    "frequency": 71,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Counting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/task-scheduler/"
+    }
+  },
+  {
+    "id": "comp-anthropic-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 70,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-anthropic-insert-interval",
+    "slug": "insert-interval",
+    "title": "Insert Interval",
+    "difficulty": "Hard",
+    "acceptance": "46.2%",
+    "frequency": 69,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-interval/"
+    }
+  },
+  {
+    "id": "comp-anthropic-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule Ii",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 68,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-anthropic-alien-dictionary",
+    "slug": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "difficulty": "Hard",
+    "acceptance": "37.4%",
+    "frequency": 67,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort",
+      "Directed Acyclic Graph"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/alien-dictionary/"
+    }
+  },
+  {
+    "id": "comp-anthropic-implement-trie-prefix-tree",
+    "slug": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Medium",
+    "acceptance": "70.2%",
+    "frequency": 66,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+    }
+  },
+  {
+    "id": "comp-anthropic-design-search-autocomplete-system",
+    "slug": "design-search-autocomplete-system",
+    "title": "Design Search Autocomplete System",
+    "difficulty": "Hard",
+    "acceptance": "50.1%",
+    "frequency": 65,
+    "topics": [
+      "String",
+      "Depth-First Search",
+      "Design",
+      "Trie",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-search-autocomplete-system/"
+    }
+  },
+  {
+    "id": "comp-anthropic-serialize-and-deserialize-binary-tree",
+    "slug": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "acceptance": "61.3%",
+    "frequency": 64,
+    "topics": [
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Design",
+      "Binary Tree"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-anthropic-encode-and-decode-strings",
+    "slug": "encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "difficulty": "Medium",
+    "acceptance": "52.1%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "String",
+      "Design"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/"
+    }
+  },
+  {
+    "id": "comp-anthropic-design-a-text-editor",
+    "slug": "design-a-text-editor",
+    "title": "Design a Text Editor",
+    "difficulty": "Hard",
+    "acceptance": "52.2%",
+    "frequency": 62,
+    "topics": [
+      "Linked List",
+      "String",
+      "Stack",
+      "Design",
+      "Simulation",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-a-text-editor/"
+    }
+  },
+  {
+    "id": "comp-anthropic-design-browser-history",
+    "slug": "design-browser-history",
+    "title": "Design Browser History",
+    "difficulty": "Medium",
+    "acceptance": "78.6%",
+    "frequency": 61,
+    "topics": [
+      "Array",
+      "Linked List",
+      "Stack",
+      "Design",
+      "Doubly-Linked List",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-browser-history/"
+    }
+  },
+  {
+    "id": "comp-anthropic-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 60,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-anthropic-merge-k-sorted-lists",
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "acceptance": "60.8%",
+    "frequency": 59,
+    "topics": [
+      "Linked List",
+      "Divide and Conquer",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Tournament Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-anthropic-top-k-frequent-elements",
+    "slug": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 58,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting",
+      "Quickselect"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/"
+    }
+  },
+  {
+    "id": "comp-anthropic-basic-calculator-ii",
+    "slug": "basic-calculator-ii",
+    "title": "Basic Calculator II",
+    "difficulty": "Medium",
+    "acceptance": "47.3%",
+    "frequency": 57,
+    "topics": [
+      "Math",
+      "String",
+      "Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/basic-calculator-ii/"
+    }
+  },
+  {
+    "id": "comp-anthropic-evaluate-division",
+    "slug": "evaluate-division",
+    "title": "Evaluate Division",
+    "difficulty": "Medium",
+    "acceptance": "64.7%",
+    "frequency": 56,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Graph Theory",
+      "Shortest Path",
+      "Bellman–Ford Algorithm",
+      "Floyd–Warshall Algorithm"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/evaluate-division/"
+    }
+  },
+  {
+    "id": "comp-anthropic-accounts-merge",
+    "slug": "accounts-merge",
+    "title": "Accounts Merge",
+    "difficulty": "Medium",
+    "acceptance": "62.2%",
+    "frequency": 55,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/accounts-merge/"
+    }
+  },
+  {
+    "id": "comp-anthropic-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.4%",
+    "frequency": 54,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  },
+  {
+    "id": "comp-anthropic-minimum-window-substring",
+    "slug": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "acceptance": "48.7%",
+    "frequency": 53,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-window-substring/"
+    }
+  },
+  {
+    "id": "comp-anthropic-print-in-order",
+    "slug": "print-in-order",
+    "title": "Print in Order",
+    "difficulty": "Easy",
+    "acceptance": "73.5%",
+    "frequency": 52,
+    "topics": [
+      "Concurrency"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/print-in-order/"
+    }
+  },
+  {
+    "id": "comp-anthropic-building-h2o",
+    "slug": "building-h2o",
+    "title": "Building H2O",
+    "difficulty": "Medium",
+    "acceptance": "58.7%",
+    "frequency": 51,
+    "topics": [
+      "Concurrency"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/building-h2o/"
+    }
+  },
+  {
+    "id": "comp-anthropic-design-bounded-blocking-queue",
+    "slug": "design-bounded-blocking-queue",
+    "title": "Design Bounded Blocking Queue",
+    "difficulty": "Medium",
+    "acceptance": "74.1%",
+    "frequency": 50,
+    "topics": [
+      "Concurrency"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-bounded-blocking-queue/"
+    }
+  },
+  {
+    "id": "comp-anthropic-shortest-path-in-binary-matrix",
+    "slug": "shortest-path-in-binary-matrix",
+    "title": "Shortest Path in Binary Matrix",
+    "difficulty": "Medium",
+    "acceptance": "52.3%",
+    "frequency": 49,
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-path-in-binary-matrix/"
+    }
+  }
+]

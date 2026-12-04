@@ -1,1 +1,270 @@
-[{"id":"comp-general-motors-merge-intervals","slug":"merge-intervals","title":"Merge Intervals","difficulty":"Medium","acceptance":"53.0%","frequency":100,"topics":["Array","Sorting","Quicksort"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/merge-intervals/"}},{"id":"comp-general-motors-number-of-connected-components-in-an-undirected-graph","slug":"number-of-connected-components-in-an-undirected-graph","title":"Number of Connected Components in an Undirected Graph","difficulty":"Medium","acceptance":"65.2%","frequency":100,"topics":["Depth-First Search","Breadth-First Search","Union-Find","Graph Theory"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/"}},{"id":"comp-general-motors-minimum-possible-maximum-waiting-time","slug":"minimum-possible-maximum-waiting-time","title":"Minimum Possible Maximum Waiting Time","difficulty":"Hard","acceptance":"29.9%","frequency":78.8,"topics":["Array","Dynamic Programming","Memoization"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/minimum-possible-maximum-waiting-time/"}},{"id":"comp-general-motors-number-of-steps-to-reduce-a-number-in-binary-representation-to-one","slug":"number-of-steps-to-reduce-a-number-in-binary-representation-to-one","title":"Number of Steps to Reduce a Number in Binary Representation to One","difficulty":"Medium","acceptance":"63.7%","frequency":70.4,"topics":["String","Bit Manipulation","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/"}},{"id":"comp-general-motors-implement-trie-prefix-tree","slug":"implement-trie-prefix-tree","title":"Implement Trie (Prefix Tree)","difficulty":"Medium","acceptance":"70.2%","frequency":66.1,"topics":["Hash Table","String","Design","Trie"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/implement-trie-prefix-tree/"}},{"id":"comp-general-motors-dot-product-of-two-sparse-vectors","slug":"dot-product-of-two-sparse-vectors","title":"Dot Product of Two Sparse Vectors","difficulty":"Medium","acceptance":"89.9%","frequency":60.7,"topics":["Array","Hash Table","Two Pointers","Design","Linear Algebra"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/dot-product-of-two-sparse-vectors/"}},{"id":"comp-general-motors-maximum-sum-of-3-non-overlapping-subarrays","slug":"maximum-sum-of-3-non-overlapping-subarrays","title":"Maximum Sum of 3 Non-Overlapping Subarrays","difficulty":"Hard","acceptance":"60.1%","frequency":60.7,"topics":["Array","Dynamic Programming","Sliding Window","Prefix Sum"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/"}},{"id":"comp-general-motors-minimum-path-sum","slug":"minimum-path-sum","title":"Minimum Path Sum","difficulty":"Medium","acceptance":"69.0%","frequency":60.7,"topics":["Array","Dynamic Programming","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-path-sum/"}},{"id":"comp-general-motors-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":59.9,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-general-motors-first-missing-positive","slug":"first-missing-positive","title":"First Missing Positive","difficulty":"Hard","acceptance":"44.0%","frequency":53.1,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/first-missing-positive/"}},{"id":"comp-general-motors-guess-the-word","slug":"guess-the-word","title":"Guess the Word","difficulty":"Hard","acceptance":"36.5%","frequency":53.1,"topics":["Array","Math","String","Minimax","Interactive","Game Theory"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/guess-the-word/"}},{"id":"comp-general-motors-serialize-and-deserialize-binary-tree","slug":"serialize-and-deserialize-binary-tree","title":"Serialize and Deserialize Binary Tree","difficulty":"Hard","acceptance":"61.3%","frequency":53.1,"topics":["String","Tree","Depth-First Search","Breadth-First Search","Design","Binary Tree"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"}},{"id":"comp-general-motors-widest-vertical-area-between-two-points-containing-no-points","slug":"widest-vertical-area-between-two-points-containing-no-points","title":"Widest Vertical Area Between Two Points Containing No Points","difficulty":"Easy","acceptance":"87.1%","frequency":52.8,"topics":["Array","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/widest-vertical-area-between-two-points-containing-no-points/"}},{"id":"comp-general-motors-minimum-deletions-to-make-character-frequencies-unique","slug":"minimum-deletions-to-make-character-frequencies-unique","title":"Minimum Deletions to Make Character Frequencies Unique","difficulty":"Medium","acceptance":"61.6%","frequency":52.1,"topics":["Hash Table","String","Greedy","Sorting"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/"}},{"id":"comp-general-motors-number-of-islands","slug":"number-of-islands","title":"Number of Islands","difficulty":"Medium","acceptance":"65.3%","frequency":52.1,"topics":["Array","Depth-First Search","Breadth-First Search","Union-Find","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/number-of-islands/"}}]
+[
+  {
+    "id": "comp-general-motors-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-general-motors-number-of-connected-components-in-an-undirected-graph",
+    "slug": "number-of-connected-components-in-an-undirected-graph",
+    "title": "Number of Connected Components in an Undirected Graph",
+    "difficulty": "Medium",
+    "acceptance": "65.2%",
+    "frequency": 100,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Graph Theory"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/"
+    }
+  },
+  {
+    "id": "comp-general-motors-minimum-possible-maximum-waiting-time",
+    "slug": "minimum-possible-maximum-waiting-time",
+    "title": "Minimum Possible Maximum Waiting Time",
+    "difficulty": "Hard",
+    "acceptance": "29.9%",
+    "frequency": 78.8,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Memoization"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-possible-maximum-waiting-time/"
+    }
+  },
+  {
+    "id": "comp-general-motors-number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+    "slug": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+    "title": "Number of Steps to Reduce a Number in Binary Representation to One",
+    "difficulty": "Medium",
+    "acceptance": "63.7%",
+    "frequency": 70.4,
+    "topics": [
+      "String",
+      "Bit Manipulation",
+      "Simulation"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/"
+    }
+  },
+  {
+    "id": "comp-general-motors-implement-trie-prefix-tree",
+    "slug": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Medium",
+    "acceptance": "70.2%",
+    "frequency": 66.1,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+    }
+  },
+  {
+    "id": "comp-general-motors-maximum-sum-of-3-non-overlapping-subarrays",
+    "slug": "maximum-sum-of-3-non-overlapping-subarrays",
+    "title": "Maximum Sum of 3 Non-Overlapping Subarrays",
+    "difficulty": "Hard",
+    "acceptance": "60.1%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/"
+    }
+  },
+  {
+    "id": "comp-general-motors-dot-product-of-two-sparse-vectors",
+    "slug": "dot-product-of-two-sparse-vectors",
+    "title": "Dot Product of Two Sparse Vectors",
+    "difficulty": "Medium",
+    "acceptance": "89.9%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Two Pointers",
+      "Design",
+      "Linear Algebra"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/dot-product-of-two-sparse-vectors/"
+    }
+  },
+  {
+    "id": "comp-general-motors-minimum-path-sum",
+    "slug": "minimum-path-sum",
+    "title": "Minimum Path Sum",
+    "difficulty": "Medium",
+    "acceptance": "69.0%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-path-sum/"
+    }
+  },
+  {
+    "id": "comp-general-motors-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 59.9,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-general-motors-first-missing-positive",
+    "slug": "first-missing-positive",
+    "title": "First Missing Positive",
+    "difficulty": "Hard",
+    "acceptance": "44.0%",
+    "frequency": 53.1,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/first-missing-positive/"
+    }
+  },
+  {
+    "id": "comp-general-motors-guess-the-word",
+    "slug": "guess-the-word",
+    "title": "Guess the Word",
+    "difficulty": "Hard",
+    "acceptance": "36.5%",
+    "frequency": 53.1,
+    "topics": [
+      "Array",
+      "Math",
+      "String",
+      "Minimax",
+      "Interactive",
+      "Game Theory"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/guess-the-word/"
+    }
+  },
+  {
+    "id": "comp-general-motors-serialize-and-deserialize-binary-tree",
+    "slug": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "acceptance": "61.3%",
+    "frequency": 53.1,
+    "topics": [
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Design",
+      "Binary Tree"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-general-motors-widest-vertical-area-between-two-points-containing-no-points",
+    "slug": "widest-vertical-area-between-two-points-containing-no-points",
+    "title": "Widest Vertical Area Between Two Points Containing No Points",
+    "difficulty": "Easy",
+    "acceptance": "87.1%",
+    "frequency": 52.8,
+    "topics": [
+      "Array",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/widest-vertical-area-between-two-points-containing-no-points/"
+    }
+  },
+  {
+    "id": "comp-general-motors-minimum-deletions-to-make-character-frequencies-unique",
+    "slug": "minimum-deletions-to-make-character-frequencies-unique",
+    "title": "Minimum Deletions to Make Character Frequencies Unique",
+    "difficulty": "Medium",
+    "acceptance": "61.6%",
+    "frequency": 52.1,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Greedy",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/"
+    }
+  },
+  {
+    "id": "comp-general-motors-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 52.1,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  }
+]

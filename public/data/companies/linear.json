@@ -1,0 +1,528 @@
+[
+  {
+    "id": "comp-linear-serialize-and-deserialize-n-ary-tree",
+    "slug": "serialize-and-deserialize-n-ary-tree",
+    "title": "Serialize and Deserialize N-ary Tree",
+    "difficulty": "Hard",
+    "acceptance": "69.0%",
+    "frequency": 86,
+    "topics": [
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/"
+    }
+  },
+  {
+    "id": "comp-linear-lowest-common-ancestor-of-a-binary-tree",
+    "slug": "lowest-common-ancestor-of-a-binary-tree",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "70.3%",
+    "frequency": 85,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree",
+      "Binary Lifting",
+      "Lowest Common Ancestor"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-linear-flatten-nested-list-iterator",
+    "slug": "flatten-nested-list-iterator",
+    "title": "Flatten Nested List Iterator",
+    "difficulty": "Medium",
+    "acceptance": "65.9%",
+    "frequency": 84,
+    "topics": [
+      "Stack",
+      "Tree",
+      "Depth-First Search",
+      "Design",
+      "Queue",
+      "Iterator"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/flatten-nested-list-iterator/"
+    }
+  },
+  {
+    "id": "comp-linear-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule Ii",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 83,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-linear-alien-dictionary",
+    "slug": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "difficulty": "Hard",
+    "acceptance": "37.4%",
+    "frequency": 82,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort",
+      "Directed Acyclic Graph"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/alien-dictionary/"
+    }
+  },
+  {
+    "id": "comp-linear-clone-graph",
+    "slug": "clone-graph",
+    "title": "Clone Graph",
+    "difficulty": "Medium",
+    "acceptance": "66.4%",
+    "frequency": 81,
+    "topics": [
+      "Hash Table",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/clone-graph/"
+    }
+  },
+  {
+    "id": "comp-linear-design-a-text-editor",
+    "slug": "design-a-text-editor",
+    "title": "Design a Text Editor",
+    "difficulty": "Hard",
+    "acceptance": "52.2%",
+    "frequency": 80,
+    "topics": [
+      "Linked List",
+      "String",
+      "Stack",
+      "Design",
+      "Simulation",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-a-text-editor/"
+    }
+  },
+  {
+    "id": "comp-linear-design-browser-history",
+    "slug": "design-browser-history",
+    "title": "Design Browser History",
+    "difficulty": "Medium",
+    "acceptance": "78.6%",
+    "frequency": 79,
+    "topics": [
+      "Array",
+      "Linked List",
+      "Stack",
+      "Design",
+      "Doubly-Linked List",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-browser-history/"
+    }
+  },
+  {
+    "id": "comp-linear-snapshot-array",
+    "slug": "snapshot-array",
+    "title": "Snapshot Array",
+    "difficulty": "Medium",
+    "acceptance": "36.8%",
+    "frequency": 78,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Binary Search",
+      "Design",
+      "Persistent Data Structure"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/snapshot-array/"
+    }
+  },
+  {
+    "id": "comp-linear-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 77,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-linear-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 76,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-linear-implement-trie-prefix-tree",
+    "slug": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Medium",
+    "acceptance": "70.2%",
+    "frequency": 75,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+    }
+  },
+  {
+    "id": "comp-linear-search-suggestions-system",
+    "slug": "search-suggestions-system",
+    "title": "Search Suggestions System",
+    "difficulty": "Medium",
+    "acceptance": "65.2%",
+    "frequency": 74,
+    "topics": [
+      "Array",
+      "String",
+      "Binary Search",
+      "Trie",
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/search-suggestions-system/"
+    }
+  },
+  {
+    "id": "comp-linear-longest-common-prefix",
+    "slug": "longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "acceptance": "48.5%",
+    "frequency": 73,
+    "topics": [
+      "Array",
+      "String",
+      "Trie"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-common-prefix/"
+    }
+  },
+  {
+    "id": "comp-linear-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 72,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-linear-insert-interval",
+    "slug": "insert-interval",
+    "title": "Insert Interval",
+    "difficulty": "Hard",
+    "acceptance": "46.2%",
+    "frequency": 71,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-interval/"
+    }
+  },
+  {
+    "id": "comp-linear-meeting-rooms-ii",
+    "slug": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "difficulty": "Medium",
+    "acceptance": "52.8%",
+    "frequency": 70,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/"
+    }
+  },
+  {
+    "id": "comp-linear-task-scheduler",
+    "slug": "task-scheduler",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "acceptance": "64.0%",
+    "frequency": 69,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Counting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/task-scheduler/"
+    }
+  },
+  {
+    "id": "comp-linear-design-in-memory-file-system",
+    "slug": "design-in-memory-file-system",
+    "title": "Design In-Memory File System",
+    "difficulty": "Hard",
+    "acceptance": "48.3%",
+    "frequency": 68,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-in-memory-file-system/"
+    }
+  },
+  {
+    "id": "comp-linear-accounts-merge",
+    "slug": "accounts-merge",
+    "title": "Accounts Merge",
+    "difficulty": "Medium",
+    "acceptance": "62.2%",
+    "frequency": 67,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/accounts-merge/"
+    }
+  },
+  {
+    "id": "comp-linear-evaluate-division",
+    "slug": "evaluate-division",
+    "title": "Evaluate Division",
+    "difficulty": "Medium",
+    "acceptance": "64.7%",
+    "frequency": 66,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Graph Theory",
+      "Shortest Path",
+      "Bellman–Ford Algorithm",
+      "Floyd–Warshall Algorithm"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/evaluate-division/"
+    }
+  },
+  {
+    "id": "comp-linear-decode-string",
+    "slug": "decode-string",
+    "title": "Decode String",
+    "difficulty": "Medium",
+    "acceptance": "63.4%",
+    "frequency": 65,
+    "topics": [
+      "String",
+      "Stack",
+      "Recursion"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/decode-string/"
+    }
+  },
+  {
+    "id": "comp-linear-minimum-remove-to-make-valid-parentheses",
+    "slug": "minimum-remove-to-make-valid-parentheses",
+    "title": "Minimum Remove to Make Valid Parentheses",
+    "difficulty": "Medium",
+    "acceptance": "71.7%",
+    "frequency": 64,
+    "topics": [
+      "String",
+      "Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-linear-top-k-frequent-elements",
+    "slug": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting",
+      "Quickselect"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/"
+    }
+  },
+  {
+    "id": "comp-linear-insert-delete-getrandom-o1",
+    "slug": "insert-delete-getrandom-o1",
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "acceptance": "55.6%",
+    "frequency": 62,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Design",
+      "Randomized"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/"
+    }
+  },
+  {
+    "id": "comp-linear-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 61,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-linear-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 60,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-linear-encode-and-decode-strings",
+    "slug": "encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "difficulty": "Medium",
+    "acceptance": "52.1%",
+    "frequency": 59,
+    "topics": [
+      "Array",
+      "String",
+      "Design"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/"
+    }
+  }
+]

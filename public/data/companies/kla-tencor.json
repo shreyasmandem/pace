@@ -1,0 +1,71 @@
+[
+  {
+    "id": "comp-kla-tencor-reaching-points",
+    "slug": "reaching-points",
+    "title": "Reaching Points",
+    "difficulty": "Hard",
+    "acceptance": "34.5%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Euclidean Algorithm",
+      "Greatest Common Divisor"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reaching-points/"
+    }
+  },
+  {
+    "id": "comp-kla-tencor-critical-connections-in-a-network",
+    "slug": "critical-connections-in-a-network",
+    "title": "Critical Connections in a Network",
+    "difficulty": "Hard",
+    "acceptance": "60.1%",
+    "frequency": 88,
+    "topics": [
+      "Depth-First Search",
+      "Graph Theory",
+      "Biconnected Component",
+      "Bridge (Graph)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/critical-connections-in-a-network/"
+    }
+  },
+  {
+    "id": "comp-kla-tencor-lfu-cache",
+    "slug": "lfu-cache",
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "acceptance": "49.7%",
+    "frequency": 88,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lfu-cache/"
+    }
+  },
+  {
+    "id": "comp-kla-tencor-watering-plants",
+    "slug": "watering-plants",
+    "title": "Watering Plants",
+    "difficulty": "Medium",
+    "acceptance": "80.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/watering-plants/"
+    }
+  }
+]

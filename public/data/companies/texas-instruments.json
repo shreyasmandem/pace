@@ -1,1 +1,111 @@
-[{"id":"comp-texas-instruments-minimum-path-sum","slug":"minimum-path-sum","title":"Minimum Path Sum","difficulty":"Medium","acceptance":"69.0%","frequency":100,"topics":["Array","Dynamic Programming","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-path-sum/"}},{"id":"comp-texas-instruments-kth-largest-element-in-an-array","slug":"kth-largest-element-in-an-array","title":"Kth Largest Element in an Array","difficulty":"Medium","acceptance":"69.4%","frequency":88.6,"topics":["Array","Divide and Conquer","Sorting","Heap (Priority Queue)","Quickselect"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/kth-largest-element-in-an-array/"}},{"id":"comp-texas-instruments-substring-with-concatenation-of-all-words","slug":"substring-with-concatenation-of-all-words","title":"Substring with Concatenation of All Words","difficulty":"Hard","acceptance":"35.5%","frequency":88.6,"topics":["Hash Table","String","Sliding Window"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/substring-with-concatenation-of-all-words/"}},{"id":"comp-texas-instruments-delete-node-in-a-linked-list","slug":"delete-node-in-a-linked-list","title":"Delete Node in a Linked List","difficulty":"Medium","acceptance":"84.5%","frequency":88.2,"topics":["Linked List"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/delete-node-in-a-linked-list/"}}]
+[
+  {
+    "id": "comp-texas-instruments-generate-parentheses",
+    "slug": "generate-parentheses",
+    "title": "Generate Parentheses",
+    "difficulty": "Medium",
+    "acceptance": "78.9%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Dynamic Programming",
+      "Backtracking",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/generate-parentheses/"
+    }
+  },
+  {
+    "id": "comp-texas-instruments-minimum-path-sum",
+    "slug": "minimum-path-sum",
+    "title": "Minimum Path Sum",
+    "difficulty": "Medium",
+    "acceptance": "69.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-path-sum/"
+    }
+  },
+  {
+    "id": "comp-texas-instruments-kth-largest-element-in-an-array",
+    "slug": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element in an Array",
+    "difficulty": "Medium",
+    "acceptance": "69.4%",
+    "frequency": 88.6,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Quickselect"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+    }
+  },
+  {
+    "id": "comp-texas-instruments-substring-with-concatenation-of-all-words",
+    "slug": "substring-with-concatenation-of-all-words",
+    "title": "Substring with Concatenation of All Words",
+    "difficulty": "Hard",
+    "acceptance": "35.5%",
+    "frequency": 88.6,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/"
+    }
+  },
+  {
+    "id": "comp-texas-instruments-delete-node-in-a-linked-list",
+    "slug": "delete-node-in-a-linked-list",
+    "title": "Delete Node in a Linked List",
+    "difficulty": "Medium",
+    "acceptance": "84.5%",
+    "frequency": 88.2,
+    "topics": [
+      "Linked List"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/delete-node-in-a-linked-list/"
+    }
+  },
+  {
+    "id": "comp-texas-instruments-partition-array-into-two-arrays-to-minimize-sum-difference",
+    "slug": "partition-array-into-two-arrays-to-minimize-sum-difference",
+    "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+    "difficulty": "Hard",
+    "acceptance": "23.9%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Binary Search",
+      "Dynamic Programming",
+      "Bit Manipulation",
+      "Meet in the Middle",
+      "Sorting",
+      "Ordered Set",
+      "Bitmask"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/"
+    }
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "comp-innovaccer-difference-between-element-sum-and-digit-sum-of-an-array",
+    "slug": "difference-between-element-sum-and-digit-sum-of-an-array",
+    "title": "Difference Between Element Sum and Digit Sum of an Array",
+    "difficulty": "Easy",
+    "acceptance": "85.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/difference-between-element-sum-and-digit-sum-of-an-array/"
+    }
+  },
+  {
+    "id": "comp-innovaccer-create-hello-world-function",
+    "slug": "create-hello-world-function",
+    "title": "Create Hello World Function",
+    "difficulty": "Easy",
+    "acceptance": "81.9%",
+    "frequency": 88,
+    "topics": [
+      "JavaScript"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/create-hello-world-function/"
+    }
+  },
+  {
+    "id": "comp-innovaccer-ipo",
+    "slug": "ipo",
+    "title": "IPO",
+    "difficulty": "Hard",
+    "acceptance": "53.6%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/ipo/"
+    }
+  },
+  {
+    "id": "comp-innovaccer-time-needed-to-buy-tickets",
+    "slug": "time-needed-to-buy-tickets",
+    "title": "Time Needed to Buy Tickets",
+    "difficulty": "Easy",
+    "acceptance": "72.9%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Queue",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-needed-to-buy-tickets/"
+    }
+  }
+]

@@ -30,11 +30,17 @@ const TOP_TECH = [
   { id: 'apple', name: 'Apple' },
   { id: 'netflix', name: 'Netflix' },
   { id: 'uber', name: 'Uber' },
-  { id: 'bloomberg', name: 'Bloomberg' },
-  { id: 'goldmansachs', name: 'Goldman Sachs' },
+  { id: 'nvidia', name: 'Nvidia' },
+  { id: 'openai', name: 'OpenAI' },
+  { id: 'anthropic', name: 'Anthropic' },
+  { id: 'stripe', name: 'Stripe' },
+  { id: 'databricks', name: 'Databricks' },
+  { id: 'citadel', name: 'Citadel' },
+  { id: 'jane-street', name: 'Jane Street' },
+  { id: 'goldman-sachs', name: 'Goldman Sachs' },
+  { id: 'j-p-morgan', name: 'J.P. Morgan' },
   { id: 'flipkart', name: 'Flipkart' },
-  { id: 'tcs', name: 'TCS' },
-  { id: 'infosys', name: 'Infosys' },
+  { id: 'razorpay', name: 'Razorpay' },
 ];
 
 const ALL_COMPANIES_SORTED = [...COMPANIES].sort((a, b) =>

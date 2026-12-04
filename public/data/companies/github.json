@@ -1,0 +1,84 @@
+[
+  {
+    "id": "comp-github-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "47.6%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-github-determine-if-a-cell-is-reachable-at-a-given-time",
+    "slug": "determine-if-a-cell-is-reachable-at-a-given-time",
+    "title": "Determine if a Cell Is Reachable at a Given Time",
+    "difficulty": "Medium",
+    "acceptance": "37.1%",
+    "frequency": 88,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/determine-if-a-cell-is-reachable-at-a-given-time/"
+    }
+  },
+  {
+    "id": "comp-github-set-mismatch",
+    "slug": "set-mismatch",
+    "title": "Set Mismatch",
+    "difficulty": "Easy",
+    "acceptance": "43.4%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Bit Manipulation",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/set-mismatch/"
+    }
+  },
+  {
+    "id": "comp-github-string-compression-ii",
+    "slug": "string-compression-ii",
+    "title": "String Compression II",
+    "difficulty": "Hard",
+    "acceptance": "52.2%",
+    "frequency": 88,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/string-compression-ii/"
+    }
+  },
+  {
+    "id": "comp-github-ugly-number",
+    "slug": "ugly-number",
+    "title": "Ugly Number",
+    "difficulty": "Easy",
+    "acceptance": "43.8%",
+    "frequency": 88,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/ugly-number/"
+    }
+  }
+]

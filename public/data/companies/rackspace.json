@@ -1,1 +1,21 @@
-[{"id":"comp-rackspace-matchsticks-to-square","slug":"matchsticks-to-square","title":"Matchsticks to Square","difficulty":"Medium","acceptance":"42.4%","frequency":0,"topics":["Array","Dynamic Programming","Backtracking","Bit Manipulation","Bitmask"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/matchsticks-to-square/"}}]
+[
+  {
+    "id": "comp-rackspace-matchsticks-to-square",
+    "slug": "matchsticks-to-square",
+    "title": "Matchsticks to Square",
+    "difficulty": "Medium",
+    "acceptance": "42.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Backtracking",
+      "Bit Manipulation",
+      "Bitmask"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/matchsticks-to-square/"
+    }
+  }
+]

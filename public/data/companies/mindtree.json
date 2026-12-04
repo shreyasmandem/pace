@@ -1,1 +1,81 @@
-[{"id":"comp-mindtree-average-time-of-process-per-machine","slug":"average-time-of-process-per-machine","title":"Average Time of Process per Machine","difficulty":"Easy","acceptance":"67.1%","frequency":100,"topics":["Database"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/average-time-of-process-per-machine/"}},{"id":"comp-mindtree-count-integers-with-even-digit-sum","slug":"count-integers-with-even-digit-sum","title":"Count Integers With Even Digit Sum","difficulty":"Easy","acceptance":"71.1%","frequency":100,"topics":["Math","Simulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/count-integers-with-even-digit-sum/"}},{"id":"comp-mindtree-palindrome-number","slug":"palindrome-number","title":"Palindrome Number","difficulty":"Easy","acceptance":"61.0%","frequency":100,"topics":["Math"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/palindrome-number/"}},{"id":"comp-mindtree-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":89.6,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}}]
+[
+  {
+    "id": "comp-mindtree-average-time-of-process-per-machine",
+    "slug": "average-time-of-process-per-machine",
+    "title": "Average Time of Process per Machine",
+    "difficulty": "Easy",
+    "acceptance": "67.1%",
+    "frequency": 100,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/average-time-of-process-per-machine/"
+    }
+  },
+  {
+    "id": "comp-mindtree-count-integers-with-even-digit-sum",
+    "slug": "count-integers-with-even-digit-sum",
+    "title": "Count Integers With Even Digit Sum",
+    "difficulty": "Easy",
+    "acceptance": "71.1%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-integers-with-even-digit-sum/"
+    }
+  },
+  {
+    "id": "comp-mindtree-palindrome-number",
+    "slug": "palindrome-number",
+    "title": "Palindrome Number",
+    "difficulty": "Easy",
+    "acceptance": "61.0%",
+    "frequency": 100,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/palindrome-number/"
+    }
+  },
+  {
+    "id": "comp-mindtree-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 89.6,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-mindtree-subarray-sum-equals-k",
+    "slug": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "acceptance": "47.7%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/"
+    }
+  }
+]

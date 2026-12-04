@@ -1,0 +1,205 @@
+[
+  {
+    "id": "comp-bcg-assign-elements-to-groups-with-constraints",
+    "slug": "assign-elements-to-groups-with-constraints",
+    "title": "Assign Elements to Groups with Constraints",
+    "difficulty": "Medium",
+    "acceptance": "27.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/assign-elements-to-groups-with-constraints/"
+    }
+  },
+  {
+    "id": "comp-bcg-count-mentions-per-user",
+    "slug": "count-mentions-per-user",
+    "title": "Count Mentions Per User",
+    "difficulty": "Medium",
+    "acceptance": "50.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Math",
+      "Sorting",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-mentions-per-user/"
+    }
+  },
+  {
+    "id": "comp-bcg-palindrome-number",
+    "slug": "palindrome-number",
+    "title": "Palindrome Number",
+    "difficulty": "Easy",
+    "acceptance": "60.7%",
+    "frequency": 100,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/palindrome-number/"
+    }
+  },
+  {
+    "id": "comp-bcg-pseudo-palindromic-paths-in-a-binary-tree",
+    "slug": "pseudo-palindromic-paths-in-a-binary-tree",
+    "title": "Pseudo-Palindromic Paths in a Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "68.4%",
+    "frequency": 100,
+    "topics": [
+      "Bit Manipulation",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-bcg-sum-of-good-numbers",
+    "slug": "sum-of-good-numbers",
+    "title": "Sum of Good Numbers",
+    "difficulty": "Easy",
+    "acceptance": "69.9%",
+    "frequency": 100,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sum-of-good-numbers/"
+    }
+  },
+  {
+    "id": "comp-bcg-task-scheduler",
+    "slug": "task-scheduler",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "acceptance": "63.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/task-scheduler/"
+    }
+  },
+  {
+    "id": "comp-bcg-valid-palindrome",
+    "slug": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "difficulty": "Easy",
+    "acceptance": "53.7%",
+    "frequency": 100,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-palindrome/"
+    }
+  },
+  {
+    "id": "comp-bcg-minimum-size-subarray-sum",
+    "slug": "minimum-size-subarray-sum",
+    "title": "Minimum Size Subarray Sum",
+    "difficulty": "Medium",
+    "acceptance": "52.2%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+    }
+  },
+  {
+    "id": "comp-bcg-text-justification",
+    "slug": "text-justification",
+    "title": "Text Justification",
+    "difficulty": "Hard",
+    "acceptance": "51.5%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/text-justification/"
+    }
+  },
+  {
+    "id": "comp-bcg-group-anagrams",
+    "slug": "group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "acceptance": "72.9%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/group-anagrams/"
+    }
+  },
+  {
+    "id": "comp-bcg-department-top-three-salaries",
+    "slug": "department-top-three-salaries",
+    "title": "Department Top Three Salaries",
+    "difficulty": "Hard",
+    "acceptance": "61.0%",
+    "frequency": 63,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/department-top-three-salaries/"
+    }
+  },
+  {
+    "id": "comp-bcg-best-time-to-buy-and-sell-stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "acceptance": "57.1%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    }
+  }
+]

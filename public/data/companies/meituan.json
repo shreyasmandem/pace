@@ -1,1 +1,37 @@
-[{"id":"comp-meituan-shortest-path-visiting-all-nodes","slug":"shortest-path-visiting-all-nodes","title":"Shortest Path Visiting All Nodes","difficulty":"Hard","acceptance":"66.5%","frequency":0.2,"topics":["Dynamic Programming","Bit Manipulation","Breadth-First Search","Graph Theory","Bitmask"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/shortest-path-visiting-all-nodes/"}}]
+[
+  {
+    "id": "comp-meituan-check-if-bitwise-or-has-trailing-zeros",
+    "slug": "check-if-bitwise-or-has-trailing-zeros",
+    "title": "Check if Bitwise OR Has Trailing Zeros",
+    "difficulty": "Easy",
+    "acceptance": "71.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/check-if-bitwise-or-has-trailing-zeros/"
+    }
+  },
+  {
+    "id": "comp-meituan-shortest-path-visiting-all-nodes",
+    "slug": "shortest-path-visiting-all-nodes",
+    "title": "Shortest Path Visiting All Nodes",
+    "difficulty": "Hard",
+    "acceptance": "66.5%",
+    "frequency": 0.2,
+    "topics": [
+      "Dynamic Programming",
+      "Bit Manipulation",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Bitmask"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-path-visiting-all-nodes/"
+    }
+  }
+]

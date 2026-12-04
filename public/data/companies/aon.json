@@ -1,1 +1,86 @@
-[{"id":"comp-aon-classifying-triangles-by-lengths","slug":"classifying-triangles-by-lengths","title":"Classifying Triangles by Lengths","difficulty":"Easy","acceptance":"50.0%","frequency":100,"topics":["Database","Polygons"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/classifying-triangles-by-lengths/"}},{"id":"comp-aon-construct-the-minimum-bitwise-array-i","slug":"construct-the-minimum-bitwise-array-i","title":"Construct the Minimum Bitwise Array I","difficulty":"Easy","acceptance":"85.0%","frequency":100,"topics":["Array","Bit Manipulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/construct-the-minimum-bitwise-array-i/"}},{"id":"comp-aon-construct-the-minimum-bitwise-array-ii","slug":"construct-the-minimum-bitwise-array-ii","title":"Construct the Minimum Bitwise Array II","difficulty":"Medium","acceptance":"66.4%","frequency":100,"topics":["Array","Bit Manipulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/construct-the-minimum-bitwise-array-ii/"}},{"id":"comp-aon-minimize-or-of-remaining-elements-using-operations","slug":"minimize-or-of-remaining-elements-using-operations","title":"Minimize OR of Remaining Elements Using Operations","difficulty":"Hard","acceptance":"30.0%","frequency":100,"topics":["Array","Greedy","Bit Manipulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimize-or-of-remaining-elements-using-operations/"}},{"id":"comp-aon-number-of-islands","slug":"number-of-islands","title":"Number of Islands","difficulty":"Medium","acceptance":"65.3%","frequency":100,"topics":["Array","Depth-First Search","Breadth-First Search","Union-Find","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/number-of-islands/"}}]
+[
+  {
+    "id": "comp-aon-classifying-triangles-by-lengths",
+    "slug": "classifying-triangles-by-lengths",
+    "title": "Classifying Triangles by Lengths",
+    "difficulty": "Easy",
+    "acceptance": "50.0%",
+    "frequency": 100,
+    "topics": [
+      "Database",
+      "Polygons"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/classifying-triangles-by-lengths/"
+    }
+  },
+  {
+    "id": "comp-aon-construct-the-minimum-bitwise-array-i",
+    "slug": "construct-the-minimum-bitwise-array-i",
+    "title": "Construct the Minimum Bitwise Array I",
+    "difficulty": "Easy",
+    "acceptance": "85.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/construct-the-minimum-bitwise-array-i/"
+    }
+  },
+  {
+    "id": "comp-aon-construct-the-minimum-bitwise-array-ii",
+    "slug": "construct-the-minimum-bitwise-array-ii",
+    "title": "Construct the Minimum Bitwise Array II",
+    "difficulty": "Medium",
+    "acceptance": "66.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/construct-the-minimum-bitwise-array-ii/"
+    }
+  },
+  {
+    "id": "comp-aon-minimize-or-of-remaining-elements-using-operations",
+    "slug": "minimize-or-of-remaining-elements-using-operations",
+    "title": "Minimize OR of Remaining Elements Using Operations",
+    "difficulty": "Hard",
+    "acceptance": "30.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimize-or-of-remaining-elements-using-operations/"
+    }
+  },
+  {
+    "id": "comp-aon-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  }
+]

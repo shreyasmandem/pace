@@ -1,1 +1,38 @@
-[{"id":"comp-smartnews-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":100,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}}]
+[
+  {
+    "id": "comp-smartnews-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-smartnews-minimum-deletions-to-make-character-frequencies-unique",
+    "slug": "minimum-deletions-to-make-character-frequencies-unique",
+    "title": "Minimum Deletions to Make Character Frequencies Unique",
+    "difficulty": "Medium",
+    "acceptance": "61.5%",
+    "frequency": 88,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Greedy",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/"
+    }
+  }
+]

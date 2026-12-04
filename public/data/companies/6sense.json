@@ -1,0 +1,126 @@
+[
+  {
+    "id": "comp-6sense-minimum-operations-to-reduce-an-integer-to-0",
+    "slug": "minimum-operations-to-reduce-an-integer-to-0",
+    "title": "Minimum Operations to Reduce an Integer to 0",
+    "difficulty": "Medium",
+    "acceptance": "62.8%",
+    "frequency": 100,
+    "topics": [
+      "Dynamic Programming",
+      "Greedy",
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-operations-to-reduce-an-integer-to-0/"
+    }
+  },
+  {
+    "id": "comp-6sense-binary-tree-cameras",
+    "slug": "binary-tree-cameras",
+    "title": "Binary Tree Cameras",
+    "difficulty": "Hard",
+    "acceptance": "48.0%",
+    "frequency": 88,
+    "topics": [
+      "Dynamic Programming",
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree",
+      "DP on Trees"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/binary-tree-cameras/"
+    }
+  },
+  {
+    "id": "comp-6sense-check-if-array-pairs-are-divisible-by-k",
+    "slug": "check-if-array-pairs-are-divisible-by-k",
+    "title": "Check If Array Pairs Are Divisible by k",
+    "difficulty": "Medium",
+    "acceptance": "46.2%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/check-if-array-pairs-are-divisible-by-k/"
+    }
+  },
+  {
+    "id": "comp-6sense-count-univalue-subtrees",
+    "slug": "count-univalue-subtrees",
+    "title": "Count Univalue Subtrees",
+    "difficulty": "Medium",
+    "acceptance": "57.5%",
+    "frequency": 88,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree",
+      "DP on Trees"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-univalue-subtrees/"
+    }
+  },
+  {
+    "id": "comp-6sense-filling-bookcase-shelves",
+    "slug": "filling-bookcase-shelves",
+    "title": "Filling Bookcase Shelves",
+    "difficulty": "Medium",
+    "acceptance": "68.6%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/filling-bookcase-shelves/"
+    }
+  },
+  {
+    "id": "comp-6sense-find-the-student-that-will-replace-the-chalk",
+    "slug": "find-the-student-that-will-replace-the-chalk",
+    "title": "Find the Student that Will Replace the Chalk",
+    "difficulty": "Medium",
+    "acceptance": "53.2%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Simulation",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-student-that-will-replace-the-chalk/"
+    }
+  },
+  {
+    "id": "comp-6sense-random-pick-with-weight",
+    "slug": "random-pick-with-weight",
+    "title": "Random Pick with Weight",
+    "difficulty": "Medium",
+    "acceptance": "49.2%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Math",
+      "Binary Search",
+      "Prefix Sum",
+      "Randomized"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/random-pick-with-weight/"
+    }
+  }
+]

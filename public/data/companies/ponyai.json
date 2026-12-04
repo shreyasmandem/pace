@@ -1,0 +1,76 @@
+[
+  {
+    "id": "comp-ponyai-frequency-of-the-most-frequent-element",
+    "slug": "frequency-of-the-most-frequent-element",
+    "title": "Frequency of the Most Frequent Element",
+    "difficulty": "Medium",
+    "acceptance": "45.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Greedy",
+      "Sliding Window",
+      "Sorting",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/frequency-of-the-most-frequent-element/"
+    }
+  },
+  {
+    "id": "comp-ponyai-k-th-smallest-prime-fraction",
+    "slug": "k-th-smallest-prime-fraction",
+    "title": "K-th Smallest Prime Fraction",
+    "difficulty": "Medium",
+    "acceptance": "69.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Binary Search",
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/k-th-smallest-prime-fraction/"
+    }
+  },
+  {
+    "id": "comp-ponyai-maximum-profit-in-job-scheduling",
+    "slug": "maximum-profit-in-job-scheduling",
+    "title": "Maximum Profit in Job Scheduling",
+    "difficulty": "Hard",
+    "acceptance": "54.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/"
+    }
+  },
+  {
+    "id": "comp-ponyai-minimum-sideway-jumps",
+    "slug": "minimum-sideway-jumps",
+    "title": "Minimum Sideway Jumps",
+    "difficulty": "Medium",
+    "acceptance": "51.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-sideway-jumps/"
+    }
+  }
+]

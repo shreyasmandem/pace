@@ -1,1 +1,37 @@
-[{"id":"comp-gsa-capital-maximal-square","slug":"maximal-square","title":"Maximal Square","difficulty":"Medium","acceptance":"51.1%","frequency":100,"topics":["Array","Dynamic Programming","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/maximal-square/"}}]
+[
+  {
+    "id": "comp-gsa-capital-maximal-square",
+    "slug": "maximal-square",
+    "title": "Maximal Square",
+    "difficulty": "Medium",
+    "acceptance": "51.1%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximal-square/"
+    }
+  },
+  {
+    "id": "comp-gsa-capital-total-cost-to-hire-k-workers",
+    "slug": "total-cost-to-hire-k-workers",
+    "title": "Total Cost to Hire K Workers",
+    "difficulty": "Medium",
+    "acceptance": "43.8%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Heap (Priority Queue)",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/total-cost-to-hire-k-workers/"
+    }
+  }
+]

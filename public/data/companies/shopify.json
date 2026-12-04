@@ -1,1 +1,110 @@
-[{"id":"comp-shopify-walking-robot-simulation","slug":"walking-robot-simulation","title":"Walking Robot Simulation","difficulty":"Medium","acceptance":"64.6%","frequency":100,"topics":["Array","Hash Table","Simulation"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/walking-robot-simulation/"}},{"id":"comp-shopify-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":85.3,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-shopify-paint-house","slug":"paint-house","title":"Paint House","difficulty":"Medium","acceptance":"64.6%","frequency":69.9,"topics":["Array","Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/paint-house/"}},{"id":"comp-shopify-encode-and-decode-tinyurl","slug":"encode-and-decode-tinyurl","title":"Encode and Decode TinyURL","difficulty":"Medium","acceptance":"86.3%","frequency":65.3,"topics":["Hash Table","String","Design","Hash Function"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/encode-and-decode-tinyurl/"}},{"id":"comp-shopify-design-in-memory-file-system","slug":"design-in-memory-file-system","title":"Design In-Memory File System","difficulty":"Hard","acceptance":"48.3%","frequency":53.8,"topics":["Hash Table","String","Design","Trie","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/design-in-memory-file-system/"}}]
+[
+  {
+    "id": "comp-shopify-walking-robot-simulation",
+    "slug": "walking-robot-simulation",
+    "title": "Walking Robot Simulation",
+    "difficulty": "Medium",
+    "acceptance": "64.6%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Simulation"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/walking-robot-simulation/"
+    }
+  },
+  {
+    "id": "comp-shopify-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 88,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-shopify-paint-house",
+    "slug": "paint-house",
+    "title": "Paint House",
+    "difficulty": "Medium",
+    "acceptance": "64.6%",
+    "frequency": 69.9,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/paint-house/"
+    }
+  },
+  {
+    "id": "comp-shopify-encode-and-decode-tinyurl",
+    "slug": "encode-and-decode-tinyurl",
+    "title": "Encode and Decode TinyURL",
+    "difficulty": "Medium",
+    "acceptance": "86.3%",
+    "frequency": 65.3,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Hash Function"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/encode-and-decode-tinyurl/"
+    }
+  },
+  {
+    "id": "comp-shopify-design-in-memory-file-system",
+    "slug": "design-in-memory-file-system",
+    "title": "Design In-Memory File System",
+    "difficulty": "Hard",
+    "acceptance": "48.3%",
+    "frequency": 63,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-in-memory-file-system/"
+    }
+  },
+  {
+    "id": "comp-shopify-design-a-text-editor",
+    "slug": "design-a-text-editor",
+    "title": "Design a Text Editor",
+    "difficulty": "Hard",
+    "acceptance": "51.1%",
+    "frequency": 50,
+    "topics": [
+      "Linked List",
+      "String",
+      "Stack",
+      "Design",
+      "Simulation",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-a-text-editor/"
+    }
+  }
+]

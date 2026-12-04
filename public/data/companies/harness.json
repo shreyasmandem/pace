@@ -1,1 +1,123 @@
-[{"id":"comp-harness-3sum-closest","slug":"3sum-closest","title":"3Sum Closest","difficulty":"Medium","acceptance":"47.7%","frequency":100,"topics":["Array","Two Pointers","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/3sum-closest/"}},{"id":"comp-harness-cherry-pickup","slug":"cherry-pickup","title":"Cherry Pickup","difficulty":"Hard","acceptance":"40.7%","frequency":100,"topics":["Array","Dynamic Programming","Matrix"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/cherry-pickup/"}},{"id":"comp-harness-count-good-subarrays","slug":"count-good-subarrays","title":"Count Good Subarrays","difficulty":"Hard","acceptance":"26.2%","frequency":100,"topics":["Array","Stack","Bit Manipulation","Monotonic Stack"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/count-good-subarrays/"}},{"id":"comp-harness-minimum-window-substring","slug":"minimum-window-substring","title":"Minimum Window Substring","difficulty":"Hard","acceptance":"48.7%","frequency":89.5,"topics":["Hash Table","String","Sliding Window"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-window-substring/"}},{"id":"comp-harness-longest-substring-with-at-least-k-repeating-characters","slug":"longest-substring-with-at-least-k-repeating-characters","title":"Longest Substring with At Least K Repeating Characters","difficulty":"Medium","acceptance":"46.9%","frequency":88.9,"topics":["Hash Table","String","Divide and Conquer","Sliding Window"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/"}},{"id":"comp-harness-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":88.8,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}}]
+[
+  {
+    "id": "comp-harness-cherry-pickup",
+    "slug": "cherry-pickup",
+    "title": "Cherry Pickup",
+    "difficulty": "Hard",
+    "acceptance": "40.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/cherry-pickup/"
+    }
+  },
+  {
+    "id": "comp-harness-count-good-subarrays",
+    "slug": "count-good-subarrays",
+    "title": "Count Good Subarrays",
+    "difficulty": "Hard",
+    "acceptance": "26.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Stack",
+      "Bit Manipulation",
+      "Monotonic Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-good-subarrays/"
+    }
+  },
+  {
+    "id": "comp-harness-3sum-closest",
+    "slug": "3sum-closest",
+    "title": "3Sum Closest",
+    "difficulty": "Medium",
+    "acceptance": "47.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/3sum-closest/"
+    }
+  },
+  {
+    "id": "comp-harness-minimum-window-substring",
+    "slug": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "acceptance": "48.7%",
+    "frequency": 89.5,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-window-substring/"
+    }
+  },
+  {
+    "id": "comp-harness-longest-substring-with-at-least-k-repeating-characters",
+    "slug": "longest-substring-with-at-least-k-repeating-characters",
+    "title": "Longest Substring with At Least K Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "46.9%",
+    "frequency": 88.9,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Divide and Conquer",
+      "Sliding Window"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-harness-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 88.8,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-harness-first-missing-positive",
+    "slug": "first-missing-positive",
+    "title": "First Missing Positive",
+    "difficulty": "Hard",
+    "acceptance": "43.2%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/first-missing-positive/"
+    }
+  }
+]

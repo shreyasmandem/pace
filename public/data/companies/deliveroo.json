@@ -1,1 +1,109 @@
-[{"id":"comp-deliveroo-design-authentication-manager","slug":"design-authentication-manager","title":"Design Authentication Manager","difficulty":"Medium","acceptance":"58.9%","frequency":100,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/design-authentication-manager/"}},{"id":"comp-deliveroo-find-words-containing-character","slug":"find-words-containing-character","title":"Find Words Containing Character","difficulty":"Easy","acceptance":"90.2%","frequency":92.1,"topics":["Array","String"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/find-words-containing-character/"}},{"id":"comp-deliveroo-logger-rate-limiter","slug":"logger-rate-limiter","title":"Logger Rate Limiter","difficulty":"Easy","acceptance":"76.9%","frequency":80.2,"topics":["Hash Table","Design","Data Stream"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/logger-rate-limiter/"}}]
+[
+  {
+    "id": "comp-deliveroo-design-authentication-manager",
+    "slug": "design-authentication-manager",
+    "title": "Design Authentication Manager",
+    "difficulty": "Medium",
+    "acceptance": "58.9%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-authentication-manager/"
+    }
+  },
+  {
+    "id": "comp-deliveroo-find-words-containing-character",
+    "slug": "find-words-containing-character",
+    "title": "Find Words Containing Character",
+    "difficulty": "Easy",
+    "acceptance": "90.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-words-containing-character/"
+    }
+  },
+  {
+    "id": "comp-deliveroo-logger-rate-limiter",
+    "slug": "logger-rate-limiter",
+    "title": "Logger Rate Limiter",
+    "difficulty": "Easy",
+    "acceptance": "76.9%",
+    "frequency": 80.2,
+    "topics": [
+      "Hash Table",
+      "Design",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/logger-rate-limiter/"
+    }
+  },
+  {
+    "id": "comp-deliveroo-count-number-of-nice-subarrays",
+    "slug": "count-number-of-nice-subarrays",
+    "title": "Count Number of Nice Subarrays",
+    "difficulty": "Medium",
+    "acceptance": "75.4%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-number-of-nice-subarrays/"
+    }
+  },
+  {
+    "id": "comp-deliveroo-remove-invalid-parentheses",
+    "slug": "remove-invalid-parentheses",
+    "title": "Remove Invalid Parentheses",
+    "difficulty": "Hard",
+    "acceptance": "50.0%",
+    "frequency": 63,
+    "topics": [
+      "String",
+      "Backtracking",
+      "Breadth-First Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-invalid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-deliveroo-vertical-order-traversal-of-a-binary-tree",
+    "slug": "vertical-order-traversal-of-a-binary-tree",
+    "title": "Vertical Order Traversal of a Binary Tree",
+    "difficulty": "Hard",
+    "acceptance": "54.2%",
+    "frequency": 63,
+    "topics": [
+      "Hash Table",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Sorting",
+      "Binary Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/"
+    }
+  }
+]

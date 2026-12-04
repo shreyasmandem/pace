@@ -1,0 +1,121 @@
+[
+  {
+    "id": "comp-udemy-fruits-into-baskets-ii",
+    "slug": "fruits-into-baskets-ii",
+    "title": "Fruits Into Baskets II",
+    "difficulty": "Easy",
+    "acceptance": "70.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Segment Tree",
+      "Simulation",
+      "Ordered Set"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/fruits-into-baskets-ii/"
+    }
+  },
+  {
+    "id": "comp-udemy-remove-duplicates-from-sorted-array",
+    "slug": "remove-duplicates-from-sorted-array",
+    "title": "Remove Duplicates from Sorted Array",
+    "difficulty": "Easy",
+    "acceptance": "63.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Two Pointers"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-udemy-valid-sudoku",
+    "slug": "valid-sudoku",
+    "title": "Valid Sudoku",
+    "difficulty": "Medium",
+    "acceptance": "64.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-sudoku/"
+    }
+  },
+  {
+    "id": "comp-udemy-encode-and-decode-strings",
+    "slug": "encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "difficulty": "Medium",
+    "acceptance": "51.7%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "String",
+      "Design"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/"
+    }
+  },
+  {
+    "id": "comp-udemy-median-of-two-sorted-arrays",
+    "slug": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "Hard",
+    "acceptance": "47.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+    }
+  },
+  {
+    "id": "comp-udemy-merge-two-sorted-lists",
+    "slug": "merge-two-sorted-lists",
+    "title": "Merge Two Sorted Lists",
+    "difficulty": "Easy",
+    "acceptance": "68.5%",
+    "frequency": 88,
+    "topics": [
+      "Linked List",
+      "Recursion"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-two-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-udemy-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "44.5%",
+    "frequency": 88,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  }
+]

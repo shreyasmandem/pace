@@ -1,1 +1,642 @@
-[{"id":"comp-jane-street-add-two-numbers","slug":"add-two-numbers","title":"Add Two Numbers","difficulty":"Medium","acceptance":"49.6%","frequency":100,"topics":["Linked List","Math","Recursion"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/add-two-numbers/"}},{"id":"comp-jane-street-count-common-words-with-one-occurrence","slug":"count-common-words-with-one-occurrence","title":"Count Common Words With One Occurrence","difficulty":"Easy","acceptance":"73.9%","frequency":100,"topics":["Array","Hash Table","String","Counting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/count-common-words-with-one-occurrence/"}},{"id":"comp-jane-street-design-a-text-editor","slug":"design-a-text-editor","title":"Design a Text Editor","difficulty":"Hard","acceptance":"52.2%","frequency":100,"topics":["Linked List","String","Stack","Design","Simulation","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/design-a-text-editor/"}},{"id":"comp-jane-street-teemo-attacking","slug":"teemo-attacking","title":"Teemo Attacking","difficulty":"Easy","acceptance":"58.3%","frequency":100,"topics":["Array","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/teemo-attacking/"}},{"id":"comp-jane-street-walking-robot-simulation","slug":"walking-robot-simulation","title":"Walking Robot Simulation","difficulty":"Medium","acceptance":"64.6%","frequency":97.8,"topics":["Array","Hash Table","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/walking-robot-simulation/"}},{"id":"comp-jane-street-minimum-time-to-make-array-sum-at-most-x","slug":"minimum-time-to-make-array-sum-at-most-x","title":"Minimum Time to Make Array Sum At Most x","difficulty":"Hard","acceptance":"27.5%","frequency":95.3,"topics":["Array","Dynamic Programming","Sorting"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/minimum-time-to-make-array-sum-at-most-x/"}},{"id":"comp-jane-street-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":91.7,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-jane-street-number-of-orders-in-the-backlog","slug":"number-of-orders-in-the-backlog","title":"Number of Orders in the Backlog","difficulty":"Medium","acceptance":"54.8%","frequency":91.6,"topics":["Array","Heap (Priority Queue)","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/number-of-orders-in-the-backlog/"}},{"id":"comp-jane-street-add-strings","slug":"add-strings","title":"Add Strings","difficulty":"Easy","acceptance":"52.3%","frequency":80,"topics":["Math","String","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/add-strings/"}},{"id":"comp-jane-street-add-two-integers","slug":"add-two-integers","title":"Add Two Integers","difficulty":"Easy","acceptance":"88.0%","frequency":80,"topics":["Math"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/add-two-integers/"}},{"id":"comp-jane-street-longest-common-prefix","slug":"longest-common-prefix","title":"Longest Common Prefix","difficulty":"Easy","acceptance":"48.5%","frequency":80,"topics":["Array","String","Trie"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-common-prefix/"}},{"id":"comp-jane-street-stream-of-characters","slug":"stream-of-characters","title":"Stream of Characters","difficulty":"Hard","acceptance":"53.0%","frequency":80,"topics":["Array","String","Design","Trie","Data Stream","Aho–Corasick Algorithm"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/stream-of-characters/"}},{"id":"comp-jane-street-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":80,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}},{"id":"comp-jane-street-valid-parentheses","slug":"valid-parentheses","title":"Valid Parentheses","difficulty":"Easy","acceptance":"45.3%","frequency":80,"topics":["String","Stack","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-parentheses/"}}]
+[
+  {
+    "id": "comp-jane-street-add-two-numbers",
+    "slug": "add-two-numbers",
+    "title": "Add Two Numbers",
+    "difficulty": "Medium",
+    "acceptance": "49.6%",
+    "frequency": 100,
+    "topics": [
+      "Linked List",
+      "Math",
+      "Recursion"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/add-two-numbers/"
+    }
+  },
+  {
+    "id": "comp-jane-street-count-common-words-with-one-occurrence",
+    "slug": "count-common-words-with-one-occurrence",
+    "title": "Count Common Words With One Occurrence",
+    "difficulty": "Easy",
+    "acceptance": "73.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-common-words-with-one-occurrence/"
+    }
+  },
+  {
+    "id": "comp-jane-street-design-a-text-editor",
+    "slug": "design-a-text-editor",
+    "title": "Design a Text Editor",
+    "difficulty": "Hard",
+    "acceptance": "52.2%",
+    "frequency": 100,
+    "topics": [
+      "Linked List",
+      "String",
+      "Stack",
+      "Design",
+      "Simulation",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-a-text-editor/"
+    }
+  },
+  {
+    "id": "comp-jane-street-minimum-time-to-make-array-sum-at-most-x",
+    "slug": "minimum-time-to-make-array-sum-at-most-x",
+    "title": "Minimum Time to Make Array Sum At Most x",
+    "difficulty": "Hard",
+    "acceptance": "27.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-time-to-make-array-sum-at-most-x/"
+    }
+  },
+  {
+    "id": "comp-jane-street-teemo-attacking",
+    "slug": "teemo-attacking",
+    "title": "Teemo Attacking",
+    "difficulty": "Easy",
+    "acceptance": "58.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/teemo-attacking/"
+    }
+  },
+  {
+    "id": "comp-jane-street-walking-robot-simulation",
+    "slug": "walking-robot-simulation",
+    "title": "Walking Robot Simulation",
+    "difficulty": "Medium",
+    "acceptance": "64.6%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/walking-robot-simulation/"
+    }
+  },
+  {
+    "id": "comp-jane-street-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 91.7,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-jane-street-number-of-orders-in-the-backlog",
+    "slug": "number-of-orders-in-the-backlog",
+    "title": "Number of Orders in the Backlog",
+    "difficulty": "Medium",
+    "acceptance": "54.8%",
+    "frequency": 91.6,
+    "topics": [
+      "Array",
+      "Heap (Priority Queue)",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-orders-in-the-backlog/"
+    }
+  },
+  {
+    "id": "comp-jane-street-stock-price-fluctuation",
+    "slug": "stock-price-fluctuation",
+    "title": "Stock Price Fluctuation",
+    "difficulty": "Medium",
+    "acceptance": "49.5%",
+    "frequency": 85,
+    "topics": [
+      "Hash Table",
+      "Design",
+      "Heap (Priority Queue)",
+      "Data Stream",
+      "Ordered Set"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/stock-price-fluctuation/"
+    }
+  },
+  {
+    "id": "comp-jane-street-snapshot-array",
+    "slug": "snapshot-array",
+    "title": "Snapshot Array",
+    "difficulty": "Medium",
+    "acceptance": "36.8%",
+    "frequency": 83,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Binary Search",
+      "Design",
+      "Persistent Data Structure"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/snapshot-array/"
+    }
+  },
+  {
+    "id": "comp-jane-street-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 82,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-jane-street-random-pick-with-weight",
+    "slug": "random-pick-with-weight",
+    "title": "Random Pick with Weight",
+    "difficulty": "Medium",
+    "acceptance": "49.3%",
+    "frequency": 80,
+    "topics": [
+      "Array",
+      "Math",
+      "Binary Search",
+      "Prefix Sum",
+      "Randomized"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/random-pick-with-weight/"
+    }
+  },
+  {
+    "id": "comp-jane-street-add-strings",
+    "slug": "add-strings",
+    "title": "Add Strings",
+    "difficulty": "Easy",
+    "acceptance": "52.3%",
+    "frequency": 80,
+    "topics": [
+      "Math",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/add-strings/"
+    }
+  },
+  {
+    "id": "comp-jane-street-add-two-integers",
+    "slug": "add-two-integers",
+    "title": "Add Two Integers",
+    "difficulty": "Easy",
+    "acceptance": "88.0%",
+    "frequency": 80,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/add-two-integers/"
+    }
+  },
+  {
+    "id": "comp-jane-street-longest-common-prefix",
+    "slug": "longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "acceptance": "48.5%",
+    "frequency": 80,
+    "topics": [
+      "Array",
+      "String",
+      "Trie"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-common-prefix/"
+    }
+  },
+  {
+    "id": "comp-jane-street-stream-of-characters",
+    "slug": "stream-of-characters",
+    "title": "Stream of Characters",
+    "difficulty": "Hard",
+    "acceptance": "53.0%",
+    "frequency": 80,
+    "topics": [
+      "Array",
+      "String",
+      "Design",
+      "Trie",
+      "Data Stream",
+      "Aho–Corasick Algorithm"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/stream-of-characters/"
+    }
+  },
+  {
+    "id": "comp-jane-street-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 80,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-jane-street-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 80,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-jane-street-knight-probability-in-chessboard",
+    "slug": "knight-probability-in-chessboard",
+    "title": "Knight Probability in Chessboard",
+    "difficulty": "Medium",
+    "acceptance": "57.4%",
+    "frequency": 79,
+    "topics": [
+      "Dynamic Programming"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/knight-probability-in-chessboard/"
+    }
+  },
+  {
+    "id": "comp-jane-street-new-21-game",
+    "slug": "new-21-game",
+    "title": "New 21 Game",
+    "difficulty": "Medium",
+    "acceptance": "52.0%",
+    "frequency": 78,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Sliding Window",
+      "Probability and Statistics"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/new-21-game/"
+    }
+  },
+  {
+    "id": "comp-jane-street-predict-the-winner",
+    "slug": "predict-the-winner",
+    "title": "Predict the Winner",
+    "difficulty": "Medium",
+    "acceptance": "60.0%",
+    "frequency": 77,
+    "topics": [
+      "Array",
+      "Math",
+      "Dynamic Programming",
+      "Recursion",
+      "Minimax",
+      "Game Theory",
+      "Zero-Sum Game"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/predict-the-winner/"
+    }
+  },
+  {
+    "id": "comp-jane-street-stone-game-ii",
+    "slug": "stone-game-ii",
+    "title": "Stone Game II",
+    "difficulty": "Medium",
+    "acceptance": "75.7%",
+    "frequency": 76,
+    "topics": [
+      "Array",
+      "Math",
+      "Dynamic Programming",
+      "Minimax",
+      "Prefix Sum",
+      "Game Theory",
+      "Zero-Sum Game"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/stone-game-ii/"
+    }
+  },
+  {
+    "id": "comp-jane-street-accounts-merge",
+    "slug": "accounts-merge",
+    "title": "Accounts Merge",
+    "difficulty": "Medium",
+    "acceptance": "62.2%",
+    "frequency": 74,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/accounts-merge/"
+    }
+  },
+  {
+    "id": "comp-jane-street-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule Ii",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 73,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-jane-street-alien-dictionary",
+    "slug": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "difficulty": "Hard",
+    "acceptance": "37.4%",
+    "frequency": 72,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort",
+      "Directed Acyclic Graph"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/alien-dictionary/"
+    }
+  },
+  {
+    "id": "comp-jane-street-word-ladder",
+    "slug": "word-ladder",
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "acceptance": "46.8%",
+    "frequency": 71,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Breadth-First Search",
+      "Bidirectional Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-ladder/"
+    }
+  },
+  {
+    "id": "comp-jane-street-shortest-path-in-a-grid-with-obstacles-elimination",
+    "slug": "shortest-path-in-a-grid-with-obstacles-elimination",
+    "title": "Shortest Path in a Grid with Obstacles Elimination",
+    "difficulty": "Hard",
+    "acceptance": "46.8%",
+    "frequency": 70,
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/"
+    }
+  },
+  {
+    "id": "comp-jane-street-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 69,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-jane-street-merge-k-sorted-lists",
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "acceptance": "60.8%",
+    "frequency": 68,
+    "topics": [
+      "Linked List",
+      "Divide and Conquer",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Tournament Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-jane-street-median-of-two-sorted-arrays",
+    "slug": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "Hard",
+    "acceptance": "47.9%",
+    "frequency": 67,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+    }
+  },
+  {
+    "id": "comp-jane-street-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 66,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-jane-street-largest-rectangle-in-histogram",
+    "slug": "largest-rectangle-in-histogram",
+    "title": "Largest Rectangle in Histogram",
+    "difficulty": "Hard",
+    "acceptance": "51.1%",
+    "frequency": 65,
+    "topics": [
+      "Array",
+      "Stack",
+      "Monotonic Stack",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+    }
+  },
+  {
+    "id": "comp-jane-street-basic-calculator-iii",
+    "slug": "basic-calculator-iii",
+    "title": "Basic Calculator III",
+    "difficulty": "Hard",
+    "acceptance": "53.6%",
+    "frequency": 64,
+    "topics": [
+      "Math",
+      "String",
+      "Stack",
+      "Recursion"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/basic-calculator-iii/"
+    }
+  },
+  {
+    "id": "comp-jane-street-serialize-and-deserialize-binary-tree",
+    "slug": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "acceptance": "61.3%",
+    "frequency": 63,
+    "topics": [
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Design",
+      "Binary Tree"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-jane-street-evaluate-division",
+    "slug": "evaluate-division",
+    "title": "Evaluate Division",
+    "difficulty": "Medium",
+    "acceptance": "64.4%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Graph Theory",
+      "Shortest Path",
+      "Bellman–Ford Algorithm",
+      "Floyd–Warshall Algorithm"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/evaluate-division/"
+    }
+  }
+]

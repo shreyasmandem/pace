@@ -1,1 +1,82 @@
-[{"id":"comp-delhivery-consecutive-numbers","slug":"consecutive-numbers","title":"Consecutive Numbers","difficulty":"Medium","acceptance":"49.7%","frequency":100,"topics":["Database"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/consecutive-numbers/"}},{"id":"comp-delhivery-maximum-product-subarray","slug":"maximum-product-subarray","title":"Maximum Product Subarray","difficulty":"Medium","acceptance":"37.2%","frequency":100,"topics":["Array","Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/maximum-product-subarray/"}},{"id":"comp-delhivery-search-in-rotated-sorted-array","slug":"search-in-rotated-sorted-array","title":"Search in Rotated Sorted Array","difficulty":"Medium","acceptance":"45.8%","frequency":100,"topics":["Array","Binary Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/search-in-rotated-sorted-array/"}},{"id":"comp-delhivery-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":100,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}}]
+[
+  {
+    "id": "comp-delhivery-consecutive-numbers",
+    "slug": "consecutive-numbers",
+    "title": "Consecutive Numbers",
+    "difficulty": "Medium",
+    "acceptance": "49.7%",
+    "frequency": 100,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/consecutive-numbers/"
+    }
+  },
+  {
+    "id": "comp-delhivery-integer-to-english-words",
+    "slug": "integer-to-english-words",
+    "title": "Integer to English Words",
+    "difficulty": "Hard",
+    "acceptance": "35.1%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "String",
+      "Recursion"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/integer-to-english-words/"
+    }
+  },
+  {
+    "id": "comp-delhivery-maximum-product-subarray",
+    "slug": "maximum-product-subarray",
+    "title": "Maximum Product Subarray",
+    "difficulty": "Medium",
+    "acceptance": "37.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-product-subarray/"
+    }
+  },
+  {
+    "id": "comp-delhivery-search-in-rotated-sorted-array",
+    "slug": "search-in-rotated-sorted-array",
+    "title": "Search in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "acceptance": "45.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-delhivery-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  }
+]

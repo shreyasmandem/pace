@@ -1,1 +1,34 @@
-[{"id":"comp-hotstar-house-robber","slug":"house-robber","title":"House Robber","difficulty":"Medium","acceptance":"53.7%","frequency":100,"topics":["Array","Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/house-robber/"}},{"id":"comp-hotstar-three-equal-parts","slug":"three-equal-parts","title":"Three Equal Parts","difficulty":"Hard","acceptance":"41.9%","frequency":100,"topics":["Array","Math"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/three-equal-parts/"}}]
+[
+  {
+    "id": "comp-hotstar-three-equal-parts",
+    "slug": "three-equal-parts",
+    "title": "Three Equal Parts",
+    "difficulty": "Hard",
+    "acceptance": "41.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/three-equal-parts/"
+    }
+  },
+  {
+    "id": "comp-hotstar-house-robber",
+    "slug": "house-robber",
+    "title": "House Robber",
+    "difficulty": "Medium",
+    "acceptance": "53.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/house-robber/"
+    }
+  }
+]

@@ -1,1 +1,18 @@
-[{"id":"comp-avalara-abbreviating-the-product-of-a-range","slug":"abbreviating-the-product-of-a-range","title":"Abbreviating the Product of a Range","difficulty":"Hard","acceptance":"24.7%","frequency":100,"topics":["Math","Number Theory"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/abbreviating-the-product-of-a-range/"}}]
+[
+  {
+    "id": "comp-avalara-abbreviating-the-product-of-a-range",
+    "slug": "abbreviating-the-product-of-a-range",
+    "title": "Abbreviating the Product of a Range",
+    "difficulty": "Hard",
+    "acceptance": "24.7%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Number Theory"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/abbreviating-the-product-of-a-range/"
+    }
+  }
+]

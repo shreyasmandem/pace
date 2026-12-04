@@ -1,1 +1,56 @@
-[{"id":"comp-deltax-bus-routes","slug":"bus-routes","title":"Bus Routes","difficulty":"Hard","acceptance":"47.6%","frequency":100,"topics":["Array","Hash Table","Breadth-First Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/bus-routes/"}},{"id":"comp-deltax-roman-to-integer","slug":"roman-to-integer","title":"Roman to Integer","difficulty":"Easy","acceptance":"67.3%","frequency":100,"topics":["Hash Table","Math","String"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/roman-to-integer/"}},{"id":"comp-deltax-different-ways-to-add-parentheses","slug":"different-ways-to-add-parentheses","title":"Different Ways to Add Parentheses","difficulty":"Medium","acceptance":"73.8%","frequency":89.2,"topics":["Math","String","Dynamic Programming","Recursion","Memoization","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/different-ways-to-add-parentheses/"}}]
+[
+  {
+    "id": "comp-deltax-bus-routes",
+    "slug": "bus-routes",
+    "title": "Bus Routes",
+    "difficulty": "Hard",
+    "acceptance": "47.6%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Breadth-First Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/bus-routes/"
+    }
+  },
+  {
+    "id": "comp-deltax-roman-to-integer",
+    "slug": "roman-to-integer",
+    "title": "Roman to Integer",
+    "difficulty": "Easy",
+    "acceptance": "67.3%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Math",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/roman-to-integer/"
+    }
+  },
+  {
+    "id": "comp-deltax-different-ways-to-add-parentheses",
+    "slug": "different-ways-to-add-parentheses",
+    "title": "Different Ways to Add Parentheses",
+    "difficulty": "Medium",
+    "acceptance": "73.8%",
+    "frequency": 89.2,
+    "topics": [
+      "Math",
+      "String",
+      "Dynamic Programming",
+      "Recursion",
+      "Memoization",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/different-ways-to-add-parentheses/"
+    }
+  }
+]

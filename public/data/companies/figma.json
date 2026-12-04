@@ -1,0 +1,571 @@
+[
+  {
+    "id": "comp-figma-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "52.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-figma-design-a-text-editor",
+    "slug": "design-a-text-editor",
+    "title": "Design a Text Editor",
+    "difficulty": "Hard",
+    "acceptance": "52.2%",
+    "frequency": 86,
+    "topics": [
+      "Linked List",
+      "String",
+      "Stack",
+      "Design",
+      "Simulation",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-a-text-editor/"
+    }
+  },
+  {
+    "id": "comp-figma-design-browser-history",
+    "slug": "design-browser-history",
+    "title": "Design Browser History",
+    "difficulty": "Medium",
+    "acceptance": "78.6%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Linked List",
+      "Stack",
+      "Design",
+      "Doubly-Linked List",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-browser-history/"
+    }
+  },
+  {
+    "id": "comp-figma-snapshot-array",
+    "slug": "snapshot-array",
+    "title": "Snapshot Array",
+    "difficulty": "Medium",
+    "acceptance": "36.8%",
+    "frequency": 84,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Binary Search",
+      "Design",
+      "Persistent Data Structure"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/snapshot-array/"
+    }
+  },
+  {
+    "id": "comp-figma-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 83,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-figma-rectangle-area",
+    "slug": "rectangle-area",
+    "title": "Rectangle Area",
+    "difficulty": "Medium",
+    "acceptance": "50.4%",
+    "frequency": 82,
+    "topics": [
+      "Math",
+      "Geometry"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rectangle-area/"
+    }
+  },
+  {
+    "id": "comp-figma-rectangle-area-ii",
+    "slug": "rectangle-area-ii",
+    "title": "Rectangle Area II",
+    "difficulty": "Hard",
+    "acceptance": "56.9%",
+    "frequency": 81,
+    "topics": [
+      "Array",
+      "Segment Tree",
+      "Sweep Line",
+      "Ordered Set"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rectangle-area-ii/"
+    }
+  },
+  {
+    "id": "comp-figma-rectangle-overlap",
+    "slug": "rectangle-overlap",
+    "title": "Rectangle Overlap",
+    "difficulty": "Easy",
+    "acceptance": "53.5%",
+    "frequency": 80,
+    "topics": [
+      "Math",
+      "Geometry"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rectangle-overlap/"
+    }
+  },
+  {
+    "id": "comp-figma-the-skyline-problem",
+    "slug": "the-skyline-problem",
+    "title": "The Skyline Problem",
+    "difficulty": "Hard",
+    "acceptance": "46.2%",
+    "frequency": 79,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Binary Indexed Tree",
+      "Segment Tree",
+      "Sweep Line",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Ordered Set"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/the-skyline-problem/"
+    }
+  },
+  {
+    "id": "comp-figma-insert-interval",
+    "slug": "insert-interval",
+    "title": "Insert Interval",
+    "difficulty": "Hard",
+    "acceptance": "46.2%",
+    "frequency": 77,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-interval/"
+    }
+  },
+  {
+    "id": "comp-figma-range-module",
+    "slug": "range-module",
+    "title": "Range Module",
+    "difficulty": "Hard",
+    "acceptance": "45.6%",
+    "frequency": 76,
+    "topics": [
+      "Design",
+      "Segment Tree",
+      "Ordered Set"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/range-module/"
+    }
+  },
+  {
+    "id": "comp-figma-my-calendar-ii",
+    "slug": "my-calendar-ii",
+    "title": "My Calendar II",
+    "difficulty": "Medium",
+    "acceptance": "63.6%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Design",
+      "Segment Tree",
+      "Prefix Sum",
+      "Ordered Set"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/my-calendar-ii/"
+    }
+  },
+  {
+    "id": "comp-figma-serialize-and-deserialize-n-ary-tree",
+    "slug": "serialize-and-deserialize-n-ary-tree",
+    "title": "Serialize and Deserialize N-ary Tree",
+    "difficulty": "Hard",
+    "acceptance": "69.0%",
+    "frequency": 74,
+    "topics": [
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/"
+    }
+  },
+  {
+    "id": "comp-figma-serialize-and-deserialize-binary-tree",
+    "slug": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "acceptance": "61.3%",
+    "frequency": 73,
+    "topics": [
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Design",
+      "Binary Tree"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-figma-lowest-common-ancestor-of-a-binary-tree",
+    "slug": "lowest-common-ancestor-of-a-binary-tree",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "70.3%",
+    "frequency": 72,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree",
+      "Binary Lifting",
+      "Lowest Common Ancestor"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-figma-flatten-nested-list-iterator",
+    "slug": "flatten-nested-list-iterator",
+    "title": "Flatten Nested List Iterator",
+    "difficulty": "Medium",
+    "acceptance": "65.9%",
+    "frequency": 71,
+    "topics": [
+      "Stack",
+      "Tree",
+      "Depth-First Search",
+      "Design",
+      "Queue",
+      "Iterator"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/flatten-nested-list-iterator/"
+    }
+  },
+  {
+    "id": "comp-figma-mini-parser",
+    "slug": "mini-parser",
+    "title": "Mini Parser",
+    "difficulty": "Medium",
+    "acceptance": "44.0%",
+    "frequency": 70,
+    "topics": [
+      "String",
+      "Stack",
+      "Depth-First Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/mini-parser/"
+    }
+  },
+  {
+    "id": "comp-figma-decode-string",
+    "slug": "decode-string",
+    "title": "Decode String",
+    "difficulty": "Medium",
+    "acceptance": "63.4%",
+    "frequency": 69,
+    "topics": [
+      "String",
+      "Stack",
+      "Recursion"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/decode-string/"
+    }
+  },
+  {
+    "id": "comp-figma-basic-calculator-iii",
+    "slug": "basic-calculator-iii",
+    "title": "Basic Calculator III",
+    "difficulty": "Hard",
+    "acceptance": "53.6%",
+    "frequency": 68,
+    "topics": [
+      "Math",
+      "String",
+      "Stack",
+      "Recursion"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/basic-calculator-iii/"
+    }
+  },
+  {
+    "id": "comp-figma-text-justification",
+    "slug": "text-justification",
+    "title": "Text Justification",
+    "difficulty": "Medium",
+    "acceptance": "52.5%",
+    "frequency": 67,
+    "topics": [
+      "Array",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/text-justification/"
+    }
+  },
+  {
+    "id": "comp-figma-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 66,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-figma-implement-trie-prefix-tree",
+    "slug": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Medium",
+    "acceptance": "70.2%",
+    "frequency": 65,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+    }
+  },
+  {
+    "id": "comp-figma-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule Ii",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 64,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-figma-clone-graph",
+    "slug": "clone-graph",
+    "title": "Clone Graph",
+    "difficulty": "Medium",
+    "acceptance": "66.4%",
+    "frequency": 63,
+    "topics": [
+      "Hash Table",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/clone-graph/"
+    }
+  },
+  {
+    "id": "comp-figma-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 62,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  },
+  {
+    "id": "comp-figma-flood-fill",
+    "slug": "flood-fill",
+    "title": "Flood Fill",
+    "difficulty": "Medium",
+    "acceptance": "69.0%",
+    "frequency": 61,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/flood-fill/"
+    }
+  },
+  {
+    "id": "comp-figma-edit-distance",
+    "slug": "edit-distance",
+    "title": "Edit Distance",
+    "difficulty": "Hard",
+    "acceptance": "61.5%",
+    "frequency": 60,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/edit-distance/"
+    }
+  },
+  {
+    "id": "comp-figma-word-break",
+    "slug": "word-break",
+    "title": "Word Break",
+    "difficulty": "Medium",
+    "acceptance": "50.0%",
+    "frequency": 59,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Dynamic Programming",
+      "Trie",
+      "Memoization",
+      "Brute-Force Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-break/"
+    }
+  },
+  {
+    "id": "comp-figma-insert-delete-getrandom-o1",
+    "slug": "insert-delete-getrandom-o1",
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "acceptance": "55.6%",
+    "frequency": 58,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Design",
+      "Randomized"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/"
+    }
+  },
+  {
+    "id": "comp-figma-design-in-memory-file-system",
+    "slug": "design-in-memory-file-system",
+    "title": "Design In-Memory File System",
+    "difficulty": "Hard",
+    "acceptance": "48.3%",
+    "frequency": 57,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-in-memory-file-system/"
+    }
+  },
+  {
+    "id": "comp-figma-accounts-merge",
+    "slug": "accounts-merge",
+    "title": "Accounts Merge",
+    "difficulty": "Medium",
+    "acceptance": "62.2%",
+    "frequency": 56,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/accounts-merge/"
+    }
+  }
+]

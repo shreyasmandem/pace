@@ -1,1 +1,295 @@
-[{"id":"comp-zscaler-apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k","slug":"apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k","title":"Apply Operations to Make Sum of Array Greater Than or Equal to k","difficulty":"Medium","acceptance":"44.5%","frequency":100,"topics":["Math","Greedy","Enumeration"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k/"}},{"id":"comp-zscaler-integer-to-english-words","slug":"integer-to-english-words","title":"Integer to English Words","difficulty":"Hard","acceptance":"35.3%","frequency":100,"topics":["Math","String","Recursion"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/integer-to-english-words/"}},{"id":"comp-zscaler-minimum-replacements-to-sort-the-array","slug":"minimum-replacements-to-sort-the-array","title":"Minimum Replacements to Sort the Array","difficulty":"Hard","acceptance":"53.0%","frequency":100,"topics":["Array","Math","Greedy"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-replacements-to-sort-the-array/"}},{"id":"comp-zscaler-optimal-account-balancing","slug":"optimal-account-balancing","title":"Optimal Account Balancing","difficulty":"Hard","acceptance":"50.9%","frequency":100,"topics":["Array","Dynamic Programming","Backtracking","Bit Manipulation","Bitmask"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/optimal-account-balancing/"}},{"id":"comp-zscaler-day-of-the-year","slug":"day-of-the-year","title":"Day of the Year","difficulty":"Easy","acceptance":"50.8%","frequency":97.1,"topics":["Math","String"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/day-of-the-year/"}},{"id":"comp-zscaler-largest-number-after-digit-swaps-by-parity","slug":"largest-number-after-digit-swaps-by-parity","title":"Largest Number After Digit Swaps by Parity","difficulty":"Easy","acceptance":"65.8%","frequency":97.1,"topics":["Sorting","Heap (Priority Queue)"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/largest-number-after-digit-swaps-by-parity/"}},{"id":"comp-zscaler-maximum-strong-pair-xor-i","slug":"maximum-strong-pair-xor-i","title":"Maximum Strong Pair XOR I","difficulty":"Easy","acceptance":"76.0%","frequency":97.1,"topics":["Array","Hash Table","Bit Manipulation","Trie","Sliding Window"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximum-strong-pair-xor-i/"}},{"id":"comp-zscaler-maximum-strong-pair-xor-ii","slug":"maximum-strong-pair-xor-ii","title":"Maximum Strong Pair XOR II","difficulty":"Hard","acceptance":"33.3%","frequency":97.1,"topics":["Array","Hash Table","Bit Manipulation","Trie","Sliding Window"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximum-strong-pair-xor-ii/"}},{"id":"comp-zscaler-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":86.3,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-zscaler-minimum-increment-to-make-array-unique","slug":"minimum-increment-to-make-array-unique","title":"Minimum Increment to Make Array Unique","difficulty":"Medium","acceptance":"60.9%","frequency":86.3,"topics":["Array","Greedy","Sorting","Counting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-increment-to-make-array-unique/"}},{"id":"comp-zscaler-set-matrix-zeroes","slug":"set-matrix-zeroes","title":"Set Matrix Zeroes","difficulty":"Medium","acceptance":"63.8%","frequency":86.3,"topics":["Array","Hash Table","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/set-matrix-zeroes/"}},{"id":"comp-zscaler-contains-duplicate","slug":"contains-duplicate","title":"Contains Duplicate","difficulty":"Easy","acceptance":"64.8%","frequency":75.4,"topics":["Array","Hash Table","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/contains-duplicate/"}},{"id":"comp-zscaler-number-of-divisible-triplet-sums","slug":"number-of-divisible-triplet-sums","title":"Number of Divisible Triplet Sums","difficulty":"Medium","acceptance":"67.6%","frequency":75.4,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/number-of-divisible-triplet-sums/"}},{"id":"comp-zscaler-reverse-nodes-in-k-group","slug":"reverse-nodes-in-k-group","title":"Reverse Nodes in k-Group","difficulty":"Hard","acceptance":"67.5%","frequency":75.4,"topics":["Linked List","Recursion"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/reverse-nodes-in-k-group/"}},{"id":"comp-zscaler-search-in-rotated-sorted-array","slug":"search-in-rotated-sorted-array","title":"Search in Rotated Sorted Array","difficulty":"Medium","acceptance":"45.8%","frequency":75.4,"topics":["Array","Binary Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/search-in-rotated-sorted-array/"}},{"id":"comp-zscaler-word-ladder","slug":"word-ladder","title":"Word Ladder","difficulty":"Hard","acceptance":"46.8%","frequency":75.4,"topics":["Hash Table","String","Breadth-First Search","Bidirectional Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/word-ladder/"}},{"id":"comp-zscaler-robot-bounded-in-circle","slug":"robot-bounded-in-circle","title":"Robot Bounded In Circle","difficulty":"Medium","acceptance":"56.7%","frequency":72.1,"topics":["Math","String","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/robot-bounded-in-circle/"}}]
+[
+  {
+    "id": "comp-zscaler-integer-to-english-words",
+    "slug": "integer-to-english-words",
+    "title": "Integer to English Words",
+    "difficulty": "Hard",
+    "acceptance": "35.3%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "String",
+      "Recursion"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/integer-to-english-words/"
+    }
+  },
+  {
+    "id": "comp-zscaler-apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k",
+    "slug": "apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k",
+    "title": "Apply Operations to Make Sum of Array Greater Than or Equal to k",
+    "difficulty": "Medium",
+    "acceptance": "44.5%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Greedy",
+      "Enumeration"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k/"
+    }
+  },
+  {
+    "id": "comp-zscaler-day-of-the-year",
+    "slug": "day-of-the-year",
+    "title": "Day of the Year",
+    "difficulty": "Easy",
+    "acceptance": "50.8%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/day-of-the-year/"
+    }
+  },
+  {
+    "id": "comp-zscaler-largest-number-after-digit-swaps-by-parity",
+    "slug": "largest-number-after-digit-swaps-by-parity",
+    "title": "Largest Number After Digit Swaps by Parity",
+    "difficulty": "Easy",
+    "acceptance": "65.8%",
+    "frequency": 100,
+    "topics": [
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/largest-number-after-digit-swaps-by-parity/"
+    }
+  },
+  {
+    "id": "comp-zscaler-maximum-strong-pair-xor-i",
+    "slug": "maximum-strong-pair-xor-i",
+    "title": "Maximum Strong Pair XOR I",
+    "difficulty": "Easy",
+    "acceptance": "76.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Bit Manipulation",
+      "Trie",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-strong-pair-xor-i/"
+    }
+  },
+  {
+    "id": "comp-zscaler-maximum-strong-pair-xor-ii",
+    "slug": "maximum-strong-pair-xor-ii",
+    "title": "Maximum Strong Pair XOR II",
+    "difficulty": "Hard",
+    "acceptance": "33.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Bit Manipulation",
+      "Trie",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-strong-pair-xor-ii/"
+    }
+  },
+  {
+    "id": "comp-zscaler-minimum-replacements-to-sort-the-array",
+    "slug": "minimum-replacements-to-sort-the-array",
+    "title": "Minimum Replacements to Sort the Array",
+    "difficulty": "Hard",
+    "acceptance": "53.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Math",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-replacements-to-sort-the-array/"
+    }
+  },
+  {
+    "id": "comp-zscaler-optimal-account-balancing",
+    "slug": "optimal-account-balancing",
+    "title": "Optimal Account Balancing",
+    "difficulty": "Hard",
+    "acceptance": "50.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Backtracking",
+      "Bit Manipulation",
+      "Bitmask"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/optimal-account-balancing/"
+    }
+  },
+  {
+    "id": "comp-zscaler-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 86.3,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-zscaler-minimum-increment-to-make-array-unique",
+    "slug": "minimum-increment-to-make-array-unique",
+    "title": "Minimum Increment to Make Array Unique",
+    "difficulty": "Medium",
+    "acceptance": "60.9%",
+    "frequency": 86.3,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-increment-to-make-array-unique/"
+    }
+  },
+  {
+    "id": "comp-zscaler-set-matrix-zeroes",
+    "slug": "set-matrix-zeroes",
+    "title": "Set Matrix Zeroes",
+    "difficulty": "Medium",
+    "acceptance": "63.8%",
+    "frequency": 86.3,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/set-matrix-zeroes/"
+    }
+  },
+  {
+    "id": "comp-zscaler-number-of-divisible-triplet-sums",
+    "slug": "number-of-divisible-triplet-sums",
+    "title": "Number of Divisible Triplet Sums",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 75.4,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-divisible-triplet-sums/"
+    }
+  },
+  {
+    "id": "comp-zscaler-word-ladder",
+    "slug": "word-ladder",
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "acceptance": "46.8%",
+    "frequency": 75.4,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Breadth-First Search",
+      "Bidirectional Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-ladder/"
+    }
+  },
+  {
+    "id": "comp-zscaler-contains-duplicate",
+    "slug": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "difficulty": "Easy",
+    "acceptance": "64.8%",
+    "frequency": 75.4,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sorting"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/contains-duplicate/"
+    }
+  },
+  {
+    "id": "comp-zscaler-reverse-nodes-in-k-group",
+    "slug": "reverse-nodes-in-k-group",
+    "title": "Reverse Nodes in k-Group",
+    "difficulty": "Hard",
+    "acceptance": "67.5%",
+    "frequency": 75.4,
+    "topics": [
+      "Linked List",
+      "Recursion"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-nodes-in-k-group/"
+    }
+  },
+  {
+    "id": "comp-zscaler-search-in-rotated-sorted-array",
+    "slug": "search-in-rotated-sorted-array",
+    "title": "Search in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "acceptance": "45.8%",
+    "frequency": 75.4,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-zscaler-robot-bounded-in-circle",
+    "slug": "robot-bounded-in-circle",
+    "title": "Robot Bounded In Circle",
+    "difficulty": "Medium",
+    "acceptance": "56.7%",
+    "frequency": 72.1,
+    "topics": [
+      "Math",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/robot-bounded-in-circle/"
+    }
+  }
+]

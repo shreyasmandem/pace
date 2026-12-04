@@ -1,1 +1,544 @@
-[{"id":"comp-optiver-design-circular-queue","slug":"design-circular-queue","title":"Design Circular Queue","difficulty":"Medium","acceptance":"55.7%","frequency":100,"topics":["Array","Linked List","Design","Queue"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/design-circular-queue/"}},{"id":"comp-optiver-design-skiplist","slug":"design-skiplist","title":"Design Skiplist","difficulty":"Hard","acceptance":"59.7%","frequency":100,"topics":["Linked List","Design"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/design-skiplist/"}},{"id":"comp-optiver-design-order-management-system","slug":"design-order-management-system","title":"Design Order Management System","difficulty":"Medium","acceptance":"79.3%","frequency":88,"topics":["Hash Table","Design"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/design-order-management-system/"}},{"id":"comp-optiver-number-of-days-between-two-dates","slug":"number-of-days-between-two-dates","title":"Number of Days Between Two Dates","difficulty":"Easy","acceptance":"53.8%","frequency":79.5,"topics":["Math","String"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/number-of-days-between-two-dates/"}},{"id":"comp-optiver-best-time-to-buy-and-sell-stock","slug":"best-time-to-buy-and-sell-stock","title":"Best Time to Buy and Sell Stock","difficulty":"Easy","acceptance":"57.5%","frequency":78.1,"topics":["Array","Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"}},{"id":"comp-optiver-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":78.1,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-optiver-best-time-to-buy-and-sell-stock-ii","slug":"best-time-to-buy-and-sell-stock-ii","title":"Best Time to Buy and Sell Stock II","difficulty":"Medium","acceptance":"71.8%","frequency":63.2,"topics":["Array","Dynamic Programming","Greedy"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"}}]
+[
+  {
+    "id": "comp-optiver-design-skiplist",
+    "slug": "design-skiplist",
+    "title": "Design Skiplist",
+    "difficulty": "Hard",
+    "acceptance": "59.7%",
+    "frequency": 100,
+    "topics": [
+      "Linked List",
+      "Design"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-skiplist/"
+    }
+  },
+  {
+    "id": "comp-optiver-design-circular-queue",
+    "slug": "design-circular-queue",
+    "title": "Design Circular Queue",
+    "difficulty": "Medium",
+    "acceptance": "55.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Linked List",
+      "Design",
+      "Queue"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-circular-queue/"
+    }
+  },
+  {
+    "id": "comp-optiver-number-of-days-between-two-dates",
+    "slug": "number-of-days-between-two-dates",
+    "title": "Number of Days Between Two Dates",
+    "difficulty": "Easy",
+    "acceptance": "53.8%",
+    "frequency": 88,
+    "topics": [
+      "Math",
+      "String"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-days-between-two-dates/"
+    }
+  },
+  {
+    "id": "comp-optiver-design-order-management-system",
+    "slug": "design-order-management-system",
+    "title": "Design Order Management System",
+    "difficulty": "Medium",
+    "acceptance": "79.3%",
+    "frequency": 88,
+    "topics": [
+      "Hash Table",
+      "Design"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-order-management-system/"
+    }
+  },
+  {
+    "id": "comp-optiver-number-of-orders-in-the-backlog",
+    "slug": "number-of-orders-in-the-backlog",
+    "title": "Number of Orders in the Backlog",
+    "difficulty": "Medium",
+    "acceptance": "54.8%",
+    "frequency": 86,
+    "topics": [
+      "Array",
+      "Heap (Priority Queue)",
+      "Simulation"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-orders-in-the-backlog/"
+    }
+  },
+  {
+    "id": "comp-optiver-stock-price-fluctuation",
+    "slug": "stock-price-fluctuation",
+    "title": "Stock Price Fluctuation",
+    "difficulty": "Medium",
+    "acceptance": "49.5%",
+    "frequency": 85,
+    "topics": [
+      "Hash Table",
+      "Design",
+      "Heap (Priority Queue)",
+      "Data Stream",
+      "Ordered Set"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/stock-price-fluctuation/"
+    }
+  },
+  {
+    "id": "comp-optiver-online-stock-span",
+    "slug": "online-stock-span",
+    "title": "Online Stock Span",
+    "difficulty": "Medium",
+    "acceptance": "69.9%",
+    "frequency": 84,
+    "topics": [
+      "Stack",
+      "Design",
+      "Monotonic Stack",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/online-stock-span/"
+    }
+  },
+  {
+    "id": "comp-optiver-lfu-cache",
+    "slug": "lfu-cache",
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "acceptance": "50.5%",
+    "frequency": 82,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lfu-cache/"
+    }
+  },
+  {
+    "id": "comp-optiver-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 81,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-optiver-design-hit-counter",
+    "slug": "design-hit-counter",
+    "title": "Design Hit Counter",
+    "difficulty": "Medium",
+    "acceptance": "69.8%",
+    "frequency": 80,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Design",
+      "Queue",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-hit-counter/"
+    }
+  },
+  {
+    "id": "comp-optiver-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 79,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-optiver-best-time-to-buy-and-sell-stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "acceptance": "57.5%",
+    "frequency": 78.1,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    }
+  },
+  {
+    "id": "comp-optiver-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 78.1,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-optiver-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.4%",
+    "frequency": 78,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  },
+  {
+    "id": "comp-optiver-merge-k-sorted-lists",
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "acceptance": "60.8%",
+    "frequency": 77,
+    "topics": [
+      "Linked List",
+      "Divide and Conquer",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Tournament Sort"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-optiver-top-k-frequent-elements",
+    "slug": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 76,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting",
+      "Quickselect"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/"
+    }
+  },
+  {
+    "id": "comp-optiver-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-optiver-meeting-rooms-ii",
+    "slug": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "difficulty": "Medium",
+    "acceptance": "52.8%",
+    "frequency": 74,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/"
+    }
+  },
+  {
+    "id": "comp-optiver-best-time-to-buy-and-sell-stock-iii",
+    "slug": "best-time-to-buy-and-sell-stock-iii",
+    "title": "Best Time to Buy and Sell Stock III",
+    "difficulty": "Hard",
+    "acceptance": "55.0%",
+    "frequency": 73,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/"
+    }
+  },
+  {
+    "id": "comp-optiver-best-time-to-buy-and-sell-stock-iv",
+    "slug": "best-time-to-buy-and-sell-stock-iv",
+    "title": "Best Time to Buy and Sell Stock IV",
+    "difficulty": "Hard",
+    "acceptance": "51.6%",
+    "frequency": 72,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/"
+    }
+  },
+  {
+    "id": "comp-optiver-task-scheduler",
+    "slug": "task-scheduler",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "acceptance": "64.0%",
+    "frequency": 71,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Counting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/task-scheduler/"
+    }
+  },
+  {
+    "id": "comp-optiver-design-underground-system",
+    "slug": "design-underground-system",
+    "title": "Design Underground System",
+    "difficulty": "Medium",
+    "acceptance": "74.7%",
+    "frequency": 69,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-underground-system/"
+    }
+  },
+  {
+    "id": "comp-optiver-insert-delete-getrandom-o1",
+    "slug": "insert-delete-getrandom-o1",
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "acceptance": "55.6%",
+    "frequency": 68,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Design",
+      "Randomized"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/"
+    }
+  },
+  {
+    "id": "comp-optiver-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule Ii",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 67,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-optiver-network-delay-time",
+    "slug": "network-delay-time",
+    "title": "Network Delay Time",
+    "difficulty": "Medium",
+    "acceptance": "61.8%",
+    "frequency": 66,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Heap (Priority Queue)",
+      "Shortest Path",
+      "Dijkstra's Algorithm"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/network-delay-time/"
+    }
+  },
+  {
+    "id": "comp-optiver-cheapest-flights-within-k-stops",
+    "slug": "cheapest-flights-within-k-stops",
+    "title": "Cheapest Flights Within K Stops",
+    "difficulty": "Medium",
+    "acceptance": "42.7%",
+    "frequency": 65,
+    "topics": [
+      "Dynamic Programming",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Heap (Priority Queue)",
+      "Shortest Path"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+    }
+  },
+  {
+    "id": "comp-optiver-subarray-sum-equals-k",
+    "slug": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "acceptance": "48.4%",
+    "frequency": 64,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/"
+    }
+  },
+  {
+    "id": "comp-optiver-best-time-to-buy-and-sell-stock-ii",
+    "slug": "best-time-to-buy-and-sell-stock-ii",
+    "title": "Best Time to Buy and Sell Stock II",
+    "difficulty": "Medium",
+    "acceptance": "71.8%",
+    "frequency": 63.2,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Greedy"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+    }
+  },
+  {
+    "id": "comp-optiver-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-optiver-median-of-two-sorted-arrays",
+    "slug": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "Hard",
+    "acceptance": "47.9%",
+    "frequency": 62,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+    }
+  }
+]

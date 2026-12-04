@@ -1,0 +1,106 @@
+[
+  {
+    "id": "comp-verizon-convert-json-string-to-object",
+    "slug": "convert-json-string-to-object",
+    "title": "Convert JSON String to Object",
+    "difficulty": "Hard",
+    "acceptance": "62.2%",
+    "frequency": 100,
+    "topics": [
+      "JavaScript"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/convert-json-string-to-object/"
+    }
+  },
+  {
+    "id": "comp-verizon-design-most-recently-used-queue",
+    "slug": "design-most-recently-used-queue",
+    "title": "Design Most Recently Used Queue",
+    "difficulty": "Medium",
+    "acceptance": "78.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Linked List",
+      "Divide and Conquer",
+      "Design",
+      "Simulation",
+      "Doubly-Linked List",
+      "Sqrt Decomposition",
+      "Treap",
+      "Splay Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-most-recently-used-queue/"
+    }
+  },
+  {
+    "id": "comp-verizon-sort-matrix-by-diagonals",
+    "slug": "sort-matrix-by-diagonals",
+    "title": "Sort Matrix by Diagonals",
+    "difficulty": "Medium",
+    "acceptance": "84.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sort-matrix-by-diagonals/"
+    }
+  },
+  {
+    "id": "comp-verizon-get-maximum-in-generated-array",
+    "slug": "get-maximum-in-generated-array",
+    "title": "Get Maximum in Generated Array",
+    "difficulty": "Easy",
+    "acceptance": "51.6%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/get-maximum-in-generated-array/"
+    }
+  },
+  {
+    "id": "comp-verizon-daily-temperatures",
+    "slug": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "difficulty": "Medium",
+    "acceptance": "68.9%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/daily-temperatures/"
+    }
+  },
+  {
+    "id": "comp-verizon-move-zeroes",
+    "slug": "move-zeroes",
+    "title": "Move Zeroes",
+    "difficulty": "Easy",
+    "acceptance": "64.1%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Two Pointers"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/move-zeroes/"
+    }
+  }
+]

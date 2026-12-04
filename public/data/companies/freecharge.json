@@ -1,1 +1,53 @@
-[{"id":"comp-freecharge-house-robber","slug":"house-robber","title":"House Robber","difficulty":"Medium","acceptance":"53.7%","frequency":100,"topics":["Array","Dynamic Programming"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/house-robber/"}},{"id":"comp-freecharge-longest-substring-without-repeating-characters","slug":"longest-substring-without-repeating-characters","title":"Longest Substring Without Repeating Characters","difficulty":"Medium","acceptance":"40.0%","frequency":100,"topics":["Hash Table","String","Sliding Window"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-substring-without-repeating-characters/"}},{"id":"comp-freecharge-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":100,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}}]
+[
+  {
+    "id": "comp-freecharge-house-robber",
+    "slug": "house-robber",
+    "title": "House Robber",
+    "difficulty": "Medium",
+    "acceptance": "53.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/house-robber/"
+    }
+  },
+  {
+    "id": "comp-freecharge-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "40.0%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-freecharge-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  }
+]

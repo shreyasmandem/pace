@@ -1,1 +1,51 @@
-[{"id":"comp-zalando-merge-intervals","slug":"merge-intervals","title":"Merge Intervals","difficulty":"Medium","acceptance":"53.0%","frequency":100,"topics":["Array","Sorting","Quicksort"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/merge-intervals/"}},{"id":"comp-zalando-string-without-aaa-or-bbb","slug":"string-without-aaa-or-bbb","title":"String Without AAA or BBB","difficulty":"Medium","acceptance":"45.8%","frequency":100,"topics":["String","Greedy"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/string-without-aaa-or-bbb/"}}]
+[
+  {
+    "id": "comp-zalando-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-zalando-string-without-aaa-or-bbb",
+    "slug": "string-without-aaa-or-bbb",
+    "title": "String Without AAA or BBB",
+    "difficulty": "Medium",
+    "acceptance": "45.8%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/string-without-aaa-or-bbb/"
+    }
+  },
+  {
+    "id": "comp-zalando-lemonade-change",
+    "slug": "lemonade-change",
+    "title": "Lemonade Change",
+    "difficulty": "Easy",
+    "acceptance": "59.3%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lemonade-change/"
+    }
+  }
+]

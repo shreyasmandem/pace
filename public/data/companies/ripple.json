@@ -1,1 +1,138 @@
-[{"id":"comp-ripple-merge-intervals","slug":"merge-intervals","title":"Merge Intervals","difficulty":"Medium","acceptance":"53.0%","frequency":100,"topics":["Array","Sorting","Quicksort"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/merge-intervals/"}},{"id":"comp-ripple-basic-calculator","slug":"basic-calculator","title":"Basic Calculator","difficulty":"Hard","acceptance":"47.3%","frequency":89,"topics":["Math","String","Stack","Recursion"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/basic-calculator/"}},{"id":"comp-ripple-car-fleet","slug":"car-fleet","title":"Car Fleet","difficulty":"Medium","acceptance":"55.8%","frequency":89,"topics":["Array","Stack","Sorting","Monotonic Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/car-fleet/"}},{"id":"comp-ripple-koko-eating-bananas","slug":"koko-eating-bananas","title":"Koko Eating Bananas","difficulty":"Medium","acceptance":"50.7%","frequency":89,"topics":["Array","Binary Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/koko-eating-bananas/"}},{"id":"comp-ripple-remove-all-adjacent-duplicates-in-string","slug":"remove-all-adjacent-duplicates-in-string","title":"Remove All Adjacent Duplicates In String","difficulty":"Easy","acceptance":"74.3%","frequency":89,"topics":["String","Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/"}},{"id":"comp-ripple-string-compression","slug":"string-compression","title":"String Compression","difficulty":"Medium","acceptance":"61.0%","frequency":89,"topics":["Two Pointers","String"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/string-compression/"}}]
+[
+  {
+    "id": "comp-ripple-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-ripple-basic-calculator",
+    "slug": "basic-calculator",
+    "title": "Basic Calculator",
+    "difficulty": "Hard",
+    "acceptance": "47.3%",
+    "frequency": 89,
+    "topics": [
+      "Math",
+      "String",
+      "Stack",
+      "Recursion"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/basic-calculator/"
+    }
+  },
+  {
+    "id": "comp-ripple-car-fleet",
+    "slug": "car-fleet",
+    "title": "Car Fleet",
+    "difficulty": "Medium",
+    "acceptance": "55.8%",
+    "frequency": 89,
+    "topics": [
+      "Array",
+      "Stack",
+      "Sorting",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/car-fleet/"
+    }
+  },
+  {
+    "id": "comp-ripple-koko-eating-bananas",
+    "slug": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "acceptance": "50.7%",
+    "frequency": 89,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/koko-eating-bananas/"
+    }
+  },
+  {
+    "id": "comp-ripple-remove-all-adjacent-duplicates-in-string",
+    "slug": "remove-all-adjacent-duplicates-in-string",
+    "title": "Remove All Adjacent Duplicates In String",
+    "difficulty": "Easy",
+    "acceptance": "74.3%",
+    "frequency": 89,
+    "topics": [
+      "String",
+      "Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/"
+    }
+  },
+  {
+    "id": "comp-ripple-string-compression",
+    "slug": "string-compression",
+    "title": "String Compression",
+    "difficulty": "Medium",
+    "acceptance": "61.0%",
+    "frequency": 89,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/string-compression/"
+    }
+  },
+  {
+    "id": "comp-ripple-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "47.6%",
+    "frequency": 88,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-ripple-subarray-sum-equals-k",
+    "slug": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "acceptance": "47.7%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/"
+    }
+  }
+]

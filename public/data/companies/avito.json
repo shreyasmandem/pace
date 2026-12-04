@@ -1,1 +1,165 @@
-[{"id":"comp-avito-group-anagrams","slug":"group-anagrams","title":"Group Anagrams","difficulty":"Medium","acceptance":"73.4%","frequency":100,"topics":["Array","Hash Table","String","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/group-anagrams/"}},{"id":"comp-avito-kth-largest-element-in-an-array","slug":"kth-largest-element-in-an-array","title":"Kth Largest Element in an Array","difficulty":"Medium","acceptance":"69.4%","frequency":100,"topics":["Array","Divide and Conquer","Sorting","Heap (Priority Queue)","Quickselect"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/kth-largest-element-in-an-array/"}},{"id":"comp-avito-top-k-frequent-elements","slug":"top-k-frequent-elements","title":"Top K Frequent Elements","difficulty":"Medium","acceptance":"67.6%","frequency":100,"topics":["Array","Hash Table","Divide and Conquer","Sorting","Heap (Priority Queue)","Bucket Sort","Counting","Quickselect"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/top-k-frequent-elements/"}},{"id":"comp-avito-merge-sorted-array","slug":"merge-sorted-array","title":"Merge Sorted Array","difficulty":"Easy","acceptance":"55.9%","frequency":87.3,"topics":["Array","Two Pointers","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/merge-sorted-array/"}},{"id":"comp-avito-sum-of-subarray-minimums","slug":"sum-of-subarray-minimums","title":"Sum of Subarray Minimums","difficulty":"Medium","acceptance":"39.1%","frequency":87.2,"topics":["Array","Dynamic Programming","Stack","Monotonic Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/sum-of-subarray-minimums/"}},{"id":"comp-avito-add-two-numbers","slug":"add-two-numbers","title":"Add Two Numbers","difficulty":"Medium","acceptance":"49.6%","frequency":77.2,"topics":["Linked List","Math","Recursion"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/add-two-numbers/"}},{"id":"comp-avito-generate-parentheses","slug":"generate-parentheses","title":"Generate Parentheses","difficulty":"Medium","acceptance":"79.7%","frequency":77.2,"topics":["String","Dynamic Programming","Backtracking","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/generate-parentheses/"}},{"id":"comp-avito-maximum-depth-of-binary-tree","slug":"maximum-depth-of-binary-tree","title":"Maximum Depth of Binary Tree","difficulty":"Easy","acceptance":"78.7%","frequency":77.2,"topics":["Tree","Depth-First Search","Breadth-First Search","Binary Tree"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/maximum-depth-of-binary-tree/"}},{"id":"comp-avito-product-of-array-except-self","slug":"product-of-array-except-self","title":"Product of Array Except Self","difficulty":"Medium","acceptance":"69.4%","frequency":77.1,"topics":["Array","Prefix Sum"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/product-of-array-except-self/"}}]
+[
+  {
+    "id": "comp-avito-group-anagrams",
+    "slug": "group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "acceptance": "73.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/group-anagrams/"
+    }
+  },
+  {
+    "id": "comp-avito-kth-largest-element-in-an-array",
+    "slug": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element in an Array",
+    "difficulty": "Medium",
+    "acceptance": "69.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Quickselect"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+    }
+  },
+  {
+    "id": "comp-avito-top-k-frequent-elements",
+    "slug": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting",
+      "Quickselect"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/"
+    }
+  },
+  {
+    "id": "comp-avito-merge-sorted-array",
+    "slug": "merge-sorted-array",
+    "title": "Merge Sorted Array",
+    "difficulty": "Easy",
+    "acceptance": "55.9%",
+    "frequency": 87.3,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-avito-sum-of-subarray-minimums",
+    "slug": "sum-of-subarray-minimums",
+    "title": "Sum of Subarray Minimums",
+    "difficulty": "Medium",
+    "acceptance": "39.1%",
+    "frequency": 87.2,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sum-of-subarray-minimums/"
+    }
+  },
+  {
+    "id": "comp-avito-add-two-numbers",
+    "slug": "add-two-numbers",
+    "title": "Add Two Numbers",
+    "difficulty": "Medium",
+    "acceptance": "49.6%",
+    "frequency": 77.2,
+    "topics": [
+      "Linked List",
+      "Math",
+      "Recursion"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/add-two-numbers/"
+    }
+  },
+  {
+    "id": "comp-avito-generate-parentheses",
+    "slug": "generate-parentheses",
+    "title": "Generate Parentheses",
+    "difficulty": "Medium",
+    "acceptance": "79.7%",
+    "frequency": 77.2,
+    "topics": [
+      "String",
+      "Dynamic Programming",
+      "Backtracking",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/generate-parentheses/"
+    }
+  },
+  {
+    "id": "comp-avito-maximum-depth-of-binary-tree",
+    "slug": "maximum-depth-of-binary-tree",
+    "title": "Maximum Depth of Binary Tree",
+    "difficulty": "Easy",
+    "acceptance": "78.7%",
+    "frequency": 77.2,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-avito-product-of-array-except-self",
+    "slug": "product-of-array-except-self",
+    "title": "Product of Array Except Self",
+    "difficulty": "Medium",
+    "acceptance": "69.4%",
+    "frequency": 77.1,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/product-of-array-except-self/"
+    }
+  }
+]

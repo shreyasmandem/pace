@@ -1,1 +1,55 @@
-[{"id":"comp-mckinsey-maximal-score-after-applying-k-operations","slug":"maximal-score-after-applying-k-operations","title":"Maximal Score After Applying K Operations","difficulty":"Medium","acceptance":"64.2%","frequency":100,"topics":["Array","Greedy","Heap (Priority Queue)"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximal-score-after-applying-k-operations/"}},{"id":"comp-mckinsey-shortest-bridge","slug":"shortest-bridge","title":"Shortest Bridge","difficulty":"Medium","acceptance":"59.9%","frequency":100,"topics":["Array","Depth-First Search","Breadth-First Search","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/shortest-bridge/"}},{"id":"comp-mckinsey-get-equal-substrings-within-budget","slug":"get-equal-substrings-within-budget","title":"Get Equal Substrings Within Budget","difficulty":"Medium","acceptance":"60.3%","frequency":69.5,"topics":["String","Binary Search","Sliding Window","Prefix Sum"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/get-equal-substrings-within-budget/"}}]
+[
+  {
+    "id": "comp-mckinsey-maximal-score-after-applying-k-operations",
+    "slug": "maximal-score-after-applying-k-operations",
+    "title": "Maximal Score After Applying K Operations",
+    "difficulty": "Medium",
+    "acceptance": "64.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximal-score-after-applying-k-operations/"
+    }
+  },
+  {
+    "id": "comp-mckinsey-shortest-bridge",
+    "slug": "shortest-bridge",
+    "title": "Shortest Bridge",
+    "difficulty": "Medium",
+    "acceptance": "59.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-bridge/"
+    }
+  },
+  {
+    "id": "comp-mckinsey-get-equal-substrings-within-budget",
+    "slug": "get-equal-substrings-within-budget",
+    "title": "Get Equal Substrings Within Budget",
+    "difficulty": "Medium",
+    "acceptance": "60.3%",
+    "frequency": 69.5,
+    "topics": [
+      "String",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/get-equal-substrings-within-budget/"
+    }
+  }
+]

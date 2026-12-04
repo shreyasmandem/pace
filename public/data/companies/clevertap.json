@@ -1,0 +1,122 @@
+[
+  {
+    "id": "comp-clevertap-find-the-smallest-divisor-given-a-threshold",
+    "slug": "find-the-smallest-divisor-given-a-threshold",
+    "title": "Find the Smallest Divisor Given a Threshold",
+    "difficulty": "Medium",
+    "acceptance": "66.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/"
+    }
+  },
+  {
+    "id": "comp-clevertap-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "52.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-clevertap-valid-palindrome",
+    "slug": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "difficulty": "Easy",
+    "acceptance": "53.7%",
+    "frequency": 100,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-palindrome/"
+    }
+  },
+  {
+    "id": "comp-clevertap-word-ladder",
+    "slug": "word-ladder",
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "acceptance": "46.0%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Breadth-First Search",
+      "Bidirectional Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-ladder/"
+    }
+  },
+  {
+    "id": "comp-clevertap-find-all-duplicates-in-an-array",
+    "slug": "find-all-duplicates-in-an-array",
+    "title": "Find All Duplicates in an Array",
+    "difficulty": "Medium",
+    "acceptance": "77.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-all-duplicates-in-an-array/"
+    }
+  },
+  {
+    "id": "comp-clevertap-largest-number",
+    "slug": "largest-number",
+    "title": "Largest Number",
+    "difficulty": "Medium",
+    "acceptance": "43.3%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "String",
+      "Greedy",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/largest-number/"
+    }
+  },
+  {
+    "id": "comp-clevertap-satisfiability-of-equality-equations",
+    "slug": "satisfiability-of-equality-equations",
+    "title": "Satisfiability of Equality Equations",
+    "difficulty": "Medium",
+    "acceptance": "52.0%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "String",
+      "Union-Find",
+      "Graph Theory"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/satisfiability-of-equality-equations/"
+    }
+  }
+]

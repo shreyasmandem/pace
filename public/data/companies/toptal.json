@@ -1,1 +1,53 @@
-[{"id":"comp-toptal-airplane-seat-assignment-probability","slug":"airplane-seat-assignment-probability","title":"Airplane Seat Assignment Probability","difficulty":"Medium","acceptance":"67.8%","frequency":100,"topics":["Math","Dynamic Programming","Brainteaser","Probability and Statistics"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/airplane-seat-assignment-probability/"}},{"id":"comp-toptal-string-compression-ii","slug":"string-compression-ii","title":"String Compression II","difficulty":"Hard","acceptance":"52.2%","frequency":100,"topics":["String","Dynamic Programming"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/string-compression-ii/"}},{"id":"comp-toptal-number-of-steps-to-reduce-a-number-in-binary-representation-to-one","slug":"number-of-steps-to-reduce-a-number-in-binary-representation-to-one","title":"Number of Steps to Reduce a Number in Binary Representation to One","difficulty":"Medium","acceptance":"63.7%","frequency":71.8,"topics":["String","Bit Manipulation","Simulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/"}}]
+[
+  {
+    "id": "comp-toptal-airplane-seat-assignment-probability",
+    "slug": "airplane-seat-assignment-probability",
+    "title": "Airplane Seat Assignment Probability",
+    "difficulty": "Medium",
+    "acceptance": "67.8%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Brainteaser",
+      "Probability and Statistics"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/airplane-seat-assignment-probability/"
+    }
+  },
+  {
+    "id": "comp-toptal-string-compression-ii",
+    "slug": "string-compression-ii",
+    "title": "String Compression II",
+    "difficulty": "Hard",
+    "acceptance": "52.2%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/string-compression-ii/"
+    }
+  },
+  {
+    "id": "comp-toptal-number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+    "slug": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+    "title": "Number of Steps to Reduce a Number in Binary Representation to One",
+    "difficulty": "Medium",
+    "acceptance": "63.7%",
+    "frequency": 71.8,
+    "topics": [
+      "String",
+      "Bit Manipulation",
+      "Simulation"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/"
+    }
+  }
+]

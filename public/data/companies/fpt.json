@@ -1,1 +1,34 @@
-[{"id":"comp-fpt-find-three-consecutive-integers-that-sum-to-a-given-number","slug":"find-three-consecutive-integers-that-sum-to-a-given-number","title":"Find Three Consecutive Integers That Sum to a Given Number","difficulty":"Medium","acceptance":"65.3%","frequency":100,"topics":["Math","Simulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/find-three-consecutive-integers-that-sum-to-a-given-number/"}},{"id":"comp-fpt-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":69.5,"topics":["Array","Hash Table"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}}]
+[
+  {
+    "id": "comp-fpt-find-three-consecutive-integers-that-sum-to-a-given-number",
+    "slug": "find-three-consecutive-integers-that-sum-to-a-given-number",
+    "title": "Find Three Consecutive Integers That Sum to a Given Number",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-three-consecutive-integers-that-sum-to-a-given-number/"
+    }
+  },
+  {
+    "id": "comp-fpt-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 69.5,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  }
+]

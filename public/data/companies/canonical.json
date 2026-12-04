@@ -1,1 +1,52 @@
-[{"id":"comp-canonical-divide-a-string-into-groups-of-size-k","slug":"divide-a-string-into-groups-of-size-k","title":"Divide a String Into Groups of Size k","difficulty":"Easy","acceptance":"76.9%","frequency":100,"topics":["String","Simulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/"}},{"id":"comp-canonical-evaluate-reverse-polish-notation","slug":"evaluate-reverse-polish-notation","title":"Evaluate Reverse Polish Notation","difficulty":"Medium","acceptance":"59.0%","frequency":100,"topics":["Array","Math","Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/evaluate-reverse-polish-notation/"}}]
+[
+  {
+    "id": "comp-canonical-divide-a-string-into-groups-of-size-k",
+    "slug": "divide-a-string-into-groups-of-size-k",
+    "title": "Divide a String Into Groups of Size k",
+    "difficulty": "Easy",
+    "acceptance": "76.9%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/"
+    }
+  },
+  {
+    "id": "comp-canonical-evaluate-reverse-polish-notation",
+    "slug": "evaluate-reverse-polish-notation",
+    "title": "Evaluate Reverse Polish Notation",
+    "difficulty": "Medium",
+    "acceptance": "59.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Math",
+      "Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+    }
+  },
+  {
+    "id": "comp-canonical-merge-sorted-array",
+    "slug": "merge-sorted-array",
+    "title": "Merge Sorted Array",
+    "difficulty": "Easy",
+    "acceptance": "55.2%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-sorted-array/"
+    }
+  }
+]

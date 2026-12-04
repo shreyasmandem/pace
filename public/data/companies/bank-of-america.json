@@ -1,1 +1,51 @@
-[{"id":"comp-bank-of-america-pascals-triangle","slug":"pascals-triangle","title":"Pascal's Triangle","difficulty":"Easy","acceptance":"79.5%","frequency":100,"topics":["Array","Dynamic Programming"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/pascals-triangle/"}},{"id":"comp-bank-of-america-valid-parentheses","slug":"valid-parentheses","title":"Valid Parentheses","difficulty":"Easy","acceptance":"45.3%","frequency":100,"topics":["String","Stack","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-parentheses/"}},{"id":"comp-bank-of-america-best-time-to-buy-and-sell-stock","slug":"best-time-to-buy-and-sell-stock","title":"Best Time to Buy and Sell Stock","difficulty":"Easy","acceptance":"57.5%","frequency":92.5,"topics":["Array","Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"}}]
+[
+  {
+    "id": "comp-bank-of-america-pascals-triangle",
+    "slug": "pascals-triangle",
+    "title": "Pascal's Triangle",
+    "difficulty": "Easy",
+    "acceptance": "79.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/pascals-triangle/"
+    }
+  },
+  {
+    "id": "comp-bank-of-america-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-bank-of-america-best-time-to-buy-and-sell-stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "acceptance": "57.5%",
+    "frequency": 92.5,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    }
+  }
+]

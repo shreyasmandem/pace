@@ -1,1 +1,634 @@
-[{"id":"comp-dream11-asteroid-collision","slug":"asteroid-collision","title":"Asteroid Collision","difficulty":"Medium","acceptance":"49.3%","frequency":100,"topics":["Array","Stack","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/asteroid-collision/"}},{"id":"comp-dream11-final-prices-with-a-special-discount-in-a-shop","slug":"final-prices-with-a-special-discount-in-a-shop","title":"Final Prices With a Special Discount in a Shop","difficulty":"Easy","acceptance":"84.4%","frequency":100,"topics":["Array","Stack","Monotonic Stack"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/"}},{"id":"comp-dream11-gas-station","slug":"gas-station","title":"Gas Station","difficulty":"Medium","acceptance":"48.9%","frequency":76.7,"topics":["Array","Greedy"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/gas-station/"}},{"id":"comp-dream11-3sum","slug":"3sum","title":"3Sum","difficulty":"Medium","acceptance":"40.1%","frequency":76.4,"topics":["Array","Two Pointers","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/3sum/"}},{"id":"comp-dream11-3sum-closest","slug":"3sum-closest","title":"3Sum Closest","difficulty":"Medium","acceptance":"47.7%","frequency":76.4,"topics":["Array","Two Pointers","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/3sum-closest/"}},{"id":"comp-dream11-container-with-most-water","slug":"container-with-most-water","title":"Container With Most Water","difficulty":"Medium","acceptance":"61.0%","frequency":76.4,"topics":["Array","Two Pointers","Greedy"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/container-with-most-water/"}},{"id":"comp-dream11-longest-substring-without-repeating-characters","slug":"longest-substring-without-repeating-characters","title":"Longest Substring Without Repeating Characters","difficulty":"Medium","acceptance":"40.0%","frequency":76.4,"topics":["Hash Table","String","Sliding Window"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-substring-without-repeating-characters/"}},{"id":"comp-dream11-minimum-falling-path-sum","slug":"minimum-falling-path-sum","title":"Minimum Falling Path Sum","difficulty":"Medium","acceptance":"60.8%","frequency":76.4,"topics":["Array","Dynamic Programming","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-falling-path-sum/"}},{"id":"comp-dream11-minimum-number-of-increments-on-subarrays-to-form-a-target-array","slug":"minimum-number-of-increments-on-subarrays-to-form-a-target-array","title":"Minimum Number of Increments on Subarrays to Form a Target Array","difficulty":"Hard","acceptance":"78.3%","frequency":76.4,"topics":["Array","Dynamic Programming","Stack","Greedy","Monotonic Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/"}},{"id":"comp-dream11-partition-equal-subset-sum","slug":"partition-equal-subset-sum","title":"Partition Equal Subset Sum","difficulty":"Medium","acceptance":"50.1%","frequency":76.4,"topics":["Array","Dynamic Programming","Knapsack Problem","0-1 Knapsack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/partition-equal-subset-sum/"}},{"id":"comp-dream11-rotting-oranges","slug":"rotting-oranges","title":"Rotting Oranges","difficulty":"Medium","acceptance":"59.6%","frequency":76.4,"topics":["Array","Breadth-First Search","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/rotting-oranges/"}},{"id":"comp-dream11-number-of-ways-to-select-buildings","slug":"number-of-ways-to-select-buildings","title":"Number of Ways to Select Buildings","difficulty":"Medium","acceptance":"51.0%","frequency":76,"topics":["String","Dynamic Programming","Prefix Sum"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/number-of-ways-to-select-buildings/"}}]
+[
+  {
+    "id": "comp-dream11-asteroid-collision",
+    "slug": "asteroid-collision",
+    "title": "Asteroid Collision",
+    "difficulty": "Medium",
+    "acceptance": "49.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Stack",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/asteroid-collision/"
+    }
+  },
+  {
+    "id": "comp-dream11-final-prices-with-a-special-discount-in-a-shop",
+    "slug": "final-prices-with-a-special-discount-in-a-shop",
+    "title": "Final Prices With a Special Discount in a Shop",
+    "difficulty": "Easy",
+    "acceptance": "84.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/"
+    }
+  },
+  {
+    "id": "comp-dream11-design-a-leaderboard",
+    "slug": "design-a-leaderboard",
+    "title": "Design A Leaderboard",
+    "difficulty": "Medium",
+    "acceptance": "68.0%",
+    "frequency": 86,
+    "topics": [
+      "Hash Table",
+      "Design",
+      "Sorting"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-a-leaderboard/"
+    }
+  },
+  {
+    "id": "comp-dream11-top-k-frequent-elements",
+    "slug": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting",
+      "Quickselect"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/"
+    }
+  },
+  {
+    "id": "comp-dream11-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 84,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-dream11-merge-k-sorted-lists",
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "acceptance": "60.8%",
+    "frequency": 83,
+    "topics": [
+      "Linked List",
+      "Divide and Conquer",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Tournament Sort"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-dream11-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 82,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-dream11-lfu-cache",
+    "slug": "lfu-cache",
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "acceptance": "50.5%",
+    "frequency": 81,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lfu-cache/"
+    }
+  },
+  {
+    "id": "comp-dream11-design-hit-counter",
+    "slug": "design-hit-counter",
+    "title": "Design Hit Counter",
+    "difficulty": "Medium",
+    "acceptance": "69.8%",
+    "frequency": 80,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Design",
+      "Queue",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-hit-counter/"
+    }
+  },
+  {
+    "id": "comp-dream11-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.4%",
+    "frequency": 79,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  },
+  {
+    "id": "comp-dream11-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 78,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-dream11-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 77,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-dream11-gas-station",
+    "slug": "gas-station",
+    "title": "Gas Station",
+    "difficulty": "Medium",
+    "acceptance": "48.9%",
+    "frequency": 76.7,
+    "topics": [
+      "Array",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/gas-station/"
+    }
+  },
+  {
+    "id": "comp-dream11-3sum",
+    "slug": "3sum",
+    "title": "3Sum",
+    "difficulty": "Medium",
+    "acceptance": "40.1%",
+    "frequency": 76.4,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/3sum/"
+    }
+  },
+  {
+    "id": "comp-dream11-3sum-closest",
+    "slug": "3sum-closest",
+    "title": "3Sum Closest",
+    "difficulty": "Medium",
+    "acceptance": "47.7%",
+    "frequency": 76.4,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/3sum-closest/"
+    }
+  },
+  {
+    "id": "comp-dream11-container-with-most-water",
+    "slug": "container-with-most-water",
+    "title": "Container With Most Water",
+    "difficulty": "Medium",
+    "acceptance": "61.0%",
+    "frequency": 76.4,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/container-with-most-water/"
+    }
+  },
+  {
+    "id": "comp-dream11-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "40.0%",
+    "frequency": 76.4,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-dream11-minimum-falling-path-sum",
+    "slug": "minimum-falling-path-sum",
+    "title": "Minimum Falling Path Sum",
+    "difficulty": "Medium",
+    "acceptance": "60.8%",
+    "frequency": 76.4,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-falling-path-sum/"
+    }
+  },
+  {
+    "id": "comp-dream11-minimum-number-of-increments-on-subarrays-to-form-a-target-array",
+    "slug": "minimum-number-of-increments-on-subarrays-to-form-a-target-array",
+    "title": "Minimum Number of Increments on Subarrays to Form a Target Array",
+    "difficulty": "Hard",
+    "acceptance": "78.3%",
+    "frequency": 76.4,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Stack",
+      "Greedy",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/"
+    }
+  },
+  {
+    "id": "comp-dream11-partition-equal-subset-sum",
+    "slug": "partition-equal-subset-sum",
+    "title": "Partition Equal Subset Sum",
+    "difficulty": "Medium",
+    "acceptance": "50.1%",
+    "frequency": 76.4,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Knapsack Problem",
+      "0-1 Knapsack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/partition-equal-subset-sum/"
+    }
+  },
+  {
+    "id": "comp-dream11-rotting-oranges",
+    "slug": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "difficulty": "Medium",
+    "acceptance": "59.6%",
+    "frequency": 76.4,
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotting-oranges/"
+    }
+  },
+  {
+    "id": "comp-dream11-meeting-rooms-ii",
+    "slug": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "difficulty": "Medium",
+    "acceptance": "52.8%",
+    "frequency": 76,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/"
+    }
+  },
+  {
+    "id": "comp-dream11-number-of-ways-to-select-buildings",
+    "slug": "number-of-ways-to-select-buildings",
+    "title": "Number of Ways to Select Buildings",
+    "difficulty": "Medium",
+    "acceptance": "51.0%",
+    "frequency": 76,
+    "topics": [
+      "String",
+      "Dynamic Programming",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-ways-to-select-buildings/"
+    }
+  },
+  {
+    "id": "comp-dream11-task-scheduler",
+    "slug": "task-scheduler",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "acceptance": "64.0%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Counting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/task-scheduler/"
+    }
+  },
+  {
+    "id": "comp-dream11-furthest-building-you-can-reach",
+    "slug": "furthest-building-you-can-reach",
+    "title": "Furthest Building You Can Reach",
+    "difficulty": "Medium",
+    "acceptance": "51.0%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/furthest-building-you-can-reach/"
+    }
+  },
+  {
+    "id": "comp-dream11-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule Ii",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 74,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-dream11-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 73,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  },
+  {
+    "id": "comp-dream11-cheapest-flights-within-k-stops",
+    "slug": "cheapest-flights-within-k-stops",
+    "title": "Cheapest Flights Within K Stops",
+    "difficulty": "Medium",
+    "acceptance": "42.7%",
+    "frequency": 71,
+    "topics": [
+      "Dynamic Programming",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Heap (Priority Queue)",
+      "Shortest Path"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+    }
+  },
+  {
+    "id": "comp-dream11-koko-eating-bananas",
+    "slug": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "acceptance": "50.7%",
+    "frequency": 70,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/koko-eating-bananas/"
+    }
+  },
+  {
+    "id": "comp-dream11-minimum-window-substring",
+    "slug": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "acceptance": "48.7%",
+    "frequency": 69,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-window-substring/"
+    }
+  },
+  {
+    "id": "comp-dream11-subarray-sum-equals-k",
+    "slug": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "acceptance": "48.4%",
+    "frequency": 68,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/"
+    }
+  },
+  {
+    "id": "comp-dream11-coin-change",
+    "slug": "coin-change",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "acceptance": "49.3%",
+    "frequency": 67,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Breadth-First Search",
+      "Knapsack Problem",
+      "Complete Knapsack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/coin-change/"
+    }
+  },
+  {
+    "id": "comp-dream11-house-robber-ii",
+    "slug": "house-robber-ii",
+    "title": "House Robber II",
+    "difficulty": "Medium",
+    "acceptance": "45.7%",
+    "frequency": 66,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/house-robber-ii/"
+    }
+  },
+  {
+    "id": "comp-dream11-longest-increasing-subsequence",
+    "slug": "longest-increasing-subsequence",
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "acceptance": "60.1%",
+    "frequency": 65,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Longest Increasing Subsequence"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/"
+    }
+  },
+  {
+    "id": "comp-dream11-word-break",
+    "slug": "word-break",
+    "title": "Word Break",
+    "difficulty": "Medium",
+    "acceptance": "50.0%",
+    "frequency": 64,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Dynamic Programming",
+      "Trie",
+      "Memoization",
+      "Brute-Force Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-break/"
+    }
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "comp-coindcx-exchange-seats",
+    "slug": "exchange-seats",
+    "title": "Exchange Seats",
+    "difficulty": "Medium",
+    "acceptance": "74.4%",
+    "frequency": 100,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/exchange-seats/"
+    }
+  },
+  {
+    "id": "comp-coindcx-maximum-earnings-from-taxi",
+    "slug": "maximum-earnings-from-taxi",
+    "title": "Maximum Earnings From Taxi",
+    "difficulty": "Medium",
+    "acceptance": "46.6%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Binary Search",
+      "Dynamic Programming",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-earnings-from-taxi/"
+    }
+  },
+  {
+    "id": "comp-coindcx-number-of-dice-rolls-with-target-sum",
+    "slug": "number-of-dice-rolls-with-target-sum",
+    "title": "Number of Dice Rolls With Target Sum",
+    "difficulty": "Medium",
+    "acceptance": "62.5%",
+    "frequency": 88,
+    "topics": [
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/"
+    }
+  },
+  {
+    "id": "comp-coindcx-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "44.5%",
+    "frequency": 88,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  }
+]

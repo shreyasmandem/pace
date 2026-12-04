@@ -1,1 +1,57 @@
-[{"id":"comp-line-sliding-window-maximum","slug":"sliding-window-maximum","title":"Sliding Window Maximum","difficulty":"Hard","acceptance":"49.4%","frequency":100,"topics":["Array","Queue","Sliding Window","Heap (Priority Queue)","Monotonic Queue","Range Minimum/Maximum Query"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/sliding-window-maximum/"}},{"id":"comp-line-minimum-cost-to-cut-a-stick","slug":"minimum-cost-to-cut-a-stick","title":"Minimum Cost to Cut a Stick","difficulty":"Hard","acceptance":"63.5%","frequency":90.6,"topics":["Array","Dynamic Programming","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-cost-to-cut-a-stick/"}}]
+[
+  {
+    "id": "comp-line-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  },
+  {
+    "id": "comp-line-minimum-cost-to-cut-a-stick",
+    "slug": "minimum-cost-to-cut-a-stick",
+    "title": "Minimum Cost to Cut a Stick",
+    "difficulty": "Hard",
+    "acceptance": "63.5%",
+    "frequency": 90.6,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/"
+    }
+  },
+  {
+    "id": "comp-line-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "47.6%",
+    "frequency": 88,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  }
+]

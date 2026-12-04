@@ -1,1 +1,212 @@
-[{"id":"comp-nokia-minimum-cost-of-buying-candies-with-discount","slug":"minimum-cost-of-buying-candies-with-discount","title":"Minimum Cost of Buying Candies With Discount","difficulty":"Easy","acceptance":"71.6%","frequency":100,"topics":["Array","Greedy","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/"}},{"id":"comp-nokia-reverse-linked-list","slug":"reverse-linked-list","title":"Reverse Linked List","difficulty":"Easy","acceptance":"81.2%","frequency":100,"topics":["Linked List","Recursion"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/reverse-linked-list/"}},{"id":"comp-nokia-robot-collisions","slug":"robot-collisions","title":"Robot Collisions","difficulty":"Hard","acceptance":"61.3%","frequency":100,"topics":["Array","Stack","Sorting","Simulation"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/robot-collisions/"}},{"id":"comp-nokia-valid-anagram","slug":"valid-anagram","title":"Valid Anagram","difficulty":"Easy","acceptance":"68.8%","frequency":100,"topics":["Hash Table","String","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-anagram/"}},{"id":"comp-nokia-validate-ip-address","slug":"validate-ip-address","title":"Validate IP Address","difficulty":"Medium","acceptance":"28.6%","frequency":100,"topics":["String"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/validate-ip-address/"}},{"id":"comp-nokia-check-if-it-is-a-good-array","slug":"check-if-it-is-a-good-array","title":"Check If It Is a Good Array","difficulty":"Hard","acceptance":"66.0%","frequency":88,"topics":["Array","Math","Number Theory","Bézout's Lemma","Euclidean Algorithm","Greatest Common Divisor","Extended Euclidean Algorithm"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/check-if-it-is-a-good-array/"}},{"id":"comp-nokia-koko-eating-bananas","slug":"koko-eating-bananas","title":"Koko Eating Bananas","difficulty":"Medium","acceptance":"50.7%","frequency":88,"topics":["Array","Binary Search"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/koko-eating-bananas/"}},{"id":"comp-nokia-longest-common-prefix","slug":"longest-common-prefix","title":"Longest Common Prefix","difficulty":"Easy","acceptance":"48.5%","frequency":88,"topics":["Array","String","Trie"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-common-prefix/"}},{"id":"comp-nokia-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":88,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-nokia-valid-parentheses","slug":"valid-parentheses","title":"Valid Parentheses","difficulty":"Easy","acceptance":"45.3%","frequency":88,"topics":["String","Stack","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-parentheses/"}},{"id":"comp-nokia-fizz-buzz","slug":"fizz-buzz","title":"Fizz Buzz","difficulty":"Easy","acceptance":"76.0%","frequency":87.4,"topics":["Math","String","Simulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/fizz-buzz/"}}]
+[
+  {
+    "id": "comp-nokia-validate-ip-address",
+    "slug": "validate-ip-address",
+    "title": "Validate IP Address",
+    "difficulty": "Medium",
+    "acceptance": "28.6%",
+    "frequency": 100,
+    "topics": [
+      "String"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/validate-ip-address/"
+    }
+  },
+  {
+    "id": "comp-nokia-reverse-linked-list",
+    "slug": "reverse-linked-list",
+    "title": "Reverse Linked List",
+    "difficulty": "Easy",
+    "acceptance": "81.2%",
+    "frequency": 100,
+    "topics": [
+      "Linked List",
+      "Recursion"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-linked-list/"
+    }
+  },
+  {
+    "id": "comp-nokia-robot-collisions",
+    "slug": "robot-collisions",
+    "title": "Robot Collisions",
+    "difficulty": "Hard",
+    "acceptance": "61.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Stack",
+      "Sorting",
+      "Simulation"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/robot-collisions/"
+    }
+  },
+  {
+    "id": "comp-nokia-minimum-cost-of-buying-candies-with-discount",
+    "slug": "minimum-cost-of-buying-candies-with-discount",
+    "title": "Minimum Cost of Buying Candies With Discount",
+    "difficulty": "Easy",
+    "acceptance": "71.6%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/"
+    }
+  },
+  {
+    "id": "comp-nokia-valid-anagram",
+    "slug": "valid-anagram",
+    "title": "Valid Anagram",
+    "difficulty": "Easy",
+    "acceptance": "68.8%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-anagram/"
+    }
+  },
+  {
+    "id": "comp-nokia-check-if-it-is-a-good-array",
+    "slug": "check-if-it-is-a-good-array",
+    "title": "Check If It Is a Good Array",
+    "difficulty": "Hard",
+    "acceptance": "66.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Math",
+      "Number Theory",
+      "Bézout's Lemma",
+      "Euclidean Algorithm",
+      "Greatest Common Divisor",
+      "Extended Euclidean Algorithm"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/check-if-it-is-a-good-array/"
+    }
+  },
+  {
+    "id": "comp-nokia-longest-common-prefix",
+    "slug": "longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "acceptance": "48.5%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "String",
+      "Trie"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-common-prefix/"
+    }
+  },
+  {
+    "id": "comp-nokia-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 88,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-nokia-koko-eating-bananas",
+    "slug": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "acceptance": "50.7%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/koko-eating-bananas/"
+    }
+  },
+  {
+    "id": "comp-nokia-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 88,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-nokia-fizz-buzz",
+    "slug": "fizz-buzz",
+    "title": "Fizz Buzz",
+    "difficulty": "Easy",
+    "acceptance": "76.0%",
+    "frequency": 87.4,
+    "topics": [
+      "Math",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/fizz-buzz/"
+    }
+  },
+  {
+    "id": "comp-nokia-count-primes",
+    "slug": "count-primes",
+    "title": "Count Primes",
+    "difficulty": "Medium",
+    "acceptance": "36.2%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Math",
+      "Enumeration",
+      "Number Theory",
+      "Primality Test",
+      "Sieve Theory",
+      "Prime Number Sieve"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-primes/"
+    }
+  }
+]

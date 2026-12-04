@@ -1,1 +1,1386 @@
-[{"id":"comp-wipro-best-time-to-buy-and-sell-stock","slug":"best-time-to-buy-and-sell-stock","title":"Best Time To Buy And Sell Stock","difficulty":"Medium","acceptance":"57.5%","frequency":100,"topics":["Array","Dynamic Programming"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"}},{"id":"comp-wipro-group-anagrams","slug":"group-anagrams","title":"Group Anagrams","difficulty":"Medium","acceptance":"73.4%","frequency":100,"topics":["Array","Hash Table","String","Sorting"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/group-anagrams/"}},{"id":"comp-wipro-longest-substring-without-repeating-characters","slug":"longest-substring-without-repeating-characters","title":"Longest Substring Without Repeating Characters","difficulty":"Medium","acceptance":"40.0%","frequency":100,"topics":["Hash Table","String","Sliding Window"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/longest-substring-without-repeating-characters/"}},{"id":"comp-wipro-minimum-moves-to-capture-the-queen","slug":"minimum-moves-to-capture-the-queen","title":"Minimum Moves to Capture The Queen","difficulty":"Medium","acceptance":"22.7%","frequency":100,"topics":["Math","Enumeration"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/minimum-moves-to-capture-the-queen/"}},{"id":"comp-wipro-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":100,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}},{"id":"comp-wipro-longest-common-prefix","slug":"longest-common-prefix","title":"Longest Common Prefix","difficulty":"Easy","acceptance":"48.5%","frequency":91.4,"topics":["Array","String","Trie"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-common-prefix/"}},{"id":"comp-wipro-3sum","slug":"3sum","title":"3sum","difficulty":"Medium","acceptance":"40.1%","frequency":85,"topics":["Array","Two Pointers","Sorting"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/3sum/"}},{"id":"comp-wipro-add-two-numbers","slug":"add-two-numbers","title":"Add Two Numbers","difficulty":"Medium","acceptance":"49.6%","frequency":85,"topics":["Linked List","Math","Recursion"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/add-two-numbers/"}},{"id":"comp-wipro-binary-search","slug":"binary-search","title":"Binary Search","difficulty":"Medium","acceptance":"61.4%","frequency":85,"topics":["Array","Binary Search"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/binary-search/"}},{"id":"comp-wipro-binary-tree-inorder-traversal","slug":"binary-tree-inorder-traversal","title":"Binary Tree Inorder Traversal","difficulty":"Medium","acceptance":"80.8%","frequency":85,"topics":["Stack","Tree","Depth-First Search","Binary Tree"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/binary-tree-inorder-traversal/"}},{"id":"comp-wipro-climbing-stairs","slug":"climbing-stairs","title":"Climbing Stairs","difficulty":"Medium","acceptance":"54.4%","frequency":85,"topics":["Math","Dynamic Programming","Memoization"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/climbing-stairs/"}},{"id":"comp-wipro-coin-change","slug":"coin-change","title":"Coin Change","difficulty":"Medium","acceptance":"49.3%","frequency":85,"topics":["Array","Dynamic Programming","Breadth-First Search","Knapsack Problem","Complete Knapsack"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/coin-change/"}},{"id":"comp-wipro-container-with-most-water","slug":"container-with-most-water","title":"Container With Most Water","difficulty":"Medium","acceptance":"61.0%","frequency":85,"topics":["Array","Two Pointers","Greedy"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/container-with-most-water/"}},{"id":"comp-wipro-contains-duplicate","slug":"contains-duplicate","title":"Contains Duplicate","difficulty":"Medium","acceptance":"64.8%","frequency":85,"topics":["Array","Hash Table","Sorting"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/contains-duplicate/"}},{"id":"comp-wipro-count-and-say","slug":"count-and-say","title":"Count And Say","difficulty":"Medium","acceptance":"64.1%","frequency":85,"topics":["String"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/count-and-say/"}},{"id":"comp-wipro-count-primes","slug":"count-primes","title":"Count Primes","difficulty":"Medium","acceptance":"35.8%","frequency":85,"topics":["Array","Math","Enumeration","Number Theory","Primality Test","Sieve Theory","Prime Number Sieve"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/count-primes/"}},{"id":"comp-wipro-fibonacci-number","slug":"fibonacci-number","title":"Fibonacci Number","difficulty":"Medium","acceptance":"74.7%","frequency":85,"topics":["Math","Dynamic Programming","Recursion","Memoization"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/fibonacci-number/"}},{"id":"comp-wipro-find-peak-element","slug":"find-peak-element","title":"Find Peak Element","difficulty":"Medium","acceptance":"47.3%","frequency":85,"topics":["Array","Binary Search"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/find-peak-element/"}},{"id":"comp-wipro-find-the-duplicate-number","slug":"find-the-duplicate-number","title":"Find The Duplicate Number","difficulty":"Medium","acceptance":"65.0%","frequency":85,"topics":["Array","Two Pointers","Binary Search","Bit Manipulation","Pigeonhole Principle","Floyd's Cycle Finding Algorithm"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/find-the-duplicate-number/"}},{"id":"comp-wipro-find-the-index-of-the-first-occurrence-in-a-string","slug":"find-the-index-of-the-first-occurrence-in-a-string","title":"Find The Index Of The First Occurrence In A String","difficulty":"Medium","acceptance":"47.5%","frequency":85,"topics":["Two Pointers","String","String Matching","Z Algorithm","Knuth–Morris–Pratt Algorithm","Boyer–Moore String-Search Algorithm"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"}},{"id":"comp-wipro-first-unique-character-in-a-string","slug":"first-unique-character-in-a-string","title":"First Unique Character In A String","difficulty":"Medium","acceptance":"66.5%","frequency":85,"topics":["Hash Table","String","Queue","Counting"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/first-unique-character-in-a-string/"}},{"id":"comp-wipro-fizz-buzz","slug":"fizz-buzz","title":"Fizz Buzz","difficulty":"Medium","acceptance":"76.0%","frequency":85,"topics":["Math","String","Simulation"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/fizz-buzz/"}},{"id":"comp-wipro-gas-station","slug":"gas-station","title":"Gas Station","difficulty":"Medium","acceptance":"48.9%","frequency":85,"topics":["Array","Greedy"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/gas-station/"}},{"id":"comp-wipro-house-robber","slug":"house-robber","title":"House Robber","difficulty":"Medium","acceptance":"53.7%","frequency":85,"topics":["Array","Dynamic Programming"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/house-robber/"}},{"id":"comp-wipro-intersection-of-two-arrays-ii","slug":"intersection-of-two-arrays-ii","title":"Intersection Of Two Arrays Ii","difficulty":"Medium","acceptance":"60.5%","frequency":85,"topics":["Array","Hash Table","Two Pointers","Binary Search","Sorting"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/intersection-of-two-arrays-ii/"}},{"id":"comp-wipro-is-subsequence","slug":"is-subsequence","title":"Is Subsequence","difficulty":"Medium","acceptance":"49.5%","frequency":85,"topics":["Two Pointers","String","Dynamic Programming"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/is-subsequence/"}},{"id":"comp-wipro-kth-largest-element-in-an-array","slug":"kth-largest-element-in-an-array","title":"Kth Largest Element In An Array","difficulty":"Medium","acceptance":"69.4%","frequency":85,"topics":["Array","Divide and Conquer","Sorting","Heap (Priority Queue)","Quickselect"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/kth-largest-element-in-an-array/"}},{"id":"comp-wipro-length-of-last-word","slug":"length-of-last-word","title":"Length Of Last Word","difficulty":"Medium","acceptance":"59.9%","frequency":85,"topics":["String"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/length-of-last-word/"}},{"id":"comp-wipro-linked-list-cycle","slug":"linked-list-cycle","title":"Linked List Cycle","difficulty":"Medium","acceptance":"55.2%","frequency":85,"topics":["Hash Table","Linked List","Two Pointers","Floyd's Cycle Finding Algorithm"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/linked-list-cycle/"}},{"id":"comp-wipro-longest-consecutive-sequence","slug":"longest-consecutive-sequence","title":"Longest Consecutive Sequence","difficulty":"Medium","acceptance":"47.3%","frequency":85,"topics":["Array","Hash Table","Union-Find"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/longest-consecutive-sequence/"}},{"id":"comp-wipro-lowest-common-ancestor-of-a-binary-tree","slug":"lowest-common-ancestor-of-a-binary-tree","title":"Lowest Common Ancestor Of A Binary Tree","difficulty":"Medium","acceptance":"70.3%","frequency":85,"topics":["Tree","Depth-First Search","Binary Tree","Binary Lifting","Lowest Common Ancestor"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"}},{"id":"comp-wipro-majority-element","slug":"majority-element","title":"Majority Element","difficulty":"Medium","acceptance":"66.5%","frequency":85,"topics":["Array","Hash Table","Divide and Conquer","Sorting","Counting","Boyer–Moore Majority Vote Algorithm"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/majority-element/"}},{"id":"comp-wipro-maximum-depth-of-binary-tree","slug":"maximum-depth-of-binary-tree","title":"Maximum Depth Of Binary Tree","difficulty":"Medium","acceptance":"78.7%","frequency":85,"topics":["Tree","Depth-First Search","Breadth-First Search","Binary Tree"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/maximum-depth-of-binary-tree/"}},{"id":"comp-wipro-maximum-subarray","slug":"maximum-subarray","title":"Maximum Subarray","difficulty":"Medium","acceptance":"54.0%","frequency":85,"topics":["Array","Divide and Conquer","Dynamic Programming"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/maximum-subarray/"}},{"id":"comp-wipro-merge-two-sorted-lists","slug":"merge-two-sorted-lists","title":"Merge Two Sorted Lists","difficulty":"Medium","acceptance":"69.0%","frequency":85,"topics":["Linked List","Recursion"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/merge-two-sorted-lists/"}},{"id":"comp-wipro-middle-of-the-linked-list","slug":"middle-of-the-linked-list","title":"Middle Of The Linked List","difficulty":"Medium","acceptance":"82.5%","frequency":85,"topics":["Linked List","Two Pointers"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/middle-of-the-linked-list/"}},{"id":"comp-wipro-min-stack","slug":"min-stack","title":"Min Stack","difficulty":"Medium","acceptance":"58.8%","frequency":85,"topics":["Stack","Design"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/min-stack/"}},{"id":"comp-wipro-missing-number","slug":"missing-number","title":"Missing Number","difficulty":"Medium","acceptance":"72.9%","frequency":85,"topics":["Array","Hash Table","Math","Binary Search","Bit Manipulation","Sorting"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/missing-number/"}},{"id":"comp-wipro-move-zeroes","slug":"move-zeroes","title":"Move Zeroes","difficulty":"Medium","acceptance":"64.5%","frequency":85,"topics":["Array","Two Pointers"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/move-zeroes/"}},{"id":"comp-wipro-next-permutation","slug":"next-permutation","title":"Next Permutation","difficulty":"Medium","acceptance":"46.4%","frequency":85,"topics":["Array","Two Pointers"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/next-permutation/"}},{"id":"comp-wipro-number-of-islands","slug":"number-of-islands","title":"Number Of Islands","difficulty":"Medium","acceptance":"65.3%","frequency":85,"topics":["Array","Depth-First Search","Breadth-First Search","Union-Find","Matrix"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/number-of-islands/"}},{"id":"comp-wipro-palindrome-linked-list","slug":"palindrome-linked-list","title":"Palindrome Linked List","difficulty":"Medium","acceptance":"59.0%","frequency":85,"topics":["Linked List","Two Pointers","Stack","Recursion"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/palindrome-linked-list/"}},{"id":"comp-wipro-permutations","slug":"permutations","title":"Permutations","difficulty":"Medium","acceptance":"82.4%","frequency":85,"topics":["Array","Backtracking"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/permutations/"}},{"id":"comp-wipro-plus-one","slug":"plus-one","title":"Plus One","difficulty":"Medium","acceptance":"50.8%","frequency":85,"topics":["Array","Math"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/plus-one/"}},{"id":"comp-wipro-power-of-three","slug":"power-of-three","title":"Power Of Three","difficulty":"Medium","acceptance":"51.8%","frequency":85,"topics":["Math","Recursion"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/power-of-three/"}},{"id":"comp-wipro-product-of-array-except-self","slug":"product-of-array-except-self","title":"Product Of Array Except Self","difficulty":"Medium","acceptance":"69.4%","frequency":85,"topics":["Array","Prefix Sum"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/product-of-array-except-self/"}},{"id":"comp-wipro-remove-duplicates-from-sorted-list","slug":"remove-duplicates-from-sorted-list","title":"Remove Duplicates From Sorted List","difficulty":"Medium","acceptance":"57.7%","frequency":85,"topics":["Linked List"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/remove-duplicates-from-sorted-list/"}},{"id":"comp-wipro-remove-nth-node-from-end-of-list","slug":"remove-nth-node-from-end-of-list","title":"Remove Nth Node From End Of List","difficulty":"Medium","acceptance":"52.9%","frequency":85,"topics":["Linked List","Two Pointers"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/remove-nth-node-from-end-of-list/"}},{"id":"comp-wipro-reverse-linked-list","slug":"reverse-linked-list","title":"Reverse Linked List","difficulty":"Medium","acceptance":"81.2%","frequency":85,"topics":["Linked List","Recursion"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/reverse-linked-list/"}},{"id":"comp-wipro-reverse-words-in-a-string","slug":"reverse-words-in-a-string","title":"Reverse Words In A String","difficulty":"Medium","acceptance":"58.1%","frequency":85,"topics":["Two Pointers","String"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/reverse-words-in-a-string/"}},{"id":"comp-wipro-rotting-oranges","slug":"rotting-oranges","title":"Rotting Oranges","difficulty":"Medium","acceptance":"59.6%","frequency":85,"topics":["Array","Breadth-First Search","Matrix"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/rotting-oranges/"}},{"id":"comp-wipro-search-a-2d-matrix","slug":"search-a-2d-matrix","title":"Search A 2d Matrix","difficulty":"Medium","acceptance":"54.3%","frequency":85,"topics":["Array","Binary Search","Matrix"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/search-a-2d-matrix/"}},{"id":"comp-wipro-search-in-rotated-sorted-array","slug":"search-in-rotated-sorted-array","title":"Search In Rotated Sorted Array","difficulty":"Medium","acceptance":"45.8%","frequency":85,"topics":["Array","Binary Search"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/search-in-rotated-sorted-array/"}},{"id":"comp-wipro-search-insert-position","slug":"search-insert-position","title":"Search Insert Position","difficulty":"Medium","acceptance":"52.5%","frequency":85,"topics":["Array","Binary Search"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/search-insert-position/"}},{"id":"comp-wipro-single-number","slug":"single-number","title":"Single Number","difficulty":"Medium","acceptance":"78.4%","frequency":85,"topics":["Array","Bit Manipulation"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/single-number/"}},{"id":"comp-wipro-sort-colors","slug":"sort-colors","title":"Sort Colors","difficulty":"Medium","acceptance":"70.3%","frequency":85,"topics":["Array","Two Pointers","Sorting","Quicksort","Bubble Sort"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/sort-colors/"}},{"id":"comp-wipro-spiral-matrix","slug":"spiral-matrix","title":"Spiral Matrix","difficulty":"Medium","acceptance":"58.1%","frequency":85,"topics":["Array","Matrix","Simulation"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/spiral-matrix/"}},{"id":"comp-wipro-squares-of-a-sorted-array","slug":"squares-of-a-sorted-array","title":"Squares Of A Sorted Array","difficulty":"Medium","acceptance":"74.2%","frequency":85,"topics":["Array","Two Pointers","Sorting"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/squares-of-a-sorted-array/"}},{"id":"comp-wipro-subarray-sum-equals-k","slug":"subarray-sum-equals-k","title":"Subarray Sum Equals K","difficulty":"Medium","acceptance":"48.4%","frequency":85,"topics":["Array","Hash Table","Prefix Sum"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/subarray-sum-equals-k/"}},{"id":"comp-wipro-subsets","slug":"subsets","title":"Subsets","difficulty":"Medium","acceptance":"82.9%","frequency":85,"topics":["Array","Backtracking","Bit Manipulation"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/subsets/"}},{"id":"comp-wipro-symmetric-tree","slug":"symmetric-tree","title":"Symmetric Tree","difficulty":"Medium","acceptance":"62.2%","frequency":85,"topics":["Tree","Depth-First Search","Breadth-First Search","Binary Tree"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/symmetric-tree/"}},{"id":"comp-wipro-top-k-frequent-elements","slug":"top-k-frequent-elements","title":"Top K Frequent Elements","difficulty":"Medium","acceptance":"67.6%","frequency":85,"topics":["Array","Hash Table","Divide and Conquer","Sorting","Heap (Priority Queue)","Bucket Sort","Counting","Quickselect"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/top-k-frequent-elements/"}},{"id":"comp-wipro-valid-palindrome","slug":"valid-palindrome","title":"Valid Palindrome","difficulty":"Medium","acceptance":"54.5%","frequency":85,"topics":["Two Pointers","String"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/valid-palindrome/"}},{"id":"comp-wipro-validate-binary-search-tree","slug":"validate-binary-search-tree","title":"Validate Binary Search Tree","difficulty":"Medium","acceptance":"36.5%","frequency":85,"topics":["Tree","Depth-First Search","Binary Search Tree","Binary Tree"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/validate-binary-search-tree/"}},{"id":"comp-wipro-word-break","slug":"word-break","title":"Word Break","difficulty":"Medium","acceptance":"50.0%","frequency":85,"topics":["Array","Hash Table","String","Dynamic Programming","Trie","Memoization","Brute-Force Search"],"timeframe":"Curated","links":{"leetcode":"https://leetcode.com/problems/word-break/"}},{"id":"comp-wipro-palindrome-number","slug":"palindrome-number","title":"Palindrome Number","difficulty":"Easy","acceptance":"61.0%","frequency":78.3,"topics":["Math"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/palindrome-number/"}},{"id":"comp-wipro-valid-anagram","slug":"valid-anagram","title":"Valid Anagram","difficulty":"Easy","acceptance":"68.8%","frequency":78.3,"topics":["Hash Table","String","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-anagram/"}},{"id":"comp-wipro-add-binary","slug":"add-binary","title":"Add Binary","difficulty":"Easy","acceptance":"58.8%","frequency":68,"topics":["Math","String","Bit Manipulation","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/add-binary/"}},{"id":"comp-wipro-merge-intervals","slug":"merge-intervals","title":"Merge Intervals","difficulty":"Medium","acceptance":"53.0%","frequency":68,"topics":["Array","Sorting","Quicksort"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/merge-intervals/"}},{"id":"comp-wipro-merge-sorted-array","slug":"merge-sorted-array","title":"Merge Sorted Array","difficulty":"Easy","acceptance":"55.9%","frequency":68,"topics":["Array","Two Pointers","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/merge-sorted-array/"}},{"id":"comp-wipro-pascals-triangle","slug":"pascals-triangle","title":"Pascal's Triangle","difficulty":"Easy","acceptance":"79.5%","frequency":68,"topics":["Array","Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/pascals-triangle/"}},{"id":"comp-wipro-reverse-string","slug":"reverse-string","title":"Reverse String","difficulty":"Easy","acceptance":"81.5%","frequency":68,"topics":["Two Pointers","String"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/reverse-string/"}},{"id":"comp-wipro-toeplitz-matrix","slug":"toeplitz-matrix","title":"Toeplitz Matrix","difficulty":"Easy","acceptance":"69.9%","frequency":68,"topics":["Array","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/toeplitz-matrix/"}},{"id":"comp-wipro-add-strings","slug":"add-strings","title":"Add Strings","difficulty":"Easy","acceptance":"52.3%","frequency":62.7,"topics":["Math","String","Simulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/add-strings/"}},{"id":"comp-wipro-kids-with-the-greatest-number-of-candies","slug":"kids-with-the-greatest-number-of-candies","title":"Kids With the Greatest Number of Candies","difficulty":"Easy","acceptance":"88.0%","frequency":62.7,"topics":["Array"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/"}},{"id":"comp-wipro-max-consecutive-ones","slug":"max-consecutive-ones","title":"Max Consecutive Ones","difficulty":"Easy","acceptance":"66.3%","frequency":62.7,"topics":["Array"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/max-consecutive-ones/"}},{"id":"comp-wipro-reverse-words-in-a-string-iii","slug":"reverse-words-in-a-string-iii","title":"Reverse Words in a String III","difficulty":"Easy","acceptance":"84.2%","frequency":62.7,"topics":["Two Pointers","String"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/reverse-words-in-a-string-iii/"}},{"id":"comp-wipro-valid-parentheses","slug":"valid-parentheses","title":"Valid Parentheses","difficulty":"Easy","acceptance":"45.3%","frequency":62.7,"topics":["String","Stack","Bracket Sequences"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/valid-parentheses/"}},{"id":"comp-wipro-create-hello-world-function","slug":"create-hello-world-function","title":"Create Hello World Function","difficulty":"Easy","acceptance":"81.9%","frequency":61.8,"topics":["JavaScript"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/create-hello-world-function/"}},{"id":"comp-wipro-reverse-integer","slug":"reverse-integer","title":"Reverse Integer","difficulty":"Medium","acceptance":"32.7%","frequency":61.8,"topics":["Math"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/reverse-integer/"}},{"id":"comp-wipro-sort-characters-by-frequency","slug":"sort-characters-by-frequency","title":"Sort Characters By Frequency","difficulty":"Medium","acceptance":"75.9%","frequency":61.8,"topics":["Hash Table","String","Sorting","Heap (Priority Queue)","Bucket Sort","Counting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/sort-characters-by-frequency/"}}]
+[
+  {
+    "id": "comp-wipro-group-anagrams",
+    "slug": "group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "acceptance": "73.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/group-anagrams/"
+    }
+  },
+  {
+    "id": "comp-wipro-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "40.0%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-wipro-minimum-moves-to-capture-the-queen",
+    "slug": "minimum-moves-to-capture-the-queen",
+    "title": "Minimum Moves to Capture The Queen",
+    "difficulty": "Medium",
+    "acceptance": "22.7%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Enumeration"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-moves-to-capture-the-queen/"
+    }
+  },
+  {
+    "id": "comp-wipro-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-wipro-best-time-to-buy-and-sell-stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time To Buy And Sell Stock",
+    "difficulty": "Medium",
+    "acceptance": "57.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    }
+  },
+  {
+    "id": "comp-wipro-longest-common-prefix",
+    "slug": "longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "acceptance": "48.5%",
+    "frequency": 91.4,
+    "topics": [
+      "Array",
+      "String",
+      "Trie"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-common-prefix/"
+    }
+  },
+  {
+    "id": "comp-wipro-3sum",
+    "slug": "3sum",
+    "title": "3sum",
+    "difficulty": "Medium",
+    "acceptance": "40.1%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/3sum/"
+    }
+  },
+  {
+    "id": "comp-wipro-add-two-numbers",
+    "slug": "add-two-numbers",
+    "title": "Add Two Numbers",
+    "difficulty": "Medium",
+    "acceptance": "49.6%",
+    "frequency": 85,
+    "topics": [
+      "Linked List",
+      "Math",
+      "Recursion"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/add-two-numbers/"
+    }
+  },
+  {
+    "id": "comp-wipro-binary-search",
+    "slug": "binary-search",
+    "title": "Binary Search",
+    "difficulty": "Medium",
+    "acceptance": "61.4%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/binary-search/"
+    }
+  },
+  {
+    "id": "comp-wipro-binary-tree-inorder-traversal",
+    "slug": "binary-tree-inorder-traversal",
+    "title": "Binary Tree Inorder Traversal",
+    "difficulty": "Medium",
+    "acceptance": "80.8%",
+    "frequency": 85,
+    "topics": [
+      "Stack",
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/binary-tree-inorder-traversal/"
+    }
+  },
+  {
+    "id": "comp-wipro-climbing-stairs",
+    "slug": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "difficulty": "Medium",
+    "acceptance": "54.4%",
+    "frequency": 85,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Memoization"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/climbing-stairs/"
+    }
+  },
+  {
+    "id": "comp-wipro-coin-change",
+    "slug": "coin-change",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "acceptance": "49.3%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Breadth-First Search",
+      "Knapsack Problem",
+      "Complete Knapsack"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/coin-change/"
+    }
+  },
+  {
+    "id": "comp-wipro-container-with-most-water",
+    "slug": "container-with-most-water",
+    "title": "Container With Most Water",
+    "difficulty": "Medium",
+    "acceptance": "61.0%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Greedy"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/container-with-most-water/"
+    }
+  },
+  {
+    "id": "comp-wipro-contains-duplicate",
+    "slug": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "difficulty": "Medium",
+    "acceptance": "64.8%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sorting"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/contains-duplicate/"
+    }
+  },
+  {
+    "id": "comp-wipro-count-and-say",
+    "slug": "count-and-say",
+    "title": "Count And Say",
+    "difficulty": "Medium",
+    "acceptance": "64.1%",
+    "frequency": 85,
+    "topics": [
+      "String"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-and-say/"
+    }
+  },
+  {
+    "id": "comp-wipro-count-primes",
+    "slug": "count-primes",
+    "title": "Count Primes",
+    "difficulty": "Medium",
+    "acceptance": "35.8%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Math",
+      "Enumeration",
+      "Number Theory",
+      "Primality Test",
+      "Sieve Theory",
+      "Prime Number Sieve"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-primes/"
+    }
+  },
+  {
+    "id": "comp-wipro-fibonacci-number",
+    "slug": "fibonacci-number",
+    "title": "Fibonacci Number",
+    "difficulty": "Medium",
+    "acceptance": "74.7%",
+    "frequency": 85,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Recursion",
+      "Memoization"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/fibonacci-number/"
+    }
+  },
+  {
+    "id": "comp-wipro-find-peak-element",
+    "slug": "find-peak-element",
+    "title": "Find Peak Element",
+    "difficulty": "Medium",
+    "acceptance": "47.3%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-peak-element/"
+    }
+  },
+  {
+    "id": "comp-wipro-find-the-duplicate-number",
+    "slug": "find-the-duplicate-number",
+    "title": "Find The Duplicate Number",
+    "difficulty": "Medium",
+    "acceptance": "65.0%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Binary Search",
+      "Bit Manipulation",
+      "Pigeonhole Principle",
+      "Floyd's Cycle Finding Algorithm"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-duplicate-number/"
+    }
+  },
+  {
+    "id": "comp-wipro-find-the-index-of-the-first-occurrence-in-a-string",
+    "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+    "title": "Find The Index Of The First Occurrence In A String",
+    "difficulty": "Medium",
+    "acceptance": "47.5%",
+    "frequency": 85,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "String Matching",
+      "Z Algorithm",
+      "Knuth–Morris–Pratt Algorithm",
+      "Boyer–Moore String-Search Algorithm"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"
+    }
+  },
+  {
+    "id": "comp-wipro-first-unique-character-in-a-string",
+    "slug": "first-unique-character-in-a-string",
+    "title": "First Unique Character In A String",
+    "difficulty": "Medium",
+    "acceptance": "66.5%",
+    "frequency": 85,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Queue",
+      "Counting"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/first-unique-character-in-a-string/"
+    }
+  },
+  {
+    "id": "comp-wipro-fizz-buzz",
+    "slug": "fizz-buzz",
+    "title": "Fizz Buzz",
+    "difficulty": "Medium",
+    "acceptance": "76.0%",
+    "frequency": 85,
+    "topics": [
+      "Math",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/fizz-buzz/"
+    }
+  },
+  {
+    "id": "comp-wipro-gas-station",
+    "slug": "gas-station",
+    "title": "Gas Station",
+    "difficulty": "Medium",
+    "acceptance": "48.9%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Greedy"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/gas-station/"
+    }
+  },
+  {
+    "id": "comp-wipro-house-robber",
+    "slug": "house-robber",
+    "title": "House Robber",
+    "difficulty": "Medium",
+    "acceptance": "53.7%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/house-robber/"
+    }
+  },
+  {
+    "id": "comp-wipro-intersection-of-two-arrays-ii",
+    "slug": "intersection-of-two-arrays-ii",
+    "title": "Intersection Of Two Arrays Ii",
+    "difficulty": "Medium",
+    "acceptance": "60.5%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Two Pointers",
+      "Binary Search",
+      "Sorting"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/intersection-of-two-arrays-ii/"
+    }
+  },
+  {
+    "id": "comp-wipro-is-subsequence",
+    "slug": "is-subsequence",
+    "title": "Is Subsequence",
+    "difficulty": "Medium",
+    "acceptance": "49.5%",
+    "frequency": 85,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/is-subsequence/"
+    }
+  },
+  {
+    "id": "comp-wipro-kth-largest-element-in-an-array",
+    "slug": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element In An Array",
+    "difficulty": "Medium",
+    "acceptance": "69.4%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Quickselect"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+    }
+  },
+  {
+    "id": "comp-wipro-length-of-last-word",
+    "slug": "length-of-last-word",
+    "title": "Length Of Last Word",
+    "difficulty": "Medium",
+    "acceptance": "59.9%",
+    "frequency": 85,
+    "topics": [
+      "String"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/length-of-last-word/"
+    }
+  },
+  {
+    "id": "comp-wipro-linked-list-cycle",
+    "slug": "linked-list-cycle",
+    "title": "Linked List Cycle",
+    "difficulty": "Medium",
+    "acceptance": "55.2%",
+    "frequency": 85,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Two Pointers",
+      "Floyd's Cycle Finding Algorithm"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/linked-list-cycle/"
+    }
+  },
+  {
+    "id": "comp-wipro-longest-consecutive-sequence",
+    "slug": "longest-consecutive-sequence",
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "Medium",
+    "acceptance": "47.3%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Union-Find"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-consecutive-sequence/"
+    }
+  },
+  {
+    "id": "comp-wipro-lowest-common-ancestor-of-a-binary-tree",
+    "slug": "lowest-common-ancestor-of-a-binary-tree",
+    "title": "Lowest Common Ancestor Of A Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "70.3%",
+    "frequency": 85,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree",
+      "Binary Lifting",
+      "Lowest Common Ancestor"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-wipro-majority-element",
+    "slug": "majority-element",
+    "title": "Majority Element",
+    "difficulty": "Medium",
+    "acceptance": "66.5%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Counting",
+      "Boyer–Moore Majority Vote Algorithm"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/majority-element/"
+    }
+  },
+  {
+    "id": "comp-wipro-maximum-depth-of-binary-tree",
+    "slug": "maximum-depth-of-binary-tree",
+    "title": "Maximum Depth Of Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "78.7%",
+    "frequency": 85,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-wipro-maximum-subarray",
+    "slug": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "difficulty": "Medium",
+    "acceptance": "54.0%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Dynamic Programming"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-subarray/"
+    }
+  },
+  {
+    "id": "comp-wipro-merge-two-sorted-lists",
+    "slug": "merge-two-sorted-lists",
+    "title": "Merge Two Sorted Lists",
+    "difficulty": "Medium",
+    "acceptance": "69.0%",
+    "frequency": 85,
+    "topics": [
+      "Linked List",
+      "Recursion"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-two-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-wipro-middle-of-the-linked-list",
+    "slug": "middle-of-the-linked-list",
+    "title": "Middle Of The Linked List",
+    "difficulty": "Medium",
+    "acceptance": "82.5%",
+    "frequency": 85,
+    "topics": [
+      "Linked List",
+      "Two Pointers"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/middle-of-the-linked-list/"
+    }
+  },
+  {
+    "id": "comp-wipro-min-stack",
+    "slug": "min-stack",
+    "title": "Min Stack",
+    "difficulty": "Medium",
+    "acceptance": "58.8%",
+    "frequency": 85,
+    "topics": [
+      "Stack",
+      "Design"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/min-stack/"
+    }
+  },
+  {
+    "id": "comp-wipro-missing-number",
+    "slug": "missing-number",
+    "title": "Missing Number",
+    "difficulty": "Medium",
+    "acceptance": "72.9%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Binary Search",
+      "Bit Manipulation",
+      "Sorting"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/missing-number/"
+    }
+  },
+  {
+    "id": "comp-wipro-move-zeroes",
+    "slug": "move-zeroes",
+    "title": "Move Zeroes",
+    "difficulty": "Medium",
+    "acceptance": "64.5%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Two Pointers"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/move-zeroes/"
+    }
+  },
+  {
+    "id": "comp-wipro-next-permutation",
+    "slug": "next-permutation",
+    "title": "Next Permutation",
+    "difficulty": "Medium",
+    "acceptance": "46.4%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Two Pointers"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/next-permutation/"
+    }
+  },
+  {
+    "id": "comp-wipro-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number Of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  },
+  {
+    "id": "comp-wipro-palindrome-linked-list",
+    "slug": "palindrome-linked-list",
+    "title": "Palindrome Linked List",
+    "difficulty": "Medium",
+    "acceptance": "59.0%",
+    "frequency": 85,
+    "topics": [
+      "Linked List",
+      "Two Pointers",
+      "Stack",
+      "Recursion"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/palindrome-linked-list/"
+    }
+  },
+  {
+    "id": "comp-wipro-permutations",
+    "slug": "permutations",
+    "title": "Permutations",
+    "difficulty": "Medium",
+    "acceptance": "82.4%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Backtracking"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/permutations/"
+    }
+  },
+  {
+    "id": "comp-wipro-plus-one",
+    "slug": "plus-one",
+    "title": "Plus One",
+    "difficulty": "Medium",
+    "acceptance": "50.8%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Math"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/plus-one/"
+    }
+  },
+  {
+    "id": "comp-wipro-power-of-three",
+    "slug": "power-of-three",
+    "title": "Power Of Three",
+    "difficulty": "Medium",
+    "acceptance": "51.8%",
+    "frequency": 85,
+    "topics": [
+      "Math",
+      "Recursion"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/power-of-three/"
+    }
+  },
+  {
+    "id": "comp-wipro-product-of-array-except-self",
+    "slug": "product-of-array-except-self",
+    "title": "Product Of Array Except Self",
+    "difficulty": "Medium",
+    "acceptance": "69.4%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/product-of-array-except-self/"
+    }
+  },
+  {
+    "id": "comp-wipro-remove-duplicates-from-sorted-list",
+    "slug": "remove-duplicates-from-sorted-list",
+    "title": "Remove Duplicates From Sorted List",
+    "difficulty": "Medium",
+    "acceptance": "57.7%",
+    "frequency": 85,
+    "topics": [
+      "Linked List"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/"
+    }
+  },
+  {
+    "id": "comp-wipro-remove-nth-node-from-end-of-list",
+    "slug": "remove-nth-node-from-end-of-list",
+    "title": "Remove Nth Node From End Of List",
+    "difficulty": "Medium",
+    "acceptance": "52.9%",
+    "frequency": 85,
+    "topics": [
+      "Linked List",
+      "Two Pointers"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+    }
+  },
+  {
+    "id": "comp-wipro-reverse-linked-list",
+    "slug": "reverse-linked-list",
+    "title": "Reverse Linked List",
+    "difficulty": "Medium",
+    "acceptance": "81.2%",
+    "frequency": 85,
+    "topics": [
+      "Linked List",
+      "Recursion"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-linked-list/"
+    }
+  },
+  {
+    "id": "comp-wipro-reverse-words-in-a-string",
+    "slug": "reverse-words-in-a-string",
+    "title": "Reverse Words In A String",
+    "difficulty": "Medium",
+    "acceptance": "58.1%",
+    "frequency": 85,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-words-in-a-string/"
+    }
+  },
+  {
+    "id": "comp-wipro-rotting-oranges",
+    "slug": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "difficulty": "Medium",
+    "acceptance": "59.6%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotting-oranges/"
+    }
+  },
+  {
+    "id": "comp-wipro-search-a-2d-matrix",
+    "slug": "search-a-2d-matrix",
+    "title": "Search A 2d Matrix",
+    "difficulty": "Medium",
+    "acceptance": "54.3%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Matrix"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/search-a-2d-matrix/"
+    }
+  },
+  {
+    "id": "comp-wipro-search-in-rotated-sorted-array",
+    "slug": "search-in-rotated-sorted-array",
+    "title": "Search In Rotated Sorted Array",
+    "difficulty": "Medium",
+    "acceptance": "45.8%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-wipro-search-insert-position",
+    "slug": "search-insert-position",
+    "title": "Search Insert Position",
+    "difficulty": "Medium",
+    "acceptance": "52.5%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/search-insert-position/"
+    }
+  },
+  {
+    "id": "comp-wipro-single-number",
+    "slug": "single-number",
+    "title": "Single Number",
+    "difficulty": "Medium",
+    "acceptance": "78.4%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Bit Manipulation"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/single-number/"
+    }
+  },
+  {
+    "id": "comp-wipro-sort-colors",
+    "slug": "sort-colors",
+    "title": "Sort Colors",
+    "difficulty": "Medium",
+    "acceptance": "70.3%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting",
+      "Quicksort",
+      "Bubble Sort"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sort-colors/"
+    }
+  },
+  {
+    "id": "comp-wipro-spiral-matrix",
+    "slug": "spiral-matrix",
+    "title": "Spiral Matrix",
+    "difficulty": "Medium",
+    "acceptance": "58.1%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Matrix",
+      "Simulation"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/spiral-matrix/"
+    }
+  },
+  {
+    "id": "comp-wipro-squares-of-a-sorted-array",
+    "slug": "squares-of-a-sorted-array",
+    "title": "Squares Of A Sorted Array",
+    "difficulty": "Medium",
+    "acceptance": "74.2%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/squares-of-a-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-wipro-subarray-sum-equals-k",
+    "slug": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "acceptance": "48.4%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/"
+    }
+  },
+  {
+    "id": "comp-wipro-subsets",
+    "slug": "subsets",
+    "title": "Subsets",
+    "difficulty": "Medium",
+    "acceptance": "82.9%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Backtracking",
+      "Bit Manipulation"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subsets/"
+    }
+  },
+  {
+    "id": "comp-wipro-symmetric-tree",
+    "slug": "symmetric-tree",
+    "title": "Symmetric Tree",
+    "difficulty": "Medium",
+    "acceptance": "62.2%",
+    "frequency": 85,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/symmetric-tree/"
+    }
+  },
+  {
+    "id": "comp-wipro-top-k-frequent-elements",
+    "slug": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting",
+      "Quickselect"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/"
+    }
+  },
+  {
+    "id": "comp-wipro-valid-palindrome",
+    "slug": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "difficulty": "Medium",
+    "acceptance": "54.5%",
+    "frequency": 85,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-palindrome/"
+    }
+  },
+  {
+    "id": "comp-wipro-validate-binary-search-tree",
+    "slug": "validate-binary-search-tree",
+    "title": "Validate Binary Search Tree",
+    "difficulty": "Medium",
+    "acceptance": "36.5%",
+    "frequency": 85,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Search Tree",
+      "Binary Tree"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/validate-binary-search-tree/"
+    }
+  },
+  {
+    "id": "comp-wipro-word-break",
+    "slug": "word-break",
+    "title": "Word Break",
+    "difficulty": "Medium",
+    "acceptance": "50.0%",
+    "frequency": 85,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Dynamic Programming",
+      "Trie",
+      "Memoization",
+      "Brute-Force Search"
+    ],
+    "timeframe": "Curated",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-break/"
+    }
+  },
+  {
+    "id": "comp-wipro-palindrome-number",
+    "slug": "palindrome-number",
+    "title": "Palindrome Number",
+    "difficulty": "Easy",
+    "acceptance": "61.0%",
+    "frequency": 78.3,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/palindrome-number/"
+    }
+  },
+  {
+    "id": "comp-wipro-valid-anagram",
+    "slug": "valid-anagram",
+    "title": "Valid Anagram",
+    "difficulty": "Easy",
+    "acceptance": "68.8%",
+    "frequency": 78.3,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-anagram/"
+    }
+  },
+  {
+    "id": "comp-wipro-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 75,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-wipro-add-binary",
+    "slug": "add-binary",
+    "title": "Add Binary",
+    "difficulty": "Easy",
+    "acceptance": "58.8%",
+    "frequency": 68,
+    "topics": [
+      "Math",
+      "String",
+      "Bit Manipulation",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/add-binary/"
+    }
+  },
+  {
+    "id": "comp-wipro-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 68,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-wipro-merge-sorted-array",
+    "slug": "merge-sorted-array",
+    "title": "Merge Sorted Array",
+    "difficulty": "Easy",
+    "acceptance": "55.9%",
+    "frequency": 68,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-wipro-pascals-triangle",
+    "slug": "pascals-triangle",
+    "title": "Pascal's Triangle",
+    "difficulty": "Easy",
+    "acceptance": "79.5%",
+    "frequency": 68,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/pascals-triangle/"
+    }
+  },
+  {
+    "id": "comp-wipro-toeplitz-matrix",
+    "slug": "toeplitz-matrix",
+    "title": "Toeplitz Matrix",
+    "difficulty": "Easy",
+    "acceptance": "69.9%",
+    "frequency": 68,
+    "topics": [
+      "Array",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/toeplitz-matrix/"
+    }
+  },
+  {
+    "id": "comp-wipro-reverse-string",
+    "slug": "reverse-string",
+    "title": "Reverse String",
+    "difficulty": "Easy",
+    "acceptance": "81.5%",
+    "frequency": 68,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-string/"
+    }
+  },
+  {
+    "id": "comp-wipro-create-hello-world-function",
+    "slug": "create-hello-world-function",
+    "title": "Create Hello World Function",
+    "difficulty": "Easy",
+    "acceptance": "81.9%",
+    "frequency": 63,
+    "topics": [
+      "JavaScript"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/create-hello-world-function/"
+    }
+  },
+  {
+    "id": "comp-wipro-reverse-integer",
+    "slug": "reverse-integer",
+    "title": "Reverse Integer",
+    "difficulty": "Medium",
+    "acceptance": "32.7%",
+    "frequency": 63,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-integer/"
+    }
+  },
+  {
+    "id": "comp-wipro-sort-characters-by-frequency",
+    "slug": "sort-characters-by-frequency",
+    "title": "Sort Characters By Frequency",
+    "difficulty": "Medium",
+    "acceptance": "75.9%",
+    "frequency": 63,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sort-characters-by-frequency/"
+    }
+  },
+  {
+    "id": "comp-wipro-kids-with-the-greatest-number-of-candies",
+    "slug": "kids-with-the-greatest-number-of-candies",
+    "title": "Kids With the Greatest Number of Candies",
+    "difficulty": "Easy",
+    "acceptance": "88.0%",
+    "frequency": 63,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/"
+    }
+  },
+  {
+    "id": "comp-wipro-max-consecutive-ones",
+    "slug": "max-consecutive-ones",
+    "title": "Max Consecutive Ones",
+    "difficulty": "Easy",
+    "acceptance": "66.3%",
+    "frequency": 63,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/max-consecutive-ones/"
+    }
+  },
+  {
+    "id": "comp-wipro-add-strings",
+    "slug": "add-strings",
+    "title": "Add Strings",
+    "difficulty": "Easy",
+    "acceptance": "52.3%",
+    "frequency": 62.7,
+    "topics": [
+      "Math",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/add-strings/"
+    }
+  },
+  {
+    "id": "comp-wipro-reverse-words-in-a-string-iii",
+    "slug": "reverse-words-in-a-string-iii",
+    "title": "Reverse Words in a String III",
+    "difficulty": "Easy",
+    "acceptance": "84.2%",
+    "frequency": 62.7,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-words-in-a-string-iii/"
+    }
+  }
+]

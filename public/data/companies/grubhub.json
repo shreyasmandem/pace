@@ -1,1 +1,38 @@
-[{"id":"comp-grubhub-max-area-of-island","slug":"max-area-of-island","title":"Max Area of Island","difficulty":"Medium","acceptance":"74.3%","frequency":100,"topics":["Array","Depth-First Search","Breadth-First Search","Union-Find","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/max-area-of-island/"}},{"id":"comp-grubhub-merge-intervals","slug":"merge-intervals","title":"Merge Intervals","difficulty":"Medium","acceptance":"53.0%","frequency":100,"topics":["Array","Sorting","Quicksort"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/merge-intervals/"}}]
+[
+  {
+    "id": "comp-grubhub-max-area-of-island",
+    "slug": "max-area-of-island",
+    "title": "Max Area of Island",
+    "difficulty": "Medium",
+    "acceptance": "74.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/max-area-of-island/"
+    }
+  },
+  {
+    "id": "comp-grubhub-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  }
+]

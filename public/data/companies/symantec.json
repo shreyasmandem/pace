@@ -1,1 +1,35 @@
-[{"id":"comp-symantec-maximum-product-of-three-numbers","slug":"maximum-product-of-three-numbers","title":"Maximum Product of Three Numbers","difficulty":"Easy","acceptance":"48.3%","frequency":0,"topics":["Array","Math","Sorting"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximum-product-of-three-numbers/"}}]
+[
+  {
+    "id": "comp-symantec-remove-nth-node-from-end-of-list",
+    "slug": "remove-nth-node-from-end-of-list",
+    "title": "Remove Nth Node From End of List",
+    "difficulty": "Medium",
+    "acceptance": "52.0%",
+    "frequency": 100,
+    "topics": [
+      "Linked List",
+      "Two Pointers"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+    }
+  },
+  {
+    "id": "comp-symantec-maximum-product-of-three-numbers",
+    "slug": "maximum-product-of-three-numbers",
+    "title": "Maximum Product of Three Numbers",
+    "difficulty": "Easy",
+    "acceptance": "48.3%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Math",
+      "Sorting"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-product-of-three-numbers/"
+    }
+  }
+]

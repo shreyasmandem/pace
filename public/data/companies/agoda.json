@@ -1,1 +1,807 @@
-[{"id":"comp-agoda-degree-of-an-array","slug":"degree-of-an-array","title":"Degree of an Array","difficulty":"Easy","acceptance":"58.8%","frequency":100,"topics":["Array","Hash Table"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/degree-of-an-array/"}},{"id":"comp-agoda-eliminate-maximum-number-of-monsters","slug":"eliminate-maximum-number-of-monsters","title":"Eliminate Maximum Number of Monsters","difficulty":"Medium","acceptance":"51.3%","frequency":100,"topics":["Array","Greedy","Sorting"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/eliminate-maximum-number-of-monsters/"}},{"id":"comp-agoda-minimum-absolute-difference","slug":"minimum-absolute-difference","title":"Minimum Absolute Difference","difficulty":"Easy","acceptance":"75.2%","frequency":100,"topics":["Array","Sorting"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/minimum-absolute-difference/"}},{"id":"comp-agoda-number-of-atoms","slug":"number-of-atoms","title":"Number of Atoms","difficulty":"Hard","acceptance":"65.3%","frequency":100,"topics":["Hash Table","String","Stack","Sorting"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/number-of-atoms/"}},{"id":"comp-agoda-best-time-to-buy-and-sell-stock","slug":"best-time-to-buy-and-sell-stock","title":"Best Time to Buy and Sell Stock","difficulty":"Easy","acceptance":"57.5%","frequency":98.5,"topics":["Array","Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"}},{"id":"comp-agoda-capacity-to-ship-packages-within-d-days","slug":"capacity-to-ship-packages-within-d-days","title":"Capacity To Ship Packages Within D Days","difficulty":"Medium","acceptance":"74.8%","frequency":90.6,"topics":["Array","Binary Search"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"}},{"id":"comp-agoda-daily-temperatures","slug":"daily-temperatures","title":"Daily Temperatures","difficulty":"Medium","acceptance":"69.3%","frequency":89.2,"topics":["Array","Stack","Monotonic Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/daily-temperatures/"}},{"id":"comp-agoda-remove-all-adjacent-duplicates-in-string-ii","slug":"remove-all-adjacent-duplicates-in-string-ii","title":"Remove All Adjacent Duplicates in String II","difficulty":"Medium","acceptance":"62.0%","frequency":86.9,"topics":["String","Stack"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/"}},{"id":"comp-agoda-find-diameter-endpoints-of-a-tree","slug":"find-diameter-endpoints-of-a-tree","title":"Find Diameter Endpoints of a Tree","difficulty":"Medium","acceptance":"66.0%","frequency":83.9,"topics":["Tree","Breadth-First Search","Graph Theory"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/find-diameter-endpoints-of-a-tree/"}},{"id":"comp-agoda-find-the-child-who-has-the-ball-after-k-seconds","slug":"find-the-child-who-has-the-ball-after-k-seconds","title":"Find the Child Who Has the Ball After K Seconds","difficulty":"Easy","acceptance":"62.0%","frequency":81.2,"topics":["Math","Simulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/find-the-child-who-has-the-ball-after-k-seconds/"}},{"id":"comp-agoda-rank-transform-of-an-array","slug":"rank-transform-of-an-array","title":"Rank Transform of an Array","difficulty":"Easy","acceptance":"74.0%","frequency":80.1,"topics":["Array","Hash Table","Sorting"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/rank-transform-of-an-array/"}},{"id":"comp-agoda-sort-colors","slug":"sort-colors","title":"Sort Colors","difficulty":"Medium","acceptance":"70.3%","frequency":78.7,"topics":["Array","Two Pointers","Sorting","Quicksort","Bubble Sort"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/sort-colors/"}},{"id":"comp-agoda-unique-paths-ii","slug":"unique-paths-ii","title":"Unique Paths II","difficulty":"Medium","acceptance":"45.2%","frequency":77.3,"topics":["Array","Dynamic Programming","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/unique-paths-ii/"}},{"id":"comp-agoda-subsets","slug":"subsets","title":"Subsets","difficulty":"Medium","acceptance":"82.9%","frequency":75.3,"topics":["Array","Backtracking","Bit Manipulation"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/subsets/"}},{"id":"comp-agoda-3sum","slug":"3sum","title":"3Sum","difficulty":"Medium","acceptance":"40.1%","frequency":73.1,"topics":["Array","Two Pointers","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/3sum/"}},{"id":"comp-agoda-house-robber","slug":"house-robber","title":"House Robber","difficulty":"Medium","acceptance":"53.7%","frequency":70.6,"topics":["Array","Dynamic Programming"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/house-robber/"}},{"id":"comp-agoda-longest-substring-without-repeating-characters","slug":"longest-substring-without-repeating-characters","title":"Longest Substring Without Repeating Characters","difficulty":"Medium","acceptance":"40.0%","frequency":70.6,"topics":["Hash Table","String","Sliding Window"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/longest-substring-without-repeating-characters/"}},{"id":"comp-agoda-subarray-sum-equals-k","slug":"subarray-sum-equals-k","title":"Subarray Sum Equals K","difficulty":"Medium","acceptance":"48.4%","frequency":70.6,"topics":["Array","Hash Table","Prefix Sum"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/subarray-sum-equals-k/"}},{"id":"comp-agoda-decode-string","slug":"decode-string","title":"Decode String","difficulty":"Medium","acceptance":"63.4%","frequency":70.3,"topics":["String","Stack","Recursion"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/decode-string/"}},{"id":"comp-agoda-backspace-string-compare","slug":"backspace-string-compare","title":"Backspace String Compare","difficulty":"Easy","acceptance":"50.3%","frequency":68.2,"topics":["Two Pointers","String","Stack","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/backspace-string-compare/"}},{"id":"comp-agoda-find-pivot-index","slug":"find-pivot-index","title":"Find Pivot Index","difficulty":"Easy","acceptance":"64.1%","frequency":65.2,"topics":["Array","Prefix Sum"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/find-pivot-index/"}},{"id":"comp-agoda-maximum-team-size-with-overlapping-intervals","slug":"maximum-team-size-with-overlapping-intervals","title":"Maximum Team Size with Overlapping Intervals","difficulty":"Medium","acceptance":"42.5%","frequency":65,"topics":["Array","Greedy","Sorting"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/maximum-team-size-with-overlapping-intervals/"}},{"id":"comp-agoda-climbing-stairs","slug":"climbing-stairs","title":"Climbing Stairs","difficulty":"Easy","acceptance":"54.4%","frequency":61.6,"topics":["Math","Dynamic Programming","Memoization"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/climbing-stairs/"}},{"id":"comp-agoda-coin-change","slug":"coin-change","title":"Coin Change","difficulty":"Medium","acceptance":"49.3%","frequency":61.6,"topics":["Array","Dynamic Programming","Breadth-First Search","Knapsack Problem","Complete Knapsack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/coin-change/"}},{"id":"comp-agoda-sliding-window-maximum","slug":"sliding-window-maximum","title":"Sliding Window Maximum","difficulty":"Hard","acceptance":"49.4%","frequency":61.4,"topics":["Array","Queue","Sliding Window","Heap (Priority Queue)","Monotonic Queue","Range Minimum/Maximum Query"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/sliding-window-maximum/"}},{"id":"comp-agoda-sort-array-by-increasing-frequency","slug":"sort-array-by-increasing-frequency","title":"Sort Array by Increasing Frequency","difficulty":"Easy","acceptance":"81.1%","frequency":61.4,"topics":["Array","Hash Table","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/sort-array-by-increasing-frequency/"}},{"id":"comp-agoda-koko-eating-bananas","slug":"koko-eating-bananas","title":"Koko Eating Bananas","difficulty":"Medium","acceptance":"50.7%","frequency":58.5,"topics":["Array","Binary Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/koko-eating-bananas/"}},{"id":"comp-agoda-best-time-to-buy-and-sell-stock-ii","slug":"best-time-to-buy-and-sell-stock-ii","title":"Best Time to Buy and Sell Stock II","difficulty":"Medium","acceptance":"71.8%","frequency":52.4,"topics":["Array","Dynamic Programming","Greedy"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"}},{"id":"comp-agoda-find-the-smallest-divisor-given-a-threshold","slug":"find-the-smallest-divisor-given-a-threshold","title":"Find the Smallest Divisor Given a Threshold","difficulty":"Medium","acceptance":"66.9%","frequency":52.4,"topics":["Array","Binary Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/"}},{"id":"comp-agoda-happy-number","slug":"happy-number","title":"Happy Number","difficulty":"Easy","acceptance":"60.4%","frequency":52.4,"topics":["Hash Table","Math","Two Pointers","Floyd's Cycle Finding Algorithm"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/happy-number/"}},{"id":"comp-agoda-integer-to-roman","slug":"integer-to-roman","title":"Integer to Roman","difficulty":"Medium","acceptance":"71.9%","frequency":52.4,"topics":["Hash Table","Math","String"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/integer-to-roman/"}},{"id":"comp-agoda-jump-game","slug":"jump-game","title":"Jump Game","difficulty":"Medium","acceptance":"41.7%","frequency":52.4,"topics":["Array","Dynamic Programming","Greedy"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/jump-game/"}},{"id":"comp-agoda-longest-increasing-subsequence","slug":"longest-increasing-subsequence","title":"Longest Increasing Subsequence","difficulty":"Medium","acceptance":"60.1%","frequency":52.4,"topics":["Array","Binary Search","Dynamic Programming","Longest Increasing Subsequence"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-increasing-subsequence/"}},{"id":"comp-agoda-longest-string-chain","slug":"longest-string-chain","title":"Longest String Chain","difficulty":"Medium","acceptance":"63.6%","frequency":52.4,"topics":["Array","Hash Table","Two Pointers","String","Dynamic Programming","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-string-chain/"}},{"id":"comp-agoda-next-greater-element-i","slug":"next-greater-element-i","title":"Next Greater Element I","difficulty":"Easy","acceptance":"77.0%","frequency":52.4,"topics":["Array","Hash Table","Stack","Monotonic Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/next-greater-element-i/"}},{"id":"comp-agoda-reorganize-string","slug":"reorganize-string","title":"Reorganize String","difficulty":"Medium","acceptance":"57.7%","frequency":52.4,"topics":["Hash Table","String","Greedy","Sorting","Heap (Priority Queue)","Counting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/reorganize-string/"}},{"id":"comp-agoda-subarray-product-less-than-k","slug":"subarray-product-less-than-k","title":"Subarray Product Less Than K","difficulty":"Medium","acceptance":"54.9%","frequency":52.4,"topics":["Array","Binary Search","Sliding Window","Prefix Sum"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/subarray-product-less-than-k/"}},{"id":"comp-agoda-valid-parentheses","slug":"valid-parentheses","title":"Valid Parentheses","difficulty":"Easy","acceptance":"45.3%","frequency":52.4,"topics":["String","Stack","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-parentheses/"}},{"id":"comp-agoda-fizz-buzz","slug":"fizz-buzz","title":"Fizz Buzz","difficulty":"Easy","acceptance":"76.0%","frequency":52.1,"topics":["Math","String","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/fizz-buzz/"}},{"id":"comp-agoda-insert-delete-getrandom-o1","slug":"insert-delete-getrandom-o1","title":"Insert Delete GetRandom O(1)","difficulty":"Medium","acceptance":"55.6%","frequency":52.1,"topics":["Array","Hash Table","Math","Design","Randomized"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/insert-delete-getrandom-o1/"}},{"id":"comp-agoda-lexicographically-smallest-string-after-substring-operation","slug":"lexicographically-smallest-string-after-substring-operation","title":"Lexicographically Smallest String After Substring Operation","difficulty":"Medium","acceptance":"35.0%","frequency":52.1,"topics":["String","Greedy"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lexicographically-smallest-string-after-substring-operation/"}},{"id":"comp-agoda-permutations","slug":"permutations","title":"Permutations","difficulty":"Medium","acceptance":"82.4%","frequency":52.1,"topics":["Array","Backtracking"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/permutations/"}},{"id":"comp-agoda-reverse-substrings-between-each-pair-of-parentheses","slug":"reverse-substrings-between-each-pair-of-parentheses","title":"Reverse Substrings Between Each Pair of Parentheses","difficulty":"Medium","acceptance":"75.3%","frequency":52.1,"topics":["String","Stack","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/"}},{"id":"comp-agoda-squares-of-a-sorted-array","slug":"squares-of-a-sorted-array","title":"Squares of a Sorted Array","difficulty":"Easy","acceptance":"74.2%","frequency":52.1,"topics":["Array","Two Pointers","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/squares-of-a-sorted-array/"}},{"id":"comp-agoda-valid-word-abbreviation","slug":"valid-word-abbreviation","title":"Valid Word Abbreviation","difficulty":"Easy","acceptance":"37.0%","frequency":48.4,"topics":["Two Pointers","String"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/valid-word-abbreviation/"}}]
+[
+  {
+    "id": "comp-agoda-degree-of-an-array",
+    "slug": "degree-of-an-array",
+    "title": "Degree of an Array",
+    "difficulty": "Easy",
+    "acceptance": "58.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/degree-of-an-array/"
+    }
+  },
+  {
+    "id": "comp-agoda-number-of-atoms",
+    "slug": "number-of-atoms",
+    "title": "Number of Atoms",
+    "difficulty": "Hard",
+    "acceptance": "65.3%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Stack",
+      "Sorting"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-atoms/"
+    }
+  },
+  {
+    "id": "comp-agoda-eliminate-maximum-number-of-monsters",
+    "slug": "eliminate-maximum-number-of-monsters",
+    "title": "Eliminate Maximum Number of Monsters",
+    "difficulty": "Medium",
+    "acceptance": "51.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/eliminate-maximum-number-of-monsters/"
+    }
+  },
+  {
+    "id": "comp-agoda-minimum-absolute-difference",
+    "slug": "minimum-absolute-difference",
+    "title": "Minimum Absolute Difference",
+    "difficulty": "Easy",
+    "acceptance": "75.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-absolute-difference/"
+    }
+  },
+  {
+    "id": "comp-agoda-best-time-to-buy-and-sell-stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "acceptance": "57.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    }
+  },
+  {
+    "id": "comp-agoda-capacity-to-ship-packages-within-d-days",
+    "slug": "capacity-to-ship-packages-within-d-days",
+    "title": "Capacity To Ship Packages Within D Days",
+    "difficulty": "Medium",
+    "acceptance": "74.8%",
+    "frequency": 90.6,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"
+    }
+  },
+  {
+    "id": "comp-agoda-daily-temperatures",
+    "slug": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "difficulty": "Medium",
+    "acceptance": "69.3%",
+    "frequency": 89.2,
+    "topics": [
+      "Array",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/daily-temperatures/"
+    }
+  },
+  {
+    "id": "comp-agoda-find-the-child-who-has-the-ball-after-k-seconds",
+    "slug": "find-the-child-who-has-the-ball-after-k-seconds",
+    "title": "Find the Child Who Has the Ball After K Seconds",
+    "difficulty": "Easy",
+    "acceptance": "62.0%",
+    "frequency": 88,
+    "topics": [
+      "Math",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-child-who-has-the-ball-after-k-seconds/"
+    }
+  },
+  {
+    "id": "comp-agoda-remove-all-adjacent-duplicates-in-string-ii",
+    "slug": "remove-all-adjacent-duplicates-in-string-ii",
+    "title": "Remove All Adjacent Duplicates in String II",
+    "difficulty": "Medium",
+    "acceptance": "62.0%",
+    "frequency": 86.9,
+    "topics": [
+      "String",
+      "Stack"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/"
+    }
+  },
+  {
+    "id": "comp-agoda-find-diameter-endpoints-of-a-tree",
+    "slug": "find-diameter-endpoints-of-a-tree",
+    "title": "Find Diameter Endpoints of a Tree",
+    "difficulty": "Medium",
+    "acceptance": "66.0%",
+    "frequency": 83.9,
+    "topics": [
+      "Tree",
+      "Breadth-First Search",
+      "Graph Theory"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-diameter-endpoints-of-a-tree/"
+    }
+  },
+  {
+    "id": "comp-agoda-rank-transform-of-an-array",
+    "slug": "rank-transform-of-an-array",
+    "title": "Rank Transform of an Array",
+    "difficulty": "Easy",
+    "acceptance": "74.0%",
+    "frequency": 80.1,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sorting"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rank-transform-of-an-array/"
+    }
+  },
+  {
+    "id": "comp-agoda-sort-colors",
+    "slug": "sort-colors",
+    "title": "Sort Colors",
+    "difficulty": "Medium",
+    "acceptance": "70.3%",
+    "frequency": 78.7,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting",
+      "Quicksort",
+      "Bubble Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sort-colors/"
+    }
+  },
+  {
+    "id": "comp-agoda-unique-paths-ii",
+    "slug": "unique-paths-ii",
+    "title": "Unique Paths II",
+    "difficulty": "Medium",
+    "acceptance": "45.2%",
+    "frequency": 77.3,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/unique-paths-ii/"
+    }
+  },
+  {
+    "id": "comp-agoda-subsets",
+    "slug": "subsets",
+    "title": "Subsets",
+    "difficulty": "Medium",
+    "acceptance": "82.9%",
+    "frequency": 75.3,
+    "topics": [
+      "Array",
+      "Backtracking",
+      "Bit Manipulation"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subsets/"
+    }
+  },
+  {
+    "id": "comp-agoda-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "40.0%",
+    "frequency": 75,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-agoda-3sum",
+    "slug": "3sum",
+    "title": "3Sum",
+    "difficulty": "Medium",
+    "acceptance": "40.1%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/3sum/"
+    }
+  },
+  {
+    "id": "comp-agoda-decode-string",
+    "slug": "decode-string",
+    "title": "Decode String",
+    "difficulty": "Medium",
+    "acceptance": "63.4%",
+    "frequency": 75,
+    "topics": [
+      "String",
+      "Stack",
+      "Recursion"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/decode-string/"
+    }
+  },
+  {
+    "id": "comp-agoda-house-robber",
+    "slug": "house-robber",
+    "title": "House Robber",
+    "difficulty": "Medium",
+    "acceptance": "53.7%",
+    "frequency": 70.6,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/house-robber/"
+    }
+  },
+  {
+    "id": "comp-agoda-subarray-sum-equals-k",
+    "slug": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "acceptance": "48.4%",
+    "frequency": 70.6,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/"
+    }
+  },
+  {
+    "id": "comp-agoda-backspace-string-compare",
+    "slug": "backspace-string-compare",
+    "title": "Backspace String Compare",
+    "difficulty": "Easy",
+    "acceptance": "50.3%",
+    "frequency": 68.2,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Stack",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/backspace-string-compare/"
+    }
+  },
+  {
+    "id": "comp-agoda-find-pivot-index",
+    "slug": "find-pivot-index",
+    "title": "Find Pivot Index",
+    "difficulty": "Easy",
+    "acceptance": "64.1%",
+    "frequency": 65.2,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-pivot-index/"
+    }
+  },
+  {
+    "id": "comp-agoda-maximum-team-size-with-overlapping-intervals",
+    "slug": "maximum-team-size-with-overlapping-intervals",
+    "title": "Maximum Team Size with Overlapping Intervals",
+    "difficulty": "Medium",
+    "acceptance": "42.5%",
+    "frequency": 65,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-team-size-with-overlapping-intervals/"
+    }
+  },
+  {
+    "id": "comp-agoda-koko-eating-bananas",
+    "slug": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "acceptance": "50.7%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/koko-eating-bananas/"
+    }
+  },
+  {
+    "id": "comp-agoda-climbing-stairs",
+    "slug": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "difficulty": "Easy",
+    "acceptance": "54.4%",
+    "frequency": 63,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Memoization"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/climbing-stairs/"
+    }
+  },
+  {
+    "id": "comp-agoda-coin-change",
+    "slug": "coin-change",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "acceptance": "49.3%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Breadth-First Search",
+      "Knapsack Problem",
+      "Complete Knapsack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/coin-change/"
+    }
+  },
+  {
+    "id": "comp-agoda-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.4%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  },
+  {
+    "id": "comp-agoda-sort-array-by-increasing-frequency",
+    "slug": "sort-array-by-increasing-frequency",
+    "title": "Sort Array by Increasing Frequency",
+    "difficulty": "Easy",
+    "acceptance": "81.1%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sort-array-by-increasing-frequency/"
+    }
+  },
+  {
+    "id": "comp-agoda-jump-game",
+    "slug": "jump-game",
+    "title": "Jump Game",
+    "difficulty": "Medium",
+    "acceptance": "41.7%",
+    "frequency": 52.4,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Greedy"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/jump-game/"
+    }
+  },
+  {
+    "id": "comp-agoda-best-time-to-buy-and-sell-stock-ii",
+    "slug": "best-time-to-buy-and-sell-stock-ii",
+    "title": "Best Time to Buy and Sell Stock II",
+    "difficulty": "Medium",
+    "acceptance": "71.8%",
+    "frequency": 52.4,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+    }
+  },
+  {
+    "id": "comp-agoda-find-the-smallest-divisor-given-a-threshold",
+    "slug": "find-the-smallest-divisor-given-a-threshold",
+    "title": "Find the Smallest Divisor Given a Threshold",
+    "difficulty": "Medium",
+    "acceptance": "66.9%",
+    "frequency": 52.4,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/"
+    }
+  },
+  {
+    "id": "comp-agoda-happy-number",
+    "slug": "happy-number",
+    "title": "Happy Number",
+    "difficulty": "Easy",
+    "acceptance": "60.4%",
+    "frequency": 52.4,
+    "topics": [
+      "Hash Table",
+      "Math",
+      "Two Pointers",
+      "Floyd's Cycle Finding Algorithm"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/happy-number/"
+    }
+  },
+  {
+    "id": "comp-agoda-integer-to-roman",
+    "slug": "integer-to-roman",
+    "title": "Integer to Roman",
+    "difficulty": "Medium",
+    "acceptance": "71.9%",
+    "frequency": 52.4,
+    "topics": [
+      "Hash Table",
+      "Math",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/integer-to-roman/"
+    }
+  },
+  {
+    "id": "comp-agoda-longest-increasing-subsequence",
+    "slug": "longest-increasing-subsequence",
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "acceptance": "60.1%",
+    "frequency": 52.4,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Longest Increasing Subsequence"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/"
+    }
+  },
+  {
+    "id": "comp-agoda-longest-string-chain",
+    "slug": "longest-string-chain",
+    "title": "Longest String Chain",
+    "difficulty": "Medium",
+    "acceptance": "63.6%",
+    "frequency": 52.4,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Two Pointers",
+      "String",
+      "Dynamic Programming",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-string-chain/"
+    }
+  },
+  {
+    "id": "comp-agoda-next-greater-element-i",
+    "slug": "next-greater-element-i",
+    "title": "Next Greater Element I",
+    "difficulty": "Easy",
+    "acceptance": "77.0%",
+    "frequency": 52.4,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/next-greater-element-i/"
+    }
+  },
+  {
+    "id": "comp-agoda-reorganize-string",
+    "slug": "reorganize-string",
+    "title": "Reorganize String",
+    "difficulty": "Medium",
+    "acceptance": "57.7%",
+    "frequency": 52.4,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reorganize-string/"
+    }
+  },
+  {
+    "id": "comp-agoda-subarray-product-less-than-k",
+    "slug": "subarray-product-less-than-k",
+    "title": "Subarray Product Less Than K",
+    "difficulty": "Medium",
+    "acceptance": "54.9%",
+    "frequency": 52.4,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subarray-product-less-than-k/"
+    }
+  },
+  {
+    "id": "comp-agoda-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 52.4,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-agoda-fizz-buzz",
+    "slug": "fizz-buzz",
+    "title": "Fizz Buzz",
+    "difficulty": "Easy",
+    "acceptance": "76.0%",
+    "frequency": 52.1,
+    "topics": [
+      "Math",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/fizz-buzz/"
+    }
+  },
+  {
+    "id": "comp-agoda-insert-delete-getrandom-o1",
+    "slug": "insert-delete-getrandom-o1",
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "acceptance": "55.6%",
+    "frequency": 52.1,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Design",
+      "Randomized"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/"
+    }
+  },
+  {
+    "id": "comp-agoda-lexicographically-smallest-string-after-substring-operation",
+    "slug": "lexicographically-smallest-string-after-substring-operation",
+    "title": "Lexicographically Smallest String After Substring Operation",
+    "difficulty": "Medium",
+    "acceptance": "35.0%",
+    "frequency": 52.1,
+    "topics": [
+      "String",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lexicographically-smallest-string-after-substring-operation/"
+    }
+  },
+  {
+    "id": "comp-agoda-permutations",
+    "slug": "permutations",
+    "title": "Permutations",
+    "difficulty": "Medium",
+    "acceptance": "82.4%",
+    "frequency": 52.1,
+    "topics": [
+      "Array",
+      "Backtracking"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/permutations/"
+    }
+  },
+  {
+    "id": "comp-agoda-reverse-substrings-between-each-pair-of-parentheses",
+    "slug": "reverse-substrings-between-each-pair-of-parentheses",
+    "title": "Reverse Substrings Between Each Pair of Parentheses",
+    "difficulty": "Medium",
+    "acceptance": "75.3%",
+    "frequency": 52.1,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/"
+    }
+  },
+  {
+    "id": "comp-agoda-squares-of-a-sorted-array",
+    "slug": "squares-of-a-sorted-array",
+    "title": "Squares of a Sorted Array",
+    "difficulty": "Easy",
+    "acceptance": "74.2%",
+    "frequency": 52.1,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/squares-of-a-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-agoda-triangle",
+    "slug": "triangle",
+    "title": "Triangle",
+    "difficulty": "Medium",
+    "acceptance": "59.9%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/triangle/"
+    }
+  },
+  {
+    "id": "comp-agoda-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "57.8%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-agoda-valid-word-abbreviation",
+    "slug": "valid-word-abbreviation",
+    "title": "Valid Word Abbreviation",
+    "difficulty": "Easy",
+    "acceptance": "37.0%",
+    "frequency": 48.4,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-word-abbreviation/"
+    }
+  }
+]

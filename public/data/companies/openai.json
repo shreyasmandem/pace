@@ -1,1 +1,613 @@
-[{"id":"comp-openai-design-memory-allocator","slug":"design-memory-allocator","title":"Design Memory Allocator","difficulty":"Medium","acceptance":"51.0%","frequency":100,"topics":["Array","Hash Table","Design","Simulation"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/design-memory-allocator/"}},{"id":"comp-openai-design-sql","slug":"design-sql","title":"Design SQL","difficulty":"Medium","acceptance":"63.4%","frequency":100,"topics":["Array","Hash Table","String","Design"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/design-sql/"}},{"id":"comp-openai-find-duplicate-file-in-system","slug":"find-duplicate-file-in-system","title":"Find Duplicate File in System","difficulty":"Medium","acceptance":"67.5%","frequency":100,"topics":["Array","Hash Table","String"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/find-duplicate-file-in-system/"}},{"id":"comp-openai-encode-and-decode-strings","slug":"encode-and-decode-strings","title":"Encode and Decode Strings","difficulty":"Medium","acceptance":"52.1%","frequency":90.2,"topics":["Array","String","Design"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/encode-and-decode-strings/"}},{"id":"comp-openai-rotting-oranges","slug":"rotting-oranges","title":"Rotting Oranges","difficulty":"Medium","acceptance":"59.6%","frequency":86.4,"topics":["Array","Breadth-First Search","Matrix"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/rotting-oranges/"}},{"id":"comp-openai-flatten-nested-list-iterator","slug":"flatten-nested-list-iterator","title":"Flatten Nested List Iterator","difficulty":"Medium","acceptance":"65.9%","frequency":84.8,"topics":["Stack","Tree","Depth-First Search","Design","Queue","Iterator"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/flatten-nested-list-iterator/"}},{"id":"comp-openai-ip-to-cidr","slug":"ip-to-cidr","title":"IP to CIDR","difficulty":"Medium","acceptance":"54.2%","frequency":80,"topics":["String","Bit Manipulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/ip-to-cidr/"}},{"id":"comp-openai-time-based-key-value-store","slug":"time-based-key-value-store","title":"Time Based Key-Value Store","difficulty":"Medium","acceptance":"50.3%","frequency":80,"topics":["Hash Table","String","Binary Search","Design"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/time-based-key-value-store/"}},{"id":"comp-openai-design-authentication-manager","slug":"design-authentication-manager","title":"Design Authentication Manager","difficulty":"Medium","acceptance":"58.9%","frequency":68.4,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/design-authentication-manager/"}},{"id":"comp-openai-design-excel-sum-formula","slug":"design-excel-sum-formula","title":"Design Excel Sum Formula","difficulty":"Hard","acceptance":"39.3%","frequency":66,"topics":["Array","Hash Table","String","Graph Theory","Design","Topological Sort","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/design-excel-sum-formula/"}},{"id":"comp-openai-simplify-path","slug":"simplify-path","title":"Simplify Path","difficulty":"Medium","acceptance":"51.7%","frequency":65.7,"topics":["String","Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/simplify-path/"}},{"id":"comp-openai-largest-local-values-in-a-matrix","slug":"largest-local-values-in-a-matrix","title":"Largest Local Values in a Matrix","difficulty":"Easy","acceptance":"87.7%","frequency":56.9,"topics":["Array","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/largest-local-values-in-a-matrix/"}},{"id":"comp-openai-asteroid-collision","slug":"asteroid-collision","title":"Asteroid Collision","difficulty":"Medium","acceptance":"49.3%","frequency":51.8,"topics":["Array","Stack","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/asteroid-collision/"}},{"id":"comp-openai-design-spreadsheet","slug":"design-spreadsheet","title":"Design Spreadsheet","difficulty":"Medium","acceptance":"73.3%","frequency":51.8,"topics":["Array","Hash Table","String","Design","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/design-spreadsheet/"}},{"id":"comp-openai-trapping-rain-water","slug":"trapping-rain-water","title":"Trapping Rain Water","difficulty":"Hard","acceptance":"68.4%","frequency":51.8,"topics":["Array","Two Pointers","Dynamic Programming","Stack","Monotonic Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/trapping-rain-water/"}},{"id":"comp-openai-design-hit-counter","slug":"design-hit-counter","title":"Design Hit Counter","difficulty":"Medium","acceptance":"69.8%","frequency":51.3,"topics":["Array","Binary Search","Design","Queue","Data Stream"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/design-hit-counter/"}},{"id":"comp-openai-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":49.1,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-openai-snapshot-array","slug":"snapshot-array","title":"Snapshot Array","difficulty":"Medium","acceptance":"36.8%","frequency":49.1,"topics":["Array","Hash Table","Binary Search","Design","Persistent Data Structure"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/snapshot-array/"}}]
+[
+  {
+    "id": "comp-openai-design-memory-allocator",
+    "slug": "design-memory-allocator",
+    "title": "Design Memory Allocator",
+    "difficulty": "Medium",
+    "acceptance": "51.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Design",
+      "Simulation"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-memory-allocator/"
+    }
+  },
+  {
+    "id": "comp-openai-find-duplicate-file-in-system",
+    "slug": "find-duplicate-file-in-system",
+    "title": "Find Duplicate File in System",
+    "difficulty": "Medium",
+    "acceptance": "67.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-duplicate-file-in-system/"
+    }
+  },
+  {
+    "id": "comp-openai-design-sql",
+    "slug": "design-sql",
+    "title": "Design SQL",
+    "difficulty": "Medium",
+    "acceptance": "63.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Design"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-sql/"
+    }
+  },
+  {
+    "id": "comp-openai-encode-and-decode-strings",
+    "slug": "encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "difficulty": "Medium",
+    "acceptance": "52.1%",
+    "frequency": 90.2,
+    "topics": [
+      "Array",
+      "String",
+      "Design"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/"
+    }
+  },
+  {
+    "id": "comp-openai-flatten-nested-list-iterator",
+    "slug": "flatten-nested-list-iterator",
+    "title": "Flatten Nested List Iterator",
+    "difficulty": "Medium",
+    "acceptance": "65.9%",
+    "frequency": 88,
+    "topics": [
+      "Stack",
+      "Tree",
+      "Depth-First Search",
+      "Design",
+      "Queue",
+      "Iterator"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/flatten-nested-list-iterator/"
+    }
+  },
+  {
+    "id": "comp-openai-rotting-oranges",
+    "slug": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "difficulty": "Medium",
+    "acceptance": "59.6%",
+    "frequency": 86.4,
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotting-oranges/"
+    }
+  },
+  {
+    "id": "comp-openai-design-in-memory-file-system",
+    "slug": "design-in-memory-file-system",
+    "title": "Design In-Memory File System",
+    "difficulty": "Hard",
+    "acceptance": "48.3%",
+    "frequency": 85,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie",
+      "Sorting"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-in-memory-file-system/"
+    }
+  },
+  {
+    "id": "comp-openai-lfu-cache",
+    "slug": "lfu-cache",
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "acceptance": "50.5%",
+    "frequency": 82,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lfu-cache/"
+    }
+  },
+  {
+    "id": "comp-openai-peeking-iterator",
+    "slug": "peeking-iterator",
+    "title": "Peeking Iterator",
+    "difficulty": "Medium",
+    "acceptance": "62.1%",
+    "frequency": 80,
+    "topics": [
+      "Array",
+      "Design",
+      "Iterator"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/peeking-iterator/"
+    }
+  },
+  {
+    "id": "comp-openai-ip-to-cidr",
+    "slug": "ip-to-cidr",
+    "title": "IP to CIDR",
+    "difficulty": "Medium",
+    "acceptance": "54.2%",
+    "frequency": 80,
+    "topics": [
+      "String",
+      "Bit Manipulation"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/ip-to-cidr/"
+    }
+  },
+  {
+    "id": "comp-openai-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 80,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-openai-logger-rate-limiter",
+    "slug": "logger-rate-limiter",
+    "title": "Logger Rate Limiter",
+    "difficulty": "Easy",
+    "acceptance": "76.9%",
+    "frequency": 77,
+    "topics": [
+      "Hash Table",
+      "Design",
+      "Data Stream"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/logger-rate-limiter/"
+    }
+  },
+  {
+    "id": "comp-openai-design-bounded-blocking-queue",
+    "slug": "design-bounded-blocking-queue",
+    "title": "Design Bounded Blocking Queue",
+    "difficulty": "Medium",
+    "acceptance": "74.1%",
+    "frequency": 75,
+    "topics": [
+      "Concurrency"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-bounded-blocking-queue/"
+    }
+  },
+  {
+    "id": "comp-openai-design-excel-sum-formula",
+    "slug": "design-excel-sum-formula",
+    "title": "Design Excel Sum Formula",
+    "difficulty": "Hard",
+    "acceptance": "39.3%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Graph Theory",
+      "Design",
+      "Topological Sort",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-excel-sum-formula/"
+    }
+  },
+  {
+    "id": "comp-openai-exclusive-time-of-functions",
+    "slug": "exclusive-time-of-functions",
+    "title": "Exclusive Time of Functions",
+    "difficulty": "Medium",
+    "acceptance": "66.3%",
+    "frequency": 74,
+    "topics": [
+      "Array",
+      "Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/exclusive-time-of-functions/"
+    }
+  },
+  {
+    "id": "comp-openai-course-schedule-ii",
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule Ii",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 73,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule-ii/"
+    }
+  },
+  {
+    "id": "comp-openai-task-scheduler",
+    "slug": "task-scheduler",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "acceptance": "64.0%",
+    "frequency": 72,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Counting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/task-scheduler/"
+    }
+  },
+  {
+    "id": "comp-openai-serialize-and-deserialize-binary-tree",
+    "slug": "serialize-and-deserialize-binary-tree",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "acceptance": "61.3%",
+    "frequency": 71,
+    "topics": [
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Design",
+      "Binary Tree"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-openai-implement-trie-prefix-tree",
+    "slug": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Medium",
+    "acceptance": "70.2%",
+    "frequency": 69,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Design",
+      "Trie"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+    }
+  },
+  {
+    "id": "comp-openai-design-authentication-manager",
+    "slug": "design-authentication-manager",
+    "title": "Design Authentication Manager",
+    "difficulty": "Medium",
+    "acceptance": "58.9%",
+    "frequency": 68.4,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-authentication-manager/"
+    }
+  },
+  {
+    "id": "comp-openai-merge-k-sorted-lists",
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "acceptance": "60.8%",
+    "frequency": 68,
+    "topics": [
+      "Linked List",
+      "Divide and Conquer",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Tournament Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-openai-basic-calculator-iii",
+    "slug": "basic-calculator-iii",
+    "title": "Basic Calculator III",
+    "difficulty": "Hard",
+    "acceptance": "53.6%",
+    "frequency": 67,
+    "topics": [
+      "Math",
+      "String",
+      "Stack",
+      "Recursion"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/basic-calculator-iii/"
+    }
+  },
+  {
+    "id": "comp-openai-design-a-text-editor",
+    "slug": "design-a-text-editor",
+    "title": "Design a Text Editor",
+    "difficulty": "Hard",
+    "acceptance": "52.2%",
+    "frequency": 66,
+    "topics": [
+      "Linked List",
+      "String",
+      "Stack",
+      "Design",
+      "Simulation",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-a-text-editor/"
+    }
+  },
+  {
+    "id": "comp-openai-simplify-path",
+    "slug": "simplify-path",
+    "title": "Simplify Path",
+    "difficulty": "Medium",
+    "acceptance": "51.7%",
+    "frequency": 65.7,
+    "topics": [
+      "String",
+      "Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/simplify-path/"
+    }
+  },
+  {
+    "id": "comp-openai-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 65,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-openai-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 64,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-openai-largest-local-values-in-a-matrix",
+    "slug": "largest-local-values-in-a-matrix",
+    "title": "Largest Local Values in a Matrix",
+    "difficulty": "Easy",
+    "acceptance": "87.7%",
+    "frequency": 56.9,
+    "topics": [
+      "Array",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/largest-local-values-in-a-matrix/"
+    }
+  },
+  {
+    "id": "comp-openai-asteroid-collision",
+    "slug": "asteroid-collision",
+    "title": "Asteroid Collision",
+    "difficulty": "Medium",
+    "acceptance": "49.3%",
+    "frequency": 51.8,
+    "topics": [
+      "Array",
+      "Stack",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/asteroid-collision/"
+    }
+  },
+  {
+    "id": "comp-openai-design-spreadsheet",
+    "slug": "design-spreadsheet",
+    "title": "Design Spreadsheet",
+    "difficulty": "Medium",
+    "acceptance": "73.3%",
+    "frequency": 51.8,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Design",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-spreadsheet/"
+    }
+  },
+  {
+    "id": "comp-openai-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 51.8,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-openai-design-hit-counter",
+    "slug": "design-hit-counter",
+    "title": "Design Hit Counter",
+    "difficulty": "Medium",
+    "acceptance": "69.8%",
+    "frequency": 51.3,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Design",
+      "Queue",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-hit-counter/"
+    }
+  },
+  {
+    "id": "comp-openai-web-crawler-multithreaded",
+    "slug": "web-crawler-multithreaded",
+    "title": "Web Crawler Multithreaded",
+    "difficulty": "Medium",
+    "acceptance": "51.3%",
+    "frequency": 50,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Concurrency"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/web-crawler-multithreaded/"
+    }
+  },
+  {
+    "id": "comp-openai-snapshot-array",
+    "slug": "snapshot-array",
+    "title": "Snapshot Array",
+    "difficulty": "Medium",
+    "acceptance": "36.8%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Binary Search",
+      "Design",
+      "Persistent Data Structure"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/snapshot-array/"
+    }
+  },
+  {
+    "id": "comp-openai-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 49.1,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  }
+]

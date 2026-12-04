@@ -1,1 +1,20 @@
-[{"id":"comp-poynt-print-binary-tree","slug":"print-binary-tree","title":"Print Binary Tree","difficulty":"Medium","acceptance":"67.1%","frequency":0.1,"topics":["Tree","Depth-First Search","Breadth-First Search","Binary Tree"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/print-binary-tree/"}}]
+[
+  {
+    "id": "comp-poynt-print-binary-tree",
+    "slug": "print-binary-tree",
+    "title": "Print Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "67.1%",
+    "frequency": 100,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/print-binary-tree/"
+    }
+  }
+]

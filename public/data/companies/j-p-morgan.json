@@ -1,1 +1,1504 @@
-[{"id":"comp-j-p-morgan-happy-number","slug":"happy-number","title":"Happy Number","difficulty":"Easy","acceptance":"60.4%","frequency":3.5,"topics":["Hash Table","Math","Two Pointers","Floyd's Cycle Finding Algorithm"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/happy-number/"}},{"id":"comp-j-p-morgan-valid-parentheses","slug":"valid-parentheses","title":"Valid Parentheses","difficulty":"Easy","acceptance":"45.3%","frequency":2.1,"topics":["String","Stack","Bracket Sequences"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/valid-parentheses/"}},{"id":"comp-j-p-morgan-coin-change","slug":"coin-change","title":"Coin Change","difficulty":"Medium","acceptance":"49.3%","frequency":0.7,"topics":["Array","Dynamic Programming","Breadth-First Search","Knapsack Problem","Complete Knapsack"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/coin-change/"}},{"id":"comp-j-p-morgan-best-time-to-buy-and-sell-stock","slug":"best-time-to-buy-and-sell-stock","title":"Best Time to Buy and Sell Stock","difficulty":"Easy","acceptance":"57.5%","frequency":0.2,"topics":["Array","Dynamic Programming"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"}},{"id":"comp-j-p-morgan-break-a-palindrome","slug":"break-a-palindrome","title":"Break a Palindrome","difficulty":"Medium","acceptance":"51.6%","frequency":0.2,"topics":["String","Greedy"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/break-a-palindrome/"}},{"id":"comp-j-p-morgan-integer-to-english-words","slug":"integer-to-english-words","title":"Integer to English Words","difficulty":"Hard","acceptance":"35.3%","frequency":0.1,"topics":["Math","String","Recursion"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/integer-to-english-words/"}},{"id":"comp-j-p-morgan-letter-combinations-of-a-phone-number","slug":"letter-combinations-of-a-phone-number","title":"Letter Combinations of a Phone Number","difficulty":"Medium","acceptance":"67.0%","frequency":0.1,"topics":["Hash Table","String","Backtracking"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/letter-combinations-of-a-phone-number/"}},{"id":"comp-j-p-morgan-next-permutation","slug":"next-permutation","title":"Next Permutation","difficulty":"Medium","acceptance":"46.4%","frequency":0.1,"topics":["Array","Two Pointers"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/next-permutation/"}},{"id":"comp-j-p-morgan-palindrome-number","slug":"palindrome-number","title":"Palindrome Number","difficulty":"Easy","acceptance":"61.0%","frequency":0.1,"topics":["Math"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/palindrome-number/"}},{"id":"comp-j-p-morgan-reverse-integer","slug":"reverse-integer","title":"Reverse Integer","difficulty":"Easy","acceptance":"32.7%","frequency":0.1,"topics":["Math"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/reverse-integer/"}},{"id":"comp-j-p-morgan-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":0.1,"topics":["Array","Hash Table"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}},{"id":"comp-j-p-morgan-combination-sum","slug":"combination-sum","title":"Combination Sum","difficulty":"Medium","acceptance":"77.3%","frequency":0,"topics":["Array","Backtracking"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/combination-sum/"}},{"id":"comp-j-p-morgan-first-unique-character-in-a-string","slug":"first-unique-character-in-a-string","title":"First Unique Character in a String","difficulty":"Easy","acceptance":"66.5%","frequency":0,"topics":["Hash Table","String","Queue","Counting"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/first-unique-character-in-a-string/"}},{"id":"comp-j-p-morgan-intersection-of-two-arrays","slug":"intersection-of-two-arrays","title":"Intersection of Two Arrays","difficulty":"Easy","acceptance":"78.5%","frequency":0,"topics":["Array","Hash Table","Two Pointers","Binary Search","Sorting"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/intersection-of-two-arrays/"}},{"id":"comp-j-p-morgan-kth-largest-element-in-an-array","slug":"kth-largest-element-in-an-array","title":"Kth Largest Element in an Array","difficulty":"Medium","acceptance":"69.4%","frequency":0,"topics":["Array","Divide and Conquer","Sorting","Heap (Priority Queue)","Quickselect"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/kth-largest-element-in-an-array/"}},{"id":"comp-j-p-morgan-longest-palindromic-substring","slug":"longest-palindromic-substring","title":"Longest Palindromic Substring","difficulty":"Medium","acceptance":"38.9%","frequency":0,"topics":["Two Pointers","String","Dynamic Programming","Manacher"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-palindromic-substring/"}},{"id":"comp-j-p-morgan-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":0,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-j-p-morgan-maximum-subarray","slug":"maximum-subarray","title":"Maximum Subarray","difficulty":"Easy","acceptance":"54.0%","frequency":0,"topics":["Array","Divide and Conquer","Dynamic Programming"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximum-subarray/"}},{"id":"comp-j-p-morgan-median-of-two-sorted-arrays","slug":"median-of-two-sorted-arrays","title":"Median of Two Sorted Arrays","difficulty":"Hard","acceptance":"47.9%","frequency":0,"topics":["Array","Binary Search","Divide and Conquer"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/median-of-two-sorted-arrays/"}},{"id":"comp-j-p-morgan-number-of-islands","slug":"number-of-islands","title":"Number of Islands","difficulty":"Medium","acceptance":"65.3%","frequency":0,"topics":["Array","Depth-First Search","Breadth-First Search","Union-Find","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/number-of-islands/"}},{"id":"comp-j-p-morgan-search-in-rotated-sorted-array","slug":"search-in-rotated-sorted-array","title":"Search in Rotated Sorted Array","difficulty":"Medium","acceptance":"45.8%","frequency":0,"topics":["Array","Binary Search"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/search-in-rotated-sorted-array/"}},{"id":"comp-j-p-morgan-word-search","slug":"word-search","title":"Word Search","difficulty":"Medium","acceptance":"48.3%","frequency":0,"topics":["Array","String","Backtracking","Depth-First Search","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/word-search/"}}]
+[
+  {
+    "id": "comp-j-p-morgan-count-binary-substrings",
+    "slug": "count-binary-substrings",
+    "title": "Count Binary Substrings",
+    "difficulty": "Easy",
+    "acceptance": "70.5%",
+    "frequency": 100,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-binary-substrings/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-group-anagrams",
+    "slug": "group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "acceptance": "72.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/group-anagrams/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-meeting-rooms-ii",
+    "slug": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "difficulty": "Medium",
+    "acceptance": "52.7%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Prefix Sum"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-rotate-image",
+    "slug": "rotate-image",
+    "title": "Rotate Image",
+    "difficulty": "Medium",
+    "acceptance": "80.4%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Math",
+      "Matrix"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotate-image/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "39.4%",
+    "frequency": 75,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.0%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-best-time-to-buy-and-sell-stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "acceptance": "57.5%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-button-with-longest-push-time",
+    "slug": "button-with-longest-push-time",
+    "title": "Button with Longest Push Time",
+    "difficulty": "Easy",
+    "acceptance": "41.3%",
+    "frequency": 75,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/button-with-longest-push-time/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-check-if-number-has-equal-digit-count-and-digit-value",
+    "slug": "check-if-number-has-equal-digit-count-and-digit-value",
+    "title": "Check if Number Has Equal Digit Count and Digit Value",
+    "difficulty": "Easy",
+    "acceptance": "73.4%",
+    "frequency": 75,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/check-if-number-has-equal-digit-count-and-digit-value/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-determine-color-of-a-chessboard-square",
+    "slug": "determine-color-of-a-chessboard-square",
+    "title": "Determine Color of a Chessboard Square",
+    "difficulty": "Easy",
+    "acceptance": "80.0%",
+    "frequency": 75,
+    "topics": [
+      "Math",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/determine-color-of-a-chessboard-square/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-display-table-of-food-orders-in-a-restaurant",
+    "slug": "display-table-of-food-orders-in-a-restaurant",
+    "title": "Display Table of Food Orders in a Restaurant",
+    "difficulty": "Medium",
+    "acceptance": "76.5%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting",
+      "Ordered Set"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/display-table-of-food-orders-in-a-restaurant/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-divide-players-into-teams-of-equal-skill",
+    "slug": "divide-players-into-teams-of-equal-skill",
+    "title": "Divide Players Into Teams of Equal Skill",
+    "difficulty": "Medium",
+    "acceptance": "68.9%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/divide-players-into-teams-of-equal-skill/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-lexicographically-smallest-string-after-a-swap",
+    "slug": "lexicographically-smallest-string-after-a-swap",
+    "title": "Lexicographically Smallest String After a Swap",
+    "difficulty": "Easy",
+    "acceptance": "54.8%",
+    "frequency": 75,
+    "topics": [
+      "String",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lexicographically-smallest-string-after-a-swap/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-lexicographically-smallest-string-after-applying-operations",
+    "slug": "lexicographically-smallest-string-after-applying-operations",
+    "title": "Lexicographically Smallest String After Applying Operations",
+    "difficulty": "Medium",
+    "acceptance": "79.3%",
+    "frequency": 75,
+    "topics": [
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Enumeration"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lexicographically-smallest-string-after-applying-operations/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-maximum-number-of-points-from-grid-queries",
+    "slug": "maximum-number-of-points-from-grid-queries",
+    "title": "Maximum Number of Points From Grid Queries",
+    "difficulty": "Hard",
+    "acceptance": "59.2%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Breadth-First Search",
+      "Union-Find",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-minimum-number-of-steps-to-make-two-strings-anagram",
+    "slug": "minimum-number-of-steps-to-make-two-strings-anagram",
+    "title": "Minimum Number of Steps to Make Two Strings Anagram",
+    "difficulty": "Medium",
+    "acceptance": "82.6%",
+    "frequency": 75,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-minimum-swaps-to-make-strings-equal",
+    "slug": "minimum-swaps-to-make-strings-equal",
+    "title": "Minimum Swaps to Make Strings Equal",
+    "difficulty": "Medium",
+    "acceptance": "65.5%",
+    "frequency": 75,
+    "topics": [
+      "Math",
+      "String",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-swaps-to-make-strings-equal/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-reverse-odd-levels-of-binary-tree",
+    "slug": "reverse-odd-levels-of-binary-tree",
+    "title": "Reverse Odd Levels of Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "86.7%",
+    "frequency": 75,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-odd-levels-of-binary-tree/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-suspicious-bank-accounts",
+    "slug": "suspicious-bank-accounts",
+    "title": "Suspicious Bank Accounts",
+    "difficulty": "Medium",
+    "acceptance": "44.1%",
+    "frequency": 75,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/suspicious-bank-accounts/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-minimum-prefix-removal-to-make-array-strictly-increasing",
+    "slug": "minimum-prefix-removal-to-make-array-strictly-increasing",
+    "title": "Minimum Prefix Removal to Make Array Strictly Increasing",
+    "difficulty": "Medium",
+    "acceptance": "74.0%",
+    "frequency": 75,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-prefix-removal-to-make-array-strictly-increasing/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-construct-string-with-repeat-limit",
+    "slug": "construct-string-with-repeat-limit",
+    "title": "Construct String With Repeat Limit",
+    "difficulty": "Medium",
+    "acceptance": "70.8%",
+    "frequency": 63,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Greedy",
+      "Heap (Priority Queue)",
+      "Counting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/construct-string-with-repeat-limit/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-maximum-units-on-a-truck",
+    "slug": "maximum-units-on-a-truck",
+    "title": "Maximum Units on a Truck",
+    "difficulty": "Easy",
+    "acceptance": "75.0%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-units-on-a-truck/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "52.3%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-subarray-sum-equals-k",
+    "slug": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "acceptance": "47.7%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-find-resultant-array-after-removing-anagrams",
+    "slug": "find-resultant-array-after-removing-anagrams",
+    "title": "Find Resultant Array After Removing Anagrams",
+    "difficulty": "Easy",
+    "acceptance": "70.0%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-resultant-array-after-removing-anagrams/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 63,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-maximum-product-of-two-elements-in-an-array",
+    "slug": "maximum-product-of-two-elements-in-an-array",
+    "title": "Maximum Product of Two Elements in an Array",
+    "difficulty": "Easy",
+    "acceptance": "83.6%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-rearrange-array-to-maximize-prefix-score",
+    "slug": "rearrange-array-to-maximize-prefix-score",
+    "title": "Rearrange Array to Maximize Prefix Score",
+    "difficulty": "Medium",
+    "acceptance": "43.0%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rearrange-array-to-maximize-prefix-score/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-minimum-processing-time",
+    "slug": "minimum-processing-time",
+    "title": "Minimum Processing Time",
+    "difficulty": "Medium",
+    "acceptance": "70.6%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-processing-time/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-distinct-subsequences",
+    "slug": "distinct-subsequences",
+    "title": "Distinct Subsequences",
+    "difficulty": "Hard",
+    "acceptance": "52.2%",
+    "frequency": 50,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/distinct-subsequences/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-get-equal-substrings-within-budget",
+    "slug": "get-equal-substrings-within-budget",
+    "title": "Get Equal Substrings Within Budget",
+    "difficulty": "Medium",
+    "acceptance": "59.9%",
+    "frequency": 50,
+    "topics": [
+      "String",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/get-equal-substrings-within-budget/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-happy-number",
+    "slug": "happy-number",
+    "title": "Happy Number",
+    "difficulty": "Easy",
+    "acceptance": "60.4%",
+    "frequency": 50,
+    "topics": [
+      "Hash Table",
+      "Math",
+      "Two Pointers",
+      "Floyd's Cycle Finding Algorithm"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/happy-number/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-longest-palindromic-substring",
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "acceptance": "38.9%",
+    "frequency": 50,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming",
+      "Manacher"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-minimum-absolute-difference",
+    "slug": "minimum-absolute-difference",
+    "title": "Minimum Absolute Difference",
+    "difficulty": "Easy",
+    "acceptance": "75.2%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-absolute-difference/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-minimum-cost-to-connect-sticks",
+    "slug": "minimum-cost-to-connect-sticks",
+    "title": "Minimum Cost to Connect Sticks",
+    "difficulty": "Medium",
+    "acceptance": "72.0%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-cost-to-connect-sticks/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-minimum-operations-to-make-all-array-elements-equal",
+    "slug": "minimum-operations-to-make-all-array-elements-equal",
+    "title": "Minimum Operations to Make All Array Elements Equal",
+    "difficulty": "Medium",
+    "acceptance": "38.6%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Sorting",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-operations-to-make-all-array-elements-equal/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-minimum-suffix-flips",
+    "slug": "minimum-suffix-flips",
+    "title": "Minimum Suffix Flips",
+    "difficulty": "Medium",
+    "acceptance": "74.0%",
+    "frequency": 50,
+    "topics": [
+      "String",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-suffix-flips/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-minimum-time-to-type-word-using-special-typewriter",
+    "slug": "minimum-time-to-type-word-using-special-typewriter",
+    "title": "Minimum Time to Type Word Using Special Typewriter",
+    "difficulty": "Easy",
+    "acceptance": "78.9%",
+    "frequency": 50,
+    "topics": [
+      "String",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-time-to-type-word-using-special-typewriter/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-number-complement",
+    "slug": "number-complement",
+    "title": "Number Complement",
+    "difficulty": "Easy",
+    "acceptance": "70.5%",
+    "frequency": 50,
+    "topics": [
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-complement/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-number-of-ways-to-split-array",
+    "slug": "number-of-ways-to-split-array",
+    "title": "Number of Ways to Split Array",
+    "difficulty": "Medium",
+    "acceptance": "55.8%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-ways-to-split-array/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-reaching-points",
+    "slug": "reaching-points",
+    "title": "Reaching Points",
+    "difficulty": "Hard",
+    "acceptance": "34.5%",
+    "frequency": 50,
+    "topics": [
+      "Math",
+      "Euclidean Algorithm",
+      "Greatest Common Divisor"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reaching-points/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-roman-to-integer",
+    "slug": "roman-to-integer",
+    "title": "Roman to Integer",
+    "difficulty": "Easy",
+    "acceptance": "66.8%",
+    "frequency": 50,
+    "topics": [
+      "Hash Table",
+      "Math",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/roman-to-integer/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-shuffle-an-array",
+    "slug": "shuffle-an-array",
+    "title": "Shuffle an Array",
+    "difficulty": "Medium",
+    "acceptance": "59.8%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Math",
+      "Design",
+      "Randomized"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shuffle-an-array/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-subarray-sums-divisible-by-k",
+    "slug": "subarray-sums-divisible-by-k",
+    "title": "Subarray Sums Divisible by K",
+    "difficulty": "Medium",
+    "acceptance": "56.5%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/subarray-sums-divisible-by-k/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-taking-maximum-energy-from-the-mystic-dungeon",
+    "slug": "taking-maximum-energy-from-the-mystic-dungeon",
+    "title": "Taking Maximum Energy From the Mystic Dungeon",
+    "difficulty": "Medium",
+    "acceptance": "61.0%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/taking-maximum-energy-from-the-mystic-dungeon/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-top-k-frequent-elements",
+    "slug": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "acceptance": "66.8%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting",
+      "Quickselect"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "67.7%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-two-best-non-overlapping-events",
+    "slug": "two-best-non-overlapping-events",
+    "title": "Two Best Non-Overlapping Events",
+    "difficulty": "Medium",
+    "acceptance": "64.0%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-best-non-overlapping-events/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-longest-palindromic-subsequence",
+    "slug": "longest-palindromic-subsequence",
+    "title": "Longest Palindromic Subsequence",
+    "difficulty": "Medium",
+    "acceptance": "65.7%",
+    "frequency": 38,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-palindromic-subsequence/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-valid-parenthesis-string",
+    "slug": "valid-parenthesis-string",
+    "title": "Valid Parenthesis String",
+    "difficulty": "Medium",
+    "acceptance": "40.3%",
+    "frequency": 38,
+    "topics": [
+      "String",
+      "Dynamic Programming",
+      "Stack",
+      "Greedy",
+      "Bracket Sequences"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parenthesis-string/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-best-time-to-buy-and-sell-stock-ii",
+    "slug": "best-time-to-buy-and-sell-stock-ii",
+    "title": "Best Time to Buy and Sell Stock II",
+    "difficulty": "Medium",
+    "acceptance": "71.3%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "54.7%",
+    "frequency": 38,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-find-occurrences-of-an-element-in-an-array",
+    "slug": "find-occurrences-of-an-element-in-an-array",
+    "title": "Find Occurrences of an Element in an Array",
+    "difficulty": "Medium",
+    "acceptance": "73.6%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-occurrences-of-an-element-in-an-array/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-find-the-winner-of-an-array-game",
+    "slug": "find-the-winner-of-an-array-game",
+    "title": "Find the Winner of an Array Game",
+    "difficulty": "Medium",
+    "acceptance": "56.9%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-winner-of-an-array-game/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-first-unique-character-in-a-string",
+    "slug": "first-unique-character-in-a-string",
+    "title": "First Unique Character in a String",
+    "difficulty": "Easy",
+    "acceptance": "66.5%",
+    "frequency": 38,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Queue",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/first-unique-character-in-a-string/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-fizz-buzz",
+    "slug": "fizz-buzz",
+    "title": "Fizz Buzz",
+    "difficulty": "Easy",
+    "acceptance": "75.7%",
+    "frequency": 38,
+    "topics": [
+      "Math",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/fizz-buzz/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-intersection-of-two-arrays",
+    "slug": "intersection-of-two-arrays",
+    "title": "Intersection of Two Arrays",
+    "difficulty": "Easy",
+    "acceptance": "78.5%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Two Pointers",
+      "Binary Search",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/intersection-of-two-arrays/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-last-stone-weight",
+    "slug": "last-stone-weight",
+    "title": "Last Stone Weight",
+    "difficulty": "Easy",
+    "acceptance": "66.6%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/last-stone-weight/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-longest-consecutive-sequence",
+    "slug": "longest-consecutive-sequence",
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "Medium",
+    "acceptance": "47.2%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Union-Find"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-consecutive-sequence/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-maximum-subarray",
+    "slug": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "difficulty": "Easy",
+    "acceptance": "54.0%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-subarray/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-numbers-with-repeated-digits",
+    "slug": "numbers-with-repeated-digits",
+    "title": "Numbers With Repeated Digits",
+    "difficulty": "Hard",
+    "acceptance": "47.9%",
+    "frequency": 38,
+    "topics": [
+      "Math",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/numbers-with-repeated-digits/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-sell-diminishing-valued-colored-balls",
+    "slug": "sell-diminishing-valued-colored-balls",
+    "title": "Sell Diminishing-Valued Colored Balls",
+    "difficulty": "Medium",
+    "acceptance": "30.3%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Math",
+      "Binary Search",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sell-diminishing-valued-colored-balls/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-set-matrix-zeroes",
+    "slug": "set-matrix-zeroes",
+    "title": "Set Matrix Zeroes",
+    "difficulty": "Medium",
+    "acceptance": "63.3%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/set-matrix-zeroes/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-slowest-key",
+    "slug": "slowest-key",
+    "title": "Slowest Key",
+    "difficulty": "Easy",
+    "acceptance": "59.7%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/slowest-key/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-two-sum-ii-input-array-is-sorted",
+    "slug": "two-sum-ii-input-array-is-sorted",
+    "title": "Two Sum II - Input Array Is Sorted",
+    "difficulty": "Medium",
+    "acceptance": "65.4%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 38,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-integer-to-roman",
+    "slug": "integer-to-roman",
+    "title": "Integer to Roman",
+    "difficulty": "Medium",
+    "acceptance": "71.2%",
+    "frequency": 38,
+    "topics": [
+      "Hash Table",
+      "Math",
+      "String"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/integer-to-roman/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-maximum-average-subarray-i",
+    "slug": "maximum-average-subarray-i",
+    "title": "Maximum Average Subarray I",
+    "difficulty": "Easy",
+    "acceptance": "48.4%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Sliding Window"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-average-subarray-i/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-maximum-sum-of-distinct-subarrays-with-length-k",
+    "slug": "maximum-sum-of-distinct-subarrays-with-length-k",
+    "title": "Maximum Sum of Distinct Subarrays With Length K",
+    "difficulty": "Medium",
+    "acceptance": "43.2%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sliding Window"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-merge-sorted-array",
+    "slug": "merge-sorted-array",
+    "title": "Merge Sorted Array",
+    "difficulty": "Easy",
+    "acceptance": "55.2%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-pascals-triangle",
+    "slug": "pascals-triangle",
+    "title": "Pascal's Triangle",
+    "difficulty": "Easy",
+    "acceptance": "79.1%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/pascals-triangle/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-single-element-in-a-sorted-array",
+    "slug": "single-element-in-a-sorted-array",
+    "title": "Single Element in a Sorted Array",
+    "difficulty": "Medium",
+    "acceptance": "59.3%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/single-element-in-a-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-sort-an-array",
+    "slug": "sort-an-array",
+    "title": "Sort an Array",
+    "difficulty": "Medium",
+    "acceptance": "55.9%",
+    "frequency": 38,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Bucket Sort",
+      "Radix Sort",
+      "Counting Sort"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sort-an-array/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-coin-change",
+    "slug": "coin-change",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "acceptance": "49.3%",
+    "frequency": 0.7,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Breadth-First Search",
+      "Knapsack Problem",
+      "Complete Knapsack"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/coin-change/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-break-a-palindrome",
+    "slug": "break-a-palindrome",
+    "title": "Break a Palindrome",
+    "difficulty": "Medium",
+    "acceptance": "51.6%",
+    "frequency": 0.2,
+    "topics": [
+      "String",
+      "Greedy"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/break-a-palindrome/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-integer-to-english-words",
+    "slug": "integer-to-english-words",
+    "title": "Integer to English Words",
+    "difficulty": "Hard",
+    "acceptance": "35.3%",
+    "frequency": 0.1,
+    "topics": [
+      "Math",
+      "String",
+      "Recursion"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/integer-to-english-words/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-letter-combinations-of-a-phone-number",
+    "slug": "letter-combinations-of-a-phone-number",
+    "title": "Letter Combinations of a Phone Number",
+    "difficulty": "Medium",
+    "acceptance": "67.0%",
+    "frequency": 0.1,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Backtracking"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-next-permutation",
+    "slug": "next-permutation",
+    "title": "Next Permutation",
+    "difficulty": "Medium",
+    "acceptance": "46.4%",
+    "frequency": 0.1,
+    "topics": [
+      "Array",
+      "Two Pointers"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/next-permutation/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-palindrome-number",
+    "slug": "palindrome-number",
+    "title": "Palindrome Number",
+    "difficulty": "Easy",
+    "acceptance": "61.0%",
+    "frequency": 0.1,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/palindrome-number/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-reverse-integer",
+    "slug": "reverse-integer",
+    "title": "Reverse Integer",
+    "difficulty": "Easy",
+    "acceptance": "32.7%",
+    "frequency": 0.1,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reverse-integer/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-combination-sum",
+    "slug": "combination-sum",
+    "title": "Combination Sum",
+    "difficulty": "Medium",
+    "acceptance": "77.3%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Backtracking"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/combination-sum/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-kth-largest-element-in-an-array",
+    "slug": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element in an Array",
+    "difficulty": "Medium",
+    "acceptance": "69.4%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Quickselect"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-median-of-two-sorted-arrays",
+    "slug": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "Hard",
+    "acceptance": "47.9%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-search-in-rotated-sorted-array",
+    "slug": "search-in-rotated-sorted-array",
+    "title": "Search in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "acceptance": "45.8%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-j-p-morgan-word-search",
+    "slug": "word-search",
+    "title": "Word Search",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "String",
+      "Backtracking",
+      "Depth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-search/"
+    }
+  }
+]

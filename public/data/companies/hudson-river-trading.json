@@ -1,1 +1,671 @@
-[{"id":"comp-hudson-river-trading-block-placement-queries","slug":"block-placement-queries","title":"Block Placement Queries","difficulty":"Hard","acceptance":"41.0%","frequency":100,"topics":["Array","Binary Search","Binary Indexed Tree","Segment Tree","Ordered Set"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/block-placement-queries/"}},{"id":"comp-hudson-river-trading-convert-integer-to-the-sum-of-two-no-zero-integers","slug":"convert-integer-to-the-sum-of-two-no-zero-integers","title":"Convert Integer to the Sum of Two No-Zero Integers","difficulty":"Easy","acceptance":"59.1%","frequency":100,"topics":["Math"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/"}},{"id":"comp-hudson-river-trading-design-memory-allocator","slug":"design-memory-allocator","title":"Design Memory Allocator","difficulty":"Medium","acceptance":"51.0%","frequency":100,"topics":["Array","Hash Table","Design","Simulation"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/design-memory-allocator/"}},{"id":"comp-hudson-river-trading-detect-pattern-of-length-m-repeated-k-or-more-times","slug":"detect-pattern-of-length-m-repeated-k-or-more-times","title":"Detect Pattern of Length M Repeated K or More Times","difficulty":"Easy","acceptance":"44.3%","frequency":100,"topics":["Array","Enumeration"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/detect-pattern-of-length-m-repeated-k-or-more-times/"}},{"id":"comp-hudson-river-trading-largest-combination-with-bitwise-and-greater-than-zero","slug":"largest-combination-with-bitwise-and-greater-than-zero","title":"Largest Combination With Bitwise AND Greater Than Zero","difficulty":"Medium","acceptance":"80.7%","frequency":100,"topics":["Array","Hash Table","Bit Manipulation","Counting"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/largest-combination-with-bitwise-and-greater-than-zero/"}},{"id":"comp-hudson-river-trading-longest-common-prefix","slug":"longest-common-prefix","title":"Longest Common Prefix","difficulty":"Easy","acceptance":"48.5%","frequency":100,"topics":["Array","String","Trie"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-common-prefix/"}},{"id":"comp-hudson-river-trading-maximum-score-from-grid-operations","slug":"maximum-score-from-grid-operations","title":"Maximum Score From Grid Operations","difficulty":"Hard","acceptance":"63.3%","frequency":100,"topics":["Array","Dynamic Programming","Matrix","Prefix Sum"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximum-score-from-grid-operations/"}},{"id":"comp-hudson-river-trading-text-justification","slug":"text-justification","title":"Text Justification","difficulty":"Hard","acceptance":"52.5%","frequency":100,"topics":["Array","String","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/text-justification/"}},{"id":"comp-hudson-river-trading-add-edges-to-make-degrees-of-all-nodes-even","slug":"add-edges-to-make-degrees-of-all-nodes-even","title":"Add Edges to Make Degrees of All Nodes Even","difficulty":"Hard","acceptance":"37.4%","frequency":97.1,"topics":["Hash Table","Graph Theory"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/add-edges-to-make-degrees-of-all-nodes-even/"}},{"id":"comp-hudson-river-trading-apply-operations-to-make-all-array-elements-equal-to-zero","slug":"apply-operations-to-make-all-array-elements-equal-to-zero","title":"Apply Operations to Make All Array Elements Equal to Zero","difficulty":"Medium","acceptance":"33.3%","frequency":97.1,"topics":["Array","Prefix Sum"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/apply-operations-to-make-all-array-elements-equal-to-zero/"}},{"id":"comp-hudson-river-trading-count-unguarded-cells-in-the-grid","slug":"count-unguarded-cells-in-the-grid","title":"Count Unguarded Cells in the Grid","difficulty":"Medium","acceptance":"69.2%","frequency":97.1,"topics":["Array","Matrix","Simulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/count-unguarded-cells-in-the-grid/"}},{"id":"comp-hudson-river-trading-longest-path-with-different-adjacent-characters","slug":"longest-path-with-different-adjacent-characters","title":"Longest Path With Different Adjacent Characters","difficulty":"Hard","acceptance":"54.0%","frequency":97.1,"topics":["Array","String","Tree","Depth-First Search","Graph Theory","Topological Sort"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-path-with-different-adjacent-characters/"}},{"id":"comp-hudson-river-trading-maximum-69-number","slug":"maximum-69-number","title":"Maximum 69 Number","difficulty":"Easy","acceptance":"84.6%","frequency":97.1,"topics":["Math","Greedy"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximum-69-number/"}},{"id":"comp-hudson-river-trading-maximum-total-importance-of-roads","slug":"maximum-total-importance-of-roads","title":"Maximum Total Importance of Roads","difficulty":"Medium","acceptance":"69.2%","frequency":97.1,"topics":["Greedy","Graph Theory","Sorting","Heap (Priority Queue)"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/maximum-total-importance-of-roads/"}},{"id":"comp-hudson-river-trading-number-of-steps-to-reduce-a-number-to-zero","slug":"number-of-steps-to-reduce-a-number-to-zero","title":"Number of Steps to Reduce a Number to Zero","difficulty":"Easy","acceptance":"85.9%","frequency":97.1,"topics":["Math","Bit Manipulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/"}},{"id":"comp-hudson-river-trading-shortest-word-distance","slug":"shortest-word-distance","title":"Shortest Word Distance","difficulty":"Easy","acceptance":"66.4%","frequency":62.6,"topics":["Array","String"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/shortest-word-distance/"}}]
+[
+  {
+    "id": "comp-hudson-river-trading-block-placement-queries",
+    "slug": "block-placement-queries",
+    "title": "Block Placement Queries",
+    "difficulty": "Hard",
+    "acceptance": "41.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Binary Indexed Tree",
+      "Segment Tree",
+      "Ordered Set"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/block-placement-queries/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-design-memory-allocator",
+    "slug": "design-memory-allocator",
+    "title": "Design Memory Allocator",
+    "difficulty": "Medium",
+    "acceptance": "51.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Design",
+      "Simulation"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-memory-allocator/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-add-edges-to-make-degrees-of-all-nodes-even",
+    "slug": "add-edges-to-make-degrees-of-all-nodes-even",
+    "title": "Add Edges to Make Degrees of All Nodes Even",
+    "difficulty": "Hard",
+    "acceptance": "37.4%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Graph Theory"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/add-edges-to-make-degrees-of-all-nodes-even/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-convert-integer-to-the-sum-of-two-no-zero-integers",
+    "slug": "convert-integer-to-the-sum-of-two-no-zero-integers",
+    "title": "Convert Integer to the Sum of Two No-Zero Integers",
+    "difficulty": "Easy",
+    "acceptance": "59.1%",
+    "frequency": 100,
+    "topics": [
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-detect-pattern-of-length-m-repeated-k-or-more-times",
+    "slug": "detect-pattern-of-length-m-repeated-k-or-more-times",
+    "title": "Detect Pattern of Length M Repeated K or More Times",
+    "difficulty": "Easy",
+    "acceptance": "44.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Enumeration"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/detect-pattern-of-length-m-repeated-k-or-more-times/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-longest-path-with-different-adjacent-characters",
+    "slug": "longest-path-with-different-adjacent-characters",
+    "title": "Longest Path With Different Adjacent Characters",
+    "difficulty": "Hard",
+    "acceptance": "54.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "String",
+      "Tree",
+      "Depth-First Search",
+      "Graph Theory",
+      "Topological Sort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-path-with-different-adjacent-characters/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-maximum-69-number",
+    "slug": "maximum-69-number",
+    "title": "Maximum 69 Number",
+    "difficulty": "Easy",
+    "acceptance": "84.6%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-69-number/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-maximum-score-from-grid-operations",
+    "slug": "maximum-score-from-grid-operations",
+    "title": "Maximum Score From Grid Operations",
+    "difficulty": "Hard",
+    "acceptance": "63.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-score-from-grid-operations/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-maximum-total-importance-of-roads",
+    "slug": "maximum-total-importance-of-roads",
+    "title": "Maximum Total Importance of Roads",
+    "difficulty": "Medium",
+    "acceptance": "69.2%",
+    "frequency": 100,
+    "topics": [
+      "Greedy",
+      "Graph Theory",
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-total-importance-of-roads/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-number-of-steps-to-reduce-a-number-to-zero",
+    "slug": "number-of-steps-to-reduce-a-number-to-zero",
+    "title": "Number of Steps to Reduce a Number to Zero",
+    "difficulty": "Easy",
+    "acceptance": "85.9%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-largest-combination-with-bitwise-and-greater-than-zero",
+    "slug": "largest-combination-with-bitwise-and-greater-than-zero",
+    "title": "Largest Combination With Bitwise AND Greater Than Zero",
+    "difficulty": "Medium",
+    "acceptance": "80.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Bit Manipulation",
+      "Counting"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/largest-combination-with-bitwise-and-greater-than-zero/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-longest-common-prefix",
+    "slug": "longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "acceptance": "48.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "String",
+      "Trie"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-common-prefix/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-text-justification",
+    "slug": "text-justification",
+    "title": "Text Justification",
+    "difficulty": "Hard",
+    "acceptance": "52.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/text-justification/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-apply-operations-to-make-all-array-elements-equal-to-zero",
+    "slug": "apply-operations-to-make-all-array-elements-equal-to-zero",
+    "title": "Apply Operations to Make All Array Elements Equal to Zero",
+    "difficulty": "Medium",
+    "acceptance": "33.3%",
+    "frequency": 97.1,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/apply-operations-to-make-all-array-elements-equal-to-zero/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-count-unguarded-cells-in-the-grid",
+    "slug": "count-unguarded-cells-in-the-grid",
+    "title": "Count Unguarded Cells in the Grid",
+    "difficulty": "Medium",
+    "acceptance": "69.2%",
+    "frequency": 97.1,
+    "topics": [
+      "Array",
+      "Matrix",
+      "Simulation"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-unguarded-cells-in-the-grid/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-number-of-orders-in-the-backlog",
+    "slug": "number-of-orders-in-the-backlog",
+    "title": "Number of Orders in the Backlog",
+    "difficulty": "Medium",
+    "acceptance": "54.8%",
+    "frequency": 86,
+    "topics": [
+      "Array",
+      "Heap (Priority Queue)",
+      "Simulation"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-orders-in-the-backlog/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-stock-price-fluctuation",
+    "slug": "stock-price-fluctuation",
+    "title": "Stock Price Fluctuation",
+    "difficulty": "Medium",
+    "acceptance": "49.5%",
+    "frequency": 85,
+    "topics": [
+      "Hash Table",
+      "Design",
+      "Heap (Priority Queue)",
+      "Data Stream",
+      "Ordered Set"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/stock-price-fluctuation/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-median-of-two-sorted-arrays",
+    "slug": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "Hard",
+    "acceptance": "47.9%",
+    "frequency": 84,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 83,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-largest-rectangle-in-histogram",
+    "slug": "largest-rectangle-in-histogram",
+    "title": "Largest Rectangle in Histogram",
+    "difficulty": "Hard",
+    "acceptance": "51.1%",
+    "frequency": 82,
+    "topics": [
+      "Array",
+      "Stack",
+      "Monotonic Stack",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.4%",
+    "frequency": 81,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-count-of-smaller-numbers-after-self",
+    "slug": "count-of-smaller-numbers-after-self",
+    "title": "Count of Smaller Numbers After Self",
+    "difficulty": "Hard",
+    "acceptance": "44.2%",
+    "frequency": 80,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer",
+      "Binary Indexed Tree",
+      "Segment Tree",
+      "Merge Sort",
+      "Ordered Set",
+      "Treap"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-range-sum-query-mutable",
+    "slug": "range-sum-query-mutable",
+    "title": "Range Sum Query - Mutable",
+    "difficulty": "Medium",
+    "acceptance": "44.0%",
+    "frequency": 79,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Design",
+      "Binary Indexed Tree",
+      "Segment Tree",
+      "Sqrt Decomposition"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/range-sum-query-mutable/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-the-skyline-problem",
+    "slug": "the-skyline-problem",
+    "title": "The Skyline Problem",
+    "difficulty": "Hard",
+    "acceptance": "46.2%",
+    "frequency": 78,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Binary Indexed Tree",
+      "Segment Tree",
+      "Sweep Line",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Ordered Set"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/the-skyline-problem/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-burst-balloons",
+    "slug": "burst-balloons",
+    "title": "Burst Balloons",
+    "difficulty": "Hard",
+    "acceptance": "64.6%",
+    "frequency": 77,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/burst-balloons/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-edit-distance",
+    "slug": "edit-distance",
+    "title": "Edit Distance",
+    "difficulty": "Hard",
+    "acceptance": "61.5%",
+    "frequency": 76,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/edit-distance/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-maximum-profit-in-job-scheduling",
+    "slug": "maximum-profit-in-job-scheduling",
+    "title": "Maximum Profit in Job Scheduling",
+    "difficulty": "Hard",
+    "acceptance": "54.9%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-split-array-largest-sum",
+    "slug": "split-array-largest-sum",
+    "title": "Split Array Largest Sum",
+    "difficulty": "Hard",
+    "acceptance": "61.6%",
+    "frequency": 74,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Greedy",
+      "Prefix Sum"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/split-array-largest-sum/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-swim-in-rising-water",
+    "slug": "swim-in-rising-water",
+    "title": "Swim in Rising Water",
+    "difficulty": "Hard",
+    "acceptance": "68.3%",
+    "frequency": 73,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Minimax",
+      "Heap (Priority Queue)",
+      "Matrix",
+      "Dijkstra's Algorithm"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/swim-in-rising-water/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-critical-connections-in-a-network",
+    "slug": "critical-connections-in-a-network",
+    "title": "Critical Connections in a Network",
+    "difficulty": "Hard",
+    "acceptance": "60.7%",
+    "frequency": 72,
+    "topics": [
+      "Depth-First Search",
+      "Graph Theory",
+      "Biconnected Component",
+      "Bridge (Graph)"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/critical-connections-in-a-network/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-alien-dictionary",
+    "slug": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "difficulty": "Hard",
+    "acceptance": "37.4%",
+    "frequency": 71,
+    "topics": [
+      "Array",
+      "String",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort",
+      "Directed Acyclic Graph"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/alien-dictionary/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 70,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-lfu-cache",
+    "slug": "lfu-cache",
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "acceptance": "50.5%",
+    "frequency": 69,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lfu-cache/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 67,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-merge-k-sorted-lists",
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "acceptance": "60.8%",
+    "frequency": 66,
+    "topics": [
+      "Linked List",
+      "Divide and Conquer",
+      "Heap (Priority Queue)",
+      "Merge Sort",
+      "Tournament Sort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-minimum-window-substring",
+    "slug": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "acceptance": "48.7%",
+    "frequency": 65,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-window-substring/"
+    }
+  },
+  {
+    "id": "comp-hudson-river-trading-shortest-word-distance",
+    "slug": "shortest-word-distance",
+    "title": "Shortest Word Distance",
+    "difficulty": "Easy",
+    "acceptance": "66.4%",
+    "frequency": 62.6,
+    "topics": [
+      "Array",
+      "String"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-word-distance/"
+    }
+  }
+]

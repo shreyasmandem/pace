@@ -1,1 +1,91 @@
-[{"id":"comp-samsara-valid-sudoku","slug":"valid-sudoku","title":"Valid Sudoku","difficulty":"Medium","acceptance":"65.3%","frequency":100,"topics":["Array","Hash Table","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-sudoku/"}},{"id":"comp-samsara-alternating-groups-i","slug":"alternating-groups-i","title":"Alternating Groups I","difficulty":"Easy","acceptance":"69.2%","frequency":97.5,"topics":["Array","Sliding Window"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/alternating-groups-i/"}},{"id":"comp-samsara-alternating-groups-ii","slug":"alternating-groups-ii","title":"Alternating Groups II","difficulty":"Medium","acceptance":"60.0%","frequency":97.5,"topics":["Array","Sliding Window"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/alternating-groups-ii/"}}]
+[
+  {
+    "id": "comp-samsara-alternating-groups-i",
+    "slug": "alternating-groups-i",
+    "title": "Alternating Groups I",
+    "difficulty": "Easy",
+    "acceptance": "69.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/alternating-groups-i/"
+    }
+  },
+  {
+    "id": "comp-samsara-alternating-groups-ii",
+    "slug": "alternating-groups-ii",
+    "title": "Alternating Groups II",
+    "difficulty": "Medium",
+    "acceptance": "60.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/alternating-groups-ii/"
+    }
+  },
+  {
+    "id": "comp-samsara-valid-sudoku",
+    "slug": "valid-sudoku",
+    "title": "Valid Sudoku",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-sudoku/"
+    }
+  },
+  {
+    "id": "comp-samsara-find-beautiful-indices-in-the-given-array-i",
+    "slug": "find-beautiful-indices-in-the-given-array-i",
+    "title": "Find Beautiful Indices in the Given Array I",
+    "difficulty": "Medium",
+    "acceptance": "41.1%",
+    "frequency": 88,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Binary Search",
+      "Rolling Hash",
+      "String Matching",
+      "Hash Function",
+      "Z Algorithm",
+      "Knuth–Morris–Pratt Algorithm",
+      "Boyer–Moore String-Search Algorithm"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-i/"
+    }
+  },
+  {
+    "id": "comp-samsara-text-justification",
+    "slug": "text-justification",
+    "title": "Text Justification",
+    "difficulty": "Hard",
+    "acceptance": "51.5%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "String",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/text-justification/"
+    }
+  }
+]

@@ -1,0 +1,259 @@
+[
+  {
+    "id": "comp-fractal-analytics-maximum-difference-between-even-and-odd-frequency-ii",
+    "slug": "maximum-difference-between-even-and-odd-frequency-ii",
+    "title": "Maximum Difference Between Even and Odd Frequency II",
+    "difficulty": "Hard",
+    "acceptance": "48.6%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Sliding Window",
+      "Enumeration",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-difference-between-even-and-odd-frequency-ii/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold",
+    "slug": "maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold",
+    "title": "Maximum Side Length of a Square with Sum Less than or Equal to Threshold",
+    "difficulty": "Medium",
+    "acceptance": "65.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Matrix",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-minimum-cost-good-caption",
+    "slug": "minimum-cost-good-caption",
+    "title": "Minimum Cost Good Caption",
+    "difficulty": "Hard",
+    "acceptance": "21.1%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-cost-good-caption/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-coin-change",
+    "slug": "coin-change",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "acceptance": "48.7%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Breadth-First Search",
+      "Knapsack Problem",
+      "Complete Knapsack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/coin-change/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-is-subsequence",
+    "slug": "is-subsequence",
+    "title": "Is Subsequence",
+    "difficulty": "Easy",
+    "acceptance": "49.2%",
+    "frequency": 88,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/is-subsequence/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-integer-to-english-words",
+    "slug": "integer-to-english-words",
+    "title": "Integer to English Words",
+    "difficulty": "Hard",
+    "acceptance": "35.1%",
+    "frequency": 75,
+    "topics": [
+      "Math",
+      "String",
+      "Recursion"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/integer-to-english-words/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-longest-palindromic-substring",
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "acceptance": "38.2%",
+    "frequency": 75,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming",
+      "Manacher"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-product-of-array-except-self",
+    "slug": "product-of-array-except-self",
+    "title": "Product of Array Except Self",
+    "difficulty": "Medium",
+    "acceptance": "69.1%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/product-of-array-except-self/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-climbing-stairs",
+    "slug": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "difficulty": "Easy",
+    "acceptance": "54.2%",
+    "frequency": 63,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Memoization"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/climbing-stairs/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-closest-binary-search-tree-value",
+    "slug": "closest-binary-search-tree-value",
+    "title": "Closest Binary Search Tree Value",
+    "difficulty": "Easy",
+    "acceptance": "49.2%",
+    "frequency": 63,
+    "topics": [
+      "Binary Search",
+      "Tree",
+      "Depth-First Search",
+      "Binary Search Tree",
+      "Binary Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/closest-binary-search-tree-value/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-longest-common-prefix",
+    "slug": "longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "acceptance": "47.9%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "String",
+      "Trie"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-common-prefix/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "39.4%",
+    "frequency": 63,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-maximum-subarray",
+    "slug": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "difficulty": "Medium",
+    "acceptance": "53.5%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-subarray/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-rising-temperature",
+    "slug": "rising-temperature",
+    "title": "Rising Temperature",
+    "difficulty": "Easy",
+    "acceptance": "51.6%",
+    "frequency": 63,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rising-temperature/"
+    }
+  },
+  {
+    "id": "comp-fractal-analytics-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "57.8%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  }
+]

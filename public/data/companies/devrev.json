@@ -1,1 +1,92 @@
-[{"id":"comp-devrev-lfu-cache","slug":"lfu-cache","title":"LFU Cache","difficulty":"Hard","acceptance":"50.5%","frequency":100,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lfu-cache/"}},{"id":"comp-devrev-shortest-subarray-with-sum-at-least-k","slug":"shortest-subarray-with-sum-at-least-k","title":"Shortest Subarray with Sum at Least K","difficulty":"Hard","acceptance":"33.3%","frequency":100,"topics":["Array","Binary Search","Queue","Sliding Window","Heap (Priority Queue)","Prefix Sum","Monotonic Queue"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/"}},{"id":"comp-devrev-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":100,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}},{"id":"comp-devrev-maximum-subsequence-score","slug":"maximum-subsequence-score","title":"Maximum Subsequence Score","difficulty":"Medium","acceptance":"55.1%","frequency":75.2,"topics":["Array","Greedy","Sorting","Heap (Priority Queue)"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/maximum-subsequence-score/"}},{"id":"comp-devrev-count-square-submatrices-with-all-ones","slug":"count-square-submatrices-with-all-ones","title":"Count Square Submatrices with All Ones","difficulty":"Medium","acceptance":"80.9%","frequency":74.6,"topics":["Array","Dynamic Programming","Matrix"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/count-square-submatrices-with-all-ones/"}}]
+[
+  {
+    "id": "comp-devrev-shortest-subarray-with-sum-at-least-k",
+    "slug": "shortest-subarray-with-sum-at-least-k",
+    "title": "Shortest Subarray with Sum at Least K",
+    "difficulty": "Hard",
+    "acceptance": "33.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Prefix Sum",
+      "Monotonic Queue"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/"
+    }
+  },
+  {
+    "id": "comp-devrev-lfu-cache",
+    "slug": "lfu-cache",
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "acceptance": "50.5%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lfu-cache/"
+    }
+  },
+  {
+    "id": "comp-devrev-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-devrev-maximum-subsequence-score",
+    "slug": "maximum-subsequence-score",
+    "title": "Maximum Subsequence Score",
+    "difficulty": "Medium",
+    "acceptance": "55.1%",
+    "frequency": 75.2,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-subsequence-score/"
+    }
+  },
+  {
+    "id": "comp-devrev-count-square-submatrices-with-all-ones",
+    "slug": "count-square-submatrices-with-all-ones",
+    "title": "Count Square Submatrices with All Ones",
+    "difficulty": "Medium",
+    "acceptance": "80.9%",
+    "frequency": 74.6,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/"
+    }
+  }
+]

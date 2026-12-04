@@ -1,1 +1,100 @@
-[{"id":"comp-trexquant-best-time-to-buy-and-sell-stock","slug":"best-time-to-buy-and-sell-stock","title":"Best Time to Buy and Sell Stock","difficulty":"Easy","acceptance":"57.5%","frequency":100,"topics":["Array","Dynamic Programming"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"}},{"id":"comp-trexquant-brick-wall","slug":"brick-wall","title":"Brick Wall","difficulty":"Medium","acceptance":"56.0%","frequency":100,"topics":["Array","Hash Table"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/brick-wall/"}},{"id":"comp-trexquant-koko-eating-bananas","slug":"koko-eating-bananas","title":"Koko Eating Bananas","difficulty":"Medium","acceptance":"50.7%","frequency":100,"topics":["Array","Binary Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/koko-eating-bananas/"}},{"id":"comp-trexquant-max-difference-you-can-get-from-changing-an-integer","slug":"max-difference-you-can-get-from-changing-an-integer","title":"Max Difference You Can Get From Changing an Integer","difficulty":"Medium","acceptance":"48.6%","frequency":100,"topics":["Math","Greedy"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/"}},{"id":"comp-trexquant-3sum","slug":"3sum","title":"3Sum","difficulty":"Medium","acceptance":"40.1%","frequency":89.2,"topics":["Array","Two Pointers","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/3sum/"}},{"id":"comp-trexquant-letter-combinations-of-a-phone-number","slug":"letter-combinations-of-a-phone-number","title":"Letter Combinations of a Phone Number","difficulty":"Medium","acceptance":"67.0%","frequency":89.2,"topics":["Hash Table","String","Backtracking"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/letter-combinations-of-a-phone-number/"}}]
+[
+  {
+    "id": "comp-trexquant-koko-eating-bananas",
+    "slug": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "acceptance": "50.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/koko-eating-bananas/"
+    }
+  },
+  {
+    "id": "comp-trexquant-max-difference-you-can-get-from-changing-an-integer",
+    "slug": "max-difference-you-can-get-from-changing-an-integer",
+    "title": "Max Difference You Can Get From Changing an Integer",
+    "difficulty": "Medium",
+    "acceptance": "48.6%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Greedy"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/"
+    }
+  },
+  {
+    "id": "comp-trexquant-best-time-to-buy-and-sell-stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "acceptance": "57.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    }
+  },
+  {
+    "id": "comp-trexquant-brick-wall",
+    "slug": "brick-wall",
+    "title": "Brick Wall",
+    "difficulty": "Medium",
+    "acceptance": "56.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/brick-wall/"
+    }
+  },
+  {
+    "id": "comp-trexquant-3sum",
+    "slug": "3sum",
+    "title": "3Sum",
+    "difficulty": "Medium",
+    "acceptance": "40.1%",
+    "frequency": 89.2,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/3sum/"
+    }
+  },
+  {
+    "id": "comp-trexquant-letter-combinations-of-a-phone-number",
+    "slug": "letter-combinations-of-a-phone-number",
+    "title": "Letter Combinations of a Phone Number",
+    "difficulty": "Medium",
+    "acceptance": "67.0%",
+    "frequency": 89.2,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Backtracking"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+    }
+  }
+]

@@ -1,1 +1,225 @@
-[{"id":"comp-pure-valid-square","slug":"valid-square","title":"Valid Square","difficulty":"Medium","acceptance":"45.7%","frequency":2,"topics":["Math","Geometry"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/valid-square/"}},{"id":"comp-pure-palindromic-substrings","slug":"palindromic-substrings","title":"Palindromic Substrings","difficulty":"Medium","acceptance":"73.3%","frequency":1.4,"topics":["Two Pointers","String","Dynamic Programming"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/palindromic-substrings/"}},{"id":"comp-pure-count-different-palindromic-subsequences","slug":"count-different-palindromic-subsequences","title":"Count Different Palindromic Subsequences","difficulty":"Hard","acceptance":"48.5%","frequency":0.8,"topics":["String","Dynamic Programming"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/count-different-palindromic-subsequences/"}},{"id":"comp-pure-remove-linked-list-elements","slug":"remove-linked-list-elements","title":"Remove Linked List Elements","difficulty":"Easy","acceptance":"55.7%","frequency":0.5,"topics":["Linked List","Recursion"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/remove-linked-list-elements/"}},{"id":"comp-pure-happy-number","slug":"happy-number","title":"Happy Number","difficulty":"Easy","acceptance":"60.4%","frequency":0.1,"topics":["Hash Table","Math","Two Pointers","Floyd's Cycle Finding Algorithm"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/happy-number/"}},{"id":"comp-pure-sort-colors","slug":"sort-colors","title":"Sort Colors","difficulty":"Medium","acceptance":"70.3%","frequency":0.1,"topics":["Array","Two Pointers","Sorting","Quicksort","Bubble Sort"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/sort-colors/"}},{"id":"comp-pure-design-skiplist","slug":"design-skiplist","title":"Design Skiplist","difficulty":"Hard","acceptance":"59.7%","frequency":0,"topics":["Linked List","Design"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/design-skiplist/"}},{"id":"comp-pure-insert-delete-getrandom-o1","slug":"insert-delete-getrandom-o1","title":"Insert Delete GetRandom O(1)","difficulty":"Medium","acceptance":"55.6%","frequency":0,"topics":["Array","Hash Table","Math","Design","Randomized"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/insert-delete-getrandom-o1/"}},{"id":"comp-pure-longest-palindromic-substring","slug":"longest-palindromic-substring","title":"Longest Palindromic Substring","difficulty":"Medium","acceptance":"38.9%","frequency":0,"topics":["Two Pointers","String","Dynamic Programming","Manacher"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-palindromic-substring/"}},{"id":"comp-pure-max-stack","slug":"max-stack","title":"Max Stack","difficulty":"Easy","acceptance":"46.1%","frequency":0,"topics":["Linked List","Stack","Design","Doubly-Linked List","Ordered Set"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/max-stack/"}},{"id":"comp-pure-min-stack","slug":"min-stack","title":"Min Stack","difficulty":"Easy","acceptance":"58.8%","frequency":0,"topics":["Stack","Design"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/min-stack/"}},{"id":"comp-pure-two-sum-ii-input-array-is-sorted","slug":"two-sum-ii-input-array-is-sorted","title":"Two Sum II - Input array is sorted","difficulty":"Easy","acceptance":"66.0%","frequency":0,"topics":["Array","Two Pointers","Binary Search"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"}}]
+[
+  {
+    "id": "comp-pure-combination-sum",
+    "slug": "combination-sum",
+    "title": "Combination Sum",
+    "difficulty": "Medium",
+    "acceptance": "76.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Backtracking"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/combination-sum/"
+    }
+  },
+  {
+    "id": "comp-pure-valid-square",
+    "slug": "valid-square",
+    "title": "Valid Square",
+    "difficulty": "Medium",
+    "acceptance": "45.7%",
+    "frequency": 2,
+    "topics": [
+      "Math",
+      "Geometry"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-square/"
+    }
+  },
+  {
+    "id": "comp-pure-palindromic-substrings",
+    "slug": "palindromic-substrings",
+    "title": "Palindromic Substrings",
+    "difficulty": "Medium",
+    "acceptance": "73.3%",
+    "frequency": 1.4,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/palindromic-substrings/"
+    }
+  },
+  {
+    "id": "comp-pure-count-different-palindromic-subsequences",
+    "slug": "count-different-palindromic-subsequences",
+    "title": "Count Different Palindromic Subsequences",
+    "difficulty": "Hard",
+    "acceptance": "48.5%",
+    "frequency": 0.8,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-different-palindromic-subsequences/"
+    }
+  },
+  {
+    "id": "comp-pure-remove-linked-list-elements",
+    "slug": "remove-linked-list-elements",
+    "title": "Remove Linked List Elements",
+    "difficulty": "Easy",
+    "acceptance": "55.7%",
+    "frequency": 0.5,
+    "topics": [
+      "Linked List",
+      "Recursion"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-linked-list-elements/"
+    }
+  },
+  {
+    "id": "comp-pure-happy-number",
+    "slug": "happy-number",
+    "title": "Happy Number",
+    "difficulty": "Easy",
+    "acceptance": "60.4%",
+    "frequency": 0.1,
+    "topics": [
+      "Hash Table",
+      "Math",
+      "Two Pointers",
+      "Floyd's Cycle Finding Algorithm"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/happy-number/"
+    }
+  },
+  {
+    "id": "comp-pure-sort-colors",
+    "slug": "sort-colors",
+    "title": "Sort Colors",
+    "difficulty": "Medium",
+    "acceptance": "70.3%",
+    "frequency": 0.1,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting",
+      "Quicksort",
+      "Bubble Sort"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sort-colors/"
+    }
+  },
+  {
+    "id": "comp-pure-design-skiplist",
+    "slug": "design-skiplist",
+    "title": "Design Skiplist",
+    "difficulty": "Hard",
+    "acceptance": "59.7%",
+    "frequency": 0,
+    "topics": [
+      "Linked List",
+      "Design"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-skiplist/"
+    }
+  },
+  {
+    "id": "comp-pure-insert-delete-getrandom-o1",
+    "slug": "insert-delete-getrandom-o1",
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "acceptance": "55.6%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Design",
+      "Randomized"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/"
+    }
+  },
+  {
+    "id": "comp-pure-longest-palindromic-substring",
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "acceptance": "38.9%",
+    "frequency": 0,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming",
+      "Manacher"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/"
+    }
+  },
+  {
+    "id": "comp-pure-max-stack",
+    "slug": "max-stack",
+    "title": "Max Stack",
+    "difficulty": "Easy",
+    "acceptance": "46.1%",
+    "frequency": 0,
+    "topics": [
+      "Linked List",
+      "Stack",
+      "Design",
+      "Doubly-Linked List",
+      "Ordered Set"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/max-stack/"
+    }
+  },
+  {
+    "id": "comp-pure-min-stack",
+    "slug": "min-stack",
+    "title": "Min Stack",
+    "difficulty": "Easy",
+    "acceptance": "58.8%",
+    "frequency": 0,
+    "topics": [
+      "Stack",
+      "Design"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/min-stack/"
+    }
+  },
+  {
+    "id": "comp-pure-two-sum-ii-input-array-is-sorted",
+    "slug": "two-sum-ii-input-array-is-sorted",
+    "title": "Two Sum II - Input array is sorted",
+    "difficulty": "Easy",
+    "acceptance": "66.0%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Binary Search"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+    }
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "id": "comp-gojek-3sum",
+    "slug": "3sum",
+    "title": "3Sum",
+    "difficulty": "Medium",
+    "acceptance": "39.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/3sum/"
+    }
+  },
+  {
+    "id": "comp-gojek-binary-tree-level-order-traversal",
+    "slug": "binary-tree-level-order-traversal",
+    "title": "Binary Tree Level Order Traversal",
+    "difficulty": "Medium",
+    "acceptance": "73.0%",
+    "frequency": 100,
+    "topics": [
+      "Tree",
+      "Breadth-First Search",
+      "Binary Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+    }
+  },
+  {
+    "id": "comp-gojek-convert-an-array-into-a-2d-array-with-conditions",
+    "slug": "convert-an-array-into-a-2d-array-with-conditions",
+    "title": "Convert an Array Into a 2D Array With Conditions",
+    "difficulty": "Medium",
+    "acceptance": "86.1%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/convert-an-array-into-a-2d-array-with-conditions/"
+    }
+  },
+  {
+    "id": "comp-gojek-simplify-path",
+    "slug": "simplify-path",
+    "title": "Simplify Path",
+    "difficulty": "Medium",
+    "acceptance": "50.9%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/simplify-path/"
+    }
+  },
+  {
+    "id": "comp-gojek-sliding-window-maximum",
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "acceptance": "49.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Queue",
+      "Sliding Window",
+      "Heap (Priority Queue)",
+      "Monotonic Queue",
+      "Range Minimum/Maximum Query"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sliding-window-maximum/"
+    }
+  }
+]

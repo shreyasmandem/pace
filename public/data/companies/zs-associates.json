@@ -1,1 +1,167 @@
-[{"id":"comp-zs-associates-product-of-array-except-self","slug":"product-of-array-except-self","title":"Product of Array Except Self","difficulty":"Medium","acceptance":"69.4%","frequency":100,"topics":["Array","Prefix Sum"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/product-of-array-except-self/"}},{"id":"comp-zs-associates-second-highest-salary","slug":"second-highest-salary","title":"Second Highest Salary","difficulty":"Medium","acceptance":"48.8%","frequency":100,"topics":["Database"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/second-highest-salary/"}},{"id":"comp-zs-associates-longest-palindromic-substring","slug":"longest-palindromic-substring","title":"Longest Palindromic Substring","difficulty":"Medium","acceptance":"38.9%","frequency":88.7,"topics":["Two Pointers","String","Dynamic Programming","Manacher"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-palindromic-substring/"}},{"id":"comp-zs-associates-sum-of-subarray-minimums","slug":"sum-of-subarray-minimums","title":"Sum of Subarray Minimums","difficulty":"Medium","acceptance":"39.1%","frequency":88.7,"topics":["Array","Dynamic Programming","Stack","Monotonic Stack"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/sum-of-subarray-minimums/"}},{"id":"comp-zs-associates-nth-highest-salary","slug":"nth-highest-salary","title":"Nth Highest Salary","difficulty":"Medium","acceptance":"40.5%","frequency":88.6,"topics":["Database"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/nth-highest-salary/"}},{"id":"comp-zs-associates-valid-parentheses","slug":"valid-parentheses","title":"Valid Parentheses","difficulty":"Easy","acceptance":"45.3%","frequency":88.6,"topics":["String","Stack","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-parentheses/"}},{"id":"comp-zs-associates-department-top-three-salaries","slug":"department-top-three-salaries","title":"Department Top Three Salaries","difficulty":"Hard","acceptance":"62.2%","frequency":88.4,"topics":["Database"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/department-top-three-salaries/"}}]
+[
+  {
+    "id": "comp-zs-associates-product-of-array-except-self",
+    "slug": "product-of-array-except-self",
+    "title": "Product of Array Except Self",
+    "difficulty": "Medium",
+    "acceptance": "69.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/product-of-array-except-self/"
+    }
+  },
+  {
+    "id": "comp-zs-associates-second-highest-salary",
+    "slug": "second-highest-salary",
+    "title": "Second Highest Salary",
+    "difficulty": "Medium",
+    "acceptance": "48.8%",
+    "frequency": 100,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/second-highest-salary/"
+    }
+  },
+  {
+    "id": "comp-zs-associates-longest-palindromic-substring",
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "acceptance": "38.9%",
+    "frequency": 88.7,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming",
+      "Manacher"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/"
+    }
+  },
+  {
+    "id": "comp-zs-associates-sum-of-subarray-minimums",
+    "slug": "sum-of-subarray-minimums",
+    "title": "Sum of Subarray Minimums",
+    "difficulty": "Medium",
+    "acceptance": "39.1%",
+    "frequency": 88.7,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sum-of-subarray-minimums/"
+    }
+  },
+  {
+    "id": "comp-zs-associates-nth-highest-salary",
+    "slug": "nth-highest-salary",
+    "title": "Nth Highest Salary",
+    "difficulty": "Medium",
+    "acceptance": "40.5%",
+    "frequency": 88.6,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/nth-highest-salary/"
+    }
+  },
+  {
+    "id": "comp-zs-associates-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 88.6,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-zs-associates-department-top-three-salaries",
+    "slug": "department-top-three-salaries",
+    "title": "Department Top Three Salaries",
+    "difficulty": "Hard",
+    "acceptance": "62.2%",
+    "frequency": 88.4,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/department-top-three-salaries/"
+    }
+  },
+  {
+    "id": "comp-zs-associates-largest-1-bordered-square",
+    "slug": "largest-1-bordered-square",
+    "title": "Largest 1-Bordered Square",
+    "difficulty": "Medium",
+    "acceptance": "52.3%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/largest-1-bordered-square/"
+    }
+  },
+  {
+    "id": "comp-zs-associates-longest-harmonious-subsequence",
+    "slug": "longest-harmonious-subsequence",
+    "title": "Longest Harmonious Subsequence",
+    "difficulty": "Easy",
+    "acceptance": "64.8%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sliding Window",
+      "Sorting",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-harmonious-subsequence/"
+    }
+  },
+  {
+    "id": "comp-zs-associates-managers-with-at-least-5-direct-reports",
+    "slug": "managers-with-at-least-5-direct-reports",
+    "title": "Managers with at Least 5 Direct Reports",
+    "difficulty": "Medium",
+    "acceptance": "49.2%",
+    "frequency": 88,
+    "topics": [
+      "Database"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports/"
+    }
+  }
+]

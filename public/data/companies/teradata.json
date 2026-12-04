@@ -1,1 +1,148 @@
-[{"id":"comp-teradata-maximize-the-minimum-powered-city","slug":"maximize-the-minimum-powered-city","title":"Maximize the Minimum Powered City","difficulty":"Hard","acceptance":"61.3%","frequency":100,"topics":["Array","Binary Search","Greedy","Queue","Sliding Window","Prefix Sum"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/maximize-the-minimum-powered-city/"}},{"id":"comp-teradata-minimum-cost-to-hire-k-workers","slug":"minimum-cost-to-hire-k-workers","title":"Minimum Cost to Hire K Workers","difficulty":"Hard","acceptance":"63.9%","frequency":100,"topics":["Array","Greedy","Sorting","Heap (Priority Queue)"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/minimum-cost-to-hire-k-workers/"}},{"id":"comp-teradata-remove-boxes","slug":"remove-boxes","title":"Remove Boxes","difficulty":"Hard","acceptance":"49.9%","frequency":100,"topics":["Array","Dynamic Programming","Memoization"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/remove-boxes/"}},{"id":"comp-teradata-minimum-jumps-to-reach-end-via-prime-teleportation","slug":"minimum-jumps-to-reach-end-via-prime-teleportation","title":"Minimum Jumps to Reach End via Prime Teleportation","difficulty":"Medium","acceptance":"44.2%","frequency":98.5,"topics":["Array","Hash Table","Math","Breadth-First Search","Number Theory"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/minimum-jumps-to-reach-end-via-prime-teleportation/"}},{"id":"comp-teradata-find-the-sum-of-the-power-of-all-subsequences","slug":"find-the-sum-of-the-power-of-all-subsequences","title":"Find the Sum of the Power of All Subsequences","difficulty":"Hard","acceptance":"39.0%","frequency":91.3,"topics":["Array","Dynamic Programming","Knapsack Problem","0-1 Knapsack"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/find-the-sum-of-the-power-of-all-subsequences/"}},{"id":"comp-teradata-minimum-operations-to-make-binary-palindrome","slug":"minimum-operations-to-make-binary-palindrome","title":"Minimum Operations to Make Binary Palindrome","difficulty":"Medium","acceptance":"51.0%","frequency":89.8,"topics":["Array","Two Pointers","Binary Search","Bit Manipulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/minimum-operations-to-make-binary-palindrome/"}},{"id":"comp-teradata-reducing-dishes","slug":"reducing-dishes","title":"Reducing Dishes","difficulty":"Hard","acceptance":"76.9%","frequency":73.6,"topics":["Array","Dynamic Programming","Greedy","Sorting"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/reducing-dishes/"}},{"id":"comp-teradata-count-pairs-in-two-arrays","slug":"count-pairs-in-two-arrays","title":"Count Pairs in Two Arrays","difficulty":"Medium","acceptance":"60.3%","frequency":67.5,"topics":["Array","Two Pointers","Binary Search","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/count-pairs-in-two-arrays/"}}]
+[
+  {
+    "id": "comp-teradata-maximize-the-minimum-powered-city",
+    "slug": "maximize-the-minimum-powered-city",
+    "title": "Maximize the Minimum Powered City",
+    "difficulty": "Hard",
+    "acceptance": "61.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Greedy",
+      "Queue",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximize-the-minimum-powered-city/"
+    }
+  },
+  {
+    "id": "comp-teradata-minimum-cost-to-hire-k-workers",
+    "slug": "minimum-cost-to-hire-k-workers",
+    "title": "Minimum Cost to Hire K Workers",
+    "difficulty": "Hard",
+    "acceptance": "63.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Sorting",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-cost-to-hire-k-workers/"
+    }
+  },
+  {
+    "id": "comp-teradata-remove-boxes",
+    "slug": "remove-boxes",
+    "title": "Remove Boxes",
+    "difficulty": "Hard",
+    "acceptance": "49.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Memoization"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/remove-boxes/"
+    }
+  },
+  {
+    "id": "comp-teradata-minimum-operations-to-make-binary-palindrome",
+    "slug": "minimum-operations-to-make-binary-palindrome",
+    "title": "Minimum Operations to Make Binary Palindrome",
+    "difficulty": "Medium",
+    "acceptance": "51.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Binary Search",
+      "Bit Manipulation"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-operations-to-make-binary-palindrome/"
+    }
+  },
+  {
+    "id": "comp-teradata-minimum-jumps-to-reach-end-via-prime-teleportation",
+    "slug": "minimum-jumps-to-reach-end-via-prime-teleportation",
+    "title": "Minimum Jumps to Reach End via Prime Teleportation",
+    "difficulty": "Medium",
+    "acceptance": "44.2%",
+    "frequency": 98.5,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Breadth-First Search",
+      "Number Theory"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-jumps-to-reach-end-via-prime-teleportation/"
+    }
+  },
+  {
+    "id": "comp-teradata-find-the-sum-of-the-power-of-all-subsequences",
+    "slug": "find-the-sum-of-the-power-of-all-subsequences",
+    "title": "Find the Sum of the Power of All Subsequences",
+    "difficulty": "Hard",
+    "acceptance": "39.0%",
+    "frequency": 91.3,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Knapsack Problem",
+      "0-1 Knapsack"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-sum-of-the-power-of-all-subsequences/"
+    }
+  },
+  {
+    "id": "comp-teradata-reducing-dishes",
+    "slug": "reducing-dishes",
+    "title": "Reducing Dishes",
+    "difficulty": "Hard",
+    "acceptance": "76.9%",
+    "frequency": 73.6,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Greedy",
+      "Sorting"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reducing-dishes/"
+    }
+  },
+  {
+    "id": "comp-teradata-count-pairs-in-two-arrays",
+    "slug": "count-pairs-in-two-arrays",
+    "title": "Count Pairs in Two Arrays",
+    "difficulty": "Medium",
+    "acceptance": "60.3%",
+    "frequency": 67.5,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Binary Search",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-pairs-in-two-arrays/"
+    }
+  }
+]

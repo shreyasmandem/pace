@@ -1,1 +1,256 @@
-[{"id":"comp-netapp-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":100,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-netapp-move-zeroes","slug":"move-zeroes","title":"Move Zeroes","difficulty":"Easy","acceptance":"64.5%","frequency":100,"topics":["Array","Two Pointers"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/move-zeroes/"}},{"id":"comp-netapp-rotate-string","slug":"rotate-string","title":"Rotate String","difficulty":"Easy","acceptance":"66.5%","frequency":100,"topics":["String","String Matching"],"timeframe":"30 Days","links":{"leetcode":"https://leetcode.com/problems/rotate-string/"}},{"id":"comp-netapp-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":100,"topics":["Array","Hash Table"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}},{"id":"comp-netapp-rank-teams-by-votes","slug":"rank-teams-by-votes","title":"Rank Teams by Votes","difficulty":"Medium","acceptance":"60.1%","frequency":89.8,"topics":["Array","Hash Table","String","Sorting","Counting"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/rank-teams-by-votes/"}},{"id":"comp-netapp-combination-sum","slug":"combination-sum","title":"Combination Sum","difficulty":"Medium","acceptance":"77.3%","frequency":87.7,"topics":["Array","Backtracking"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/combination-sum/"}},{"id":"comp-netapp-decode-ways","slug":"decode-ways","title":"Decode Ways","difficulty":"Medium","acceptance":"38.8%","frequency":87.7,"topics":["String","Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/decode-ways/"}},{"id":"comp-netapp-reconstruct-original-digits-from-english","slug":"reconstruct-original-digits-from-english","title":"Reconstruct Original Digits from English","difficulty":"Medium","acceptance":"53.5%","frequency":87.7,"topics":["Hash Table","Math","String"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/reconstruct-original-digits-from-english/"}},{"id":"comp-netapp-spiral-matrix","slug":"spiral-matrix","title":"Spiral Matrix","difficulty":"Medium","acceptance":"58.1%","frequency":87.7,"topics":["Array","Matrix","Simulation"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/spiral-matrix/"}},{"id":"comp-netapp-find-first-and-last-position-of-element-in-sorted-array","slug":"find-first-and-last-position-of-element-in-sorted-array","title":"Find First and Last Position of Element in Sorted Array","difficulty":"Medium","acceptance":"49.8%","frequency":69.2,"topics":["Array","Binary Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"}},{"id":"comp-netapp-longest-well-performing-interval","slug":"longest-well-performing-interval","title":"Longest Well-Performing Interval","difficulty":"Medium","acceptance":"38.5%","frequency":69.2,"topics":["Array","Hash Table","Stack","Monotonic Stack","Prefix Sum"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-well-performing-interval/"}},{"id":"comp-netapp-best-time-to-buy-and-sell-stock","slug":"best-time-to-buy-and-sell-stock","title":"Best Time to Buy and Sell Stock","difficulty":"Easy","acceptance":"57.5%","frequency":68.6,"topics":["Array","Dynamic Programming"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"}},{"id":"comp-netapp-longest-substring-without-repeating-characters","slug":"longest-substring-without-repeating-characters","title":"Longest Substring Without Repeating Characters","difficulty":"Medium","acceptance":"40.0%","frequency":68.6,"topics":["Hash Table","String","Sliding Window"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-substring-without-repeating-characters/"}}]
+[
+  {
+    "id": "comp-netapp-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-netapp-rotate-string",
+    "slug": "rotate-string",
+    "title": "Rotate String",
+    "difficulty": "Easy",
+    "acceptance": "66.5%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "String Matching"
+    ],
+    "timeframe": "30 Days",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotate-string/"
+    }
+  },
+  {
+    "id": "comp-netapp-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-netapp-move-zeroes",
+    "slug": "move-zeroes",
+    "title": "Move Zeroes",
+    "difficulty": "Easy",
+    "acceptance": "64.5%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Two Pointers"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/move-zeroes/"
+    }
+  },
+  {
+    "id": "comp-netapp-rank-teams-by-votes",
+    "slug": "rank-teams-by-votes",
+    "title": "Rank Teams by Votes",
+    "difficulty": "Medium",
+    "acceptance": "60.1%",
+    "frequency": 89.8,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting",
+      "Counting"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rank-teams-by-votes/"
+    }
+  },
+  {
+    "id": "comp-netapp-combination-sum",
+    "slug": "combination-sum",
+    "title": "Combination Sum",
+    "difficulty": "Medium",
+    "acceptance": "77.3%",
+    "frequency": 87.7,
+    "topics": [
+      "Array",
+      "Backtracking"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/combination-sum/"
+    }
+  },
+  {
+    "id": "comp-netapp-decode-ways",
+    "slug": "decode-ways",
+    "title": "Decode Ways",
+    "difficulty": "Medium",
+    "acceptance": "38.8%",
+    "frequency": 87.7,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/decode-ways/"
+    }
+  },
+  {
+    "id": "comp-netapp-reconstruct-original-digits-from-english",
+    "slug": "reconstruct-original-digits-from-english",
+    "title": "Reconstruct Original Digits from English",
+    "difficulty": "Medium",
+    "acceptance": "53.5%",
+    "frequency": 87.7,
+    "topics": [
+      "Hash Table",
+      "Math",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reconstruct-original-digits-from-english/"
+    }
+  },
+  {
+    "id": "comp-netapp-spiral-matrix",
+    "slug": "spiral-matrix",
+    "title": "Spiral Matrix",
+    "difficulty": "Medium",
+    "acceptance": "58.1%",
+    "frequency": 87.7,
+    "topics": [
+      "Array",
+      "Matrix",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/spiral-matrix/"
+    }
+  },
+  {
+    "id": "comp-netapp-group-anagrams",
+    "slug": "group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "acceptance": "72.9%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/group-anagrams/"
+    }
+  },
+  {
+    "id": "comp-netapp-path-sum-iii",
+    "slug": "path-sum-iii",
+    "title": "Path Sum III",
+    "difficulty": "Medium",
+    "acceptance": "46.5%",
+    "frequency": 75,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/path-sum-iii/"
+    }
+  },
+  {
+    "id": "comp-netapp-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "40.0%",
+    "frequency": 75,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-netapp-longest-well-performing-interval",
+    "slug": "longest-well-performing-interval",
+    "title": "Longest Well-Performing Interval",
+    "difficulty": "Medium",
+    "acceptance": "38.5%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Stack",
+      "Monotonic Stack",
+      "Prefix Sum"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-well-performing-interval/"
+    }
+  },
+  {
+    "id": "comp-netapp-find-first-and-last-position-of-element-in-sorted-array",
+    "slug": "find-first-and-last-position-of-element-in-sorted-array",
+    "title": "Find First and Last Position of Element in Sorted Array",
+    "difficulty": "Medium",
+    "acceptance": "49.8%",
+    "frequency": 69.2,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-netapp-best-time-to-buy-and-sell-stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "acceptance": "57.5%",
+    "frequency": 68.6,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    }
+  }
+]

@@ -1,0 +1,573 @@
+[
+  {
+    "id": "comp-medianet-count-the-number-of-square-free-subsets",
+    "slug": "count-the-number-of-square-free-subsets",
+    "title": "Count the Number of Square-Free Subsets",
+    "difficulty": "Medium",
+    "acceptance": "26.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Math",
+      "Dynamic Programming",
+      "Bit Manipulation",
+      "Number Theory",
+      "Bitmask"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-the-number-of-square-free-subsets/"
+    }
+  },
+  {
+    "id": "comp-medianet-difference-between-maximum-and-minimum-price-sum",
+    "slug": "difference-between-maximum-and-minimum-price-sum",
+    "title": "Difference Between Maximum and Minimum Price Sum",
+    "difficulty": "Hard",
+    "acceptance": "33.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Tree",
+      "Depth-First Search",
+      "DP on Trees"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/difference-between-maximum-and-minimum-price-sum/"
+    }
+  },
+  {
+    "id": "comp-medianet-minimum-total-space-wasted-with-k-resizing-operations",
+    "slug": "minimum-total-space-wasted-with-k-resizing-operations",
+    "title": "Minimum Total Space Wasted With K Resizing Operations",
+    "difficulty": "Medium",
+    "acceptance": "44.1%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-total-space-wasted-with-k-resizing-operations/"
+    }
+  },
+  {
+    "id": "comp-medianet-trapping-rain-water-ii",
+    "slug": "trapping-rain-water-ii",
+    "title": "Trapping Rain Water II",
+    "difficulty": "Hard",
+    "acceptance": "64.1%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Heap (Priority Queue)",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water-ii/"
+    }
+  },
+  {
+    "id": "comp-medianet-furthest-building-you-can-reach",
+    "slug": "furthest-building-you-can-reach",
+    "title": "Furthest Building You Can Reach",
+    "difficulty": "Medium",
+    "acceptance": "51.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/furthest-building-you-can-reach/"
+    }
+  },
+  {
+    "id": "comp-medianet-make-the-xor-of-all-segments-equal-to-zero",
+    "slug": "make-the-xor-of-all-segments-equal-to-zero",
+    "title": "Make the XOR of All Segments Equal to Zero",
+    "difficulty": "Hard",
+    "acceptance": "40.8%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Dynamic Programming",
+      "Bit Manipulation",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/make-the-xor-of-all-segments-equal-to-zero/"
+    }
+  },
+  {
+    "id": "comp-medianet-maximum-genetic-difference-query",
+    "slug": "maximum-genetic-difference-query",
+    "title": "Maximum Genetic Difference Query",
+    "difficulty": "Hard",
+    "acceptance": "47.5%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Bit Manipulation",
+      "Depth-First Search",
+      "Trie"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-genetic-difference-query/"
+    }
+  },
+  {
+    "id": "comp-medianet-maximum-value-of-an-ordered-triplet-i",
+    "slug": "maximum-value-of-an-ordered-triplet-i",
+    "title": "Maximum Value of an Ordered Triplet I",
+    "difficulty": "Easy",
+    "acceptance": "58.2%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-i/"
+    }
+  },
+  {
+    "id": "comp-medianet-maximum-value-of-an-ordered-triplet-ii",
+    "slug": "maximum-value-of-an-ordered-triplet-ii",
+    "title": "Maximum Value of an Ordered Triplet II",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-ii/"
+    }
+  },
+  {
+    "id": "comp-medianet-maximum-xor-of-two-non-overlapping-subtrees",
+    "slug": "maximum-xor-of-two-non-overlapping-subtrees",
+    "title": "Maximum XOR of Two Non-Overlapping Subtrees",
+    "difficulty": "Hard",
+    "acceptance": "52.2%",
+    "frequency": 88,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Graph Theory",
+      "Trie"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-xor-of-two-non-overlapping-subtrees/"
+    }
+  },
+  {
+    "id": "comp-medianet-minimum-cost-to-buy-apples",
+    "slug": "minimum-cost-to-buy-apples",
+    "title": "Minimum Cost to Buy Apples",
+    "difficulty": "Medium",
+    "acceptance": "67.6%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Graph Theory",
+      "Heap (Priority Queue)",
+      "Shortest Path"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-cost-to-buy-apples/"
+    }
+  },
+  {
+    "id": "comp-medianet-minimum-operations-to-form-subsequence-with-target-sum",
+    "slug": "minimum-operations-to-form-subsequence-with-target-sum",
+    "title": "Minimum Operations to Form Subsequence With Target Sum",
+    "difficulty": "Hard",
+    "acceptance": "32.7%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Greedy",
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-operations-to-form-subsequence-with-target-sum/"
+    }
+  },
+  {
+    "id": "comp-medianet-minimum-time-visiting-all-points",
+    "slug": "minimum-time-visiting-all-points",
+    "title": "Minimum Time Visiting All Points",
+    "difficulty": "Easy",
+    "acceptance": "84.8%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Math",
+      "Geometry"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-time-visiting-all-points/"
+    }
+  },
+  {
+    "id": "comp-medianet-minimum-xor-sum-of-two-arrays",
+    "slug": "minimum-xor-sum-of-two-arrays",
+    "title": "Minimum XOR Sum of Two Arrays",
+    "difficulty": "Hard",
+    "acceptance": "51.6%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Dynamic Programming",
+      "Bit Manipulation",
+      "Bitmask",
+      "Hungarian Algorithm",
+      "Bipartite Graph",
+      "Successive Shortest Path Algorithm"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/"
+    }
+  },
+  {
+    "id": "comp-medianet-queens-that-can-attack-the-king",
+    "slug": "queens-that-can-attack-the-king",
+    "title": "Queens That Can Attack the King",
+    "difficulty": "Medium",
+    "acceptance": "72.8%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Matrix",
+      "Simulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/queens-that-can-attack-the-king/"
+    }
+  },
+  {
+    "id": "comp-medianet-russian-doll-envelopes",
+    "slug": "russian-doll-envelopes",
+    "title": "Russian Doll Envelopes",
+    "difficulty": "Hard",
+    "acceptance": "38.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Sorting",
+      "Longest Increasing Subsequence"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/russian-doll-envelopes/"
+    }
+  },
+  {
+    "id": "comp-medianet-sum-of-remoteness-of-all-cells",
+    "slug": "sum-of-remoteness-of-all-cells",
+    "title": "Sum of Remoteness of All Cells",
+    "difficulty": "Medium",
+    "acceptance": "70.7%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/sum-of-remoteness-of-all-cells/"
+    }
+  },
+  {
+    "id": "comp-medianet-jump-game-ix",
+    "slug": "jump-game-ix",
+    "title": "Jump Game IX",
+    "difficulty": "Medium",
+    "acceptance": "46.3%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/jump-game-ix/"
+    }
+  },
+  {
+    "id": "comp-medianet-most-stones-removed-with-same-row-or-column",
+    "slug": "most-stones-removed-with-same-row-or-column",
+    "title": "Most Stones Removed with Same Row or Column",
+    "difficulty": "Medium",
+    "acceptance": "63.2%",
+    "frequency": 75,
+    "topics": [
+      "Hash Table",
+      "Depth-First Search",
+      "Union-Find",
+      "Graph Theory",
+      "Bipartite Graph"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/"
+    }
+  },
+  {
+    "id": "comp-medianet-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "67.7%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-medianet-climbing-stairs",
+    "slug": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "difficulty": "Easy",
+    "acceptance": "54.2%",
+    "frequency": 63,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Memoization"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/climbing-stairs/"
+    }
+  },
+  {
+    "id": "comp-medianet-find-maximum-non-decreasing-array-length",
+    "slug": "find-maximum-non-decreasing-array-length",
+    "title": "Find Maximum Non-decreasing Array Length",
+    "difficulty": "Hard",
+    "acceptance": "19.1%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Dynamic Programming",
+      "Stack",
+      "Queue",
+      "Monotonic Stack",
+      "Prefix Sum",
+      "Monotonic Queue"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-maximum-non-decreasing-array-length/"
+    }
+  },
+  {
+    "id": "comp-medianet-kth-smallest-number-in-multiplication-table",
+    "slug": "kth-smallest-number-in-multiplication-table",
+    "title": "Kth Smallest Number in Multiplication Table",
+    "difficulty": "Hard",
+    "acceptance": "54.4%",
+    "frequency": 63,
+    "topics": [
+      "Math",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/"
+    }
+  },
+  {
+    "id": "comp-medianet-maximum-segment-sum-after-removals",
+    "slug": "maximum-segment-sum-after-removals",
+    "title": "Maximum Segment Sum After Removals",
+    "difficulty": "Hard",
+    "acceptance": "49.9%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Union-Find",
+      "Prefix Sum",
+      "Ordered Set"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-segment-sum-after-removals/"
+    }
+  },
+  {
+    "id": "comp-medianet-minimum-number-of-valid-strings-to-form-target-i",
+    "slug": "minimum-number-of-valid-strings-to-form-target-i",
+    "title": "Minimum Number of Valid Strings to Form Target I",
+    "difficulty": "Medium",
+    "acceptance": "22.2%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "String",
+      "Binary Search",
+      "Dynamic Programming",
+      "Greedy",
+      "Trie",
+      "Segment Tree",
+      "Rolling Hash",
+      "String Matching",
+      "Hash Function"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-i/"
+    }
+  },
+  {
+    "id": "comp-medianet-making-a-large-island",
+    "slug": "making-a-large-island",
+    "title": "Making A Large Island",
+    "difficulty": "Hard",
+    "acceptance": "56.9%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/making-a-large-island/"
+    }
+  },
+  {
+    "id": "comp-medianet-queue-reconstruction-by-height",
+    "slug": "queue-reconstruction-by-height",
+    "title": "Queue Reconstruction by Height",
+    "difficulty": "Medium",
+    "acceptance": "74.8%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Binary Indexed Tree",
+      "Segment Tree",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/queue-reconstruction-by-height/"
+    }
+  },
+  {
+    "id": "comp-medianet-recover-binary-search-tree",
+    "slug": "recover-binary-search-tree",
+    "title": "Recover Binary Search Tree",
+    "difficulty": "Medium",
+    "acceptance": "60.2%",
+    "frequency": 50,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Search Tree",
+      "Binary Tree"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/recover-binary-search-tree/"
+    }
+  },
+  {
+    "id": "comp-medianet-the-number-of-good-subsets",
+    "slug": "the-number-of-good-subsets",
+    "title": "The Number of Good Subsets",
+    "difficulty": "Hard",
+    "acceptance": "37.6%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Math",
+      "Dynamic Programming",
+      "Bit Manipulation",
+      "Counting",
+      "Number Theory",
+      "Bitmask",
+      "Sieve Theory"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/the-number-of-good-subsets/"
+    }
+  },
+  {
+    "id": "comp-medianet-time-needed-to-inform-all-employees",
+    "slug": "time-needed-to-inform-all-employees",
+    "title": "Time Needed to Inform All Employees",
+    "difficulty": "Medium",
+    "acceptance": "60.5%",
+    "frequency": 50,
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Breadth-First Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-needed-to-inform-all-employees/"
+    }
+  },
+  {
+    "id": "comp-medianet-maximum-subarray",
+    "slug": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "difficulty": "Medium",
+    "acceptance": "53.5%",
+    "frequency": 50,
+    "topics": [
+      "Array",
+      "Divide and Conquer",
+      "Dynamic Programming"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-subarray/"
+    }
+  }
+]

@@ -1,1 +1,36 @@
-[{"id":"comp-traveloka-get-equal-substrings-within-budget","slug":"get-equal-substrings-within-budget","title":"Get Equal Substrings Within Budget","difficulty":"Medium","acceptance":"60.3%","frequency":0,"topics":["String","Binary Search","Sliding Window","Prefix Sum"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/get-equal-substrings-within-budget/"}}]
+[
+  {
+    "id": "comp-traveloka-find-the-number-of-copy-arrays",
+    "slug": "find-the-number-of-copy-arrays",
+    "title": "Find the Number of Copy Arrays",
+    "difficulty": "Medium",
+    "acceptance": "47.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Math"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-the-number-of-copy-arrays/"
+    }
+  },
+  {
+    "id": "comp-traveloka-get-equal-substrings-within-budget",
+    "slug": "get-equal-substrings-within-budget",
+    "title": "Get Equal Substrings Within Budget",
+    "difficulty": "Medium",
+    "acceptance": "60.3%",
+    "frequency": 0,
+    "topics": [
+      "String",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/get-equal-substrings-within-budget/"
+    }
+  }
+]

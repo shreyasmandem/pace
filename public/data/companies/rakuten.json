@@ -1,1 +1,139 @@
-[{"id":"comp-rakuten-combination-sum-ii","slug":"combination-sum-ii","title":"Combination Sum II","difficulty":"Medium","acceptance":"60.3%","frequency":100,"topics":["Array","Backtracking"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/combination-sum-ii/"}},{"id":"comp-rakuten-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":100,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-rakuten-trapping-rain-water","slug":"trapping-rain-water","title":"Trapping Rain Water","difficulty":"Hard","acceptance":"68.4%","frequency":100,"topics":["Array","Two Pointers","Dynamic Programming","Stack","Monotonic Stack"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/trapping-rain-water/"}},{"id":"comp-rakuten-climbing-stairs","slug":"climbing-stairs","title":"Climbing Stairs","difficulty":"Easy","acceptance":"54.4%","frequency":88.3,"topics":["Math","Dynamic Programming","Memoization"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/climbing-stairs/"}},{"id":"comp-rakuten-rotate-image","slug":"rotate-image","title":"Rotate Image","difficulty":"Medium","acceptance":"80.8%","frequency":88.3,"topics":["Array","Math","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/rotate-image/"}},{"id":"comp-rakuten-rotting-oranges","slug":"rotting-oranges","title":"Rotting Oranges","difficulty":"Medium","acceptance":"59.6%","frequency":88.3,"topics":["Array","Breadth-First Search","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/rotting-oranges/"}},{"id":"comp-rakuten-string-compression","slug":"string-compression","title":"String Compression","difficulty":"Medium","acceptance":"61.0%","frequency":88.3,"topics":["Two Pointers","String"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/string-compression/"}},{"id":"comp-rakuten-longest-substring-without-repeating-characters","slug":"longest-substring-without-repeating-characters","title":"Longest Substring Without Repeating Characters","difficulty":"Medium","acceptance":"40.0%","frequency":88,"topics":["Hash Table","String","Sliding Window"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-substring-without-repeating-characters/"}}]
+[
+  {
+    "id": "comp-rakuten-combination-sum-ii",
+    "slug": "combination-sum-ii",
+    "title": "Combination Sum II",
+    "difficulty": "Medium",
+    "acceptance": "60.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Backtracking"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/combination-sum-ii/"
+    }
+  },
+  {
+    "id": "comp-rakuten-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-rakuten-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-rakuten-climbing-stairs",
+    "slug": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "difficulty": "Easy",
+    "acceptance": "54.4%",
+    "frequency": 88.3,
+    "topics": [
+      "Math",
+      "Dynamic Programming",
+      "Memoization"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/climbing-stairs/"
+    }
+  },
+  {
+    "id": "comp-rakuten-rotate-image",
+    "slug": "rotate-image",
+    "title": "Rotate Image",
+    "difficulty": "Medium",
+    "acceptance": "80.8%",
+    "frequency": 88.3,
+    "topics": [
+      "Array",
+      "Math",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotate-image/"
+    }
+  },
+  {
+    "id": "comp-rakuten-rotting-oranges",
+    "slug": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "difficulty": "Medium",
+    "acceptance": "59.6%",
+    "frequency": 88.3,
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotting-oranges/"
+    }
+  },
+  {
+    "id": "comp-rakuten-string-compression",
+    "slug": "string-compression",
+    "title": "String Compression",
+    "difficulty": "Medium",
+    "acceptance": "61.0%",
+    "frequency": 88.3,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/string-compression/"
+    }
+  },
+  {
+    "id": "comp-rakuten-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "40.0%",
+    "frequency": 88,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  }
+]

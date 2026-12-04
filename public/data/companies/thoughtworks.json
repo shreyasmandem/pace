@@ -1,1 +1,86 @@
-[{"id":"comp-thoughtworks-find-closest-number-to-zero","slug":"find-closest-number-to-zero","title":"Find Closest Number to Zero","difficulty":"Easy","acceptance":"48.2%","frequency":100,"topics":["Array"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/find-closest-number-to-zero/"}},{"id":"comp-thoughtworks-number-of-bit-changes-to-make-two-integers-equal","slug":"number-of-bit-changes-to-make-two-integers-equal","title":"Number of Bit Changes to Make Two Integers Equal","difficulty":"Easy","acceptance":"63.6%","frequency":100,"topics":["Bit Manipulation"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/number-of-bit-changes-to-make-two-integers-equal/"}},{"id":"comp-thoughtworks-number-of-subarrays-that-match-a-pattern-ii","slug":"number-of-subarrays-that-match-a-pattern-ii","title":"Number of Subarrays That Match a Pattern II","difficulty":"Hard","acceptance":"34.1%","frequency":100,"topics":["Array","Rolling Hash","String Matching","Hash Function"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/"}},{"id":"comp-thoughtworks-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":100,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}}]
+[
+  {
+    "id": "comp-thoughtworks-maximum-gcd-sum-of-a-subarray",
+    "slug": "maximum-gcd-sum-of-a-subarray",
+    "title": "Maximum GCD-Sum of a Subarray",
+    "difficulty": "Hard",
+    "acceptance": "39.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Math",
+      "Binary Search",
+      "Number Theory",
+      "Euclidean Algorithm",
+      "Greatest Common Divisor"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-gcd-sum-of-a-subarray/"
+    }
+  },
+  {
+    "id": "comp-thoughtworks-number-of-bit-changes-to-make-two-integers-equal",
+    "slug": "number-of-bit-changes-to-make-two-integers-equal",
+    "title": "Number of Bit Changes to Make Two Integers Equal",
+    "difficulty": "Easy",
+    "acceptance": "63.6%",
+    "frequency": 100,
+    "topics": [
+      "Bit Manipulation"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-bit-changes-to-make-two-integers-equal/"
+    }
+  },
+  {
+    "id": "comp-thoughtworks-number-of-subarrays-that-match-a-pattern-ii",
+    "slug": "number-of-subarrays-that-match-a-pattern-ii",
+    "title": "Number of Subarrays That Match a Pattern II",
+    "difficulty": "Hard",
+    "acceptance": "34.1%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Rolling Hash",
+      "String Matching",
+      "Hash Function"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/"
+    }
+  },
+  {
+    "id": "comp-thoughtworks-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-thoughtworks-find-closest-number-to-zero",
+    "slug": "find-closest-number-to-zero",
+    "title": "Find Closest Number to Zero",
+    "difficulty": "Easy",
+    "acceptance": "48.2%",
+    "frequency": 100,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-closest-number-to-zero/"
+    }
+  }
+]

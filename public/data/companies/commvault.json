@@ -1,1 +1,85 @@
-[{"id":"comp-commvault-count-vowel-substrings-of-a-string","slug":"count-vowel-substrings-of-a-string","title":"Count Vowel Substrings of a String","difficulty":"Easy","acceptance":"73.7%","frequency":100,"topics":["Hash Table","String"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/count-vowel-substrings-of-a-string/"}},{"id":"comp-commvault-longest-palindromic-substring","slug":"longest-palindromic-substring","title":"Longest Palindromic Substring","difficulty":"Medium","acceptance":"38.9%","frequency":100,"topics":["Two Pointers","String","Dynamic Programming","Manacher"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/longest-palindromic-substring/"}},{"id":"comp-commvault-rotting-oranges","slug":"rotting-oranges","title":"Rotting Oranges","difficulty":"Medium","acceptance":"59.6%","frequency":100,"topics":["Array","Breadth-First Search","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/rotting-oranges/"}},{"id":"comp-commvault-find-peak-element","slug":"find-peak-element","title":"Find Peak Element","difficulty":"Medium","acceptance":"47.3%","frequency":89.8,"topics":["Array","Binary Search"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/find-peak-element/"}}]
+[
+  {
+    "id": "comp-commvault-count-vowel-substrings-of-a-string",
+    "slug": "count-vowel-substrings-of-a-string",
+    "title": "Count Vowel Substrings of a String",
+    "difficulty": "Easy",
+    "acceptance": "73.7%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "String"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-vowel-substrings-of-a-string/"
+    }
+  },
+  {
+    "id": "comp-commvault-longest-palindromic-substring",
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "acceptance": "38.9%",
+    "frequency": 100,
+    "topics": [
+      "Two Pointers",
+      "String",
+      "Dynamic Programming",
+      "Manacher"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/"
+    }
+  },
+  {
+    "id": "comp-commvault-rotting-oranges",
+    "slug": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "difficulty": "Medium",
+    "acceptance": "59.6%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotting-oranges/"
+    }
+  },
+  {
+    "id": "comp-commvault-find-peak-element",
+    "slug": "find-peak-element",
+    "title": "Find Peak Element",
+    "difficulty": "Medium",
+    "acceptance": "47.3%",
+    "frequency": 89.8,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-peak-element/"
+    }
+  },
+  {
+    "id": "comp-commvault-decode-ways",
+    "slug": "decode-ways",
+    "title": "Decode Ways",
+    "difficulty": "Medium",
+    "acceptance": "38.2%",
+    "frequency": 63,
+    "topics": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/decode-ways/"
+    }
+  }
+]

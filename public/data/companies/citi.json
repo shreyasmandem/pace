@@ -1,0 +1,120 @@
+[
+  {
+    "id": "comp-citi-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "57.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-citi-best-time-to-buy-and-sell-stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "acceptance": "57.1%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    }
+  },
+  {
+    "id": "comp-citi-evaluate-reverse-polish-notation",
+    "slug": "evaluate-reverse-polish-notation",
+    "title": "Evaluate Reverse Polish Notation",
+    "difficulty": "Medium",
+    "acceptance": "58.2%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Math",
+      "Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+    }
+  },
+  {
+    "id": "comp-citi-longest-substring-without-repeating-characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "acceptance": "39.4%",
+    "frequency": 75,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Sliding Window"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    }
+  },
+  {
+    "id": "comp-citi-minimum-size-subarray-sum",
+    "slug": "minimum-size-subarray-sum",
+    "title": "Minimum Size Subarray Sum",
+    "difficulty": "Medium",
+    "acceptance": "52.2%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+    }
+  },
+  {
+    "id": "comp-citi-number-of-visible-people-in-a-queue",
+    "slug": "number-of-visible-people-in-a-queue",
+    "title": "Number of Visible People in a Queue",
+    "difficulty": "Hard",
+    "acceptance": "73.3%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-visible-people-in-a-queue/"
+    }
+  },
+  {
+    "id": "comp-citi-rotate-image",
+    "slug": "rotate-image",
+    "title": "Rotate Image",
+    "difficulty": "Medium",
+    "acceptance": "80.4%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Math",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/rotate-image/"
+    }
+  }
+]

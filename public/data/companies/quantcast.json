@@ -1,1 +1,37 @@
-[{"id":"comp-quantcast-word-search","slug":"word-search","title":"Word Search","difficulty":"Medium","acceptance":"48.3%","frequency":0,"topics":["Array","String","Backtracking","Depth-First Search","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/word-search/"}}]
+[
+  {
+    "id": "comp-quantcast-product-of-array-except-self",
+    "slug": "product-of-array-except-self",
+    "title": "Product of Array Except Self",
+    "difficulty": "Medium",
+    "acceptance": "69.1%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/product-of-array-except-self/"
+    }
+  },
+  {
+    "id": "comp-quantcast-word-search",
+    "slug": "word-search",
+    "title": "Word Search",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "String",
+      "Backtracking",
+      "Depth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/word-search/"
+    }
+  }
+]

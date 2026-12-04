@@ -1,1 +1,35 @@
-[{"id":"comp-blackstone-reaching-points","slug":"reaching-points","title":"Reaching Points","difficulty":"Hard","acceptance":"34.8%","frequency":100,"topics":["Math","Euclidean Algorithm","Greatest Common Divisor"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/reaching-points/"}},{"id":"comp-blackstone-make-the-string-great","slug":"make-the-string-great","title":"Make The String Great","difficulty":"Easy","acceptance":"68.8%","frequency":89.7,"topics":["String","Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/make-the-string-great/"}}]
+[
+  {
+    "id": "comp-blackstone-reaching-points",
+    "slug": "reaching-points",
+    "title": "Reaching Points",
+    "difficulty": "Hard",
+    "acceptance": "34.8%",
+    "frequency": 100,
+    "topics": [
+      "Math",
+      "Euclidean Algorithm",
+      "Greatest Common Divisor"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reaching-points/"
+    }
+  },
+  {
+    "id": "comp-blackstone-make-the-string-great",
+    "slug": "make-the-string-great",
+    "title": "Make The String Great",
+    "difficulty": "Easy",
+    "acceptance": "68.8%",
+    "frequency": 89.7,
+    "topics": [
+      "String",
+      "Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/make-the-string-great/"
+    }
+  }
+]

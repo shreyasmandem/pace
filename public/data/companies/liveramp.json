@@ -1,1 +1,186 @@
-[{"id":"comp-liveramp-course-schedule","slug":"course-schedule","title":"Course Schedule","difficulty":"Medium","acceptance":"52.4%","frequency":100,"topics":["Depth-First Search","Breadth-First Search","Graph Theory","Topological Sort","Directed Acyclic Graph"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/course-schedule/"}},{"id":"comp-liveramp-longest-harmonious-subsequence","slug":"longest-harmonious-subsequence","title":"Longest Harmonious Subsequence","difficulty":"Easy","acceptance":"65.2%","frequency":100,"topics":["Array","Hash Table","Sliding Window","Sorting","Counting"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/longest-harmonious-subsequence/"}},{"id":"comp-liveramp-time-based-key-value-store","slug":"time-based-key-value-store","title":"Time Based Key-Value Store","difficulty":"Medium","acceptance":"50.3%","frequency":100,"topics":["Hash Table","String","Binary Search","Design"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/time-based-key-value-store/"}},{"id":"comp-liveramp-distribute-candies","slug":"distribute-candies","title":"Distribute Candies","difficulty":"Easy","acceptance":"71.8%","frequency":97.4,"topics":["Array","Hash Table"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/distribute-candies/"}},{"id":"comp-liveramp-largest-time-for-given-digits","slug":"largest-time-for-given-digits","title":"Largest Time for Given Digits","difficulty":"Medium","acceptance":"36.2%","frequency":97.4,"topics":["Array","String","Backtracking","Enumeration"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/largest-time-for-given-digits/"}},{"id":"comp-liveramp-shortest-unsorted-continuous-subarray","slug":"shortest-unsorted-continuous-subarray","title":"Shortest Unsorted Continuous Subarray","difficulty":"Medium","acceptance":"38.7%","frequency":97.4,"topics":["Array","Two Pointers","Stack","Greedy","Sorting","Monotonic Stack"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/shortest-unsorted-continuous-subarray/"}},{"id":"comp-liveramp-minesweeper","slug":"minesweeper","title":"Minesweeper","difficulty":"Medium","acceptance":"69.0%","frequency":0.1,"topics":["Array","Depth-First Search","Breadth-First Search","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/minesweeper/"}},{"id":"comp-liveramp-is-graph-bipartite","slug":"is-graph-bipartite","title":"Is Graph Bipartite?","difficulty":"Medium","acceptance":"60.0%","frequency":0,"topics":["Depth-First Search","Breadth-First Search","Union-Find","Graph Theory","Graph Coloring","Bipartite Graph"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/is-graph-bipartite/"}},{"id":"comp-liveramp-number-of-islands","slug":"number-of-islands","title":"Number of Islands","difficulty":"Medium","acceptance":"65.3%","frequency":0,"topics":["Array","Depth-First Search","Breadth-First Search","Union-Find","Matrix"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/number-of-islands/"}},{"id":"comp-liveramp-valid-parentheses","slug":"valid-parentheses","title":"Valid Parentheses","difficulty":"Easy","acceptance":"45.3%","frequency":0,"topics":["String","Stack","Bracket Sequences"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/valid-parentheses/"}}]
+[
+  {
+    "id": "comp-liveramp-course-schedule",
+    "slug": "course-schedule",
+    "title": "Course Schedule",
+    "difficulty": "Medium",
+    "acceptance": "52.4%",
+    "frequency": 100,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort",
+      "Directed Acyclic Graph"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule/"
+    }
+  },
+  {
+    "id": "comp-liveramp-distribute-candies",
+    "slug": "distribute-candies",
+    "title": "Distribute Candies",
+    "difficulty": "Easy",
+    "acceptance": "71.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/distribute-candies/"
+    }
+  },
+  {
+    "id": "comp-liveramp-largest-time-for-given-digits",
+    "slug": "largest-time-for-given-digits",
+    "title": "Largest Time for Given Digits",
+    "difficulty": "Medium",
+    "acceptance": "36.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "String",
+      "Backtracking",
+      "Enumeration"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/largest-time-for-given-digits/"
+    }
+  },
+  {
+    "id": "comp-liveramp-longest-harmonious-subsequence",
+    "slug": "longest-harmonious-subsequence",
+    "title": "Longest Harmonious Subsequence",
+    "difficulty": "Easy",
+    "acceptance": "65.2%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sliding Window",
+      "Sorting",
+      "Counting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/longest-harmonious-subsequence/"
+    }
+  },
+  {
+    "id": "comp-liveramp-shortest-unsorted-continuous-subarray",
+    "slug": "shortest-unsorted-continuous-subarray",
+    "title": "Shortest Unsorted Continuous Subarray",
+    "difficulty": "Medium",
+    "acceptance": "38.7%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Stack",
+      "Greedy",
+      "Sorting",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/shortest-unsorted-continuous-subarray/"
+    }
+  },
+  {
+    "id": "comp-liveramp-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-liveramp-minesweeper",
+    "slug": "minesweeper",
+    "title": "Minesweeper",
+    "difficulty": "Medium",
+    "acceptance": "69.0%",
+    "frequency": 0.1,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/minesweeper/"
+    }
+  },
+  {
+    "id": "comp-liveramp-is-graph-bipartite",
+    "slug": "is-graph-bipartite",
+    "title": "Is Graph Bipartite?",
+    "difficulty": "Medium",
+    "acceptance": "60.0%",
+    "frequency": 0,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Graph Theory",
+      "Graph Coloring",
+      "Bipartite Graph"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/is-graph-bipartite/"
+    }
+  },
+  {
+    "id": "comp-liveramp-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 0,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  },
+  {
+    "id": "comp-liveramp-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 0,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  }
+]

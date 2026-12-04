@@ -1,1 +1,231 @@
-[{"id":"comp-crowdstrike-group-anagrams","slug":"group-anagrams","title":"Group Anagrams","difficulty":"Medium","acceptance":"73.4%","frequency":100,"topics":["Array","Hash Table","String","Sorting"],"timeframe":"3 Months","links":{"leetcode":"https://leetcode.com/problems/group-anagrams/"}},{"id":"comp-crowdstrike-number-of-islands","slug":"number-of-islands","title":"Number of Islands","difficulty":"Medium","acceptance":"65.3%","frequency":100,"topics":["Array","Depth-First Search","Breadth-First Search","Union-Find","Matrix"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/number-of-islands/"}},{"id":"comp-crowdstrike-string-compression","slug":"string-compression","title":"String Compression","difficulty":"Medium","acceptance":"61.0%","frequency":100,"topics":["Two Pointers","String"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/string-compression/"}},{"id":"comp-crowdstrike-encode-and-decode-strings","slug":"encode-and-decode-strings","title":"Encode and Decode Strings","difficulty":"Medium","acceptance":"52.1%","frequency":91.9,"topics":["Array","String","Design"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/encode-and-decode-strings/"}},{"id":"comp-crowdstrike-merge-intervals","slug":"merge-intervals","title":"Merge Intervals","difficulty":"Medium","acceptance":"53.0%","frequency":79.6,"topics":["Array","Sorting","Quicksort"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/merge-intervals/"}},{"id":"comp-crowdstrike-clone-graph","slug":"clone-graph","title":"Clone Graph","difficulty":"Medium","acceptance":"66.4%","frequency":69.8,"topics":["Hash Table","Depth-First Search","Breadth-First Search","Graph Theory"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/clone-graph/"}},{"id":"comp-crowdstrike-course-schedule","slug":"course-schedule","title":"Course Schedule","difficulty":"Medium","acceptance":"52.4%","frequency":69.8,"topics":["Depth-First Search","Breadth-First Search","Graph Theory","Topological Sort","Directed Acyclic Graph"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/course-schedule/"}},{"id":"comp-crowdstrike-squares-of-a-sorted-array","slug":"squares-of-a-sorted-array","title":"Squares of a Sorted Array","difficulty":"Easy","acceptance":"74.2%","frequency":69.8,"topics":["Array","Two Pointers","Sorting"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/squares-of-a-sorted-array/"}},{"id":"comp-crowdstrike-time-based-key-value-store","slug":"time-based-key-value-store","title":"Time Based Key-Value Store","difficulty":"Medium","acceptance":"50.3%","frequency":69.8,"topics":["Hash Table","String","Binary Search","Design"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/time-based-key-value-store/"}},{"id":"comp-crowdstrike-trapping-rain-water","slug":"trapping-rain-water","title":"Trapping Rain Water","difficulty":"Hard","acceptance":"68.4%","frequency":69.8,"topics":["Array","Two Pointers","Dynamic Programming","Stack","Monotonic Stack"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/trapping-rain-water/"}},{"id":"comp-crowdstrike-valid-parentheses","slug":"valid-parentheses","title":"Valid Parentheses","difficulty":"Easy","acceptance":"45.3%","frequency":69.8,"topics":["String","Stack","Bracket Sequences"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/valid-parentheses/"}},{"id":"comp-crowdstrike-design-auction-system","slug":"design-auction-system","title":"Design Auction System","difficulty":"Medium","acceptance":"42.1%","frequency":64.9,"topics":["Hash Table","Design","Heap (Priority Queue)","Ordered Set"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/design-auction-system/"}}]
+[
+  {
+    "id": "comp-crowdstrike-group-anagrams",
+    "slug": "group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "acceptance": "73.4%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "3 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/group-anagrams/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-string-compression",
+    "slug": "string-compression",
+    "title": "String Compression",
+    "difficulty": "Medium",
+    "acceptance": "61.0%",
+    "frequency": 100,
+    "topics": [
+      "Two Pointers",
+      "String"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/string-compression/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-number-of-islands",
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "acceptance": "65.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union-Find",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-islands/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-encode-and-decode-strings",
+    "slug": "encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "difficulty": "Medium",
+    "acceptance": "52.1%",
+    "frequency": 91.9,
+    "topics": [
+      "Array",
+      "String",
+      "Design"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-time-based-key-value-store",
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "acceptance": "50.3%",
+    "frequency": 75,
+    "topics": [
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Design"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/time-based-key-value-store/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-course-schedule",
+    "slug": "course-schedule",
+    "title": "Course Schedule",
+    "difficulty": "Medium",
+    "acceptance": "52.4%",
+    "frequency": 69.8,
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Topological Sort",
+      "Directed Acyclic Graph"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/course-schedule/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-squares-of-a-sorted-array",
+    "slug": "squares-of-a-sorted-array",
+    "title": "Squares of a Sorted Array",
+    "difficulty": "Easy",
+    "acceptance": "74.2%",
+    "frequency": 69.8,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/squares-of-a-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-trapping-rain-water",
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "acceptance": "68.4%",
+    "frequency": 69.8,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-valid-parentheses",
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "acceptance": "45.3%",
+    "frequency": 69.8,
+    "topics": [
+      "String",
+      "Stack",
+      "Bracket Sequences"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parentheses/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-clone-graph",
+    "slug": "clone-graph",
+    "title": "Clone Graph",
+    "difficulty": "Medium",
+    "acceptance": "66.4%",
+    "frequency": 69.8,
+    "topics": [
+      "Hash Table",
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory"
+    ],
+    "timeframe": "6+ Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/clone-graph/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-design-auction-system",
+    "slug": "design-auction-system",
+    "title": "Design Auction System",
+    "difficulty": "Medium",
+    "acceptance": "42.1%",
+    "frequency": 64.9,
+    "topics": [
+      "Hash Table",
+      "Design",
+      "Heap (Priority Queue)",
+      "Ordered Set"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/design-auction-system/"
+    }
+  },
+  {
+    "id": "comp-crowdstrike-move-zeroes",
+    "slug": "move-zeroes",
+    "title": "Move Zeroes",
+    "difficulty": "Easy",
+    "acceptance": "64.1%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Two Pointers"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/move-zeroes/"
+    }
+  }
+]

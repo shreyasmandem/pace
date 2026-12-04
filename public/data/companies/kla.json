@@ -1,1 +1,157 @@
-[{"id":"comp-kla-maximum-product-of-first-and-last-elements-of-a-subsequence","slug":"maximum-product-of-first-and-last-elements-of-a-subsequence","title":"Maximum Product of First and Last Elements of a Subsequence","difficulty":"Medium","acceptance":"31.8%","frequency":100,"topics":["Array","Two Pointers"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/maximum-product-of-first-and-last-elements-of-a-subsequence/"}},{"id":"comp-kla-next-greater-element-ii","slug":"next-greater-element-ii","title":"Next Greater Element II","difficulty":"Medium","acceptance":"69.3%","frequency":100,"topics":["Array","Stack","Monotonic Stack"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/next-greater-element-ii/"}},{"id":"comp-kla-lru-cache","slug":"lru-cache","title":"LRU Cache","difficulty":"Medium","acceptance":"48.3%","frequency":96.9,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lru-cache/"}},{"id":"comp-kla-brick-wall","slug":"brick-wall","title":"Brick Wall","difficulty":"Medium","acceptance":"56.0%","frequency":84.5,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/brick-wall/"}},{"id":"comp-kla-maximum-fruits-harvested-after-at-most-k-steps","slug":"maximum-fruits-harvested-after-at-most-k-steps","title":"Maximum Fruits Harvested After at Most K Steps","difficulty":"Hard","acceptance":"61.0%","frequency":84.2,"topics":["Array","Binary Search","Sliding Window","Prefix Sum"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/maximum-fruits-harvested-after-at-most-k-steps/"}},{"id":"comp-kla-reaching-points","slug":"reaching-points","title":"Reaching Points","difficulty":"Hard","acceptance":"34.8%","frequency":84.2,"topics":["Math","Euclidean Algorithm","Greatest Common Divisor"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/reaching-points/"}},{"id":"comp-kla-two-sum","slug":"two-sum","title":"Two Sum","difficulty":"Easy","acceptance":"58.0%","frequency":77.6,"topics":["Array","Hash Table"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/two-sum/"}},{"id":"comp-kla-find-median-from-data-stream","slug":"find-median-from-data-stream","title":"Find Median from Data Stream","difficulty":"Hard","acceptance":"55.1%","frequency":69,"topics":["Two Pointers","Design","Sorting","Heap (Priority Queue)","Data Stream"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/find-median-from-data-stream/"}},{"id":"comp-kla-lfu-cache","slug":"lfu-cache","title":"LFU Cache","difficulty":"Hard","acceptance":"50.5%","frequency":68.4,"topics":["Hash Table","Linked List","Design","Doubly-Linked List"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/lfu-cache/"}}]
+[
+  {
+    "id": "comp-kla-next-greater-element-ii",
+    "slug": "next-greater-element-ii",
+    "title": "Next Greater Element II",
+    "difficulty": "Medium",
+    "acceptance": "69.3%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Stack",
+      "Monotonic Stack"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/next-greater-element-ii/"
+    }
+  },
+  {
+    "id": "comp-kla-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "48.3%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-kla-maximum-product-of-first-and-last-elements-of-a-subsequence",
+    "slug": "maximum-product-of-first-and-last-elements-of-a-subsequence",
+    "title": "Maximum Product of First and Last Elements of a Subsequence",
+    "difficulty": "Medium",
+    "acceptance": "31.8%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Two Pointers"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-product-of-first-and-last-elements-of-a-subsequence/"
+    }
+  },
+  {
+    "id": "comp-kla-brick-wall",
+    "slug": "brick-wall",
+    "title": "Brick Wall",
+    "difficulty": "Medium",
+    "acceptance": "56.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/brick-wall/"
+    }
+  },
+  {
+    "id": "comp-kla-maximum-fruits-harvested-after-at-most-k-steps",
+    "slug": "maximum-fruits-harvested-after-at-most-k-steps",
+    "title": "Maximum Fruits Harvested After at Most K Steps",
+    "difficulty": "Hard",
+    "acceptance": "61.0%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-fruits-harvested-after-at-most-k-steps/"
+    }
+  },
+  {
+    "id": "comp-kla-reaching-points",
+    "slug": "reaching-points",
+    "title": "Reaching Points",
+    "difficulty": "Hard",
+    "acceptance": "34.8%",
+    "frequency": 88,
+    "topics": [
+      "Math",
+      "Euclidean Algorithm",
+      "Greatest Common Divisor"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/reaching-points/"
+    }
+  },
+  {
+    "id": "comp-kla-two-sum",
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "acceptance": "58.0%",
+    "frequency": 77.6,
+    "topics": [
+      "Array",
+      "Hash Table"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/two-sum/"
+    }
+  },
+  {
+    "id": "comp-kla-find-median-from-data-stream",
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "acceptance": "55.1%",
+    "frequency": 69,
+    "topics": [
+      "Two Pointers",
+      "Design",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Data Stream"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/"
+    }
+  },
+  {
+    "id": "comp-kla-lfu-cache",
+    "slug": "lfu-cache",
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "acceptance": "50.5%",
+    "frequency": 68.4,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lfu-cache/"
+    }
+  }
+]

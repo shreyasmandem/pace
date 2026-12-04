@@ -1,0 +1,177 @@
+[
+  {
+    "id": "comp-motive-valid-parenthesis-string",
+    "slug": "valid-parenthesis-string",
+    "title": "Valid Parenthesis String",
+    "difficulty": "Medium",
+    "acceptance": "40.3%",
+    "frequency": 100,
+    "topics": [
+      "String",
+      "Dynamic Programming",
+      "Stack",
+      "Greedy",
+      "Bracket Sequences"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/valid-parenthesis-string/"
+    }
+  },
+  {
+    "id": "comp-motive-contiguous-array",
+    "slug": "contiguous-array",
+    "title": "Contiguous Array",
+    "difficulty": "Medium",
+    "acceptance": "51.7%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/contiguous-array/"
+    }
+  },
+  {
+    "id": "comp-motive-search-a-2d-matrix-ii",
+    "slug": "search-a-2d-matrix-ii",
+    "title": "Search a 2D Matrix II",
+    "difficulty": "Medium",
+    "acceptance": "57.6%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Divide and Conquer",
+      "Matrix"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/search-a-2d-matrix-ii/"
+    }
+  },
+  {
+    "id": "comp-motive-max-consecutive-ones-iii",
+    "slug": "max-consecutive-ones-iii",
+    "title": "Max Consecutive Ones III",
+    "difficulty": "Medium",
+    "acceptance": "68.0%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Binary Search",
+      "Sliding Window",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/max-consecutive-ones-iii/"
+    }
+  },
+  {
+    "id": "comp-motive-maximum-product-of-three-numbers",
+    "slug": "maximum-product-of-three-numbers",
+    "title": "Maximum Product of Three Numbers",
+    "difficulty": "Easy",
+    "acceptance": "46.1%",
+    "frequency": 75,
+    "topics": [
+      "Array",
+      "Math",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/maximum-product-of-three-numbers/"
+    }
+  },
+  {
+    "id": "comp-motive-group-anagrams",
+    "slug": "group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "acceptance": "72.9%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/group-anagrams/"
+    }
+  },
+  {
+    "id": "comp-motive-merge-sorted-array",
+    "slug": "merge-sorted-array",
+    "title": "Merge Sorted Array",
+    "difficulty": "Easy",
+    "acceptance": "55.2%",
+    "frequency": 63,
+    "topics": [
+      "Array",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-sorted-array/"
+    }
+  },
+  {
+    "id": "comp-motive-restore-ip-addresses",
+    "slug": "restore-ip-addresses",
+    "title": "Restore IP Addresses",
+    "difficulty": "Medium",
+    "acceptance": "56.4%",
+    "frequency": 63,
+    "topics": [
+      "String",
+      "Backtracking"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/restore-ip-addresses/"
+    }
+  },
+  {
+    "id": "comp-motive-basic-calculator-ii",
+    "slug": "basic-calculator-ii",
+    "title": "Basic Calculator II",
+    "difficulty": "Medium",
+    "acceptance": "47.0%",
+    "frequency": 63,
+    "topics": [
+      "Math",
+      "String",
+      "Stack"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/basic-calculator-ii/"
+    }
+  },
+  {
+    "id": "comp-motive-basic-calculator-iii",
+    "slug": "basic-calculator-iii",
+    "title": "Basic Calculator III",
+    "difficulty": "Hard",
+    "acceptance": "53.4%",
+    "frequency": 63,
+    "topics": [
+      "Math",
+      "String",
+      "Stack",
+      "Recursion"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/basic-calculator-iii/"
+    }
+  }
+]

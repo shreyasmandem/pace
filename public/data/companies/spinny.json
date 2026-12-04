@@ -1,0 +1,124 @@
+[
+  {
+    "id": "comp-spinny-number-of-matching-subsequences",
+    "slug": "number-of-matching-subsequences",
+    "title": "Number of Matching Subsequences",
+    "difficulty": "Medium",
+    "acceptance": "50.6%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "String",
+      "Binary Search",
+      "Dynamic Programming",
+      "Trie",
+      "Sorting"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/number-of-matching-subsequences/"
+    }
+  },
+  {
+    "id": "comp-spinny-knight-probability-in-chessboard",
+    "slug": "knight-probability-in-chessboard",
+    "title": "Knight Probability in Chessboard",
+    "difficulty": "Medium",
+    "acceptance": "57.2%",
+    "frequency": 100,
+    "topics": [
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/knight-probability-in-chessboard/"
+    }
+  },
+  {
+    "id": "comp-spinny-lru-cache",
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "acceptance": "47.6%",
+    "frequency": 100,
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Design",
+      "Doubly-Linked List"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/lru-cache/"
+    }
+  },
+  {
+    "id": "comp-spinny-capacity-to-ship-packages-within-d-days",
+    "slug": "capacity-to-ship-packages-within-d-days",
+    "title": "Capacity To Ship Packages Within D Days",
+    "difficulty": "Medium",
+    "acceptance": "74.3%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Binary Search"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"
+    }
+  },
+  {
+    "id": "comp-spinny-describe-the-painting",
+    "slug": "describe-the-painting",
+    "title": "Describe the Painting",
+    "difficulty": "Medium",
+    "acceptance": "52.7%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Sorting",
+      "Prefix Sum"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/describe-the-painting/"
+    }
+  },
+  {
+    "id": "comp-spinny-the-number-of-the-smallest-unoccupied-chair",
+    "slug": "the-number-of-the-smallest-unoccupied-chair",
+    "title": "The Number of the Smallest Unoccupied Chair",
+    "difficulty": "Medium",
+    "acceptance": "60.3%",
+    "frequency": 88,
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Heap (Priority Queue)"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/"
+    }
+  },
+  {
+    "id": "comp-spinny-path-in-zigzag-labelled-binary-tree",
+    "slug": "path-in-zigzag-labelled-binary-tree",
+    "title": "Path In Zigzag Labelled Binary Tree",
+    "difficulty": "Medium",
+    "acceptance": "75.8%",
+    "frequency": 88,
+    "topics": [
+      "Math",
+      "Tree",
+      "Binary Tree"
+    ],
+    "timeframe": "All Time",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/path-in-zigzag-labelled-binary-tree/"
+    }
+  }
+]

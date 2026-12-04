@@ -1,1 +1,34 @@
-[{"id":"comp-bridgewater-associates-count-strictly-increasing-subarrays","slug":"count-strictly-increasing-subarrays","title":"Count Strictly Increasing Subarrays","difficulty":"Medium","acceptance":"70.9%","frequency":100,"topics":["Array","Math","Dynamic Programming"],"timeframe":"All Time","links":{"leetcode":"https://leetcode.com/problems/count-strictly-increasing-subarrays/"}},{"id":"comp-bridgewater-associates-knight-dialer","slug":"knight-dialer","title":"Knight Dialer","difficulty":"Medium","acceptance":"62.3%","frequency":100,"topics":["Dynamic Programming"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/knight-dialer/"}}]
+[
+  {
+    "id": "comp-bridgewater-associates-count-strictly-increasing-subarrays",
+    "slug": "count-strictly-increasing-subarrays",
+    "title": "Count Strictly Increasing Subarrays",
+    "difficulty": "Medium",
+    "acceptance": "70.9%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Math",
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/count-strictly-increasing-subarrays/"
+    }
+  },
+  {
+    "id": "comp-bridgewater-associates-knight-dialer",
+    "slug": "knight-dialer",
+    "title": "Knight Dialer",
+    "difficulty": "Medium",
+    "acceptance": "62.3%",
+    "frequency": 100,
+    "topics": [
+      "Dynamic Programming"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/knight-dialer/"
+    }
+  }
+]

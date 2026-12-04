@@ -1,1 +1,34 @@
-[{"id":"comp-tesco-merge-intervals","slug":"merge-intervals","title":"Merge Intervals","difficulty":"Medium","acceptance":"53.0%","frequency":100,"topics":["Array","Sorting","Quicksort"],"timeframe":"6 Months","links":{"leetcode":"https://leetcode.com/problems/merge-intervals/"}},{"id":"comp-tesco-insert-interval","slug":"insert-interval","title":"Insert Interval","difficulty":"Medium","acceptance":"46.2%","frequency":79.9,"topics":["Array"],"timeframe":"6+ Months","links":{"leetcode":"https://leetcode.com/problems/insert-interval/"}}]
+[
+  {
+    "id": "comp-tesco-merge-intervals",
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "acceptance": "53.0%",
+    "frequency": 100,
+    "topics": [
+      "Array",
+      "Sorting",
+      "Quicksort"
+    ],
+    "timeframe": "6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/merge-intervals/"
+    }
+  },
+  {
+    "id": "comp-tesco-insert-interval",
+    "slug": "insert-interval",
+    "title": "Insert Interval",
+    "difficulty": "Medium",
+    "acceptance": "46.2%",
+    "frequency": 79.9,
+    "topics": [
+      "Array"
+    ],
+    "timeframe": "More Than 6 Months",
+    "links": {
+      "leetcode": "https://leetcode.com/problems/insert-interval/"
+    }
+  }
+]
