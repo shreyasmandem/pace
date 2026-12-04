@@ -13,23 +13,13 @@ import {
   signInWithGoogle,
   signOut,
   firebaseEnabled,
+  getFriendlyAuthError,
 } from '../lib/firebase';
 import Avatar from '../components/Avatar';
 import styles from './AuthPage.module.css';
 
 interface AuthPageProps {
   initialMode?: 'login' | 'signup';
-}
-
-function getFriendlyErrorMessage(err: any): string {
-  const code = err?.code || '';
-  if (code === 'auth/popup-closed-by-user') {
-    return 'Google sign-in was cancelled.';
-  }
-  if (code === 'auth/network-request-failed') {
-    return 'Network connection error. Check your internet connection.';
-  }
-  return err?.message || 'Authentication failed. Please try again.';
 }
 
 export default function AuthPage({}: AuthPageProps) {
@@ -110,7 +100,7 @@ export default function AuthPage({}: AuthPageProps) {
       }
       navigate(redirectTo);
     } catch (err: any) {
-      setError(getFriendlyErrorMessage(err));
+      setError(getFriendlyAuthError(err));
     } finally {
       setLoading(false);
     }

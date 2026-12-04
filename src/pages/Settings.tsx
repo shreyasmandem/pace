@@ -17,7 +17,7 @@ import MobileAdminSection from '../components/MobileAdminSection';
 import Avatar from '../components/Avatar';
 import { doc, setDoc } from 'firebase/firestore';
 import { useAuthUser, useSyncStatus, notifyProfileUpdated } from '../hooks/useAuth';
-import { signInWithGoogle, signOut, firebaseEnabled, updateUserDisplayName, db } from '../lib/firebase';
+import { signInWithGoogle, signOut, firebaseEnabled, updateUserDisplayName, db, getFriendlyAuthError } from '../lib/firebase';
 import { updateLeaderboardDisplayName, publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard';
 import { isPaceAdmin, isGhostModeEnabled, setAdminGhostMode } from '../lib/admin';
 import styles from './Settings.module.css';
@@ -207,8 +207,8 @@ export default function Settings() {
           activeDays: Object.keys(store.solveLog || {}).length,
         });
       }
-    } catch {
-      setAuthError('Sign-in was cancelled or failed. Try again.');
+    } catch (err: any) {
+      setAuthError(getFriendlyAuthError(err));
     } finally {
       setSigningIn(false);
     }

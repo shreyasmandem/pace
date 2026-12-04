@@ -3,6 +3,8 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   updateProfile,
@@ -10,6 +12,7 @@ import {
   signOut as firebaseSignOut,
   setPersistence,
   browserLocalPersistence,
+  type User,
 } from 'firebase/auth';
 import {
   initializeFirestore,
@@ -54,12 +57,26 @@ export const db = app
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export async function signInWithGoogle() {
-  if (!auth) return Promise.reject(new Error('Firebase is not configured'));
-  const cred = await signInWithPopup(auth, googleProvider);
-  const user = cred.user;
-  if (!user || !db) return cred;
+export function getFriendlyAuthError(err: any): string {
+  const code = err?.code || '';
+  const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+  if (code === 'auth/unauthorized-domain') {
+    return `Domain "${host}" is not authorized in Firebase Authentication. Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains.`;
+  }
+  if (code === 'auth/popup-closed-by-user') {
+    return 'Google sign-in popup was closed before completing sign-in.';
+  }
+  if (code === 'auth/popup-blocked') {
+    return `Google sign-in popup was blocked (or "${host}" is not authorized in Firebase Auth Settings). Allow popups for this site and verify "${host}" is listed in Firebase Authorized domains.`;
+  }
+  if (code === 'auth/network-request-failed') {
+    return 'Network connection error. Check your internet connection and try again.';
+  }
+  return err?.message || 'Sign-in failed. Please try again.';
+}
 
+async function runPostGoogleSignInModeration(user: User) {
+  if (!auth || !db) return;
   try {
     const modDoc = await getDoc(doc(db, 'system', 'moderation'));
     if (modDoc.exists()) {
@@ -77,8 +94,6 @@ export async function signInWithGoogle() {
 
       const deletedUsers: string[] = Array.isArray(modData.deletedUsers) ? modData.deletedUsers : [];
       if (deletedUsers.includes(user.uid)) {
-        // User was previously deleted by admin and is now signing up with Google again.
-        // Remove from deleted list so they can use their fresh account.
         const updatedDeleted = deletedUsers.filter((id) => id !== user.uid);
         try {
           await setDoc(doc(db, 'system', 'moderation'), { deletedUsers: updatedDeleted, updatedAt: Date.now() }, { merge: true });
@@ -94,15 +109,11 @@ export async function signInWithGoogle() {
         } catch {
           // ignore
         }
-
-        // Reset local store so they start with 0 progress
         try {
           usePaceStore.getState().resetAll();
         } catch {
           // ignore
         }
-
-        // Initialize fresh empty Firestore records
         try {
           await setDoc(doc(db, 'users', user.uid), {
             progress: {},
@@ -137,8 +148,41 @@ export async function signInWithGoogle() {
     }
     console.warn('Error checking moderation during sign-in:', err);
   }
+}
 
-  return cred;
+// Handle return from redirect-based sign-in (mobile popup fallback)
+if (auth && typeof window !== 'undefined') {
+  getRedirectResult(auth)
+    .then((cred) => {
+      if (cred?.user) {
+        return runPostGoogleSignInModeration(cred.user);
+      }
+    })
+    .catch((err) => {
+      if (err?.code && err.code !== 'auth/no-auth-event') {
+        console.warn('Firebase redirect sign-in error:', err);
+      }
+    });
+}
+
+export async function signInWithGoogle() {
+  if (!auth) return Promise.reject(new Error('Firebase is not configured'));
+  try {
+    const cred = await signInWithPopup(auth, googleProvider);
+    if (cred.user) {
+      await runPostGoogleSignInModeration(cred.user);
+    }
+    return cred;
+  } catch (err: any) {
+    const isMobileBrowser =
+      typeof window !== 'undefined' &&
+      (navigator.maxTouchPoints > 0 || window.innerWidth <= 768);
+    if (err?.code === 'auth/popup-blocked' && isMobileBrowser) {
+      await signInWithRedirect(auth, googleProvider);
+      return null;
+    }
+    throw err;
+  }
 }
 
 export async function logInWithEmail(email: string, pass: string) {
