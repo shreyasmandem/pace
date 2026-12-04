@@ -530,7 +530,7 @@ export default function Settings() {
             </div>
           </div>
           <p className={styles.blockText}>
-            Admin-only Coursera Plus integration (invisible to all other users). Automatically attaches 51 verified DeepLearning.AI, Stanford, UIUC, UAlberta, Princeton, Meta &amp; IBM Coursera courses to matching modules and topics.
+            Admin-only Coursera Plus integration (invisible to all other users). Attaches 164 exact lecture deep links and 35 module deep links across 39 DeepLearning.AI, Stanford, Imperial, UIUC, UAlberta, Rice, Google &amp; IBM courses on Core ML, AI/ML &amp; System Design tracks.
           </p>
           <div className={styles.themeOptions} style={{ flexWrap: 'wrap' }}>
             {(

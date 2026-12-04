@@ -236,33 +236,6 @@ const COURSES = {
     course: 'The Bits and Bytes of Computer Networking',
     provider: 'Google',
   },
-
-  // DSA Gold Standards (Princeton Sedgewick & UCSD)
-  princeton1: {
-    slug: 'algorithms-part1',
-    course: 'Algorithms, Part I (Sedgewick)',
-    provider: 'Princeton University',
-  },
-  princeton2: {
-    slug: 'algorithms-part2',
-    course: 'Algorithms, Part II (Sedgewick)',
-    provider: 'Princeton University',
-  },
-  ucsdToolbox: {
-    slug: 'algorithmic-toolbox',
-    course: 'Algorithmic Toolbox',
-    provider: 'UC San Diego',
-  },
-  ucsdDs: {
-    slug: 'data-structures',
-    course: 'Data Structures',
-    provider: 'UC San Diego',
-  },
-  ucsdGraphs: {
-    slug: 'algorithms-on-graphs',
-    course: 'Algorithms on Graphs',
-    provider: 'UC San Diego',
-  },
 } as const satisfies Record<string, CourseMeta>;
 
 /** Exact video lecture deep link: /learn/<courseSlug>/lecture/<itemId>/<itemSlug> */
@@ -1538,20 +1511,6 @@ export const PROBLEM_COURSERA: Record<string, CourseraResource> = {
   ),
 
   // 10 · Hands-On Design & Concurrency Coding Drills
-  'sd-lc-design-hashmap': vid(
-    COURSES.princeton1,
-    'qFJf7/separate-chaining',
-    'Separate Chaining',
-    'Princeton Sedgewick hash tables & separate chaining alongside NeetCode',
-    'add'
-  ),
-  'sd-lc-trie': vid(
-    COURSES.princeton2,
-    'CPVdr/r-way-tries',
-    'R-way Tries',
-    'Princeton Sedgewick R-way tries & prefix tree implementation',
-    'replace'
-  ),
   'sd-lc-multithreaded': vid(
     COURSES.concJava,
     'djUwe/2-2-object-based-isolation-monitors',
@@ -1577,56 +1536,9 @@ export const PROBLEM_COURSERA: Record<string, CourseraResource> = {
   ),
 };
 
-/** Exact Princeton / UCSD module deep links for DSA tracks (A2Z / NeetCode / Blind 75). */
-export function getAdminCourseraForGroup(groupId: string, groupTitle?: string): CourseraResource | null {
-  if (GROUP_COURSERA[groupId]) return GROUP_COURSERA[groupId];
-
-  const t = (groupTitle || '').toLowerCase();
-  if (!t) return null;
-
-  if (t.includes('advanced graph') || t.includes('shortest path') || t.includes('mst')) {
-    return mod(COURSES.ucsdGraphs, 4, 'UCSD Module 4–5: Dijkstra, Bellman-Ford & Minimum Spanning Trees');
-  }
-  if (t.includes('graph') || t.includes('topo')) {
-    return mod(COURSES.ucsdGraphs, 1, 'UCSD Module 1–3: Graph DFS, DAGs, Topological Sort & BFS');
-  }
-  if (t.includes('trie')) {
-    return mod(COURSES.princeton2, 8, 'Princeton Module 8: R-Way Tries & Ternary Search Tries');
-  }
-  if (t.includes('string')) {
-    return mod(COURSES.princeton2, 9, 'Princeton Module 9: KMP, Boyer-Moore & Rabin-Karp Substring Search');
-  }
-  if (t.includes('2-d') && t.includes('dynamic programming')) {
-    return mod(COURSES.ucsdToolbox, 6, 'UCSD Module 6: Knapsack & 2-D Dynamic Programming');
-  }
-  if (t.includes('dynamic programming') || t.includes('dp')) {
-    return mod(COURSES.ucsdToolbox, 5, 'UCSD Module 5: Edit Distance, Coin Change & 1-D DP');
-  }
-  if (t.includes('greedy') || t.includes('interval')) {
-    return mod(COURSES.ucsdToolbox, 3, 'UCSD Module 3: Greedy Choice Proofs & Optimal Substructure');
-  }
-  if (t.includes('binary search') || t.includes('recursion') || t.includes('backtrack')) {
-    return mod(COURSES.ucsdToolbox, 4, 'UCSD Module 4: Binary Search, Divide & Conquer & Master Theorem');
-  }
-  if (t.includes('heap') || t.includes('priority queue')) {
-    return mod(COURSES.princeton1, 8, 'Princeton Module 8: Binary Heaps & Priority Queues');
-  }
-  if (t.includes('tree') || t.includes('bst')) {
-    return mod(COURSES.princeton1, 9, 'Princeton Module 9–10: Binary Search Trees & Red-Black Trees');
-  }
-  if (t.includes('stack') || t.includes('queue')) {
-    return mod(COURSES.princeton1, 4, 'Princeton Module 4: Stacks, Queues & Resizing Arrays');
-  }
-  if (t.includes('linked list') || t.includes('linkedlist')) {
-    return mod(COURSES.ucsdDs, 1, 'UCSD Module 1: Singly & Doubly Linked Lists');
-  }
-  if (t.includes('sort')) {
-    return mod(COURSES.princeton1, 6, 'Princeton Module 6–7: Mergesort, Quicksort & Stability');
-  }
-  if (t.includes('hash') || t.includes('array')) {
-    return mod(COURSES.princeton1, 12, 'Princeton Module 12: Hash Tables, Chaining & Linear Probing');
-  }
-  return null;
+/** Module-level Coursera deep links (Core ML, AI/ML & System Design only — DSA tracks excluded). */
+export function getAdminCourseraForGroup(groupId: string, _groupTitle?: string): CourseraResource | null {
+  return GROUP_COURSERA[groupId] || null;
 }
 
 export function getAdminCourseraForProblem(problemId?: string): CourseraResource | null {
