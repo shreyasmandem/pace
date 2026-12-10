@@ -18,7 +18,7 @@
               "difficulty": "Practice",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/start-coding-1/1",
                 "codestudio": null,
                 "youtube": "https://www.youtube.com/watch?v=1ie4NCszbKQ",
                 "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/breaking-the-myth-dsa-is-language-independent"
@@ -29,7 +29,7 @@
               "title": "Programming and What Are Computers?",
               "difficulty": "Practice",
               "links": {
-                "leetcode": null,
+                "leetcode": "https://leetcode.com/problems/fizz-buzz/",
                 "gfg": null,
                 "codestudio": null,
                 "youtube": "https://www.youtube.com/watch?v=Wr_P53PRBMU",
@@ -41,7 +41,7 @@
               "title": "How to Think Like a Programmer",
               "difficulty": "Practice",
               "links": {
-                "leetcode": null,
+                "leetcode": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/",
                 "gfg": null,
                 "codestudio": null,
                 "youtube": "https://www.youtube.com/watch?v=4oeruUkBJdE",
@@ -54,7 +54,7 @@
               "difficulty": "Practice",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/odd-or-even3618/1",
                 "codestudio": null,
                 "youtube": "https://www.youtube.com/watch?v=Lf9kpRqkkmQ",
                 "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/flowcharts-and-pseudocode"
@@ -65,7 +65,7 @@
               "title": "Flowchart Problem-Solving",
               "difficulty": "Practice",
               "links": {
-                "leetcode": null,
+                "leetcode": "https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/",
                 "gfg": null,
                 "codestudio": null,
                 "youtube": "https://www.youtube.com/watch?v=N84O4EuJ45w",
@@ -77,7 +77,7 @@
               "title": "Dry Runs, Edge Cases and Debugging",
               "difficulty": "Practice",
               "links": {
-                "leetcode": null,
+                "leetcode": "https://leetcode.com/problems/palindrome-number/",
                 "gfg": null,
                 "codestudio": null,
                 "youtube": "https://www.youtube.com/watch?v=WYMmbu9r2Ek",
@@ -90,7 +90,7 @@
               "difficulty": "Practice",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/array-traversal/1",
                 "codestudio": null,
                 "youtube": "https://www.youtube.com/watch?v=4j76dXjfuVc",
                 "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/programming-languages-and-choosing-a-path"
@@ -152,7 +152,7 @@
               "title": "What are arrays, strings?",
               "difficulty": "Easy",
               "links": {
-                "leetcode": null,
+                "leetcode": "https://leetcode.com/problems/concatenation-of-array/",
                 "gfg": null,
                 "codestudio": null,
                 "youtube": null,
@@ -165,7 +165,7 @@
               "difficulty": "Easy",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/java-loops-set-11726/1",
                 "codestudio": null,
                 "youtube": null
               }
@@ -197,7 +197,7 @@
               "title": "Time Complexity [Learn Basics, and then analyse in next Steps]",
               "difficulty": "Easy",
               "links": {
-                "leetcode": null,
+                "leetcode": "https://leetcode.com/problems/missing-number/",
                 "gfg": null,
                 "codestudio": null,
                 "youtube": "https://youtu.be/FPu9Uld7W-E"
@@ -498,7 +498,7 @@
               "difficulty": "Easy",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/java-collection-set-3-hashmap/1",
                 "codestudio": null,
                 "youtube": null
               }
@@ -598,7 +598,7 @@
               "title": "Count number of odd digits in a number",
               "difficulty": "Easy",
               "links": {
-                "leetcode": null,
+                "leetcode": "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/",
                 "gfg": null,
                 "codestudio": null,
                 "youtube": null,
@@ -611,7 +611,7 @@
               "difficulty": "Easy",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/largest-odd-number-in-string/1",
                 "codestudio": null,
                 "youtube": null,
                 "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/find-the-largest-digit-in-a-number"
@@ -788,7 +788,7 @@
               "title": "Hashing Theory",
               "difficulty": "Medium",
               "links": {
-                "leetcode": null,
+                "leetcode": "https://leetcode.com/problems/valid-anagram/",
                 "gfg": null,
                 "codestudio": null,
                 "youtube": "https://www.youtube.com/watch?v=KEs5UyBJ39g",
@@ -1121,7 +1121,7 @@
               "difficulty": "Easy",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/sum-all-array-elements/1",
                 "codestudio": null,
                 "youtube": null,
                 "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/sum-of-array"
@@ -1133,7 +1133,7 @@
               "difficulty": "Easy",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/count-odd-even/1",
                 "codestudio": null,
                 "youtube": null,
                 "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/odd-elements-in-an-array"
@@ -1145,7 +1145,7 @@
               "difficulty": "Easy",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/check-if-an-array-is-sorted0701/1",
                 "codestudio": null,
                 "youtube": null,
                 "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/check-if-an-array-is-sorted-in-ascending-order"
@@ -4329,7 +4329,7 @@
               "difficulty": "Easy",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/inorder-traversal/1",
                 "codestudio": null,
                 "youtube": "https://www.youtube.com/watch?v=jmy0LaGET1I"
               }
@@ -5487,7 +5487,7 @@
               "difficulty": "Medium",
               "links": {
                 "leetcode": null,
-                "gfg": null,
+                "gfg": "https://www.geeksforgeeks.org/problems/shortest-path-in-weighted-undirected-graph/1",
                 "codestudio": null,
                 "youtube": null,
                 "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/print-shortest-path"
