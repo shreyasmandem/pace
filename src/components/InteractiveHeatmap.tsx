@@ -10,8 +10,8 @@ const PHONE_QUERY = '(max-width: 640px)';
 const DAY_MS = 86_400_000;
 const DAY_LABELS: Record<number, string> = { 1: 'Mon', 3: 'Wed', 5: 'Fri' };
 
-// Solve-log keys are UTC dates (the store writes toISOString().slice(0, 10)),
-// so the grid is built in UTC too; otherwise every square is off by a day east of UTC.
+// Solve-log keys are LOCAL calendar dates (see lib/date.ts). The grid is anchored on the
+// user's local Y/M/D, then stepped in UTC purely as calendar arithmetic (no DST drift).
 function isoOf(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
@@ -75,7 +75,7 @@ export default function InteractiveHeatmap({ solveLog = {} }: { solveLog: Record
 
   const { days, months, rangeTotal } = useMemo(() => {
     const now = new Date();
-    const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
     const start = new Date(today.getTime() - ((weeks - 1) * 7 + today.getUTCDay()) * DAY_MS);
 
     const cells: Day[] = [];

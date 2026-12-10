@@ -7,7 +7,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { useAuthUser } from '../hooks/useAuth';
-import { publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard';
+import { publishToLeaderboard, buildPublishStats } from '../lib/leaderboard';
 import { usePaceStore, currentStreak } from '../state/store';
 import {
   signInWithGoogle,
@@ -91,12 +91,7 @@ export default function AuthPage({}: AuthPageProps) {
       const cred = await signInWithGoogle();
       if (cred?.user) {
         const store = usePaceStore.getState();
-        publishToLeaderboard(cred.user.uid, cred.user, {
-          solvedCount: Object.keys(store.progress || {}).length,
-          streak: currentStreak(store.solveLog || {}),
-          weeklyCount: calculateWeeklySolves(store.solveLog || {}),
-          activeDays: Object.keys(store.solveLog || {}).length,
-        });
+        publishToLeaderboard(cred.user.uid, cred.user, buildPublishStats(store.progress, store.solveLog));
       }
       navigate(redirectTo);
     } catch (err: any) {

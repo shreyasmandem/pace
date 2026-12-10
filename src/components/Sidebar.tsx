@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useDayKey } from '../lib/useDayKey';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   Flame,
@@ -35,6 +36,7 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
     visibleTrackOrder: TRACK_ORDER,
     visibleRegisteredTracks: registeredTracks,
   } = useVisibleTracks();
+  useDayKey(); // re-render at midnight so streaks/today-state never go stale
   const streak = currentStreak(solveLog);
 
   const sidebarCollapsed = usePaceStore((s) => s.sidebarCollapsed);

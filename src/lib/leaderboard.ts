@@ -11,6 +11,7 @@ import type { User } from 'firebase/auth';
 import { db, auth } from './firebase';
 import { isPaceAdmin, isGhostModeEnabled } from './admin';
 import { addDaysToKey, todayDateKey } from './date';
+import { streakInfo, liveStreak } from './streak';
 
 export interface LeaderboardEntry {
   uid: string;
@@ -20,6 +21,8 @@ export interface LeaderboardEntry {
   streak: number;
   weeklyCount: number;
   activeDays: number;
+  streakEnd?: string;
+  recentLog?: Record<string, number>;
   updatedAt: number;
   rank?: number;
   isCurrentUser?: boolean;
@@ -101,6 +104,37 @@ export function calculateWeeklySolves(
   return count;
 }
 
+export interface PublishStats {
+  solvedCount: number;
+  streak: number;
+  streakEnd?: string;
+  weeklyCount: number;
+  activeDays: number;
+  recentLog?: Record<string, number>;
+}
+
+/** Single source of truth for every leaderboard publish. */
+export function buildPublishStats(
+  progress: Record<string, boolean> = {},
+  solveLog: Record<string, number> = {}
+): PublishStats {
+  const { streak, endKey } = streakInfo(solveLog);
+  const today = todayDateKey();
+  const recentLog: Record<string, number> = {};
+  for (let i = 0; i < 7; i++) {
+    const k = addDaysToKey(today, -i);
+    if (solveLog[k] > 0) recentLog[k] = solveLog[k];
+  }
+  return {
+    solvedCount: Object.values(progress).filter(Boolean).length,
+    streak,
+    streakEnd: endKey,
+    weeklyCount: calculateWeeklySolves(solveLog),
+    activeDays: Object.values(solveLog).filter((v) => v > 0).length,
+    recentLog,
+  };
+}
+
 export function longestStreak(solveLog: Record<string, number> = {}): number {
   const activeDays = Object.keys(solveLog)
     .filter((k) => (solveLog[k] || 0) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(k))
@@ -147,12 +181,7 @@ export interface LeaderboardError {
 export async function publishToLeaderboard(
   uid: string,
   user: User | null,
-  stats: {
-    solvedCount: number;
-    streak: number;
-    weeklyCount: number;
-    activeDays: number;
-  }
+  stats: PublishStats
 ): Promise<{ success: boolean; error?: LeaderboardError }> {
   if (!db || !uid) return { success: false };
 
@@ -180,6 +209,8 @@ export async function publishToLeaderboard(
         email: user?.email || '',
         solvedCount: effectiveSolved,
         streak: effectiveStreak,
+        streakEnd: ghostActive ? '' : stats.streakEnd || '',
+        recentLog: ghostActive ? {} : stats.recentLog || {},
         weeklyCount: effectiveWeekly,
         activeDays: effectiveActiveDays,
         ghostMode: ghostActive,
@@ -271,13 +302,21 @@ function processLeaderboardSnap(
         data.ghostMode === true ||
         (isPaceAdmin({ email: data.email }) && (data.ghostMode === true || isGhostModeEnabled()));
 
+      const liveStreakVal = liveStreak(Number(data.streak) || 0, data.streakEnd, Number(data.updatedAt));
+      let liveWeekly = Number(data.weeklyCount) || 0;
+      if (data.recentLog && typeof data.recentLog === 'object') {
+        const t = todayDateKey();
+        liveWeekly = 0;
+        for (let i = 0; i < 7; i++) liveWeekly += Number(data.recentLog[addDaysToKey(t, -i)]) || 0;
+      }
+
       combinedMap.set(uid, {
         uid,
         displayName: override?.displayName || data.displayName || 'Pacer',
         photoURL: data.photoURL || '',
         solvedCount: isGhost ? 0 : (override?.solvedCount !== undefined ? override.solvedCount : (Number(data.solvedCount) || 0)),
-        streak: isGhost ? 0 : (override?.streak !== undefined ? override.streak : (Number(data.streak) || 0)),
-        weeklyCount: isGhost ? 0 : (override?.weeklyCount !== undefined ? override.weeklyCount : (Number(data.weeklyCount) || 0)),
+        streak: isGhost ? 0 : (override?.streak !== undefined ? override.streak : liveStreakVal),
+        weeklyCount: isGhost ? 0 : (override?.weeklyCount !== undefined ? override.weeklyCount : liveWeekly),
         activeDays: isGhost ? 0 : (override?.activeDays !== undefined ? override.activeDays : (Number(data.activeDays) || 0)),
         ghostMode: isGhost,
         updatedAt: Number(data.updatedAt) || Date.now(),

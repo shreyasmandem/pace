@@ -1,4 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
+import { todayDateKey } from '../lib/date';
+import { useDayKey } from '../lib/useDayKey';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
@@ -67,6 +69,7 @@ export default function Stats() {
     return Math.round((hires / mockHistory.length) * 100);
   }, [mockHistory]);
 
+  useDayKey(); // re-render at midnight so streaks/today-state never go stale
   const streak = currentStreak(solveLog);
   const readiness = useMemo(
     () =>
@@ -81,7 +84,7 @@ export default function Stats() {
     [registeredTracks, progress, reviews, solveLog, mockHistory, streak]
   );
   const maxStreak = longestStreak(solveLog);
-  const solvedToday = (solveLog[new Date().toISOString().slice(0, 10)] || 0) > 0;
+  const solvedToday = (solveLog[todayDateKey()] || 0) > 0;
   const weeklySolves = calculateWeeklySolves(solveLog);
   const activeDaysCount = Object.keys(solveLog).filter(
     (k) => (solveLog[k] || 0) > 0

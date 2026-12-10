@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
+import { formatDateKey } from '../lib/date';
 import styles from './StreakHeatmap.module.css';
 
 const WEEKS = 20;
 const DAY_MS = 86_400_000;
 
 function isoOf(date: Date) {
-  return date.toISOString().slice(0, 10);
+  return formatDateKey(date);
 }
 
 function levelFor(count: number): 0 | 1 | 2 | 3 | 4 {
@@ -19,7 +20,7 @@ function levelFor(count: number): 0 | 1 | 2 | 3 | 4 {
 export default function StreakHeatmap({ solveLog }: { solveLog: Record<string, number> }) {
   const weeks = useMemo(() => {
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    today.setHours(12, 0, 0, 0); // noon: DST-safe day stepping
     // Align the grid so the last column ends on today's weekday column.
     const endDow = today.getDay();
     const totalDays = WEEKS * 7;

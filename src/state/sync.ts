@@ -4,7 +4,7 @@ import { auth, db } from '../lib/firebase';
 import { usePaceStore, currentStreak, type ChatMessage, type PlanItem, type TrackId, type TutorLanguage } from './store';
 import type { CustomTrack, ReviewState, MockScorecard } from '../types';
 import { syncCustomTracksRegistry } from '../data';
-import { publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard';
+import { publishToLeaderboard, buildPublishStats } from '../lib/leaderboard';
 import {
   getLocalDeletedUsers,
   setLocalDeletedUsers,
@@ -332,12 +332,7 @@ function pushToFirestore(uid: string) {
     .then(() => {
       hasSeenRemoteDoc = true;
       setStatus('synced');
-      publishToLeaderboard(uid, auth?.currentUser ?? null, {
-        solvedCount: Object.keys(payload.progress).length,
-        streak: currentStreak(payload.solveLog),
-        weeklyCount: calculateWeeklySolves(payload.solveLog),
-        activeDays: Object.keys(payload.solveLog).length,
-      });
+      publishToLeaderboard(uid, auth?.currentUser ?? null, buildPublishStats(payload.progress, payload.solveLog));
     })
     .catch(() => setStatus('offline'));
 }
@@ -396,12 +391,7 @@ async function startSyncing(user: User) {
 
   // Immediately broadcast user to the community leaderboard on sign-in
   const initialStore = usePaceStore.getState();
-  publishToLeaderboard(user.uid, user, {
-    solvedCount: Object.keys(initialStore.progress || {}).length,
-    streak: currentStreak(initialStore.solveLog || {}),
-    weeklyCount: calculateWeeklySolves(initialStore.solveLog || {}),
-    activeDays: Object.keys(initialStore.solveLog || {}).length,
-  });
+  publishToLeaderboard(user.uid, user, buildPublishStats(initialStore.progress, initialStore.solveLog));
 
   const ref = doc(db, 'users', user.uid);
 
@@ -471,16 +461,6 @@ async function startSyncing(user: User) {
         pushToFirestore(user.uid);
         return;
       }
-
-      // Update public leaderboard entry for this user
-      const remoteProg = cleanProgressMap(remoteData?.progress);
-      const remoteLog = remoteData?.solveLog || {};
-      publishToLeaderboard(user.uid, user, {
-        solvedCount: Object.keys(remoteProg).length,
-        streak: currentStreak(remoteLog),
-        weeklyCount: calculateWeeklySolves(remoteLog),
-        activeDays: Object.keys(remoteLog).length,
-      });
 
       // If this snapshot is just the echo of our own write, do not revert or re-apply
       if (!isInitialLoad && lastPushedAt > 0 && remoteUpdatedAt === lastPushedAt) {
@@ -597,6 +577,10 @@ async function startSyncing(user: User) {
         usePaceStore.setState(cleanRemote);
         applyingRemoteUpdate = false;
       }
+
+      // Leaderboard always mirrors the state this device actually holds after syncing.
+      const synced = usePaceStore.getState();
+      publishToLeaderboard(user.uid, user, buildPublishStats(synced.progress, synced.solveLog));
 
       setStatus(snap.metadata.fromCache ? 'offline' : 'synced');
     },

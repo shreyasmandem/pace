@@ -15,6 +15,7 @@ import {
   TRACK_META,
 } from '../data';
 import { addDaysToKey, todayDateKey } from '../lib/date';
+import { streakInfo } from '../lib/streak';
 import { scheduleReview } from '../lib/spacedRepetition';
 
 export type Theme = 'light' | 'dark' | 'system';
@@ -785,20 +786,7 @@ export function trackProgressCount(progress: Record<string, boolean>, problemIds
 }
 
 export function currentStreak(solveLog: Record<string, number>): number {
-  let streak = 0;
-  const today = todayISO();
-  for (let offset = 0; ; offset += 1) {
-    const iso = addDaysToKey(today, -offset);
-    if (solveLog[iso]) {
-      streak += 1;
-    } else if (streak === 0 && offset === 0) {
-      // Today not solved yet doesn't break a streak that started yesterday.
-      continue;
-    } else {
-      break;
-    }
-  }
-  return streak;
+  return streakInfo(solveLog).streak;
 }
 
 export type { TrackId };

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useDayKey } from '../lib/useDayKey';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -15,7 +16,7 @@ import { useAggregateStat, useTrackStats, useVisibleTracks } from '../hooks/useT
 import { useAuthUser } from '../hooks/useAuth';
 import { usePaceStore, currentStreak } from '../state/store';
 import { signInWithGoogle, firebaseEnabled } from '../lib/firebase';
-import { publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard';
+import { publishToLeaderboard, buildPublishStats } from '../lib/leaderboard';
 import PaceRing from '../components/PaceRing';
 import CountUp from '../components/CountUp';
 import Lane from '../components/Lane';
@@ -34,6 +35,7 @@ export default function Home() {
   const progress = usePaceStore((s) => s.progress);
   const planner = usePaceStore((s) => s.planner || {});
   const togglePlanItem = usePaceStore((s) => s.togglePlanItem);
+  useDayKey(); // re-render at midnight so streaks/today-state never go stale
   const streak = currentStreak(solveLog);
 
   const [signingIn, setSigningIn] = useState(false);
@@ -46,12 +48,7 @@ export default function Home() {
       const cred = await signInWithGoogle();
       if (cred?.user) {
         const store = usePaceStore.getState();
-        publishToLeaderboard(cred.user.uid, cred.user, {
-          solvedCount: Object.keys(store.progress || {}).length,
-          streak: currentStreak(store.solveLog || {}),
-          weeklyCount: calculateWeeklySolves(store.solveLog || {}),
-          activeDays: Object.keys(store.solveLog || {}).length,
-        });
+        publishToLeaderboard(cred.user.uid, cred.user, buildPublishStats(store.progress, store.solveLog));
       }
     } catch (err: any) {
       if (err?.code !== 'auth/popup-closed-by-user') {

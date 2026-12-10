@@ -18,7 +18,7 @@ import Avatar from '../components/Avatar';
 import { doc, setDoc } from 'firebase/firestore';
 import { useAuthUser, useSyncStatus, notifyProfileUpdated } from '../hooks/useAuth';
 import { signInWithGoogle, signOut, firebaseEnabled, updateUserDisplayName, db, getFriendlyAuthError } from '../lib/firebase';
-import { updateLeaderboardDisplayName, publishToLeaderboard, calculateWeeklySolves } from '../lib/leaderboard';
+import { updateLeaderboardDisplayName, publishToLeaderboard, buildPublishStats } from '../lib/leaderboard';
 import {
   isPaceAdmin,
   isGhostModeEnabled,
@@ -146,12 +146,7 @@ export default function Settings() {
     const nextVal = !ghostMode;
     try {
       const store = usePaceStore.getState();
-      const realStats = {
-        solvedCount: Object.keys(store.progress || {}).length,
-        streak: currentStreak(store.solveLog || {}),
-        weeklyCount: calculateWeeklySolves(store.solveLog || {}),
-        activeDays: Object.keys(store.solveLog || {}).length,
-      };
+      const realStats = buildPublishStats(store.progress, store.solveLog);
       await setAdminGhostMode(nextVal, user, realStats);
       setGhostMode(nextVal);
       setGhostFeedback(
@@ -209,12 +204,7 @@ export default function Settings() {
       const cred = await signInWithGoogle();
       if (cred?.user) {
         const store = usePaceStore.getState();
-        publishToLeaderboard(cred.user.uid, cred.user, {
-          solvedCount: Object.keys(store.progress || {}).length,
-          streak: currentStreak(store.solveLog || {}),
-          weeklyCount: calculateWeeklySolves(store.solveLog || {}),
-          activeDays: Object.keys(store.solveLog || {}).length,
-        });
+        publishToLeaderboard(cred.user.uid, cred.user, buildPublishStats(store.progress, store.solveLog));
       }
     } catch (err: any) {
       setAuthError(getFriendlyAuthError(err));
@@ -326,12 +316,7 @@ export default function Settings() {
           console.warn('Failed clearing Firestore user doc on resetAll:', err);
         }
         try {
-          await publishToLeaderboard(user.uid, user, {
-            solvedCount: 0,
-            streak: 0,
-            weeklyCount: 0,
-            activeDays: 0,
-          });
+          await publishToLeaderboard(user.uid, user, buildPublishStats({}, {}));
         } catch {
           // ignore
         }
