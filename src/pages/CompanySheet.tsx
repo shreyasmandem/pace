@@ -14,9 +14,8 @@ import {
 import { COMPANIES, fetchCompanyProblems, getCompanyMeta } from '../data';
 import { usePaceStore } from '../state/store';
 import type { CompanyProblem, Problem } from '../types';
-import Lane from '../components/Lane';
 import CountUp from '../components/CountUp';
-import Runner from '../components/pixel/Runner';
+import RunnerLane from '../components/pixel/RunnerLane';
 import { SolveBurst, SolveSweep } from '../components/SolveBurst';
 import AITutorDrawer from '../components/AITutorDrawer';
 import ConfirmDialog from '../components/ConfirmDialog';
@@ -383,10 +382,7 @@ export default function CompanySheet() {
             </span>
           </div>
         </div>
-        <div className={styles.path}>
-          <Runner key={currentCompanyId} percent={stats.percent} />
-        </div>
-        <Lane percent={stats.percent} size="lg" />
+        <RunnerLane key={currentCompanyId} percent={stats.percent} />
       </section>
 
       {/* Filter Toolbar */}

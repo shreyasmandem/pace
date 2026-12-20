@@ -85,11 +85,6 @@
 }
 
 /* Room for the runner, who stands on the bar below. */
-.path {
-  position: relative;
-  height: 46px;
-}
-
 .toolbar {
   display: flex;
   flex-wrap: wrap;

@@ -6,13 +6,12 @@ import { useDifficultyBreakdown, useTrackStats, useVisibleTracks } from '../hook
 import { usePaceStore } from '../state/store';
 import { isReviewDue } from '../lib/spacedRepetition';
 import type { TrackId, Problem } from '../types';
-import Lane from '../components/Lane';
 import TopicSection from '../components/TopicSection';
 import AITutorDrawer from '../components/AITutorDrawer';
 import ConfirmDialog from '../components/ConfirmDialog';
 import CourseIcon from '../components/pixel/CourseIcon';
 import CountUp from '../components/CountUp';
-import Runner from '../components/pixel/Runner';
+import RunnerLane from '../components/pixel/RunnerLane';
 import styles from './TrackSheet.module.css';
 
 const BASE_DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'];
@@ -215,10 +214,7 @@ export default function TrackSheet() {
             </span>
           </div>
         </div>
-        <div className={styles.path}>
-          <Runner percent={stat.percent} />
-        </div>
-        <Lane percent={stat.percent} color={meta.accent} size="lg" />
+        <RunnerLane percent={stat.percent} color={meta.accent} />
       </section>
 
       {customTrack && (

@@ -16,6 +16,12 @@
   image-rendering: pixelated;
 }
 
+/* Headroom for the runner above his bar. */
+.path {
+  position: relative;
+  height: 46px;
+}
+
 /* Full-width strip the runner moves along. Place it on top of a path or a bar. */
 .lane {
   position: absolute;
@@ -29,9 +35,50 @@
 .runner {
   position: absolute;
   bottom: 0;
-  left: calc((100% - var(--runner) - var(--flag)) * var(--at));
+  left: calc((100% - var(--runner) - var(--flag)) * var(--at, 0));
   line-height: 0;
-  transition: left 1.4s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+
+.pose,
+.cheer {
+  display: block;
+  width: max-content;
+}
+
+.cheer {
+  animation: cheer 0.5s steps(2) 6 alternate;
+}
+
+@keyframes cheer {
+  to {
+    translate: 0 calc(var(--px) * -2);
+  }
+}
+
+/* Dust from his heels. It stays where he kicked it up. */
+.puff {
+  position: absolute;
+  bottom: 0;
+  left: calc((100% - var(--runner) - var(--flag)) * var(--at));
+  width: var(--px);
+  height: var(--px);
+  background: currentColor;
+  box-shadow:
+    calc(var(--px) * -2) 0 currentColor,
+    calc(var(--px) * -1) calc(var(--px) * -1) currentColor;
+  color: var(--text-tertiary);
+  animation: puff 0.45s steps(5) forwards;
+}
+
+.puff[data-back] {
+  margin-left: var(--runner);
+}
+
+@keyframes puff {
+  to {
+    transform: translate(calc(var(--px) * -2), calc(var(--px) * -3));
+    opacity: 0;
+  }
 }
 
 .flag {

@@ -10,6 +10,9 @@ const COLOURS: Record<string, string> = {
   s: '#f3bd92',
   p: '#5266b8',
   t: '#7fd4ff',
+  c: '#c48d63',
+  q: '#37468a',
+  g: '#a9b0bf',
 };
 
 /** Draws text-based pixel art (see lib/sprites) in the current accent colour. */
