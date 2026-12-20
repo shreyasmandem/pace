@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { FLAG } from '../../lib/sprites';
-import { lessonPlan, stepsDone } from '../../lib/lesson';
 import { plainTitle } from '../../lib/studyPlan';
 import { usePaceStore } from '../../state/store';
 import type { TopicGroup, TrackId } from '../../types';
+import Tick from '../Tick';
 import PixelArt from '../pixel/PixelArt';
 import styles from './lesson.module.css';
 
@@ -14,7 +14,7 @@ export const topicName = (group: TopicGroup) => plainTitle(group.title).replace(
 /** Every lesson of the course beside the one that is open. On narrow screens it folds to one line. */
 export default function Syllabus({ trackId, groups, groupId, lessonId }: { trackId: TrackId; groups: TopicGroup[]; groupId: string; lessonId: string }) {
   const progress = usePaceStore((s) => s.progress);
-  const lessonSteps = usePaceStore((s) => s.lessonSteps);
+  const toggleProblem = usePaceStore((s) => s.toggleProblem);
   const [unfolded, setUnfolded] = useState(false);
   const [opened, setOpened] = useState<Record<string, boolean>>({ [groupId]: true });
   const list = useRef<HTMLDivElement>(null);
@@ -62,27 +62,26 @@ export default function Syllabus({ trackId, groups, groupId, lessonId }: { track
               {open && (
                 <ol className={styles.lessons}>
                   {g.problems.map((p) => {
-                    const { steps } = lessonPlan(p);
                     const complete = Boolean(progress[p.id]);
-                    const finished = stepsDone(steps, lessonSteps[p.id], complete);
                     const here = p.id === lessonId;
                     return (
-                      <li key={p.id}>
+                      <li key={p.id} className={`${styles.lesson} ${here ? styles.here : ''} ${complete ? styles.lessonDone : ''}`}>
+                        <Tick
+                          id={p.id}
+                          title={plainTitle(p.title)}
+                          done={complete}
+                          onToggle={() => toggleProblem(p.id)}
+                          className={`${styles.box} ${styles.lessonTick}`}
+                          doneClassName={styles.boxDone}
+                          iconSize={11}
+                        />
                         <Link
                           ref={here ? current : undefined}
                           to={`/learn/${trackId}/${p.id}`}
-                          className={`${styles.lessonLink} ${here ? styles.here : ''} ${complete ? styles.lessonDone : ''}`}
+                          className={styles.lessonLink}
                           aria-current={here ? 'page' : undefined}
                         >
-                          <span className={`${styles.box} ${complete ? styles.boxDone : ''}`}>{complete && <Check size={11} strokeWidth={3.5} />}</span>
                           <span className={styles.lessonName}>{plainTitle(p.title)}</span>
-                          {!complete && steps.length > 1 && (
-                            <span className={styles.pips} title={`${finished.length} of ${steps.length} steps done`}>
-                              {steps.map((s) => (
-                                <i key={s} data-on={finished.includes(s) || undefined} />
-                              ))}
-                            </span>
-                          )}
                         </Link>
                       </li>
                     );

@@ -290,7 +290,6 @@ export default function Settings() {
             doc(db, 'users', user.uid),
             {
               progress: {},
-              lessonSteps: {},
               notes: {},
               bookmarks: {},
               solveLog: {},
@@ -305,7 +304,6 @@ export default function Settings() {
             {
               mergeFields: [
                 'progress',
-                'lessonSteps',
                 'notes',
                 'bookmarks',
                 'solveLog',

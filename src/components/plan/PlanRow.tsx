@@ -8,8 +8,8 @@ import { CONFIDENCE_OPTIONS, previewNextInterval } from '../../lib/spacedRepetit
 import { formatMinutes, plainTitle } from '../../lib/studyPlan';
 import type { ProblemLinks, TrackId } from '../../types';
 import ResourceLinks from '../ResourceLinks';
-import StepTick from '../lesson/StepTick';
 import { SolveSweep } from '../SolveBurst';
+import Tick from '../Tick';
 import PlanMenu, { type MenuAction } from './PlanMenu';
 import styles from './plan.module.css';
 
@@ -72,7 +72,7 @@ export default function PlanRow({
 
   const lesson = useMemo(() => {
     const found = item.problemId ? findProblemById(item.problemId) : null;
-    return found && { to: `/learn/${found.trackId}/${found.problem.id}`, steps: lessonPlan(found.problem).steps, links: found.problem.links };
+    return found && { to: `/learn/${found.trackId}/${found.problem.id}`, hasVideo: lessonPlan(found.problem).clips.length > 0, links: found.problem.links };
   }, [item.problemId]);
   // The course's own links first: the copy saved with the plan may be out of date.
   const links = lesson?.links ?? (item.links as ProblemLinks | undefined);
@@ -85,10 +85,9 @@ export default function PlanRow({
   return (
     <li className={`${styles.row} ${next ? styles.rowNext : ''} ${done ? styles.rowDone : ''}`} data-tint style={{ '--tint': track?.accent ?? 'var(--brand)' } as CSSProperties}>
       {done && justTicked && <SolveSweep />}
-      <StepTick
+      <Tick
         id={item.problemId}
         title={plainTitle(item.title)}
-        steps={lesson?.steps ?? []}
         done={done}
         onToggle={() => togglePlanItem(item.date, item.id)}
         onComplete={() => setJustTicked(true)}
@@ -137,7 +136,7 @@ export default function PlanRow({
         {askRecall && <RecallButtons problemId={item.problemId!} question="How well did you know it?" />}
       </div>
       <div className={styles.rowLinks}>
-        {!done && links && <ResourceLinks links={links} problemId={item.problemId} highlight={Boolean(lesson && !lesson.steps.includes('watch'))} />}
+        {!done && links && <ResourceLinks links={links} problemId={item.problemId} highlight={Boolean(lesson && !lesson.hasVideo)} />}
         {!done && hasGuide && (lesson || !next) && (
           <button type="button" className={styles.textButton} onClick={onOpenGuide} aria-label={`Study guide for ${plainTitle(item.title)}`}>
             Guide

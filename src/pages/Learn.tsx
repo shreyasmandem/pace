@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { TRACK_META, getTopicNote, getTrack } from '../data';
 import { noteUserSolveIntent } from '../lib/celebrate';
 import { buildPromptCue, getModeForTrack } from '../lib/flashcards';
 import type { TutorContext } from '../lib/groq';
 import { rememberLesson, resumeLesson } from '../lib/lastLesson';
-import { STEP_LABEL, lessonPlan, stepsDone, type LessonStep } from '../lib/lesson';
+import { lessonPlan } from '../lib/lesson';
 import { plainTitle } from '../lib/studyPlan';
 import { isWatched, videoPosition } from '../lib/videoPosition';
 import { usePaceStore } from '../state/store';
@@ -16,16 +16,16 @@ import AITutorDrawer from '../components/AITutorDrawer';
 import Lane from '../components/Lane';
 import MarkdownView from '../components/MarkdownView';
 import PythonScratchpad from '../components/PythonScratchpad';
-import { SolveSweep } from '../components/SolveBurst';
+import { SolveBurst, SolveSweep } from '../components/SolveBurst';
 import AskPacer, { type PacerHandle } from '../components/lesson/AskPacer';
 import LessonVideo, { clipKey, type VideoHandle } from '../components/lesson/LessonVideo';
 import LinkRows from '../components/lesson/LinkRows';
 import MyNotes, { QuickNote } from '../components/lesson/MyNotes';
 import SelfCheck from '../components/lesson/SelfCheck';
-import StepTabs, { StepBox } from '../components/lesson/StepTabs';
 import Syllabus, { topicName } from '../components/lesson/Syllabus';
 import { RecallButtons } from '../components/plan/PlanRow';
 import CourseIcon from '../components/pixel/CourseIcon';
+import Runner from '../components/pixel/Runner';
 import styles from '../components/lesson/lesson.module.css';
 
 /** Lessons you write code for, where the scratchpad is open from the start. */
@@ -98,11 +98,9 @@ function Lesson({
   const meta = TRACK_META[trackId];
   const language = usePaceStore((s) => s.tutorLanguage || 'python');
   const complete = usePaceStore((s) => Boolean(s.progress[lesson.id]));
-  const saved = usePaceStore((s) => s.lessonSteps[lesson.id]);
-  const setLessonStep = usePaceStore((s) => s.setLessonStep);
+  const toggleProblem = usePaceStore((s) => s.toggleProblem);
 
-  const { steps, clips, reading, practice } = lessonPlan(lesson);
-  const done = stepsDone(steps, saved, complete);
+  const { clips, reading, practice } = lessonPlan(lesson);
 
   const [clipIndex, setClipIndex] = useState(0);
   const clip = clips[clipIndex];
@@ -110,12 +108,14 @@ function Lesson({
     const p = clips[0] && videoPosition(clipKey(clips[0]));
     return p ?? { at: 0, length: 0 };
   });
-  const [justDone, setJustDone] = useState<LessonStep | null>(null);
-  const [justCleared, setJustCleared] = useState(false);
+  const [justDone, setJustDone] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const video = useRef<VideoHandle>(null);
   const pacer = useRef<PacerHandle>(null);
-  const parts = useRef<Partial<Record<LessonStep, HTMLElement | null>>>({});
+  const notes = useRef<HTMLElement>(null);
+  // Once it has been done this visit, unticking it is a choice: the video must not tick it again.
+  const wasDone = useRef(complete);
+  if (complete) wasDone.current = true;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -129,20 +129,18 @@ function Lesson({
   const canCode = codeDrill || DSA.has(trackId);
   const to = (p: Problem) => `/learn/${trackId}/${p.id}`;
 
-  const jump = (s: LessonStep) => parts.current[s]?.scrollIntoView({ behavior: 'smooth' });
-
-  const mark = (s: LessonStep, value: boolean) => {
-    const last = value && done.length === steps.length - 1 && !done.includes(s);
-    if (last) noteUserSolveIntent(lesson.id);
-    setLessonStep(lesson.id, s, value, steps);
-    setJustDone(value ? s : null);
-    setJustCleared(last);
+  const toggle = () => {
+    if (!complete) noteUserSolveIntent(lesson.id);
+    setJustDone(!complete);
+    toggleProblem(lesson.id);
   };
 
-  // Fires many times near the end of a video, so it must do nothing once the step is done.
+  // Fires many times near the end of a video. With several videos, the last one unwatched counts.
   const onWatched = () => {
-    if (done.includes('watch')) return;
-    if (clips.every((c) => c === clip || isWatched(videoPosition(clipKey(c))))) mark('watch', true);
+    if (wasDone.current) return;
+    if (!clips.every((c) => c === clip || isWatched(videoPosition(clipKey(c))))) return;
+    wasDone.current = true;
+    toggle();
   };
 
   const context: TutorContext = {
@@ -162,18 +160,12 @@ function Lesson({
     mode,
   };
 
-  const watched = time.length > 0 ? Math.min(1, time.at / time.length) : 0;
-
-  const heading = (s: LessonStep) => (
-    <div className={styles.partHead}>
-      <h2>{STEP_LABEL[s]}</h2>
-      <StepBox step={s} done={done.includes(s)} burst={justDone === s} onMark={mark} />
-    </div>
-  );
+  // Whole numbers, so the runner jogs on now and then instead of twitching every second.
+  const percent = complete ? 100 : time.length > 0 ? Math.min(100, Math.round((time.at / time.length) * 100)) : 0;
 
   const practicePart = (
-    <section key="practice" ref={(el) => void (parts.current.practice = el)} className={styles.part}>
-      {heading('practice')}
+    <section key="practice" className={styles.part}>
+      <h2>Practice</h2>
       {practice && <LinkRows links={[practice]} big />}
       {!practice && !codeDrill && (
         <SelfCheck
@@ -181,7 +173,7 @@ function Lesson({
           cue={buildPromptCue(lesson, trackId)}
           title={title}
           studyNote={lesson.studyNote}
-          onOpenNotes={() => jump('notes')}
+          onOpenNotes={() => notes.current?.scrollIntoView({ behavior: 'smooth' })}
           onMark={(answer) =>
             pacer.current?.ask(
               `Mark my answer to this lesson as an interviewer would. Say what is right, what is wrong, and the one thing to add.\n\nMy answer:\n${answer.slice(0, 4000)}`,
@@ -210,9 +202,9 @@ function Lesson({
     </section>
   );
 
-  const notesPart = steps.includes('notes') && (
-    <section key="notes" ref={(el) => void (parts.current.notes = el)} className={styles.part}>
-      {heading('notes')}
+  const notesPart = (clip || reading.length > 0 || lesson.studyNote) && (
+    <section key="notes" ref={notes} className={styles.part}>
+      <h2>Notes</h2>
       {/* With no video, the reading is the lesson, so it comes first and stands out. */}
       {!clip && reading.length > 0 && <LinkRows links={reading} big />}
       {lesson.studyNote ? (
@@ -241,11 +233,24 @@ function Lesson({
       </p>
 
       <div className={styles.top}>
-        <StepTabs steps={steps} done={done} justDone={justDone} watched={watched} onJump={jump} onMark={mark} />
+        <div className={styles.track}>
+          <Runner percent={percent} pixel={3} />
+        </div>
+        <span className={styles.stretch} style={{ '--fill': percent / 100 } as CSSProperties} />
+        <div className={styles.tickRow}>
+          <button type="button" role="checkbox" aria-checked={complete} className={styles.tick} onClick={toggle}>
+            <span className={`${styles.box} ${complete ? styles.boxDone : ''}`}>
+              {complete && <Check size={14} strokeWidth={3.5} />}
+              {complete && justDone && <SolveBurst />}
+            </span>
+            {complete ? 'Done' : 'Mark as done'}
+          </button>
+          {clip && !complete && <span className={styles.hint}>Finishing the video ticks this for you.</span>}
+        </div>
       </div>
 
       {clip && (
-        <section ref={(el) => void (parts.current.watch = el)} aria-label="Watch">
+        <section aria-label="Video">
           <LessonVideo
             ref={video}
             clip={clip}
@@ -280,7 +285,7 @@ function Lesson({
 
       {complete && (
         <section className={styles.cleared} aria-live="polite">
-          {justCleared && <SolveSweep />}
+          {justDone && <SolveSweep />}
           <h2>Topic cleared</h2>
           <RecallButtons problemId={lesson.id} question="How well do you know it?" />
         </section>

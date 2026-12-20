@@ -1,14 +1,5 @@
 import type { Problem, ProblemLinks } from '../types';
 
-/**
- * A lesson is one item of a course. It has up to three steps, worked out from its links, and is
- * complete only when every step it has is done.
- */
-export type LessonStep = 'watch' | 'notes' | 'practice';
-export type StepMap = Partial<Record<LessonStep, true>>;
-
-export const STEP_LABEL: Record<LessonStep, string> = { watch: 'Watch', notes: 'Notes', practice: 'Practice' };
-
 export interface Clip {
   videoId: string | null;
   listId: string | null;
@@ -98,8 +89,6 @@ export function bestPractice(links: ProblemLinks | null | undefined): LessonLink
 export const isPracticeSite = (href: string) => PRACTICE_HOSTS.includes(host(href));
 
 export interface LessonPlan {
-  /** In the order they appear on the page. */
-  steps: LessonStep[];
   clips: Clip[];
   reading: LessonLink[];
   practice: LessonLink | null;
@@ -136,30 +125,9 @@ export function lessonPlan(problem: Problem): LessonPlan {
   add(links.doc, 'Docs');
   add(links.github, 'Code');
 
-  // Practice comes right after the video. With no video the notes are the lesson, so they lead.
-  const steps: LessonStep[] =
-    clips.length > 0 ? ['watch', 'practice', 'notes'] : reading.length > 0 || problem.studyNote ? ['notes', 'practice'] : ['practice'];
-
-  const plan = { steps, clips, reading, practice: bestPractice(links) };
+  const plan = { clips, reading, practice: bestPractice(links) };
   cache.set(problem, plan);
   return plan;
-}
-
-/** Steps done so far. A completed lesson has them all, however it was completed. */
-export function stepsDone(steps: LessonStep[], saved: StepMap | undefined, complete: boolean): LessonStep[] {
-  return complete ? steps : steps.filter((s) => saved?.[s]);
-}
-
-export function cleanLessonSteps(value: unknown): Record<string, StepMap> {
-  const clean: Record<string, StepMap> = {};
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return clean;
-  for (const [id, steps] of Object.entries(value as Record<string, StepMap>)) {
-    if (!steps || typeof steps !== 'object') continue;
-    const kept: StepMap = {};
-    for (const s of ['watch', 'notes', 'practice'] as const) if (steps[s] === true) kept[s] = true;
-    if (Object.keys(kept).length > 0) clean[id] = kept;
-  }
-  return clean;
 }
 
 const LABEL_ONLY =

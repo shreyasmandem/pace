@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { bestPractice, lessonPlan, type LessonStep } from '../lib/lesson';
+import { bestPractice, lessonPlan } from '../lib/lesson';
 import { plainTitle } from '../lib/studyPlan';
 import { Bookmark, Play, RotateCw, Sparkles } from 'lucide-react';
 import type { ConfidenceRating, Problem } from '../types';
@@ -15,7 +15,7 @@ import {
 import { useCourseraMode } from '../hooks/useCourseraMode';
 import { getAdminCourseraForProblem } from '../data/adminCoursera';
 import ResourceLinks from './ResourceLinks';
-import StepTick from './lesson/StepTick';
+import Tick from './Tick';
 import { SolveSweep } from './SolveBurst';
 import styles from './ProblemRow.module.css';
 
@@ -36,7 +36,6 @@ const DIFFICULTY_CLASS: Record<string, string> = {
   Practice: styles.practice,
 };
 
-const NO_STEPS: LessonStep[] = [];
 
 const RATING_CLASS: Record<ConfidenceRating, string> = {
   again: styles.confAgain,
@@ -65,7 +64,7 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
   const popoverRef = useRef<HTMLDivElement>(null);
 
   const due = isReviewDue(review);
-  const steps = learnTrackId ? lessonPlan(problem).steps : NO_STEPS;
+  const hasVideo = lessonPlan(problem).clips.length > 0;
 
   useEffect(() => {
     if (!popoverOpen) return;
@@ -148,10 +147,9 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
   return (
     <div ref={ref} className={`${styles.row} ${highlighted ? styles.highlighted : ''}`}>
       {solved && burstKey > 0 && <SolveSweep key={burstKey} />}
-      <StepTick
+      <Tick
         id={problem.id}
         title={plainTitle(problem.title)}
-        steps={steps}
         done={solved}
         onToggle={() => toggleProblem(problem.id)}
         onComplete={() => setBurstKey((k) => k + 1)}
@@ -212,9 +210,9 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
       </span>
 
       <div className={styles.actions}>
-        <ResourceLinks links={problem.links} problemId={problem.id} highlight={Boolean(learnTrackId) && !steps.includes('watch')} />
+        <ResourceLinks links={problem.links} problemId={problem.id} highlight={Boolean(learnTrackId) && !hasVideo} />
 
-        {learnTrackId && steps.includes('watch') && (
+        {learnTrackId && hasVideo && (
           <Link
             to={`/learn/${learnTrackId}/${problem.id}`}
             className={`${styles.iconButton} ${styles.learnLink}`}
