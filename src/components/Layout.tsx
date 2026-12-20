@@ -5,10 +5,9 @@ import Sidebar from './Sidebar';
 import MobileNav from './MobileNav';
 import SearchPalette from './SearchPalette';
 import Celebrations from './Celebrations';
-import { usePaceStore } from '../state/store';
 import { useRaceCard } from '../state/race';
 import { useDailyPlanFill } from '../hooks/useStudyPlan';
-import { useIsDesktop } from '../hooks/useIsDesktop';
+import { useSidebar } from '../hooks/useSidebar';
 import { subscribeBroadcast, type BroadcastAnnouncement } from '../lib/admin';
 import styles from './Layout.module.css';
 
@@ -27,8 +26,7 @@ export default function Layout() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
-  const sidebarCollapsed = usePaceStore((s) => s.sidebarCollapsed);
-  const isDesktop = useIsDesktop(1080);
+  const { isCollapsed } = useSidebar();
 
   const [broadcast, setBroadcast] = useState<BroadcastAnnouncement | null>(null);
   const [dismissedBroadcastId, setDismissedBroadcastId] = useState<string | null>(() => {
@@ -123,7 +121,6 @@ export default function Layout() {
     }
   };
 
-  const isCollapsed = isDesktop && sidebarCollapsed;
   const currentBroadcastId = broadcast ? `${broadcast.updatedAt}_${broadcast.message.slice(0, 10)}` : null;
   const showBroadcast = broadcast && broadcast.active && broadcast.message && currentBroadcastId !== dismissedBroadcastId;
 

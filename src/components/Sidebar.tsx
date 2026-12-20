@@ -13,7 +13,7 @@ import { usePaceStore, currentStreak } from '../state/store';
 import { useRaceCard } from '../state/race';
 import { getDueReviewIds } from '../lib/spacedRepetition';
 import { useToday } from '../hooks/useStudyPlan';
-import { useIsDesktop } from '../hooks/useIsDesktop';
+import { useSidebar } from '../hooks/useSidebar';
 import { FLAME, MENU_ICONS, courseIcon } from '../lib/sprites';
 import type { TrackId } from '../types';
 import Lane from './Lane';
@@ -66,10 +66,7 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
   useDayKey(); // re-render at midnight so streaks/today-state never go stale
   const streak = currentStreak(solveLog);
 
-  const sidebarCollapsed = usePaceStore((s) => s.sidebarCollapsed);
-  const toggleSidebar = usePaceStore((s) => s.toggleSidebar);
-
-  const isDesktop = useIsDesktop(1080);
+  const { isDesktop, isCollapsed, toggleSidebar } = useSidebar();
 
   // Keyboard shortcut Ctrl+B or Cmd+B to toggle sidebar on desktop (ignore when typing in inputs)
   useEffect(() => {
@@ -95,9 +92,6 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
 
   const isCompanyActive = location.pathname.startsWith('/compan');
   const isAdminActive = location.pathname.startsWith('/admin');
-
-  // True collapsed state only on PC when user chose to collapse
-  const isCollapsed = isDesktop && sidebarCollapsed;
 
   return (
     <aside
