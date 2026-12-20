@@ -7,9 +7,9 @@ import { noteUserSolveIntent } from '../lib/celebrate';
 import { buildPromptCue, getModeForTrack } from '../lib/flashcards';
 import type { TutorContext } from '../lib/groq';
 import { rememberLesson, resumeLesson } from '../lib/lastLesson';
-import { lessonPlan } from '../lib/lesson';
+import { lessonClips, lessonPlan, type Clip } from '../lib/lesson';
 import { plainTitle } from '../lib/studyPlan';
-import { isWatched, videoPosition } from '../lib/videoPosition';
+import { isWatched, shareWatched, videoPosition } from '../lib/videoPosition';
 import { usePaceStore } from '../state/store';
 import type { Problem, TopicGroup, TrackId } from '../types';
 import AITutorDrawer from '../components/AITutorDrawer';
@@ -100,13 +100,14 @@ function Lesson({
   const complete = usePaceStore((s) => Boolean(s.progress[lesson.id]));
   const toggleProblem = usePaceStore((s) => s.toggleProblem);
 
-  const { clips, reading, practice } = lessonPlan(lesson);
+  const { reading, practice } = lessonPlan(lesson);
+  const clips = useMemo(() => lessonClips(lesson, group.problems), [lesson, group]);
+  const positionOf = (c: Clip) => videoPosition(clipKey(lesson.id, c));
 
   const [clipIndex, setClipIndex] = useState(0);
   const clip = clips[clipIndex];
   const [time, setTime] = useState(() => {
-    const p = clips[0] && videoPosition(clipKey(clips[0]));
-    return p ?? { at: 0, length: 0 };
+    return (clips[0] && positionOf(clips[0])) ?? { at: 0, length: 0 };
   });
   const [justDone, setJustDone] = useState(false);
   const [drawer, setDrawer] = useState(false);
@@ -138,7 +139,7 @@ function Lesson({
   // Fires many times near the end of a video. With several videos, the last one unwatched counts.
   const onWatched = () => {
     if (wasDone.current) return;
-    if (!clips.every((c) => c === clip || isWatched(videoPosition(clipKey(c))))) return;
+    if (!clips.every((c) => c === clip || isWatched(positionOf(c), c))) return;
     wasDone.current = true;
     toggle();
   };
@@ -161,7 +162,7 @@ function Lesson({
   };
 
   // Whole numbers, so the runner jogs on now and then instead of twitching every second.
-  const percent = complete ? 100 : time.length > 0 ? Math.min(100, Math.round((time.at / time.length) * 100)) : 0;
+  const percent = complete ? 100 : clip ? Math.round(shareWatched(time, clip) * 100) : 0;
 
   const practicePart = (
     <section key="practice" className={styles.part}>
@@ -253,6 +254,7 @@ function Lesson({
         <section aria-label="Video">
           <LessonVideo
             ref={video}
+            lessonId={lesson.id}
             clip={clip}
             title={title}
             onTime={(at, length) => {
@@ -264,12 +266,12 @@ function Lesson({
             <div className={styles.clips} role="group" aria-label="Videos in this lesson">
               {clips.map((c, i) => (
                 <button
-                  key={clipKey(c)}
+                  key={clipKey(lesson.id, c)}
                   type="button"
                   aria-pressed={i === clipIndex}
                   onClick={() => {
                     setClipIndex(i);
-                    setTime(videoPosition(clipKey(c)) ?? { at: 0, length: 0 });
+                    setTime(positionOf(c) ?? { at: 0, length: 0 });
                   }}
                 >
                   Video {i + 1}

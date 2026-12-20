@@ -5,6 +5,8 @@ export interface Clip {
   listId: string | null;
   /** Where the link asks to start, in seconds. */
   start: number;
+  /** Where the next lesson in the same video begins. */
+  end?: number;
   href: string;
 }
 
@@ -95,6 +97,18 @@ export interface LessonPlan {
 }
 
 const cache = new WeakMap<Problem, LessonPlan>();
+
+/**
+ * The lesson's videos, each cut to its own part. Some topics are one long video with a lesson
+ * starting every few minutes, so a part ends where the topic's next one starts.
+ */
+export function lessonClips(lesson: Problem, topic: Problem[]): Clip[] {
+  const others = topic.flatMap((p) => lessonPlan(p).clips);
+  return lessonPlan(lesson).clips.map((clip) => {
+    const later = others.filter((o) => clip.videoId && o.videoId === clip.videoId && o.start > clip.start).map((o) => o.start);
+    return later.length > 0 ? { ...clip, end: Math.min(...later) } : clip;
+  });
+}
 
 export function lessonPlan(problem: Problem): LessonPlan {
   const known = cache.get(problem);

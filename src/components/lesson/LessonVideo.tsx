@@ -15,11 +15,12 @@ export interface VideoHandle {
   isPlaying: () => boolean;
 }
 
-export const clipKey = (clip: Clip) => clip.videoId ?? clip.listId ?? clip.href;
+/** Per lesson: several can share a video, and each keeps its own place in it. */
+export const clipKey = (lessonId: string, clip: Clip) => `${lessonId}:${clip.videoId ?? clip.listId ?? clip.href}`;
 
-function playerUrl(clip: Clip): string {
-  const saved = videoPosition(clipKey(clip));
-  const start = saved && saved.at > 10 && !isOver(saved) ? Math.floor(saved.at) : clip.start;
+function playerUrl(key: string, clip: Clip): string {
+  const saved = videoPosition(key);
+  const start = saved && saved.at > 10 && !isOver(saved, clip) ? Math.floor(saved.at) : clip.start;
   const params = new URLSearchParams({ enablejsapi: '1', rel: '0', playsinline: '1', origin: window.location.origin });
   if (start > 0) params.set('start', String(start));
   // A lesson is its one video: naming the playlist too would roll on into the next lesson's.
@@ -35,12 +36,13 @@ function playerUrl(clip: Clip): string {
 const LessonVideo = forwardRef<
   VideoHandle,
   {
+    lessonId: string;
     clip: Clip;
     title: string;
     onTime: (at: number, length: number) => void;
     onWatched: () => void;
   }
->(function LessonVideo({ clip, title, onTime, onWatched }, ref) {
+>(function LessonVideo({ lessonId, clip, title, onTime, onWatched }, ref) {
   const frame = useRef<HTMLIFrameElement>(null);
   const time = useRef({ at: 0, length: 0, state: -1, savedAt: 0 });
   const heard = useRef(false);
@@ -49,13 +51,13 @@ const LessonVideo = forwardRef<
   const slot = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
   const [docked, setDocked] = useState(false);
-  const key = clipKey(clip);
+  const key = clipKey(lessonId, clip);
   // Worked out once per video: saving the position must not reload the player.
-  const [src, setSrc] = useState(() => ({ key, url: playerUrl(clip) }));
-  if (src.key !== key) setSrc({ key, url: playerUrl(clip) });
+  const [src, setSrc] = useState(() => ({ key, url: playerUrl(key, clip) }));
+  if (src.key !== key) setSrc({ key, url: playerUrl(key, clip) });
 
-  const callbacks = useRef({ onTime, onWatched });
-  callbacks.current = { onTime, onWatched };
+  const latest = useRef({ clip, onTime, onWatched });
+  latest.current = { clip, onTime, onWatched };
 
   const send = useCallback((message: object) => {
     frame.current?.contentWindow?.postMessage(JSON.stringify(message), PLAYER);
@@ -108,12 +110,12 @@ const LessonVideo = forwardRef<
         save();
       }
       if (t.length === 0) return;
-      callbacks.current.onTime(t.at, t.length);
+      latest.current.onTime(t.at, t.length);
       if (t.state === PLAYING && Date.now() - t.savedAt > SAVE_EVERY_MS) {
         t.savedAt = Date.now();
         save();
       }
-      if (t.state === PLAYING && isWatched({ at: t.at, length: t.length })) callbacks.current.onWatched();
+      if (t.state === PLAYING && isWatched(t, latest.current.clip)) latest.current.onWatched();
     };
 
     window.addEventListener('message', onMessage);
