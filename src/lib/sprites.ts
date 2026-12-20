@@ -216,6 +216,73 @@ aakkkkkkkkkkaa
 dakkkkkkkkkkad
 .daaaaaaaaaad.`);
 
+/** Small controls, 8 by 8: two screen pixels each makes 16px. */
+export const CONTROL_ICONS = {
+  search: art(`
+.llll...
+l....l..
+l....l..
+l....l..
+l....l..
+.llllaa.
+.....aaa
+......aa`),
+  sun: art(`
+...ll...
+.l....l.
+...aa...
+l.aaaa.l
+l.aaaa.l
+...aa...
+.l....l.
+...ll...`),
+  moon: art(`
+..lll...
+.laa....
+laa.....
+laa.....
+laaa...a
+.aaaaaaa
+..aaaaa.
+...aaa..`),
+  settings: art(`
+.l.ll.l.
+llllllll
+.la..al.
+la....aa
+aa....aa
+.aa..aa.
+aaaaaaaa
+.a.aa.a.`),
+  login: art(`
+...aaaaa
+.......a
+...l...a
+....l..a
+lllll..a
+...l...a
+.......a
+...aaaaa`),
+  close: art(`
+aaaaaaaa
+a.a....a
+a.a..l.a
+a.a.l..a
+a.a.l..a
+a.a..l.a
+a.a....a
+aaaaaaaa`),
+  open: art(`
+aaaaaaaa
+a.a....a
+a.a.l..a
+a.a..l.a
+a.a..l.a
+a.a.l..a
+a.a....a
+aaaaaaaa`),
+};
+
 export const FLAG = art(`
 dll....
 dllaa..

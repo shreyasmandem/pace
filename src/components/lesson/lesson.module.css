@@ -297,36 +297,10 @@
   color: var(--difficulty-hard);
 }
 
-/* ---------- progress through the lesson ---------- */
+/* ---------- mark as done ---------- */
 
 .top {
-  margin: var(--space-5) 0 var(--space-4);
-}
-
-/* Room for the runner, who stands on the stretch below. */
-.track {
-  position: relative;
-  height: 42px;
-}
-
-.stretch {
-  position: relative;
-  display: block;
-  height: 10px;
-  overflow: hidden;
-  background: var(--border-strong);
-  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
-  mask-image: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
-}
-
-.stretch::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transform: scaleX(var(--fill));
-  transform-origin: left;
-  transition: transform 1.1s var(--easing);
+  margin: var(--space-3) 0 var(--space-4);
 }
 
 .tickRow {
@@ -335,7 +309,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 0 var(--space-4);
-  margin-top: var(--space-2);
 }
 
 .tick {

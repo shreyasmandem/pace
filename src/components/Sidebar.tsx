@@ -1,12 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useDayKey } from '../lib/useDayKey';
 import { NavLink, useLocation } from 'react-router-dom';
-import {
-  Search,
-  Settings,
-  PanelLeftClose,
-  PanelLeftOpen,
-} from 'lucide-react';
 import { TRACK_META } from '../data';
 import { useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore, currentStreak } from '../state/store';
@@ -14,7 +8,7 @@ import { useRaceCard } from '../state/race';
 import { getDueReviewIds } from '../lib/spacedRepetition';
 import { useToday } from '../hooks/useStudyPlan';
 import { useSidebar } from '../hooks/useSidebar';
-import { FLAME, MENU_ICONS, courseIcon } from '../lib/sprites';
+import { CONTROL_ICONS, FLAME, MENU_ICONS, courseIcon } from '../lib/sprites';
 import type { TrackId } from '../types';
 import Lane from './Lane';
 import PixelArt from './pixel/PixelArt';
@@ -118,11 +112,13 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
           <button
             type="button"
             className={styles.toggleCollapseBtn}
+            data-tint
+            style={{ '--tint': 'var(--text-tertiary)' } as CSSProperties}
             onClick={toggleSidebar}
             title="Minimize sidebar (Ctrl+B)"
             aria-label="Minimize sidebar"
           >
-            <PanelLeftClose size={16} />
+            <PixelArt grid={CONTROL_ICONS.close} pixel={2} />
           </button>
         )}
 
@@ -130,11 +126,13 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
           <button
             type="button"
             className={styles.toggleExpandBtn}
+            data-tint
+            style={{ '--tint': 'var(--text-tertiary)' } as CSSProperties}
             onClick={toggleSidebar}
             title="Expand sidebar (Ctrl+B)"
             aria-label="Expand sidebar"
           >
-            <PanelLeftOpen size={16} />
+            <PixelArt grid={CONTROL_ICONS.open} pixel={2} />
           </button>
         )}
       </div>
@@ -146,7 +144,9 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
         onClick={onOpenSearch}
         title={isCollapsed ? 'Search problems (⌘K)' : undefined}
       >
-        <Search size={16} />
+        <i className={styles.menuIcon} data-tint style={{ '--tint': 'var(--brand)' } as CSSProperties}>
+          <PixelArt grid={CONTROL_ICONS.search} pixel={2} />
+        </i>
         {!isCollapsed && (
           <>
             <span>Search problems</span>
@@ -354,10 +354,12 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
             <NavLink
               to="/settings"
               className={styles.iconButton}
+              data-tint
+              style={{ '--tint': 'var(--track-mlcore)' } as CSSProperties}
               aria-label="Settings"
               title={isCollapsed ? 'Settings' : undefined}
             >
-              <Settings size={16} />
+              <PixelArt grid={CONTROL_ICONS.settings} pixel={2} />
             </NavLink>
             <AccountButton />
           </div>

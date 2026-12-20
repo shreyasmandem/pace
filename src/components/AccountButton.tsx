@@ -1,7 +1,10 @@
+import type { CSSProperties } from 'react';
 import { NavLink } from 'react-router-dom';
-import { CloudOff, LogIn, RefreshCw, Cloud } from 'lucide-react';
+import { CloudOff, RefreshCw, Cloud } from 'lucide-react';
 import { useAuthUser, useSyncStatus } from '../hooks/useAuth';
+import { CONTROL_ICONS } from '../lib/sprites';
 import Avatar from './Avatar';
+import PixelArt from './pixel/PixelArt';
 import styles from './AccountButton.module.css';
 
 export default function AccountButton() {
@@ -10,8 +13,15 @@ export default function AccountButton() {
 
   if (!user) {
     return (
-      <NavLink to="/login" className={styles.button} aria-label="Log in or Sign up" title="Log in / Sign up">
-        <LogIn size={16} />
+      <NavLink
+        to="/login"
+        className={`${styles.button} ${styles.signedOut}`}
+        data-tint
+        style={{ '--tint': 'var(--track-blind75)' } as CSSProperties}
+        aria-label="Log in or Sign up"
+        title="Log in / Sign up"
+      >
+        <PixelArt grid={CONTROL_ICONS.login} pixel={2} />
       </NavLink>
     );
   }

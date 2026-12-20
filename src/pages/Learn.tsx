@@ -9,7 +9,7 @@ import type { TutorContext } from '../lib/groq';
 import { rememberLesson, resumeLesson } from '../lib/lastLesson';
 import { lessonClips, lessonPlan, type Clip } from '../lib/lesson';
 import { plainTitle } from '../lib/studyPlan';
-import { isWatched, shareWatched, videoPosition } from '../lib/videoPosition';
+import { isWatched, videoPosition } from '../lib/videoPosition';
 import { usePaceStore } from '../state/store';
 import type { Problem, TopicGroup, TrackId } from '../types';
 import AITutorDrawer from '../components/AITutorDrawer';
@@ -25,7 +25,6 @@ import SelfCheck from '../components/lesson/SelfCheck';
 import Syllabus, { topicName } from '../components/lesson/Syllabus';
 import { RecallButtons } from '../components/plan/PlanRow';
 import CourseIcon from '../components/pixel/CourseIcon';
-import Runner from '../components/pixel/Runner';
 import styles from '../components/lesson/lesson.module.css';
 
 /** Lessons you write code for, where the scratchpad is open from the start. */
@@ -162,7 +161,6 @@ function Lesson({
   };
 
   // Whole numbers, so the runner jogs on now and then instead of twitching every second.
-  const percent = complete ? 100 : clip ? Math.round(shareWatched(time, clip) * 100) : 0;
 
   const practicePart = (
     <section key="practice" className={styles.part}>
@@ -234,10 +232,6 @@ function Lesson({
       </p>
 
       <div className={styles.top}>
-        <div className={styles.track}>
-          <Runner percent={percent} pixel={3} />
-        </div>
-        <span className={styles.stretch} style={{ '--fill': percent / 100 } as CSSProperties} />
         <div className={styles.tickRow}>
           <button type="button" role="checkbox" aria-checked={complete} className={styles.tick} onClick={toggle}>
             <span className={`${styles.box} ${complete ? styles.boxDone : ''}`}>

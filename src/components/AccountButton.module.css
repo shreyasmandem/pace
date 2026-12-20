@@ -15,6 +15,11 @@
   color: var(--text-primary);
 }
 
+.signedOut {
+  border-radius: 0;
+  background: none;
+}
+
 .avatar {
   width: 22px;
   height: 22px;
