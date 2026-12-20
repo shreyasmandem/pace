@@ -23,6 +23,7 @@ import HomeToday from '../components/plan/HomeToday';
 import { useToday } from '../hooks/useStudyPlan';
 import { trackPointer } from '../lib/trackPointer';
 import styles from './Home.module.css';
+import { wholePercent } from '../lib/progress';
 
 export default function Home() {
   const { user } = useAuthUser();
@@ -116,7 +117,7 @@ export default function Home() {
         ? `All ${todayItems.length} done today`
         : `${todaySolved} of ${todayItems.length} done today`
       : registeredTracks.length > 0
-      ? `${Math.round(overall)}% of your tracks done`
+      ? `${wholePercent(overall)}% of your tracks done`
       : 'The start line';
 
   return (
@@ -199,7 +200,7 @@ export default function Home() {
       <section className={styles.figures} aria-label="Your progress">
         <div>
           <span className={`${styles.figureValue} numeric`}>
-            <CountUp value={Math.round(overall)} />
+            <CountUp value={wholePercent(overall)} />
             <span className="pct">%</span>
           </span>
           <span className={styles.figureLabel}>of enrolled tracks</span>

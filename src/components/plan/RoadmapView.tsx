@@ -29,11 +29,13 @@ export default function RoadmapView({ plan }: { plan: Plan }) {
   const shown = showAll ? weeks : weeks.slice(0, WEEKS_SHOWN);
 
   const tracks = useMemo(() => {
-    const byTrack = new Map<TrackId, { done: number; total: number }>();
+    const byTrack = new Map<TrackId, { done: number; total: number; weight: number; weightDone: number }>();
     for (const t of path.topics.values()) {
-      const entry = byTrack.get(t.trackId) ?? { done: 0, total: 0 };
+      const entry = byTrack.get(t.trackId) ?? { done: 0, total: 0, weight: 0, weightDone: 0 };
       entry.done += t.done;
       entry.total += t.total;
+      entry.weight += t.weight;
+      entry.weightDone += t.weightDone;
       byTrack.set(t.trackId, entry);
     }
     return [...byTrack];
@@ -54,7 +56,7 @@ export default function RoadmapView({ plan }: { plan: Plan }) {
               <span className="numeric">
                 {t.done} of {t.total}
               </span>
-              <Lane percent={t.total ? (t.done / t.total) * 100 : 0} color={TRACK_META[id].accent} size="sm" />
+              <Lane percent={t.weight ? (t.weightDone / t.weight) * 100 : 0} color={TRACK_META[id].accent} size="sm" />
             </li>
           ))}
         </ul>

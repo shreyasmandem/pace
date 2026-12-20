@@ -8,13 +8,11 @@ import {
 import { usePaceStore } from '../state/store';
 import { useAuthUser } from './useAuth';
 import { isPaceAdmin } from '../lib/admin';
+import { weigh, weighTogether, type Weighed } from '../lib/progress';
 import type { TrackId } from '../types';
 
-export interface TrackStat {
+export interface TrackStat extends Weighed {
   id: TrackId;
-  total: number;
-  solved: number;
-  percent: number;
 }
 
 export function useVisibleTracks() {
@@ -44,14 +42,7 @@ export function useTrackStats(): Record<TrackId, TrackStat> {
   return useMemo(() => {
     const out = {} as Record<TrackId, TrackStat>;
     for (const id of TRACK_ORDER) {
-      const problems = getAllProblems(id);
-      const solved = problems.reduce((n, p) => n + (progress[p.id] ? 1 : 0), 0);
-      out[id] = {
-        id,
-        total: problems.length,
-        solved,
-        percent: problems.length ? (solved / problems.length) * 100 : 0,
-      };
+      out[id] = { id, ...weigh(getAllProblems(id), progress) };
     }
     return out;
   }, [progress, customTracks]);
@@ -88,13 +79,8 @@ export function useAggregateStat() {
   const stats = useTrackStats();
   const { visibleRegisteredTracks } = useVisibleTracks();
 
-  return useMemo(() => {
-    if (visibleRegisteredTracks.length === 0) {
-      return { total: 0, solved: 0, percent: 0 };
-    }
-    const values = visibleRegisteredTracks.map((id) => stats[id]).filter(Boolean);
-    const total = values.reduce((n, s) => n + s.total, 0);
-    const solved = values.reduce((n, s) => n + s.solved, 0);
-    return { total, solved, percent: total ? (solved / total) * 100 : 0 };
-  }, [stats, visibleRegisteredTracks]);
+  return useMemo(
+    () => weighTogether(visibleRegisteredTracks.map((id) => stats[id]).filter(Boolean)),
+    [stats, visibleRegisteredTracks]
+  );
 }

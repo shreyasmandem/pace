@@ -358,6 +358,14 @@
   color: var(--text-secondary);
 }
 
+/* Why the percentage isn't just solved over total. */
+.weights {
+  max-width: none;
+  margin: var(--space-2) 0 0;
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+}
+
 .difficultyBreakdown {
   display: flex;
   gap: var(--space-4);

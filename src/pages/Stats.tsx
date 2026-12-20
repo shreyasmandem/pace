@@ -51,6 +51,7 @@ import AchievementBadges from '../components/AchievementBadges';
 import CountUp from '../components/CountUp';
 import Avatar from '../components/Avatar';
 import styles from './Stats.module.css';
+import { wholePercent } from '../lib/progress';
 
 export default function Stats() {
   const { user } = useAuthUser();
@@ -291,7 +292,7 @@ export default function Stats() {
             <CountUp value={aggregate.solved} />
           </span>
           <span className={styles.metricSub}>
-            {Math.round(aggregate.percent)}% of {aggregate.total} curriculum problems
+            of {aggregate.total} problems. {wholePercent(aggregate.percent)}% of the way there.
           </span>
         </div>
 
@@ -1189,7 +1190,7 @@ service cloud.firestore {
                     <span
                       style={{ fontSize: '0.82rem', color: 'var(--text-tertiary)' }}
                     >
-                      {Math.round(stat.percent)}%
+                      {wholePercent(stat.percent)}%
                     </span>
                   </Link>
                 );

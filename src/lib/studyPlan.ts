@@ -3,6 +3,7 @@ import type { Problem, ReviewState, TrackId } from '../types';
 import type { PlanItem } from '../state/store';
 import { addDaysToKey, formatDateKey } from './date';
 import { daysBetweenKeys, getDueReviewIds } from './spacedRepetition';
+import { weightOf } from './progress';
 
 /**
  * The only thing Pace stores about a plan. Everything else (the order of topics, what
@@ -41,6 +42,9 @@ export interface PlanTopic {
   title: string;
   total: number;
   done: number;
+  /** The same two, with each problem counted by its difficulty. */
+  weight: number;
+  weightDone: number;
 }
 
 export interface PlanPath {
@@ -164,7 +168,7 @@ export function buildPath(
     for (const group of getTrack(trackId).groups) {
       const key = topicKeyOf(trackId, group.id);
       if (skipped.has(key)) continue;
-      const topic: PlanTopic = { key, trackId, title: topicTitle(trackId, group.id, group.title), total: 0, done: 0 };
+      const topic: PlanTopic = { key, trackId, title: topicTitle(trackId, group.id, group.title), total: 0, done: 0, weight: 0, weightDone: 0 };
       for (const problem of group.problems) {
         if (skipped.has(problem.id)) continue;
         if (goal.scope === 'core' && !isCore(problem, trackId)) continue;
@@ -172,8 +176,10 @@ export function buildPath(
         if (slug && seenSlugs.has(slug)) continue;
         if (slug) seenSlugs.add(slug);
         topic.total += 1;
+        topic.weight += weightOf(problem.difficulty);
         if (progress[problem.id] || (slug && solvedSlugs.has(slug))) {
           topic.done += 1;
+          topic.weightDone += weightOf(problem.difficulty);
           continue;
         }
         queue.push({

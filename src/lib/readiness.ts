@@ -2,6 +2,7 @@ import { ALL_TRACKS, TRACK_META } from '../data';
 import { addDaysToKey, todayDateKey } from './date';
 import { isReviewDue } from './spacedRepetition';
 import type { MockScorecard, ReviewState, TrackId } from '../types';
+import { weigh, wholePercent } from './progress';
 
 export interface TopicMasteryEntry {
   key: string;
@@ -50,7 +51,8 @@ export function computeReadinessReport(params: {
   const today = todayDateKey();
 
   const topics: TopicMasteryEntry[] = [];
-  let totalProblems = 0;
+  let totalWeight = 0;
+  let weightSolved = 0;
   let totalSolved = 0;
 
   for (const trackId of registeredTracks) {
@@ -65,7 +67,6 @@ export function computeReadinessReport(params: {
       let reviewAdjust = 0;
 
       for (const p of group.problems) {
-        totalProblems += 1;
         if (progress[p.id]) {
           solved += 1;
           totalSolved += 1;
@@ -90,7 +91,10 @@ export function computeReadinessReport(params: {
 
       const total = group.problems.length;
       if (total === 0) continue;
-      const completionPct = Math.round((solved / total) * 100);
+      const weighed = weigh(group.problems, progress);
+      totalWeight += weighed.weight;
+      weightSolved += weighed.weightSolved;
+      const completionPct = wholePercent(weighed.percent);
       const avgAdjust = Math.round(reviewAdjust / Math.max(1, Math.min(total, 6)));
       const masteryScore = Math.max(0, Math.min(100, completionPct + avgAdjust));
 
@@ -113,7 +117,7 @@ export function computeReadinessReport(params: {
   }
 
   // Pillar 1: Coverage (0..100)
-  const coverage = totalProblems > 0 ? Math.round((totalSolved / totalProblems) * 100) : 0;
+  const coverage = totalWeight > 0 ? wholePercent((weightSolved / totalWeight) * 100) : 0;
 
   // Pillar 2: Retention (SM-2 health)
   const reviewEntries = Object.values(reviews || {});

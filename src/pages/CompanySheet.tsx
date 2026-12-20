@@ -23,6 +23,7 @@ import ResourceLinks from '../components/ResourceLinks';
 import OAReadyModal from '../components/OAReadyModal';
 import { noteUserSolveIntent } from '../lib/celebrate';
 import styles from './CompanySheet.module.css';
+import { WEIGHTS_NOTE, weigh, wholePercent } from '../lib/progress';
 
 const TOP_TECH = [
   { id: 'google', name: 'Google' },
@@ -166,22 +167,19 @@ export default function CompanySheet() {
 
   // Solved counts
   const stats = useMemo(() => {
-    let solved = 0;
     let easySolved = 0;
     let mediumSolved = 0;
     let hardSolved = 0;
 
     for (const p of problems) {
       if (progress[p.id]) {
-        solved++;
         if (p.difficulty === 'Easy') easySolved++;
         else if (p.difficulty === 'Hard') hardSolved++;
         else mediumSolved++;
       }
     }
 
-    const total = problems.length;
-    const percent = total > 0 ? (solved / total) * 100 : 0;
+    const { solved, total, percent } = weigh(problems, progress);
 
     return {
       total,
@@ -364,7 +362,7 @@ export default function CompanySheet() {
       <section className={styles.progress} aria-label="Progress">
         <div className={styles.progressTop}>
           <span className={`${styles.heroFigure} numeric`}>
-            <CountUp value={Math.round(stats.percent)} />
+            <CountUp value={wholePercent(stats.percent)} />
             <span className="pct">%</span>
           </span>
           <span className={styles.heroFraction}>
@@ -383,6 +381,7 @@ export default function CompanySheet() {
           </div>
         </div>
         <RunnerLane key={currentCompanyId} percent={stats.percent} />
+        <p className={styles.weights}>{WEIGHTS_NOTE}</p>
       </section>
 
       {/* Filter Toolbar */}

@@ -26,6 +26,7 @@ import Syllabus, { topicName } from '../components/lesson/Syllabus';
 import { RecallButtons } from '../components/plan/PlanRow';
 import CourseIcon from '../components/pixel/CourseIcon';
 import styles from '../components/lesson/lesson.module.css';
+import { weigh } from '../lib/progress';
 
 /** Lessons you write code for, where the scratchpad is open from the start. */
 const isCodeDrill = (id: string) => /^(ml-drill-|ai-code-|cs-drill-|cs-sql-)/.test(id);
@@ -47,7 +48,7 @@ export default function Learn() {
   }
 
   const { problem, group } = lessons[index];
-  const done = lessons.filter((x) => progress[x.problem.id]).length;
+  const { solved: done, percent } = weigh(lessons.map((x) => x.problem), progress);
 
   return (
     <div className={styles.page} data-tint style={{ '--tint': meta.accent } as CSSProperties}>
@@ -57,7 +58,7 @@ export default function Learn() {
           <span>{meta.label}</span>
         </Link>
         <div className={styles.barProgress}>
-          <Lane percent={(done / lessons.length) * 100} color={meta.accent} size="sm" />
+          <Lane percent={percent} color={meta.accent} size="sm" />
         </div>
         <span className={styles.barCount}>
           {done} of {lessons.length} done

@@ -11,6 +11,7 @@ import ConfirmDialog from './ConfirmDialog';
 import Lane from './Lane';
 import CourseIcon from './pixel/CourseIcon';
 import styles from './TrackEnrollModal.module.css';
+import { weigh, wholePercent } from '../lib/progress';
 
 interface TrackEnrollModalProps {
   isOpen: boolean;
@@ -96,8 +97,7 @@ export default function TrackEnrollModal({ isOpen, onClose }: TrackEnrollModalPr
 
             // Calculate solved progress
             const allProblems = getAllProblems(id);
-            const solved = allProblems.filter((p) => progress[p.id]).length;
-            const percent = total > 0 ? (solved / total) * 100 : 0;
+            const { solved, percent } = weigh(allProblems, progress);
 
             return (
               <div
@@ -167,9 +167,9 @@ export default function TrackEnrollModal({ isOpen, onClose }: TrackEnrollModalPr
                 {isEnrolled && (
                   <div className={styles.trackProgressContainer}>
                     <div className={styles.trackProgressLabelRow}>
-                      <span>Solved Progress</span>
+                      <span>Progress</span>
                       <span className="mono">
-                        {solved} / {total} ({Math.round(percent)}%)
+                        {wholePercent(percent)}% · {solved} of {total} solved
                       </span>
                     </div>
                     <Lane percent={percent} color={meta.accent} size="sm" />

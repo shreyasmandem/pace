@@ -16,6 +16,7 @@ import ThemeToggle from './ThemeToggle';
 import AccountButton from './AccountButton';
 import TrackEnrollModal from './TrackEnrollModal';
 import styles from './Sidebar.module.css';
+import { wholePercent } from '../lib/progress';
 
 function TrackIcon({ id }: { id: TrackId }) {
   return (
@@ -253,7 +254,7 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
               const meta = TRACK_META[id];
               const stat = stats[id];
               if (!meta || !stat) return null;
-              const titleTooltip = `${meta.label}: ${stat.solved}/${stat.total} solved (${Math.round(stat.percent)}%)`;
+              const titleTooltip = `${meta.label}: ${wholePercent(stat.percent)}% done, ${stat.solved} of ${stat.total} solved`;
 
               if (isCollapsed) {
                 return (

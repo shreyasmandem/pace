@@ -13,6 +13,7 @@ import CourseIcon from '../components/pixel/CourseIcon';
 import CountUp from '../components/CountUp';
 import RunnerLane from '../components/pixel/RunnerLane';
 import styles from './TrackSheet.module.css';
+import { WEIGHTS_NOTE, wholePercent } from '../lib/progress';
 
 const BASE_DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'];
 const STATUSES = ['All', 'Solved', 'Unsolved', 'Due'];
@@ -196,7 +197,7 @@ export default function TrackSheet() {
       <section className={styles.progress} aria-label="Progress">
         <div className={styles.progressTop}>
           <span className={`${styles.heroFigure} numeric`}>
-            <CountUp value={Math.round(stat.percent)} />
+            <CountUp value={wholePercent(stat.percent)} />
             <span className="pct">%</span>
           </span>
           <span className={styles.heroFraction}>
@@ -215,6 +216,7 @@ export default function TrackSheet() {
           </div>
         </div>
         <RunnerLane percent={stat.percent} color={meta.accent} />
+        <p className={styles.weights}>{WEIGHTS_NOTE}</p>
       </section>
 
       {customTrack && (

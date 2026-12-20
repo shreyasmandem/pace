@@ -11,6 +11,7 @@ import { topicName } from './lesson/Syllabus';
 import ProblemRow from './ProblemRow';
 import Lane from './Lane';
 import styles from './TopicSection.module.css';
+import { weigh } from '../lib/progress';
 
 interface TopicSectionProps {
   group: TopicGroup;
@@ -53,8 +54,7 @@ export default function TopicSection({
     courseraMode !== 'off' ? getAdminCourseraForGroup(group.id, group.title) : null;
   const highlightRef = useRef<HTMLDivElement>(null);
 
-  const solved = group.problems.reduce((n, p) => n + (progress[p.id] ? 1 : 0), 0);
-  const percent = group.problems.length ? (solved / group.problems.length) * 100 : 0;
+  const { solved, percent } = weigh(group.problems, progress);
   const complete = solved === group.problems.length && group.problems.length > 0;
   const partial = solved > 0 && !complete;
 
