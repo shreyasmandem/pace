@@ -14,7 +14,7 @@
 
 .title {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -31,7 +31,7 @@
 
 .tally {
   flex: none;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--text-tertiary);
 }
 

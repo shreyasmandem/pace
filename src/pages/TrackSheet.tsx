@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useParams, useSearchParams, Navigate, Link, useNavigate } from 'react-router-dom';
-import { Check, Lock, Search, Sparkles, Trash2 } from 'lucide-react';
+import { Check, Plus, Search, Trash2 } from 'lucide-react';
 import { getTopicNote, getTrack, TRACK_META, getCustomTrack } from '../data';
 import { useDifficultyBreakdown, useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore } from '../state/store';
@@ -10,6 +10,9 @@ import Lane from '../components/Lane';
 import TopicSection from '../components/TopicSection';
 import AITutorDrawer from '../components/AITutorDrawer';
 import ConfirmDialog from '../components/ConfirmDialog';
+import CourseIcon from '../components/pixel/CourseIcon';
+import CountUp from '../components/CountUp';
+import Runner from '../components/pixel/Runner';
 import styles from './TrackSheet.module.css';
 
 const BASE_DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'];
@@ -102,10 +105,13 @@ export default function TrackSheet() {
   const isEnrolled = registeredTracks.includes(id);
   const customTrack = customTracks?.[id] || getCustomTrack(id);
 
+  const tint = { '--tint': meta.accent } as CSSProperties;
+
   if (!isEnrolled) {
     return (
-      <div className={styles.page}>
+      <div className={styles.page} data-tint style={tint}>
         <header className={styles.hero}>
+          <CourseIcon trackId={id} pixel={5} />
           <div className={styles.heroText}>
             <h1 className={styles.title}>{meta.label}</h1>
             <p className={styles.subtitle}>{meta.subtitle}</p>
@@ -117,9 +123,6 @@ export default function TrackSheet() {
 
         {/* Enrollment / Registration Gate */}
         <div className={styles.gateContainer}>
-          <div className={styles.gateIconWrapper}>
-            <Lock size={24} />
-          </div>
           <h2 className={styles.gateTitle}>Register to Unlock {meta.shortLabel}</h2>
           <p className={styles.gateDesc}>
             You haven't registered for this curriculum yet. Register now to unlock problem checklists,
@@ -143,7 +146,7 @@ export default function TrackSheet() {
           </div>
 
           <button className={styles.registerCtaBtn} onClick={() => registerTrack(id)}>
-            <Sparkles size={16} />
+            <Plus size={16} />
             <span>Register for {meta.shortLabel}</span>
           </button>
         </div>
@@ -152,8 +155,9 @@ export default function TrackSheet() {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-tint style={tint}>
       <header className={styles.hero}>
+        <CourseIcon trackId={id} pixel={5} />
         <div className={styles.heroText}>
           <div className={styles.badgeRow}>
             <div className={styles.registeredBadge}>
@@ -184,12 +188,17 @@ export default function TrackSheet() {
             </a>
           )}
         </div>
-        <div className={styles.heroStat}>
-          <span className={`${styles.heroFigure} numeric`}>{Math.round(stat.percent)}%</span>
+      </header>
+
+      <section className={styles.progress} aria-label="Progress">
+        <div className={styles.progressTop}>
+          <span className={`${styles.heroFigure} numeric`}>
+            <CountUp value={Math.round(stat.percent)} />
+            <span className="pct">%</span>
+          </span>
           <span className={styles.heroFraction}>
             <span className="numeric">{stat.solved}</span> of <span className="numeric">{stat.total}</span> solved
           </span>
-          <Lane percent={stat.percent} color={meta.accent} size="lg" />
           <div className={styles.difficultyBreakdown}>
             <span className={styles.diffEasy}>
               Easy <span className="mono">{breakdown.easy.solved}/{breakdown.easy.total}</span>
@@ -202,7 +211,11 @@ export default function TrackSheet() {
             </span>
           </div>
         </div>
-      </header>
+        <div className={styles.path}>
+          <Runner percent={stat.percent} />
+        </div>
+        <Lane percent={stat.percent} color={meta.accent} size="lg" />
+      </section>
 
       {customTrack && (
         <div className={styles.oaReasoningBanner}>

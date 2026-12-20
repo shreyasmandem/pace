@@ -25,7 +25,7 @@
           "difficulty": "Easy",
           "sourceRef": "Harvard Stat 110 L1 · CP-Algorithms Combinatorics",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=KbB0FjPg0mw",
+            "youtube": "https://www.youtube.com/watch?v=UTCScjoPymA",
             "doc": "https://cp-algorithms.com/combinatorics/binomial-coefficients.html"
           },
           "studyNote": "## Stars and Bars: Counting Non-Negative & Positive Splits\nHow many integer solutions exist to $x_1 + x_2 + \\dots + x_k = n$?\n- **Non-negative ($x_i \\ge 0$)**: Arrange $n$ identical stars and $k-1$ bars → $\\binom{n+k-1}{k-1}$.\n- **Strictly positive ($x_i \\ge 1$)**: Place $k-1$ bars in the $n-1$ gaps between stars → $\\binom{n-1}{k-1}$.\n- **Lower bounds ($x_i \\ge a_i$)**: Substitute $y_i = x_i - a_i \\ge 0$ so $\\sum y_i = n - \\sum a_i$.\n- **Upper bounds ($x_i \\le u_i$)**: Combine Stars & Bars with **Inclusion-Exclusion** over variables violating $x_i \\ge u_i + 1$!\n- **Inequality ($\\sum_{i=1}^k x_i \\le n$)**: Add a slack variable $x_{k+1} \\ge 0$ so $\\sum_{i=1}^{k+1} x_i = n \\implies \\binom{n+k}{k}$.\n\n### Multinomial Distribution Shortcut\nWays to partition $n$ labeled items into labeled buckets of sizes $n_1, \\dots, n_k$: $\\frac{n!}{n_1! n_2! \\cdots n_k!}$.\n- **Interview Trap**: If the buckets are **unlabeled** and sizes are equal (e.g., splitting 12 people into 3 unlabeled teams of 4), divide by $3!$ to avoid overcounting!"
@@ -48,7 +48,7 @@
           "difficulty": "Hard",
           "sourceRef": "CP-Algorithms Catalan · Brainstellar Discrete",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=FJd_1H3rZGg",
+            "youtube": "https://www.youtube.com/watch?v=GlI17WaMrtw",
             "doc": "https://cp-algorithms.com/combinatorics/catalan-numbers.html",
             "article": "https://en.wikipedia.org/wiki/Catalan_number"
           },
@@ -371,7 +371,7 @@
           "difficulty": "Hard",
           "sourceRef": "Wikipedia Martingale · Quant Research Prep",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=gQJTkuEVPrU",
+            "youtube": "https://www.youtube.com/watch?v=g5Q5rehAoSA",
             "doc": "https://en.wikipedia.org/wiki/Martingale_(probability_theory)"
           },
           "studyNote": "## Martingales: The Ultimate Quant Weapon\nA process $M_n$ is a **martingale** if $E[M_{n+1} \\mid \\mathcal{F}_n] = M_n$ (fair game!).\n**Optional Stopping Theorem (OST)**: Under bounded increments or bounded stopping time $\\tau$ (with $E[\\tau] < \\infty$), $E[M_\\tau] = E[M_0]$!\n\n### 1. 3-Line Proof of Gambler's Ruin Duration!\n- $S_n$ is a martingale → $E[S_\\tau] = i \\implies N\\cdot P_i + 0 = i \\implies P_i = i/N$.\n- **$M_n = S_n^2 - n$ is ALSO a martingale!** (Check: $E[(S_n \\pm 1)^2 - (n+1) \\mid \\mathcal{F}_n] = S_n^2 + 1 - n - 1 = S_n^2 - n$.)\n- Apply OST: $E[S_\\tau^2 - \\tau] = i^2 \\implies N^2(i/N) - E[\\tau] = i^2 \\implies \\mathbf{E[\\tau] = i(N-i)}$!\n\n### 2. The ABRACADABRA Monkey Trick (Li's Martingale Casino!)\n*A monkey types random letters (alphabet $26$). Expected keystrokes until `ABRACADABRA`?*\n- Before each keystroke $t$, a new gambler arrives with \\$1 and bets everything sequentially on `A`, `B`, `R`, ... at $26:1$ fair odds.\n- Total net payout is a martingale, so $E[\\text{total wealth at }\\tau] = E[\\tau]$!\n- At stop time $\\tau$, only gamblers matching a **prefix that is also a suffix** of `ABRACADABRA` survive: lengths 11 (`ABRACADABRA`), 4 (`ABRA`), and 1 (`A`)!\n- Instant answer: $E[\\tau] = \\mathbf{26^{11} + 26^4 + 26^1}$! (Works identically for coin flips: `HTH` $\\to 2^3 + 2^1 = \\mathbf{10}$, `HHH` $\\to 2^3 + 2^2 + 2^1 = \\mathbf{14}$!)"
@@ -445,7 +445,7 @@
           "difficulty": "Hard",
           "sourceRef": "Jane Street Interview Prep · Brainstellar Hard",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=NT_I1MjckaU",
+            "youtube": "https://www.youtube.com/watch?v=VUN-k_nfDts",
             "doc": "https://www.janestreet.com/static/pdfs/trading-interview.pdf"
           },
           "studyNote": "## 3 Auction Problems Every Quant Interviewer Loves\n### 1. Second-Price Sealed-Bid (Vickrey) Auction (Independent Private Values)\n- **Dominant Strategy**: Bid your **EXACT true valuation** $b_i = v_i$! Overbidding risks paying $>v_i$; underbidding forfeits profitable wins without lowering the price you pay.\n\n### 2. First-Price Sealed-Bid Auction ($N$ Bidders, $V_i \\stackrel{\\text{iid}}{\\sim} \\text{Unif}(0, 1)$)\n- **Optimal Bid Shading**: Bid $b(v) = \\mathbf{\\frac{N-1}{N} v}$!\n  - For $N=2$ bidders: bid **half your value** ($v/2$)!\n  - Check **Revenue Equivalence**: Expected payment of winner in 1st-price $= E[\\frac{N-1}{N} V_{(N)}] = \\frac{N-1}{N}\\frac{N}{N+1} = \\frac{N-1}{N+1}$, which equals $E[V_{(N-1)}]$ in a 2nd-price auction!\n\n### 3. The Acquiring-a-Company / Winner's Curse Paradox! (HUGE Quant Classic!)\n*Company value $V \\sim \\text{Unif}(0, 100)$ is known to Seller, unknown to Buyer. Under Buyer, company is worth **$1.5 V$**. Buyer submits one take-it-or-leave-it bid $B$; Seller accepts iff $B \\ge V$. What is Buyer's optimal bid $B$?*\n- **Answer: $\\mathbf{B = 0}$!!**\n- **Proof**: Conditional on Seller accepting ($V \\le B$), $V \\sim \\text{Unif}(0, B) \\implies E[V \\mid V \\le B] = B/2$.\n- Buyer's expected value $= 1.5(B/2) = 0.75 B < B \\implies \\mathbf{E[\\text{Profit}] = -0.25B < 0}$ for EVERY $B > 0$!\n- **Lesson**: Never forget **adverse selection** — winning a trade means the informed counterparty WANTED to take the other side!"
@@ -456,7 +456,7 @@
           "difficulty": "Medium",
           "sourceRef": "Brainstellar Discrete · Quant Logic Games",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=p40W1Us1Iic",
+            "youtube": "https://www.youtube.com/watch?v=SUh8C387BVU",
             "doc": "https://brainstellar.com/puzzles/discrete"
           },
           "studyNote": "## Winning Combinatorial Game Theory Patterns\n1. **Subtraction Game** (Take $1\\dots k$ stones from $N$): Losing positions ($P$-states) are multiples of $k+1$. Always leave opponent on $N \\equiv 0 \\pmod{k+1}$.\n2. **Game of Nim** (Piles $a_1, a_2, \\dots, a_m$; take any positive number from 1 pile):\n   - **Bouton's Theorem**: First player wins iff the **XOR sum (Nim-sum)** $a_1 \\oplus a_2 \\oplus \\dots \\oplus a_m \\neq 0$!\n3. **Symmetry / Mirroring Strategy** (Round Table Coin Placement):\n   - *Two players alternate placing identical quarters on a circular table without overlap. Last legal move wins. Who wins?*\n   - **First player ALWAYS wins**: Place the 1st coin at the **exact center** of the table, then mirror every opponent move across the center!\n4. **Strategy-Stealing Proof (Chomp / Hex)**:\n   - On an $m \\times n$ chocolate bar where the top-right square is poisoned (eating a square eats everything below/left), **Player 1 ALWAYS has a winning strategy**! Proof: Suppose eating only the bottom-left corner were losing; then Player 2 has a winning reply $M$ — so Player 1 could simply play $M$ on Move 1 instead! (Non-constructive proof — interviewers love this!)"
@@ -471,7 +471,7 @@
             "article": "https://www.youtube.com/watch?v=mijiAJ7y1bA",
             "doc": "https://www.janestreet.com/join-jane-street/interviewing/"
           },
-          "studyNote": "## How to Crush a Live Market-Making Mock Game!\nIn Jane Street / Optiver / Citadel trading loops, the interviewer says: **\"Make me a market on the sum of 5 cards drawn from a deck (or the number of piano tuners in Chicago).\"**\n\n### The 5 Rules of Winning Live Market Making\n1. **Quote `Bid @ Ask` cleanly** (e.g., *\"I'm 32 at 38, size 1\"*) — **Bid < Fair Value < Ask**. Never invert your quote!\n2. **Set Spread Width Proportional to Uncertainty**:\n   - Known mathematical EV (e.g., sum of 3 dice = $10.5$, $\\sigma \\approx 3$): quote tight, e.g., `10 @ 11`.\n   - High-uncertainty Fermi / hidden card info: start wide (e.g., `±15–20%`) to protect against **adverse selection**!\n3. **Update BOTH Midpoint AND Skew When Hit!**\n   - If the interviewer immediately **BUYS** your Ask (*\"Lift you at 38!\"*), two things just happened:\n     1. **Information signal**: They may think fair value is higher → **shift your midpoint UP**!\n     2. **Inventory risk**: You are now **short -1** → **skew your bid higher** to attract buyers/flatten risk!\n4. **Think in Risk Limits, Not Just EV**: Never bet your entire bankroll on a single +EV trade if you can be wiped out.\n5. **Narrate Your Math Out Loud**: Explain your base case, variance, and how each piece of revealed information updates your fair value!"
+          "studyNote": "## How to Crush a Live Market-Making Mock Game!\nIn Jane Street / Optiver / Citadel trading loops, the interviewer says: **\"Make me a market on the sum of 5 cards drawn from a deck (or the number of piano tuners in Chicago).\"**\n\n### The 5 Rules of Winning Live Market Making\n1. **Quote `Bid @ Ask` cleanly** (e.g., *\"I'm 32 at 38, size 1\"*) — **Bid < Fair Value < Ask**. Never invert your quote!\n2. **Set Spread Width Proportional to Uncertainty**:\n   - Known mathematical EV (e.g., sum of 3 dice = $10.5$, $\\sigma \\approx 3$): quote tight, e.g., `10 @ 11`.\n   - High-uncertainty Fermi / hidden card info: start wide (e.g., `±15–20%`) to protect against **adverse selection**!\n3. **Update BOTH Midpoint AND Skew When Hit!**\n   - If the interviewer immediately **BUYS** your Ask (*\"Lift you at 38!\"*), two things just happened:\n     1. **Information signal**: They may think fair value is higher → **shift your midpoint UP**!\n     2. **Inventory risk**: You are now **short -1** → **raise your bid** so sellers trade with you and bring you back towards flat. Raise your ask too, so you are less likely to sell again!\n4. **Think in Risk Limits, Not Just EV**: Never bet your entire bankroll on a single +EV trade if you can be wiped out.\n5. **Narrate Your Math Out Loud**: Explain your base case, variance, and how each piece of revealed information updates your fair value!"
         },
         {
           "id": "qnt-tr-kelly-sizing",
@@ -542,7 +542,7 @@
           "difficulty": "Easy",
           "sourceRef": "Information Theory Classic · Brainstellar Easy",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=pnSw8g3DPHw",
+            "youtube": "https://www.youtube.com/watch?v=N3qmN6pYhi0",
             "doc": "https://brainstellar.com/puzzles/easy"
           },
           "studyNote": "## Information Theory: 1 Bit Per Test Subject = $2^{10} = 1,024$ Outcomes!\n- **Setup**: 1,000 wine bottles, 1 poisoned (kills in 24 hours). You have 24 hours (1 round). Minimum prisoners needed?\n- **Answer**: $\\lceil \\log_2(1000) \\rceil = \\mathbf{10}$ prisoners!\n- **Construction**: Assign each bottle a 10-bit binary ID `0000000001` to `1111101000`. Prisoner $i$ drinks a drop from every bottle whose $i$-th bit is `1`. After 24h, the subset of dead prisoners literally spells the binary ID of the poisoned bottle!\n\n### Quant Follow-Up Twist: What If You Have **2 Rounds (48 Hours)**?\n- Now each prisoner has **3 possible outcomes**: `{dies in Round 1, dies in Round 2, survives both}`!\n- Information bound jumps from $2^p$ to **$3^p \\ge 1000 \\implies p = \\lceil \\log_3 1000 \\rceil = \\mathbf{7}$** prisoners (since $3^7 = 2,187$)!\n- **Construction**: Encode bottles in **base-3**! Bit $i = 0$ → never drink; Bit $i = 1$ → drink Round 1; Bit $i = 2$ → drink Round 2 (if still alive)!"
@@ -597,7 +597,7 @@
           "difficulty": "Easy",
           "sourceRef": "Brainstellar Easy · Top Campus Interview Classics",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=pnSw8g3DPHw",
+            "youtube": "https://www.youtube.com/watch?v=ZirgLhOd-kM",
             "doc": "https://brainstellar.com/puzzles/easy"
           },
           "studyNote": "## 3 Guaranteed Campus & Technical-Screen Brainteasers\n### 1. Measure 45 Minutes With 2 Non-Uniform 60-Min Ropes\n- At $t=0$: Light **BOTH ends** of Rope A + **ONE end** of Rope B.\n- At $t=30\\text{m}$: Rope A finishes completely! Immediately light the **other end** of Rope B.\n- At $t=45\\text{m}$: Rope B burns its remaining 30 min at 2× speed → **15 min later = 45 min exact**!\n\n### 2. 3 Switches Outside, 3 Light Bulbs Inside (1 Room Visit Only)\n- Use **2 dimensions of information (Light + Heat!)**:\n  1. Turn Switch 1 ON for 5 minutes, then turn it OFF.\n  2. Turn Switch 2 ON and enter the room immediately.\n  3. **ON** = Switch 2; **OFF & WARM** = Switch 1; **OFF & COLD** = Switch 3!\n\n### 3. 100 Prisoners in a Line Wearing Black/White Hats (Save 99 Guaranteed!)\n- Back prisoner ($P_{100}$) sees all 99 hats ahead and announces `\"Black\"` iff the count of Black hats ahead is **ODD** (parity bit!).\n- $P_{99}$ compares $P_{100}$'s parity against the 98 hats ahead to deduce their own hat with 100% certainty; every subsequent prisoner tracks announced hats + visible hats → **99 guaranteed saved**, $P_{100}$ has $50\\%$ chance!\n- **Follow-Up (With $k$ Hat Colors!)**: Use sum **modulo $k$** instead of parity mod 2!"
@@ -626,7 +626,7 @@
           "difficulty": "Easy",
           "sourceRef": "Zetamac · Quant Trading Mental Math",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=m93pOEm-hQY",
+            "youtube": "https://www.youtube.com/watch?v=5ZHccsyr_JI",
             "doc": "https://arithmetic.zetamac.com/"
           },
           "studyNote": "## Memorize Fractions Up to 16ths Cold!\n| Fraction | Decimal | % | Trick |\n| :---: | :---: | :---: | :--- |\n| $1/7$ | $0.\\overline{142857}$ | $14.29\\%$ | Cyclic shift for $2/7, 3/7, \\dots, 6/7$! |\n| $1/8, 3/8, 5/8, 7/8$ | $.125, .375, .625, .875$ | $12.5\\%, 37.5\\%, \\dots$ | Instant on `$37.5% of 96 = 3/8 * 96 = 36$`! |\n| $1/9, k/9$ | $0.\\overline{k}$ | $11.11\\% \\times k$ | $1/11 = 0.\\overline{09}$, $k/11 = 0.\\overline{09k}$! |\n| $1/12, 1/15, 1/16$ | $.0833, .0667, .0625$ | $8.33\\%, 6.67\\%, 6.25\\%$ | $1/16 = 1/8 \\div 2$ |\n\n### Essential Trading & OA Compounding Rules\n- **Symmetry of Percentages**: $x\\%$ of $y \\equiv y\\%$ of $x$! (*$16\\%$ of $25 = 25\\%$ of $16 = \\mathbf{4}$!*)\n- **Successive Changes**: $+x\\%$ followed by $-x\\%$ is ALWAYS a **net loss of $\\frac{x^2}{100}\\%$**! ($+20\\%$ then $-20\\% = -4\\%$!)\n- **Rule of 72**: Doubling time at $r\\%$ annual growth $\\approx \\frac{72}{r}$ years ($8\\%$ doubles in $\\sim 9$ years; exact $\\ln 2 \\approx 0.693$).\n- **Casting Out Nines (Mod 9 Check)**: Sum of digits mod 9 is preserved under $+, -, \\times$ — catches careless arithmetic slips in 2 seconds!"
@@ -637,7 +637,7 @@
           "difficulty": "Easy",
           "sourceRef": "Jane Street / Google / Consulting Fermi Rounds",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=NT_I1MjckaU",
+            "youtube": "https://www.youtube.com/watch?v=INlPbfBGPtw",
             "doc": "https://en.wikipedia.org/wiki/Fermi_problem"
           },
           "studyNote": "## Nobody Cares About the Exact Answer — They Grade Your Decomposition & Calibration!\n*Example: \"How many tennis balls fit inside a Boeing 747?\" or \"Estimate Uber's daily rides in Bengaluru.\"*\n\n### The 5-Step Fermi Framework\n1. **Clarify Scope & Units** (15s): *\"Are we counting cargo hold + cabin, or passenger cabin only? Packing efficiency included?\"*\n2. **State the Multiplicative Equation Upfront** (before guessing numbers!):\n   $$\\text{Daily Rides} = \\text{City Pop} \\times \\text{\\% Smartphone/Urban Active} \\times \\text{Avg Rides/Day} \\times \\text{Uber Market Share}$$\n3. **Anchor Every Number With Reference Facts**:\n   - US Pop $\\approx 330\\text{M}$ (~130M households); India $\\approx 1.4\\text{B}$; World $\\approx 8\\text{B}$; Bengaluru $\\approx 13\\text{M}$; NYC $\\approx 8.5\\text{M}$.\n   - Seconds/day $= 86{,}400 \\approx 10^5$; Seconds/year $\\approx \\pi \\times 10^7$.\n   - Sphere packing density $\\approx 0.64$ (random) to $0.74$ (hexagonal close-packed).\n4. **Top-Down + Bottom-Up Cross-Check** (HUGE differentiator!): Check demand-side (riders) against supply-side (active drivers × rides/driver/day)!\n5. **Quote a Calibrated Confidence Interval**: *\"My point estimate is ~800k/day, with a 90% confidence interval of 400k to 1.5M — the biggest sensitivity is driver utilization during off-peak hours.\"*"
@@ -648,7 +648,7 @@
           "difficulty": "Medium",
           "sourceRef": "CP-Algorithms Algebra · Campus Quant OAs",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=j9WZyLZCBzs",
+            "youtube": "https://www.youtube.com/watch?v=EWrh1J1vQb4",
             "doc": "https://cp-algorithms.com/algebra/binary-exp.html"
           },
           "studyNote": "## Must-Know Number Theory Shortcuts for Quant & Tech OAs\n1. **Trailing Zeros in $n!$ (Legendre's Formula)**:\n   $$v_p(n!) = \\left\\lfloor\\frac{n}{p}\\right\\rfloor + \\left\\lfloor\\frac{n}{p^2}\\right\\rfloor + \\left\\lfloor\\frac{n}{p^3}\\right\\rfloor + \\dots$$\n   - Trailing zeros of $1000!$: $200 + 40 + 8 + 1 = \\mathbf{249}$!\n2. **Number & Sum of Divisors** for $N = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}$:\n   - Count of divisors: $\\tau(N) = \\prod (a_i + 1)$.\n   - Sum of divisors: $\\sigma(N) = \\prod \\frac{p_i^{a_i+1}-1}{p_i - 1}$.\n   - **Perfect Squares Have an ODD Number of Divisors!** (Solves the **100 Lockers Puzzle** instantly: after 100 toggling passes, ONLY doors $\\{1, 4, 9, \\dots, 100\\}$ remain open — exact count = $\\lfloor\\sqrt{n}\\rfloor = 10$!)\n3. **Fast Modular Exponentiation & Euler's Theorem**:\n   - Last digit of $a^b$: unit digits repeat in cycles of length dividing **4**!\n   - Fermat's Little Theorem: For prime $p \\nmid a$, $a^{p-1} \\equiv 1 \\pmod p$, so $a^{-1} \\equiv a^{p-2} \\pmod p$.\n   - Euler's Totient: $a^{\\phi(m)} \\equiv 1 \\pmod m$ when $\\gcd(a,m)=1$ (e.g., last 2 digits = mod 100, $\\phi(100) = 40$!)."
@@ -659,7 +659,7 @@
           "difficulty": "Easy",
           "sourceRef": "Campus Placement OA Aptitude Mastery",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=m93pOEm-hQY",
+            "youtube": "https://www.youtube.com/watch?v=jzNxXm5twx4",
             "doc": "https://arithmetic.zetamac.com/"
           },
           "studyNote": "## High-Frequency Campus OA Formulas (Solve in <45 Seconds!)\n1. **Average Speed Over Equal Distances**: **Harmonic Mean**, NOT arithmetic mean!\n   $$v_{\\text{avg}} = \\frac{2 v_1 v_2}{v_1 + v_2}$$\n   *(Drive up a hill at 30 km/h; can you average 60 km/h for the round trip? **IMPOSSIBLE** — you already used 100% of the total time budget going uphill!)*\n2. **Circular Track of Length $L$ (Speeds $v_1 > v_2$)**:\n   - First meeting (same dir): $\\frac{L}{v_1 - v_2}$; (opposite dir): $\\frac{L}{v_1 + v_2}$.\n   - First meeting back at **start**: $\\text{LCM}\\left(\\frac{L}{v_1}, \\frac{L}{v_2}\\right)$.\n   - **Distinct meeting points** (reduced ratio $v_1 : v_2 = a : b$): $|a - b|$ (same dir), $a + b$ (opposite dir)!\n3. **Pipes & Work (LCM Unit Method)**: Never use messy fractions $1/12 + 1/15$! Set Total Work $= \\text{LCM}(12, 15) = 60$ units → rates are $5$/hr and $4$/hr → combined $= 9$/hr → $60/9 = 6\\frac{2}{3}$ hrs!\n4. **Repeated Replacement Mixture**: Start with $V$ liters pure milk; remove $x$ and replace with water $n$ times → milk remaining $= V\\left(1 - \\frac{x}{V}\\right)^n$!\n5. **Clock Hands Angle**: $\\theta = \\left|30H - 5.5M\\right|$ (hands overlap every $\\frac{720}{11} = 65\\frac{5}{11}$ minutes, **22 times** in 24 hours!)."
@@ -670,7 +670,7 @@
           "difficulty": "Medium",
           "sourceRef": "Quant Interview Math Warmups · Brainstellar",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=A-oiGlFepXc",
+            "youtube": "https://www.youtube.com/watch?v=SPHD7zmLVa8",
             "doc": "https://brainstellar.com/puzzles/medium"
           },
           "studyNote": "## Classic Quant Calculus & Algebra Quick-Kills\n### 1. Which Is Larger: $e^\\pi$ or $\\pi^e$? (Asked Everywhere!)\n- Take logs: compare $\\pi \\ln e$ vs $e \\ln \\pi \\iff \\frac{\\ln e}{e}$ vs $\\frac{\\ln \\pi}{\\pi}$.\n- Analyze $f(x) = \\frac{\\ln x}{x}$: $f'(x) = \\frac{1 - \\ln x}{x^2} = 0$ at $x = e$ (**global maximum**!).\n- Therefore $\\frac{\\ln e}{e} > \\frac{\\ln \\pi}{\\pi} \\implies \\mathbf{e^\\pi > \\pi^e}$! (Also proves $99^{100} > 100^{99}$ instantly!)\n\n### 2. Must-Know Series & Inequalities\n- **Arithmetico-Geometric Series**: $\\sum_{k=1}^\\infty k r^{k-1} = \\frac{1}{(1-r)^2}$ for $|r| < 1$ (differentiate $\\frac{1}{1-r}$!).\n- **Telescoping**: $\\sum_{k=1}^n \\frac{1}{k(k+1)} = 1 - \\frac{1}{n+1}$.\n- **AM–GM–HM**: $\\frac{a+b}{2} \\ge \\sqrt{ab} \\ge \\frac{2ab}{a+b}$ (equality iff $a = b$).\n- **Linearity Bound**: $1 + x \\le e^x$ for ALL $x \\in \\mathbb{R}$ (tight near $x=0$ — powers almost every quant bound!)."
@@ -745,7 +745,7 @@
           "difficulty": "Medium",
           "sourceRef": "Pace Interactive Pyodide Lab · Markov & Kelly",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=7tvW3NvRnPk",
+            "youtube": "https://www.youtube.com/watch?v=CVWeATb27I4",
             "article": "https://www.youtube.com/watch?v=IAiNqQi30-Y",
             "doc": "https://en.wikipedia.org/wiki/Kelly_criterion"
           },
@@ -780,7 +780,7 @@
           "difficulty": "Medium",
           "sourceRef": "Pace Timed Mock Studio · Goldman / DE Shaw / Google Campus",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=A-oiGlFepXc",
+            "youtube": "https://www.youtube.com/watch?v=KE7tQf9spPg",
             "doc": "https://brainstellar.com/puzzles/medium"
           },
           "studyNote": "## Timed Mock Protocol — Full Campus Quant/SWE Non-DSA Round\n- **Part 1 (15m)**: 2 classic logic brainteasers (e.g., 12 coins / pirates / eggs / ants) with exact lower-bound justification.\n- **Part 2 (15m)**: 1 live Fermi estimation problem with top-down + bottom-up cross-check and calibrated 90% interval.\n- **Part 3 (15m)**: 5 rapid campus OA aptitude & probability traps (modular arithmetic, harmonic mean, conditional paradoxes)."

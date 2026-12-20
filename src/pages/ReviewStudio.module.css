@@ -24,23 +24,19 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   margin-bottom: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
 }
 
 .heading {
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin: 0 0 var(--space-2) 0;
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-pixel);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .sub {
@@ -69,7 +65,7 @@
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s var(--easing);
@@ -80,8 +76,9 @@
 }
 
 .modeBtnActive {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
 }
 
 /* Deck Bar */
@@ -109,7 +106,7 @@
   border: 1px solid var(--border-hairline);
   background: var(--surface);
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.14s var(--easing);
@@ -127,7 +124,7 @@
 }
 
 .deckCount {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   opacity: 0.8;
 }
 
@@ -140,7 +137,7 @@
   border: 1px solid var(--border-hairline);
   background: var(--surface);
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
 }
@@ -172,18 +169,18 @@
 }
 
 .sprintLauncherIcon {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-md);
-  background: var(--accent-soft);
-  color: var(--accent);
   display: grid;
   place-items: center;
+  width: 60px;
+  height: 60px;
+  clip-path: var(--pixel-corners);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .sprintTitle {
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 600;
   margin: 0;
 }
 
@@ -200,7 +197,7 @@
 .revealBtn kbd,
 .rateBtnTop kbd {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   padding: 1px 5px;
   border-radius: 4px;
   background: var(--surface-sunken);
@@ -212,7 +209,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
   flex-wrap: wrap;
   justify-content: center;
@@ -228,14 +225,13 @@
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   margin-top: var(--space-1);
   transition: transform 0.14s var(--easing), filter 0.14s ease;
 }
 
 .startSprintBtn:hover {
-  transform: translateY(-1px);
   filter: brightness(1.08);
 }
 
@@ -266,13 +262,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
 }
 
 .sprintClock {
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -286,7 +282,7 @@
   border: 1px solid var(--border-strong);
   background: var(--bg-raised);
   color: var(--text-primary);
-  font-size: 0.76rem;
+  font-size: 0.81rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -310,14 +306,14 @@
 }
 
 .summaryVal {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-family: var(--font-pixel);
+  font-size: 2.4rem;
+  line-height: 1;
   color: var(--text-primary);
 }
 
 .summaryLbl {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--text-tertiary);
 }
 
@@ -331,7 +327,7 @@
 }
 
 .missedHeading {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -354,7 +350,7 @@
 }
 
 .missedTitle {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--text-primary);
   font-weight: 500;
 }
@@ -368,7 +364,7 @@
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 0.74rem;
+  font-size: 0.81rem;
   font-weight: 600;
   cursor: pointer;
   flex: none;
@@ -394,7 +390,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
 }
 
@@ -404,37 +400,26 @@
 }
 
 .shortcutHint {
-  font-size: 0.74rem;
+  font-size: 0.81rem;
   color: var(--text-tertiary);
-}
-
-.progressTrack {
-  height: 4px;
-  border-radius: var(--radius-full);
-  background: var(--surface-hover);
-  overflow: hidden;
-}
-
-.progressFill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  transition: width 0.25s var(--easing);
 }
 
 .card {
   position: relative;
   background: var(--surface);
-  border: 1px solid var(--border-strong);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  animation: deal 0.28s var(--easing) both;
 }
 
-.cardAccentBar {
-  height: 3px;
-  width: 100%;
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
 }
 
 .cardTop {
@@ -458,13 +443,13 @@
 
 .cardTrackTag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   flex: none;
 }
 
 .cardGroupTitle {
-  font-size: 0.76rem;
+  font-size: 0.81rem;
   color: var(--text-tertiary);
   white-space: nowrap;
   overflow: hidden;
@@ -478,7 +463,7 @@
 }
 
 .cardDueTag {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 600;
   padding: 2px 7px;
   border-radius: var(--radius-full);
@@ -494,7 +479,7 @@
 }
 
 .cardDiffTag {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 600;
   padding: 2px 7px;
   border-radius: var(--radius-sm);
@@ -524,7 +509,7 @@
 }
 
 .cardFront {
-  padding: var(--space-7) var(--space-5);
+  padding: var(--space-8) var(--space-5);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -543,14 +528,14 @@
 }
 
 .promptCue {
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
   margin: 0;
 }
 
 .cardTitle {
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.6rem;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.3;
   color: var(--text-primary);
@@ -565,7 +550,7 @@
 
 .sourceBadge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--text-tertiary);
   padding: 3px 9px;
   border-radius: var(--radius-sm);
@@ -574,7 +559,7 @@
 }
 
 .revealBtn {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -584,13 +569,12 @@
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: transform 0.14s var(--easing), filter 0.14s ease;
 }
 
 .revealBtn:hover {
-  transform: translateY(-1px);
   filter: brightness(1.08);
 }
 
@@ -624,7 +608,7 @@
 }
 
 .ratePrompt {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -649,7 +633,6 @@
 }
 
 .rateBtn:hover {
-  transform: translateY(-1px);
   filter: brightness(1.1);
 }
 
@@ -657,11 +640,11 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
 }
 
 .rateInterval {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   opacity: 0.85;
 }
 
@@ -712,7 +695,7 @@
   border: 1px solid var(--border-hairline);
   background: var(--surface);
   color: var(--text-secondary);
-  font-size: 0.76rem;
+  font-size: 0.81rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -736,13 +719,13 @@
   border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 0.76rem;
+  font-size: 0.81rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .openTrackLink {
-  font-size: 0.76rem;
+  font-size: 0.81rem;
   font-weight: 600;
   color: var(--text-secondary);
   text-decoration: none;
@@ -758,7 +741,7 @@
   }
 
   .heading {
-    font-size: 1.55rem;
+    font-size: 2.2rem;
   }
 
   .shortcutHint {

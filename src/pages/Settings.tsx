@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, useMemo } from 'react';
+import { useRef, useState, useEffect, useMemo, type CSSProperties } from 'react';
 import { Download, Moon, Sun, Upload, Monitor, LogOut, Cloud, CloudOff, RefreshCw, Check, AlertCircle, Ghost, FileText, Printer } from 'lucide-react';
 import { usePaceStore, currentStreak } from '../state/store';
 import type { Theme, TutorLanguage } from '../state/store';
@@ -28,6 +28,8 @@ import {
   type CourseraVideoMode,
 } from '../lib/admin';
 import { SiCoursera } from 'react-icons/si';
+import { courseIcon } from '../lib/sprites';
+import PixelArt from '../components/pixel/PixelArt';
 import styles from './Settings.module.css';
 
 const THEME_OPTIONS: { value: Theme; label: string; icon: typeof Sun }[] = [
@@ -256,6 +258,7 @@ export default function Settings() {
               parsed.state.bookmarks = {};
               parsed.state.solveLog = {};
               parsed.state.planner = {};
+              parsed.state.studyGoal = null;
               parsed.state.registeredTracks = [];
               parsed.state.customTracks = {};
               localStorage.setItem('pace-store', JSON.stringify(parsed));
@@ -291,6 +294,7 @@ export default function Settings() {
               bookmarks: {},
               solveLog: {},
               planner: {},
+              studyGoal: null,
               tutorChats: {},
               registeredTracks: [],
               customTracks: {},
@@ -304,6 +308,7 @@ export default function Settings() {
                 'bookmarks',
                 'solveLog',
                 'planner',
+                'studyGoal',
                 'tutorChats',
                 'registeredTracks',
                 'customTracks',
@@ -604,7 +609,13 @@ export default function Settings() {
             const enrolled = registeredTracks.includes(id);
 
             return (
-              <div key={id} className={styles.trackEnrollmentRow}>
+              <div
+                key={id}
+                className={styles.trackEnrollmentRow}
+                data-tint
+                style={{ '--tint': meta.accent } as CSSProperties}
+              >
+                <PixelArt grid={courseIcon(id)} pixel={3} />
                 <div className={styles.trackEnrollmentInfo}>
                   <div className={styles.trackEnrollmentName}>
                     {meta.label}

@@ -26,7 +26,7 @@
 
 .langBadge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -47,7 +47,7 @@
   border: 1px solid var(--border-hairline);
   background: var(--surface-subtle);
   color: var(--text-secondary);
-  font-size: 0.74rem;
+  font-size: 0.81rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -68,15 +68,14 @@
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.81rem;
+  font-weight: 600;
   cursor: pointer;
   transition: filter 0.15s ease, transform 0.12s ease;
 }
 
 .runBtn:hover:not(:disabled) {
   filter: brightness(1.08);
-  transform: translateY(-1px);
 }
 
 .runBtn:disabled {
@@ -103,7 +102,7 @@
   outline: none;
   resize: none;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   line-height: 1.55;
   color: #e6edf3;
   tab-size: 4;
@@ -140,7 +139,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
 }
 
@@ -161,7 +160,7 @@
   border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
   transition: filter 0.15s ease, transform 0.12s ease;
@@ -169,7 +168,6 @@
 
 .reviewBtn:hover:not(:disabled) {
   filter: brightness(1.1);
-  transform: translateY(-0.5px);
 }
 
 .reviewBtn:disabled {
@@ -183,7 +181,7 @@
   padding: 10px 12px;
   overflow: auto;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.81rem;
   line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;

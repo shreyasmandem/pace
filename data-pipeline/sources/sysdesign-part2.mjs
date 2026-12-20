@@ -38,7 +38,7 @@ All writes go to the **Leader**; followers pull the replication log and apply ch
         ddiaRef: 'DDIA Ch. 5: Problems with Replication Lag',
         links: {
           youtube: 'https://www.youtube.com/watch?v=Y29yuEoBmjM',
-          article: 'https://www.hellointerview.com/learn/system-design/patterns/scaling-reads',
+          article: 'https://www.allthingsdistributed.com/2008/12/eventually_consistent.html',
           doc: 'https://jepsen.io/consistency',
         },
         studyNote: `## 3 Anomalies Users Hit Under Async Read Replicas (DDIA Ch. 5)
@@ -222,7 +222,7 @@ Suppose cars are sharded by \`car_id\`, and users search \`WHERE color = 'red'\`
         ddiaRef: 'DDIA Ch. 7: Write Skew, Phantoms & Serializability',
         links: {
           youtube: 'https://www.youtube.com/watch?v=eym48yrObhY',
-          article: 'https://www.hellointerview.com/learn/system-design/patterns/dealing-with-contention',
+          article: 'https://wiki.postgresql.org/wiki/SSI',
           doc: 'https://www.youtube.com/watch?v=4TAKYRzm_dA',
         },
         studyNote: `## Write Skew: The Bug Snapshot Isolation Misses! (DDIA Ch. 7)
@@ -361,7 +361,7 @@ Every node is **Leader**, **Follower**, or **Candidate** in monotonically increa
         ddiaRef: 'DDIA Ch. 9: Membership and Coordination Services',
         links: {
           youtube: 'https://www.youtube.com/watch?v=F06tdYgcz_A',
-          article: 'https://www.hellointerview.com/learn/system-design/deep-dives/zookeeper',
+          article: 'https://zookeeper.apache.org/doc/r3.9.4/recipes.html',
           doc: 'https://www.usenix.org/legacy/event/usenix10/tech/full_papers/Hunt.pdf',
         },
         studyNote: `## What ZooKeeper / etcd Actually Do (And Don't Do!)
@@ -436,7 +436,7 @@ Do **NOT** use ZooKeeper/etcd to store gigabytes of application data — they ar
         ddiaRef: 'DDIA Ch. 11: Keeping Systems in Sync — Change Data Capture',
         links: {
           youtube: 'https://www.youtube.com/watch?v=rizhPxLuIlM',
-          article: 'https://www.hellointerview.com/learn/system-design/deep-dives/change-data-capture',
+          article: 'https://debezium.io/blog/2019/02/19/reliable-microservices-data-exchange-with-the-outbox-pattern/',
           doc: 'https://microservices.io/patterns/data/transactional-outbox.html',
         },
         studyNote: `## The Dual-Write Bug (Huge Interview Differentiator!)
@@ -467,7 +467,7 @@ flowchart LR
         difficulty: 'Medium',
         ddiaRef: 'DDIA Ch. 11: Event Sourcing & State, Streams, and Immutability',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=rJHTK2TfZ1I',
+          youtube: 'https://www.youtube.com/watch?v=ID-_ic1fLkY',
           article: 'https://martinfowler.com/bliki/CQRS.html',
           doc: 'https://martinfowler.com/eaaDev/EventSourcing.html',
         },
@@ -507,7 +507,7 @@ flowchart LR
         ddiaRef: 'DDIA Ch. 11: Processing Streams — Reasoning About Time, Windows & Fault Tolerance',
         links: {
           youtube: 'https://www.youtube.com/watch?v=JDtf4drFTNo',
-          article: 'https://www.hellointerview.com/learn/system-design/deep-dives/flink',
+          article: 'https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/',
           doc: 'https://www.youtube.com/watch?v=XFAx53P9NWE',
         },
         studyNote: `## Processing Unbounded Real-Time Data (DDIA Ch. 11)
@@ -533,7 +533,7 @@ Essential for **Ad Click Aggregator, Fraud Detection, Uber Surge Pricing, and Re
         links: {
           youtube: 'https://www.youtube.com/watch?v=GT9k8OSjzX8',
           article: 'https://www.hellointerview.com/learn/system-design/deep-dives/temporal',
-          doc: 'https://www.hellointerview.com/learn/system-design/patterns/multi-step-processes',
+          doc: 'https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/',
         },
         studyNote: `## Handling Long-Running & Multi-Step Workflows
 When a job takes minutes or days (video transcoding DAG, payment settlement, ride lifecycle, approval flows), naive HTTP calls or cron loops lose state on server crashes.

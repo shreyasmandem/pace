@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, type CSSProperties } from 'react';
 import { todayDateKey } from '../lib/date';
 import { useDayKey } from '../lib/useDayKey';
 import { createPortal } from 'react-dom';
@@ -41,6 +41,10 @@ import {
   type LeaderboardError,
 } from '../lib/leaderboard';
 import { isPaceAdmin, isGhostModeEnabled } from '../lib/admin';
+import { GHOST, courseIcon } from '../lib/sprites';
+import { trackPointer } from '../lib/trackPointer';
+import PixelArt from '../components/pixel/PixelArt';
+import RankArt from '../components/pixel/RankArt';
 import Lane from '../components/Lane';
 import InteractiveHeatmap from '../components/InteractiveHeatmap';
 import AchievementBadges from '../components/AchievementBadges';
@@ -277,7 +281,8 @@ export default function Stats() {
 
       {/* Metrics Overview Strip */}
       <section className={styles.metricsGrid}>
-        <div className={styles.metricCard} onClick={() => setViewMode('progress')}>
+        <div className={`${styles.metricCard} glow`}
+          onPointerMove={trackPointer} onClick={() => setViewMode('progress')}>
           <div className={styles.metricTop}>
             <span>Total Solved</span>
             <CheckCircle2 size={15} color="var(--difficulty-easy)" />
@@ -290,7 +295,8 @@ export default function Stats() {
           </span>
         </div>
 
-        <div className={styles.metricCard} onClick={() => setViewMode('progress')}>
+        <div className={`${styles.metricCard} glow`}
+          onPointerMove={trackPointer} onClick={() => setViewMode('progress')}>
           <div className={styles.metricTop}>
             <span>Active Streak</span>
             <Flame
@@ -299,7 +305,7 @@ export default function Stats() {
             />
           </div>
           <span className={styles.metricValue}>
-            <CountUp value={streak} /> <span style={{ fontSize: '1rem' }}>{streak === 1 ? 'day' : 'days'}</span>
+            <CountUp value={streak} /> <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem' }}>{streak === 1 ? 'day' : 'days'}</span>
           </span>
           <span className={styles.metricSub}>
             {solvedToday
@@ -310,19 +316,21 @@ export default function Stats() {
           </span>
         </div>
 
-        <div className={styles.metricCard} onClick={() => setViewMode('progress')}>
+        <div className={`${styles.metricCard} glow`}
+          onPointerMove={trackPointer} onClick={() => setViewMode('progress')}>
           <div className={styles.metricTop}>
             <span>All-Time Longest</span>
-            <Zap size={15} color="#f0b429" />
+            <Zap size={15} color="var(--gold)" />
           </div>
           <span className={styles.metricValue}>
-            <CountUp value={maxStreak} /> <span style={{ fontSize: '1rem' }}>{maxStreak === 1 ? 'day' : 'days'}</span>
+            <CountUp value={maxStreak} /> <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem' }}>{maxStreak === 1 ? 'day' : 'days'}</span>
           </span>
           <span className={styles.metricSub}>Your personal record run</span>
         </div>
 
         <div
-          className={styles.metricCard}
+          className={`${styles.metricCard} glow`}
+          onPointerMove={trackPointer}
           onClick={() => setViewMode('leaderboard')}
           title="Click to view full Leaderboard"
         >
@@ -344,13 +352,7 @@ export default function Stats() {
         <section className={styles.progressLeaderboardCard}>
           <div className={styles.plLeft}>
             <div className={styles.plRankMedal}>
-              {userRank && userRank <= 3
-                ? userRank === 1
-                  ? '👑'
-                  : userRank === 2
-                  ? '🥈'
-                  : '🥉'
-                : '🏆'}
+              <RankArt rank={userRank} pixel={3} />
             </div>
             <div className={styles.plInfo}>
               <div className={styles.plTitleRow}>
@@ -360,7 +362,7 @@ export default function Stats() {
                 </span>
                 <span
                   style={{
-                    fontSize: '0.75rem',
+                    fontSize: '0.82rem',
                     fontWeight: 600,
                     color: userTier.color,
                   }}
@@ -521,7 +523,9 @@ service cloud.firestore {
                 className={`${styles.podiumCard} ${styles.podium2}`}
                 onClick={() => setInspectEntry(podiumTop3[1])}
               >
-                <div className={styles.podiumCrown}>🥈</div>
+                <div className={styles.podiumCrown}>
+                  <RankArt rank={2} pixel={3} />
+                </div>
                 <div className={styles.avatarWrap}>
                   <Avatar
                     src={podiumTop3[1].photoURL}
@@ -558,7 +562,9 @@ service cloud.firestore {
                 className={`${styles.podiumCard} ${styles.podium1}`}
                 onClick={() => setInspectEntry(podiumTop3[0])}
               >
-                <div className={styles.podiumCrown}>👑</div>
+                <div className={styles.podiumCrown}>
+                  <RankArt rank={1} pixel={3} />
+                </div>
                 <div className={styles.avatarWrap}>
                   <Avatar
                     src={podiumTop3[0].photoURL}
@@ -595,7 +601,9 @@ service cloud.firestore {
                 className={`${styles.podiumCard} ${styles.podium3}`}
                 onClick={() => setInspectEntry(podiumTop3[2])}
               >
-                <div className={styles.podiumCrown}>🥉</div>
+                <div className={styles.podiumCrown}>
+                  <RankArt rank={3} pixel={3} />
+                </div>
                 <div className={styles.avatarWrap}>
                   <Avatar
                     src={podiumTop3[2].photoURL}
@@ -685,7 +693,7 @@ service cloud.firestore {
                 >
                   <span className={styles.rankBadge}>
                     {entry.rank && entry.rank <= 3 ? (
-                      entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : '🥉'
+                      <RankArt rank={entry.rank} />
                     ) : (
                       `#${entry.rank}`
                     )}
@@ -743,9 +751,9 @@ service cloud.firestore {
               <div className={styles.personalRankIcon}>
                 {user ? (
                   isPaceAdmin(user) && ghostMode ? (
-                    '👻'
+                    <PixelArt grid={GHOST} pixel={2} />
                   ) : userRank && userRank <= 3 ? (
-                    userRank === 1 ? '👑' : userRank === 2 ? '🥈' : '🥉'
+                    <RankArt rank={userRank} />
                   ) : (
                     <Medal size={20} color="var(--accent)" />
                   )
@@ -809,7 +817,7 @@ service cloud.firestore {
         <section className={styles.diffSection}>
           <div className={styles.diffHeader}>
             <span className={styles.diffTitle}>Curriculum Mastery by Difficulty</span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-tertiary)' }}>
               {registeredTracks.length > 0
                 ? `Across your ${registeredTracks.length} registered track${registeredTracks.length > 1 ? 's' : ''}`
                 : 'No tracks registered'}
@@ -829,13 +837,8 @@ service cloud.firestore {
                   {diffBreakdown.easy.solved}/{diffBreakdown.easy.total}
                 </span>
               </div>
-              <div className={styles.diffBarTrack}>
-                <div
-                  className={`${styles.diffBarFill} ${styles.easyFill}`}
-                  style={{ width: `${diffBreakdown.easy.pct}%` }}
-                />
-              </div>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-tertiary)' }}>
+              <Lane percent={diffBreakdown.easy.pct} color="var(--difficulty-easy)" />
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>
                 {diffBreakdown.easy.pct}% completed
               </span>
             </div>
@@ -852,13 +855,8 @@ service cloud.firestore {
                   {diffBreakdown.medium.solved}/{diffBreakdown.medium.total}
                 </span>
               </div>
-              <div className={styles.diffBarTrack}>
-                <div
-                  className={`${styles.diffBarFill} ${styles.mediumFill}`}
-                  style={{ width: `${diffBreakdown.medium.pct}%` }}
-                />
-              </div>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-tertiary)' }}>
+              <Lane percent={diffBreakdown.medium.pct} color="var(--difficulty-medium)" />
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>
                 {diffBreakdown.medium.pct}% completed
               </span>
             </div>
@@ -875,13 +873,8 @@ service cloud.firestore {
                   {diffBreakdown.hard.solved}/{diffBreakdown.hard.total}
                 </span>
               </div>
-              <div className={styles.diffBarTrack}>
-                <div
-                  className={`${styles.diffBarFill} ${styles.hardFill}`}
-                  style={{ width: `${diffBreakdown.hard.pct}%` }}
-                />
-              </div>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-tertiary)' }}>
+              <Lane percent={diffBreakdown.hard.pct} color="var(--difficulty-hard)" />
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>
                 {diffBreakdown.hard.pct}% completed
               </span>
             </div>
@@ -917,23 +910,18 @@ service cloud.firestore {
             </div>
             <Link to="/planner?smart=weakness" className={styles.weaknessPlanBtn}>
               <Sparkles size={13} />
-              <span>Auto-Plan Weak Topics →</span>
+              <span>Put weak topics first in my plan</span>
             </Link>
           </div>
 
           <div className={styles.radarHeroCard}>
             <div className={styles.scoreGaugeWrap}>
-              <div
-                className={styles.scoreGauge}
-                style={{
-                  background: `conic-gradient(var(--accent) ${readiness.overallScore * 3.6}deg, var(--surface-hover) 0deg)`,
-                }}
-              >
-                <div className={styles.scoreGaugeInner}>
-                  <span className={`${styles.scoreNum} numeric`}>{readiness.overallScore}</span>
-                  <span className={styles.scoreOutOf}>/ 100</span>
-                </div>
-              </div>
+              <span className={styles.scoreLine}>
+                <span className={`${styles.scoreNum} numeric`}>
+                  <CountUp value={readiness.overallScore} />
+                </span>
+                <span className={styles.scoreOutOf}>/ 100</span>
+              </span>
               <span className={styles.scoreLabel}>{readiness.label}</span>
             </div>
 
@@ -951,12 +939,7 @@ service cloud.firestore {
                     </span>
                     <span className={`${styles.pillarVal} mono`}>{p.val}%</span>
                   </div>
-                  <div className={styles.diffBarTrack}>
-                    <div
-                      className={styles.pillarFill}
-                      style={{ width: `${p.val}%` }}
-                    />
-                  </div>
+                  <Lane percent={p.val} />
                 </div>
               ))}
             </div>
@@ -1167,7 +1150,7 @@ service cloud.firestore {
         <section className={styles.trackBlock}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-3)' }}>
             <h2 className={styles.blockTitle} style={{ margin: 0 }}>Registered Track Completion</h2>
-            <Link to="/settings" style={{ fontSize: '0.78rem', color: 'var(--accent)', textDecoration: 'none' }}>
+            <Link to="/settings" style={{ fontSize: '0.85rem', color: 'var(--accent)', textDecoration: 'none' }}>
               Manage Tracks →
             </Link>
           </div>
@@ -1193,6 +1176,9 @@ service cloud.firestore {
                     className={styles.trackRow}
                     title={`Open ${meta.label}`}
                   >
+                    <span className={styles.trackIcon} data-tint style={{ '--tint': meta.accent } as CSSProperties}>
+                      <PixelArt grid={courseIcon(id)} pixel={2} />
+                    </span>
                     <span className={styles.trackName}>{meta.shortLabel}</span>
                     <div className={styles.trackLaneWrap}>
                       <Lane percent={stat.percent} color={meta.accent} />
@@ -1201,7 +1187,7 @@ service cloud.firestore {
                       {stat.solved}/{stat.total}
                     </span>
                     <span
-                      style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}
+                      style={{ fontSize: '0.82rem', color: 'var(--text-tertiary)' }}
                     >
                       {Math.round(stat.percent)}%
                     </span>

@@ -16,6 +16,8 @@ import {
   getFriendlyAuthError,
 } from '../lib/firebase';
 import Avatar from '../components/Avatar';
+import Landscape from '../components/pixel/Landscape';
+import Runner from '../components/pixel/Runner';
 import styles from './AuthPage.module.css';
 
 interface AuthPageProps {
@@ -38,6 +40,12 @@ export default function AuthPage({}: AuthPageProps) {
     return (
       <div className={styles.page}>
         <div className={styles.authCard}>
+          <div className={styles.scene}>
+            <Landscape pixel={3} />
+            <div className={styles.path}>
+              <Runner percent={100} />
+            </div>
+          </div>
           <div className={styles.brandHeader}>
             <img src="/pace-mark.png" alt="Pace" className={styles.mark} />
             <h1 className={styles.title}>You are signed in</h1>
@@ -104,6 +112,12 @@ export default function AuthPage({}: AuthPageProps) {
   return (
     <div className={styles.page}>
       <div className={styles.authCard}>
+        <div className={styles.scene}>
+          <Landscape pixel={3} />
+          <div className={styles.path}>
+            <Runner percent={50} />
+          </div>
+        </div>
         <div className={styles.brandHeader}>
           <img src="/pace-mark.png" alt="Pace" className={styles.mark} />
           <h1 className={styles.title}>Sign in to Pace</h1>
@@ -127,11 +141,6 @@ export default function AuthPage({}: AuthPageProps) {
               className={styles.googleBtn}
               onClick={handleGoogleAuth}
               disabled={loading}
-              style={{
-                height: '46px',
-                fontSize: '0.92rem',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
-              }}
             >
               <svg className={styles.googleIcon} viewBox="0 0 24 24" style={{ width: '20px', height: '20px' }}>
                 <path

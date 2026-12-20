@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { X, Check, Compass, ArrowRight, Trash2 } from 'lucide-react';
+import { X, Check, ArrowRight, Trash2 } from 'lucide-react';
 import { TRACK_META, getTrack, getAllProblems } from '../data';
 import { useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore } from '../state/store';
@@ -9,6 +9,7 @@ import { acquireBodyScrollLock } from '../lib/bodyScrollLock';
 import type { TrackId } from '../types';
 import ConfirmDialog from './ConfirmDialog';
 import Lane from './Lane';
+import CourseIcon from './pixel/CourseIcon';
 import styles from './TrackEnrollModal.module.css';
 
 interface TrackEnrollModalProps {
@@ -62,9 +63,6 @@ export default function TrackEnrollModal({ isOpen, onClose }: TrackEnrollModalPr
         {/* Header */}
         <div className={styles.header}>
           <div className={styles.headerLeft}>
-            <div className={styles.headerIconWrapper}>
-              <Compass size={20} />
-            </div>
             <div>
               <div className={styles.headerTitleRow}>
                 <h3 className={styles.title}>Explore Tracks</h3>
@@ -105,26 +103,21 @@ export default function TrackEnrollModal({ isOpen, onClose }: TrackEnrollModalPr
               <div
                 key={id}
                 className={`${styles.trackCard} ${isEnrolled ? styles.trackCardEnrolled : ''}`}
+                data-tint
+                style={{ '--tint': meta.accent } as CSSProperties}
               >
                 <div className={styles.trackCardTop}>
+                  <CourseIcon trackId={id} pixel={2} />
                   <div className={styles.trackCardInfo}>
                     <div className={styles.trackNameRow}>
-                      <span
-                        className={styles.trackTag}
-                        style={{
-                          background: `color-mix(in srgb, ${meta.accent} 14%, transparent)`,
-                          color: meta.accent,
-                          border: `1px solid color-mix(in srgb, ${meta.accent} 34%, transparent)`,
-                        }}
-                      >
-                        {meta.shortLabel}
-                      </span>
                       <span className={styles.trackName}>{meta.label}</span>
                     </div>
 
                     <p className={styles.trackSubtitle}>{meta.subtitle}</p>
 
                     <div className={styles.trackMetaRow}>
+                      <span className={styles.trackMetaItem}>{meta.shortLabel}</span>
+                      <span className={styles.trackDotDivider}>•</span>
                       <span className={styles.trackMetaItem}>{total} problems</span>
                       <span className={styles.trackDotDivider}>•</span>
                       <span className={styles.trackMetaItem}>Source: {meta.source}</span>

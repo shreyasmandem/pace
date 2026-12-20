@@ -1,6 +1,7 @@
-import { forwardRef, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { forwardRef, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { noteUserSolveIntent } from '../lib/celebrate';
+import { plainTitle } from '../lib/studyPlan';
 import { Bookmark, Check, RotateCw, Sparkles } from 'lucide-react';
 import type { ConfidenceRating, Problem } from '../types';
 import { usePaceStore } from '../state/store';
@@ -13,6 +14,7 @@ import {
 import { useCourseraMode } from '../hooks/useCourseraMode';
 import { getAdminCourseraForProblem } from '../data/adminCoursera';
 import ResourceLinks from './ResourceLinks';
+import { SolveBurst, SolveSweep } from './SolveBurst';
 import styles from './ProblemRow.module.css';
 
 interface ProblemRowProps {
@@ -149,6 +151,7 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
 
   return (
     <div ref={ref} className={`${styles.row} ${highlighted ? styles.highlighted : ''}`}>
+      {solved && burstKey > 0 && <SolveSweep key={burstKey} />}
       <button
         className={`${styles.checkbox} ${solved ? styles.checked : ''}`}
         onClick={handleToggle}
@@ -156,13 +159,7 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
         aria-label={solved ? `Mark ${problem.title} as not solved` : `Mark ${problem.title} as solved`}
       >
         {solved && <Check size={12} strokeWidth={3} className={burstKey > 0 ? styles.checkDraw : undefined} />}
-        {solved && burstKey > 0 && (
-          <span key={burstKey} className={styles.burst} aria-hidden="true">
-            {Array.from({ length: 8 }, (_, i) => (
-              <span key={i} style={{ '--ray': `${i * 45}deg` } as CSSProperties} />
-            ))}
-          </span>
-        )}
+        {solved && burstKey > 0 && <SolveBurst key={burstKey} />}
       </button>
 
       <span className={`${styles.index} mono`}>{String(index + 1).padStart(2, '0')}</span>
@@ -174,13 +171,13 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
             target="_blank"
             rel="noopener noreferrer"
             className={`${styles.titleLink} ${solved ? styles.titleSolved : ''}`}
-            title={problem.title}
+            title={plainTitle(problem.title)}
           >
-            {problem.title}
+            {plainTitle(problem.title)}
           </a>
         ) : (
-          <span className={`${styles.titleLink} ${solved ? styles.titleSolved : ''}`} title={problem.title}>
-            {problem.title}
+          <span className={`${styles.titleLink} ${solved ? styles.titleSolved : ''}`} title={plainTitle(problem.title)}>
+            {plainTitle(problem.title)}
           </span>
         )}
 

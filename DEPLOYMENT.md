@@ -64,16 +64,23 @@ both `.env.local` and the values in Vercel → Settings → Environment
 Variables, then trigger a redeploy (env var changes don't apply
 retroactively to old builds).
 
-### Pacer tutor key (known tradeoff)
+### Pacer tutor key (server only)
 
-The Pacer tutor calls Groq directly from the browser (`src/lib/groq.ts`). It
-uses `VITE_GROQ_API_KEY` if set, and otherwise falls back to a key embedded in
-the source with light obfuscation. The owner chose this deliberately to keep
-the tutor working without server setup. Anyone can extract that key from the
-public repo or the site bundle, so treat it as public: keep its Groq spend
-limits tight, and rotate it if abuse shows up. The safer design is a Vercel
-function that holds the key server-side. It was built once and reverted in git
-history (commit `12064fd`), so it can be restored from there.
+The Pacer tutor runs through a Vercel function, `api/pacer.ts`. It reads
+`GROQ_API_KEY` from the server environment, builds the prompts there, caps
+message sizes and rate-limits requests. The browser never receives the key.
+
+Set it once in Vercel → Settings → Environment Variables as `GROQ_API_KEY`
+(**no** `VITE_` prefix, which would put it back in the bundle), then redeploy.
+For local dev, add the same name to `.env.local`; Vite serves the function at
+`/api/pacer`. Without the variable the tutor shows a "not set up" message and
+the rest of the app works normally.
+
+Rate limits are counted per warm function instance, so they are best effort.
+Keep a spend limit on the Groq account as the hard ceiling.
+
+Versions of this repo before December 2026 shipped a Groq key in the client
+source. That key is public (it is still in git history) and must stay revoked.
 
 The prompt and reply cleanup live in `src/lib/tutorPrompt.ts`.
 

@@ -15,6 +15,9 @@ import { COMPANIES, fetchCompanyProblems, getCompanyMeta } from '../data';
 import { usePaceStore } from '../state/store';
 import type { CompanyProblem, Problem } from '../types';
 import Lane from '../components/Lane';
+import CountUp from '../components/CountUp';
+import Runner from '../components/pixel/Runner';
+import { SolveBurst, SolveSweep } from '../components/SolveBurst';
 import AITutorDrawer from '../components/AITutorDrawer';
 import ConfirmDialog from '../components/ConfirmDialog';
 import ResourceLinks from '../components/ResourceLinks';
@@ -87,6 +90,7 @@ export default function CompanySheet() {
   // Store
   const progress = usePaceStore((s) => s.progress);
   const toggleProblem = usePaceStore((s) => s.toggleProblem);
+  const [justSolved, setJustSolved] = useState<string | null>(null);
   const notes = usePaceStore((s) => s.notes);
   const bookmarks = usePaceStore((s) => s.bookmarks);
   const toggleBookmark = usePaceStore((s) => s.toggleBookmark);
@@ -356,12 +360,17 @@ export default function CompanySheet() {
           )}
         </div>
 
-        <div className={styles.heroStat}>
-          <span className={`${styles.heroFigure} numeric`}>{Math.round(stats.percent)}%</span>
+      </header>
+
+      <section className={styles.progress} aria-label="Progress">
+        <div className={styles.progressTop}>
+          <span className={`${styles.heroFigure} numeric`}>
+            <CountUp value={Math.round(stats.percent)} />
+            <span className="pct">%</span>
+          </span>
           <span className={styles.heroFraction}>
             <span className="numeric">{stats.solved}</span> of <span className="numeric">{stats.total}</span> solved
           </span>
-          <Lane percent={stats.percent} color="var(--accent)" size="lg" />
           <div className={styles.difficultyBreakdown}>
             <span className={styles.diffEasy}>
               Easy <span className="mono">{stats.easy.solved}/{stats.easy.total}</span>
@@ -374,7 +383,11 @@ export default function CompanySheet() {
             </span>
           </div>
         </div>
-      </header>
+        <div className={styles.path}>
+          <Runner key={currentCompanyId} percent={stats.percent} />
+        </div>
+        <Lane percent={stats.percent} size="lg" />
+      </section>
 
       {/* Filter Toolbar */}
       <div className={styles.toolbar}>
@@ -484,17 +497,22 @@ export default function CompanySheet() {
 
             return (
               <div key={p.id} className={styles.row}>
+                {solved && justSolved === p.id && <SolveSweep />}
                 {/* Checkbox */}
                 <button
                   className={`${styles.checkbox} ${solved ? styles.checked : ''}`}
                   onClick={() => {
-                    if (!solved) noteUserSolveIntent(p.id);
+                    if (!solved) {
+                      noteUserSolveIntent(p.id);
+                      setJustSolved(p.id);
+                    }
                     toggleProblem(p.id);
                   }}
                   aria-pressed={solved}
                   aria-label={solved ? `Mark ${p.title} as unsolved` : `Mark ${p.title} as solved`}
                 >
                   {solved && <Check size={12} strokeWidth={3} />}
+                  {solved && justSolved === p.id && <SolveBurst />}
                 </button>
 
                 {/* Index */}

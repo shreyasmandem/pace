@@ -39,7 +39,7 @@ Unlike backend HLD, ML/AI interviews grade **problem framing, metric alignment, 
         difficulty: 'Easy',
         sourceRef: 'Designing ML Systems Ch. 6 · Stanford CS229',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=GlYgs6v2YfU',
+          youtube: 'https://www.youtube.com/watch?v=A9SezQlvakw',
           article: 'https://www.hellointerview.com/learn/ml-system-design/in-a-hurry/introduction',
           github: 'https://github.com/khangich/machine-learning-interview',
         },
@@ -158,7 +158,7 @@ Real feeds optimize **competing objectives** (e.g., Click + Watch Time + Share �
         difficulty: 'Easy',
         sourceRef: 'Stanford CS336 · FineWeb / LLaMA 3 Data Pipeline',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=J9gfTLthGVI',
+          youtube: 'https://www.youtube.com/watch?v=06-AZXmwHjo',
           article: 'https://lilianweng.github.io/posts/2024-02-05-human-data-quality/',
           github: 'https://github.com/stanford-cs336/spring2025-lectures',
         },
@@ -622,7 +622,7 @@ Instead of 1 huge dense FFN layer, a **Sparse MoE** layer has \`E\` expert FFNs 
         links: {
           doc: 'https://arxiv.org/abs/2412.19437',
           article: 'https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison',
-          youtube: 'https://www.youtube.com/watch?v=Mn_9W1nCFLo',
+          youtube: 'https://www.youtube.com/watch?v=0VLAoVGf_74',
         },
         studyNote: `## Why DeepSeek-V3 Became a Must-Know AI Lab Interview Paper!
 Three systems + modeling co-design breakthroughs that slashed training & serving costs by ~5×–10×:

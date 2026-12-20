@@ -1,0 +1,59 @@
+.burst {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.burst span {
+  position: absolute;
+  left: calc(50% - 2px);
+  top: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  opacity: 0;
+  animation: pixelFly 0.55s steps(9) both;
+}
+
+.burst span:nth-child(even) {
+  background: var(--accent-strong);
+}
+
+@keyframes pixelFly {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+.sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 30%, transparent), transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  animation: sweep 0.8s var(--easing) both;
+}
+
+@keyframes sweep {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+  55% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0);
+  }
+}

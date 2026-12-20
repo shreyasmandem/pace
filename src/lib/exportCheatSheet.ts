@@ -327,7 +327,7 @@ export function printRevisionPdf(scope: CheatSheetScope, state: RevisionStoreSli
       padding: 16px;
     }
     header {
-      border-bottom: 2px solid #d9560a;
+      border-bottom: 2px solid #b07a00;
       padding-bottom: 10px;
       margin-bottom: 18px;
     }
@@ -352,9 +352,9 @@ export function printRevisionPdf(scope: CheatSheetScope, state: RevisionStoreSli
     table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9pt; }
     th, td { border: 1px solid #d8d8de; padding: 5px 7px; text-align: left; vertical-align: top; }
     th { background: #f4f2ec; font-weight: 600; }
-    .personal { margin-top: 8px; padding: 8px 10px; background: #fff7f2; border-left: 3px solid #d9560a; border-radius: 4px; }
+    .personal { margin-top: 8px; padding: 8px 10px; background: #fff9e8; border-left: 3px solid #b07a00; border-radius: 4px; }
     .printBar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
-    .printBar button { padding: 6px 14px; border-radius: 6px; border: none; background: #d9560a; color: #fff; font-weight: 600; cursor: pointer; }
+    .printBar button { padding: 6px 14px; border-radius: 6px; border: none; background: #b07a00; color: #fff; font-weight: 600; cursor: pointer; }
     @media print { .printBar { display: none; } body { padding: 0; } }
   </style>
 </head>

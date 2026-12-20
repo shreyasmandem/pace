@@ -198,7 +198,8 @@ export function syncCustomTracksRegistry(customTracks: Record<string, CustomTrac
       subtitle: ct.subtitle,
       source: `Pacer AI • ${ct.companyName} OA Ready`,
       sourceUrl: `#/company/${ct.companyId}`,
-      accent: ct.accent || 'var(--accent)',
+      // Course pages set --accent from this, so it can't point back at --accent.
+      accent: !ct.accent || ct.accent === 'var(--accent)' ? 'var(--brand)' : ct.accent,
       isCustom: true,
       companyId: ct.companyId,
       companyName: ct.companyName,

@@ -1,8 +1,55 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
-  plugins: [react()],
+/** Serves api/pacer.ts during `vite dev`, so local dev matches the deployed Vercel function. */
+function devPacerApi(env: Record<string, string>): Plugin {
+  return {
+    name: 'dev-pacer-api',
+    apply: 'serve',
+    configureServer(server) {
+      // Assigning undefined to process.env would store the text "undefined".
+      if (env.GROQ_API_KEY) process.env.GROQ_API_KEY ??= env.GROQ_API_KEY;
+      process.env.VITE_FIREBASE_PROJECT_ID ??= env.VITE_FIREBASE_PROJECT_ID;
+
+      server.middlewares.use('/api/pacer', async (req, res) => {
+        try {
+          if (req.method !== 'POST') {
+            res.statusCode = 405;
+            res.end();
+            return;
+          }
+          const { POST } = await server.ssrLoadModule('/api/pacer.ts');
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) chunks.push(chunk as Buffer);
+          const response: Response = await POST(
+            new Request('http://localhost/api/pacer', {
+              method: 'POST',
+              headers: req.headers as Record<string, string>,
+              body: Buffer.concat(chunks),
+            })
+          );
+          res.statusCode = response.status;
+          response.headers.forEach((value, key) => res.setHeader(key, value));
+          const reader = response.body?.getReader();
+          res.on('close', () => reader?.cancel().catch(() => {}));
+          while (reader) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            res.write(value);
+          }
+          res.end();
+        } catch (err) {
+          console.error(err);
+          if (!res.headersSent) res.statusCode = 500;
+          res.end();
+        }
+      });
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), devPacerApi(loadEnv(mode, process.cwd(), ''))],
   build: {
     rollupOptions: {
       output: {
@@ -44,4 +91,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

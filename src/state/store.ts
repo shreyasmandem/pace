@@ -14,9 +14,10 @@ import {
   syncCustomTracksRegistry,
   TRACK_META,
 } from '../data';
-import { addDaysToKey, todayDateKey } from '../lib/date';
+import { todayDateKey } from '../lib/date';
 import { streakInfo } from '../lib/streak';
 import { scheduleReview } from '../lib/spacedRepetition';
+import { cleanGoal, type StudyGoal } from '../lib/studyPlan';
 
 export type Theme = 'light' | 'dark' | 'system';
 
@@ -29,6 +30,17 @@ export type TutorLanguage =
   | 'go'
   | 'rust'
   | 'neutral';
+
+/**
+ * Pace became a dark-first design in version 2. Before that 'system' was the default, so it
+ * rarely meant someone had chosen it: move those to dark once, and leave real choices alone.
+ */
+const LOOK_VERSION = 2;
+
+function restoreTheme(saved: any, fallback: Theme): Theme {
+  if (saved?.theme === 'system' && saved.lookVersion !== LOOK_VERSION) return 'dark';
+  return saved?.theme ?? fallback;
+}
 
 function todayISO(): string {
   return todayDateKey();
@@ -55,6 +67,23 @@ function sanitizeRegisteredTracks(
     }
   }
   return out;
+}
+
+function dropUnfinishedPlanned(
+  planner: Record<string, PlanItem[]>,
+  day: string,
+  progress: Record<string, boolean>
+): void {
+  if (!planner[day]) return;
+  const rest = planner[day].filter((it) => !it.auto || it.completed || (it.problemId && progress[it.problemId]));
+  if (rest.length > 0) planner[day] = rest;
+  else delete planner[day];
+}
+
+function dropTrackFromGoal(goal: StudyGoal | null, trackId: TrackId): StudyGoal | null {
+  if (!goal?.trackIds.includes(trackId)) return goal;
+  const trackIds = goal.trackIds.filter((id) => id !== trackId);
+  return trackIds.length > 0 ? { ...goal, trackIds, updatedAt: Date.now() } : null;
 }
 
 export interface ChatMessage {
@@ -85,10 +114,14 @@ export interface PlanItem {
     doc?: string | null;
   };
   completed?: boolean;
+  /** Put there by the study plan rather than by hand, so the plan may replace it. */
+  auto?: boolean;
+  minutes?: number;
 }
 
 interface PaceState {
   theme: Theme;
+  lookVersion: number;
   setTheme: (t: Theme) => void;
 
   tutorLanguage: TutorLanguage;
@@ -135,8 +168,14 @@ interface PaceState {
   removeFromPlan: (date: string, itemId: string) => void;
   togglePlanItem: (date: string, itemId: string) => void;
   movePlanItem: (fromDay: string, toDay: string, itemId: string) => void;
-  clearDayPlan: (date: string) => void;
-  autoGeneratePlan: (trackId: TrackId, startDate: string, daysCount: number, problemsPerDay: number) => void;
+  clearUpcomingPlan: () => void;
+
+  studyGoal: StudyGoal | null;
+  /** Saves the goal. Today's unfinished planned items are dropped so the day fills again from it. */
+  setStudyGoal: (goal: StudyGoal | null) => void;
+  /** Takes one problem out of the plan without reshuffling the rest of today. */
+  skipInPlan: (problemId: string) => void;
+  fillPlanDay: (date: string, items: Omit<PlanItem, 'id'>[], carriedIds: string[]) => void;
 
   registeredTracks: TrackId[];
   registerTrack: (trackId: TrackId) => void;
@@ -176,7 +215,8 @@ const shouldResetProgressOnLoad = checkAndPerformGlobalReset();
 export const usePaceStore = create<PaceState>()(
   persist(
     (set, get) => ({
-      theme: 'system',
+      theme: 'dark',
+      lookVersion: LOOK_VERSION,
       setTheme: (theme) => set({ theme }),
 
       tutorLanguage: 'python',
@@ -251,6 +291,7 @@ export const usePaceStore = create<PaceState>()(
           return {
             registeredTracks: nextRegistered,
             customTracks,
+            studyGoal: dropTrackFromGoal(state.studyGoal, trackId),
             progress,
             notes,
             bookmarks,
@@ -295,6 +336,7 @@ export const usePaceStore = create<PaceState>()(
             customTracks,
             registeredTracks: nextRegistered,
             planner,
+            studyGoal: dropTrackFromGoal(state.studyGoal, trackId),
           };
         }),
       renameCustomTrack: (trackId, newTitle) =>
@@ -513,6 +555,9 @@ export const usePaceStore = create<PaceState>()(
               delete progress[target.problemId];
               log[day] = (log[day] || 0) - 1;
               if (log[day] <= 0) delete log[day];
+              const reviews = { ...(state.reviews || {}) };
+              delete reviews[target.problemId];
+              return { planner, progress, reviews, solveLog: log };
             }
             return { planner, progress, solveLog: log };
           }
@@ -531,59 +576,58 @@ export const usePaceStore = create<PaceState>()(
           if (planner[fromDay].length === 0) delete planner[fromDay];
 
           const targetList = planner[toDay] || [];
-          planner[toDay] = [...targetList, { ...item, date: toDay }];
+          // The student chose this day, so from here on it is their item and the plan leaves it alone.
+          planner[toDay] = [...targetList, { ...item, date: toDay, auto: false }];
           return { planner };
         }),
 
-      clearDayPlan: (date) =>
+      clearUpcomingPlan: () =>
         set((state) => {
+          const today = todayISO();
+          const planner: Record<string, PlanItem[]> = {};
+          for (const [day, items] of Object.entries(state.planner || {})) {
+            const kept = day < today ? items : items.filter((it) => it.completed);
+            if (kept.length > 0) planner[day] = kept;
+          }
+          return { planner };
+        }),
+
+      studyGoal: null,
+      setStudyGoal: (goal) =>
+        set((state) => {
+          const today = todayISO();
           const planner = { ...(state.planner || {}) };
-          delete planner[date];
-          return { planner };
+          dropUnfinishedPlanned(planner, today, state.progress);
+          return { planner, studyGoal: goal && { ...goal, filledOn: null, updatedAt: Date.now() } };
         }),
-
-      autoGeneratePlan: (trackId, startDate, daysCount, problemsPerDay) =>
+      skipInPlan: (problemId) =>
         set((state) => {
-          const track = getTrack(trackId);
-          if (!track) return state;
-
-          const unsolved: Array<{ problem: any; topicTitle: string }> = [];
-          for (const group of track.groups) {
-            for (const p of group.problems) {
-              if (!state.progress[p.id]) {
-                unsolved.push({ problem: p, topicTitle: group.title });
-              }
+          if (!state.studyGoal) return state;
+          const skipped = [...new Set([...state.studyGoal.skipped, problemId])];
+          const planner: Record<string, PlanItem[]> = {};
+          for (const [day, items] of Object.entries(state.planner || {})) {
+            const rest = items.filter((it) => it.problemId !== problemId || it.completed);
+            if (rest.length > 0) planner[day] = rest;
+          }
+          return { planner, studyGoal: { ...state.studyGoal, skipped, updatedAt: Date.now() } };
+        }),
+      fillPlanDay: (date, items, carriedIds) =>
+        set((state) => {
+          if (!state.studyGoal) return state;
+          const planner = { ...(state.planner || {}) };
+          dropUnfinishedPlanned(planner, date, state.progress);
+          const carried = new Set(carriedIds);
+          if (carried.size > 0) {
+            for (const [day, list] of Object.entries(planner)) {
+              if (day >= date) continue;
+              const rest = list.filter((it) => !carried.has(it.id));
+              if (rest.length > 0) planner[day] = rest;
+              else delete planner[day];
             }
           }
-
-          const planner = { ...(state.planner || {}) };
-
-          let index = 0;
-          for (let dayOffset = 0; dayOffset < daysCount; dayOffset++) {
-            if (index >= unsolved.length) break;
-
-            const dayIso = addDaysToKey(startDate, dayOffset);
-
-            const dailyBatch = unsolved.slice(index, index + problemsPerDay);
-            index += dailyBatch.length;
-
-            const items: PlanItem[] = dailyBatch.map(({ problem, topicTitle }) => ({
-              id: 'plan_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-              date: dayIso,
-              title: problem.title,
-              type: 'problem',
-              trackId,
-              topicTitle,
-              problemId: problem.id,
-              difficulty: problem.difficulty,
-              links: problem.links,
-              completed: false,
-            }));
-
-            planner[dayIso] = [...(planner[dayIso] || []), ...items];
-          }
-
-          return { planner };
+          const added = items.map((it, i) => ({ ...it, id: `plan_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 7)}` }));
+          if (added.length > 0) planner[date] = [...(planner[date] || []), ...added];
+          return { planner, studyGoal: { ...state.studyGoal, filledOn: date, updatedAt: Date.now() } };
         }),
 
       resetTrack: (problemIds) =>
@@ -635,6 +679,7 @@ export const usePaceStore = create<PaceState>()(
           solveLog: {},
           tutorChats: {},
           planner: {},
+          studyGoal: null,
           registeredTracks: [],
           customTracks: {},
         });
@@ -651,6 +696,7 @@ export const usePaceStore = create<PaceState>()(
           solveLog,
           tutorChats,
           planner,
+          studyGoal,
           registeredTracks,
           customTracks,
           tutorLanguage,
@@ -667,6 +713,7 @@ export const usePaceStore = create<PaceState>()(
             solveLog,
             tutorChats: tutorChats || {},
             planner: planner || {},
+            studyGoal: studyGoal || null,
             registeredTracks: registeredTracks || [],
             customTracks: customTracks || {},
             tutorLanguage: tutorLanguage || 'python',
@@ -693,6 +740,7 @@ export const usePaceStore = create<PaceState>()(
             solveLog: isPlainObject(parsed.solveLog) ? parsed.solveLog : {},
             tutorChats: isPlainObject(parsed.tutorChats) ? parsed.tutorChats : {},
             planner: isPlainObject(parsed.planner) ? parsed.planner : {},
+            studyGoal: cleanGoal(parsed.studyGoal),
             registeredTracks: sanitizeRegisteredTracks(
               parsed.registeredTracks,
               importedCustomTracks
@@ -713,6 +761,7 @@ export const usePaceStore = create<PaceState>()(
       name: 'pace-store',
       partialize: (state) => ({
         theme: state.theme,
+        lookVersion: LOOK_VERSION,
         tutorLanguage: state.tutorLanguage || 'python',
         sidebarCollapsed: Boolean(state.sidebarCollapsed),
         progress: state.progress,
@@ -724,6 +773,7 @@ export const usePaceStore = create<PaceState>()(
         codeDrafts: state.codeDrafts || {},
         solveLog: state.solveLog,
         planner: state.planner || {},
+        studyGoal: state.studyGoal || null,
         registeredTracks: state.registeredTracks || [],
         customTracks: state.customTracks || {},
       }),
@@ -732,7 +782,7 @@ export const usePaceStore = create<PaceState>()(
           syncCustomTracksRegistry({});
           return {
             ...currentState,
-            theme: persistedState?.theme ?? currentState.theme,
+            theme: restoreTheme(persistedState, currentState.theme),
             tutorLanguage: persistedState?.tutorLanguage ?? 'python',
             sidebarCollapsed: Boolean(persistedState?.sidebarCollapsed),
             progress: {},
@@ -744,6 +794,7 @@ export const usePaceStore = create<PaceState>()(
             codeDrafts: isPlainObject(persistedState?.codeDrafts) ? persistedState.codeDrafts : {},
             solveLog: {},
             planner: isPlainObject(persistedState?.planner) ? persistedState.planner : {},
+            studyGoal: null,
             registeredTracks: [],
             customTracks: {},
           };
@@ -757,6 +808,8 @@ export const usePaceStore = create<PaceState>()(
         return {
           ...currentState,
           ...(isPlainObject(persistedState) ? persistedState : {}),
+          theme: restoreTheme(persistedState, currentState.theme),
+          lookVersion: LOOK_VERSION,
           tutorLanguage: persistedState?.tutorLanguage ?? 'python',
           progress: isPlainObject(persistedState?.progress) ? persistedState.progress : {},
           notes: isPlainObject(persistedState?.notes) ? persistedState.notes : {},
@@ -767,6 +820,7 @@ export const usePaceStore = create<PaceState>()(
           codeDrafts: isPlainObject(persistedState?.codeDrafts) ? persistedState.codeDrafts : {},
           solveLog: isPlainObject(persistedState?.solveLog) ? persistedState.solveLog : {},
           planner: isPlainObject(persistedState?.planner) ? persistedState.planner : {},
+          studyGoal: cleanGoal(persistedState?.studyGoal),
           sidebarCollapsed: Boolean(persistedState?.sidebarCollapsed),
           registeredTracks: sanitizeRegisteredTracks(
             persistedState?.registeredTracks,

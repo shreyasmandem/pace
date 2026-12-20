@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useDayKey } from '../lib/useDayKey';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
@@ -17,12 +17,24 @@ import { TRACK_META } from '../data';
 import { useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore, currentStreak } from '../state/store';
 import { getDueReviewIds } from '../lib/spacedRepetition';
+import { useToday } from '../hooks/useStudyPlan';
 import { useIsDesktop } from '../hooks/useIsDesktop';
+import { courseIcon } from '../lib/sprites';
+import type { TrackId } from '../types';
 import Lane from './Lane';
+import PixelArt from './pixel/PixelArt';
 import ThemeToggle from './ThemeToggle';
 import AccountButton from './AccountButton';
 import TrackEnrollModal from './TrackEnrollModal';
 import styles from './Sidebar.module.css';
+
+function TrackIcon({ id }: { id: TrackId }) {
+  return (
+    <span className={styles.trackIcon} data-tint style={{ '--tint': TRACK_META[id].accent } as CSSProperties}>
+      <PixelArt grid={courseIcon(id)} pixel={2} />
+    </span>
+  );
+}
 
 export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const [enrollModalOpen, setEnrollModalOpen] = useState(false);
@@ -30,6 +42,8 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
   const stats = useTrackStats();
   const solveLog = usePaceStore((s) => s.solveLog);
   const reviews = usePaceStore((s) => s.reviews || {});
+  const { open, reviewIds } = useToday();
+  const leftToday = open.length + reviewIds.length;
   const dueReviewCount = getDueReviewIds(reviews).length;
   const {
     isAdmin,
@@ -85,7 +99,12 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
           title={isCollapsed ? 'Pace Dashboard' : undefined}
         >
           <img src="/pace-mark.png" alt="Pace" className={styles.mark} />
-          {!isCollapsed && <span className={styles.wordmark}>PACE</span>}
+          {!isCollapsed && (
+            <span className={styles.brandText}>
+              <span className={styles.wordmark}>PACE</span>
+              <span className={styles.version}>V2.0</span>
+            </span>
+          )}
         </NavLink>
 
         {isDesktop && !isCollapsed && (
@@ -134,10 +153,19 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
         <NavLink
           to="/planner"
           className={({ isActive }) => `${styles.utilityLink} ${isActive ? styles.active : ''}`}
-          title={isCollapsed ? 'Roadmap & Planner' : undefined}
+          title={isCollapsed ? 'My plan' : undefined}
         >
           <CalendarDays size={16} />
-          {!isCollapsed && <span>Roadmap &amp; Planner</span>}
+          {!isCollapsed && (
+            <>
+              <span>My plan</span>
+              {leftToday > 0 && (
+                <span className={styles.navBadge} title={`${leftToday} left today`}>
+                  {leftToday}
+                </span>
+              )}
+            </>
+          )}
         </NavLink>
 
         <NavLink
@@ -222,11 +250,7 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
                       }
                       title={titleTooltip}
                     >
-                      <span className={styles.collapsedTrackLabel}>{meta.shortLabel}</span>
-                      <div
-                        className={styles.collapsedTrackDot}
-                        style={{ background: meta.accent }}
-                      />
+                      <TrackIcon id={id} />
                     </NavLink>
                   </li>
                 );
@@ -239,13 +263,16 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
                     className={({ isActive }) => `${styles.trackRow} ${isActive ? styles.active : ''}`}
                     title={titleTooltip}
                   >
-                    <span className={styles.trackTop}>
-                      <span className={styles.trackName}>{meta.shortLabel}</span>
-                      <span className={`${styles.trackFraction} mono`}>
-                        {stat.solved}/{stat.total}
+                    <TrackIcon id={id} />
+                    <span className={styles.trackBody}>
+                      <span className={styles.trackTop}>
+                        <span className={styles.trackName}>{meta.shortLabel}</span>
+                        <span className={`${styles.trackFraction} mono`}>
+                          {stat.solved}/{stat.total}
+                        </span>
                       </span>
+                      <Lane percent={stat.percent} color={meta.accent} size="sm" />
                     </span>
-                    <Lane percent={stat.percent} color={meta.accent} size="sm" />
                   </NavLink>
                 </li>
               );

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronRight, Flag, Minus } from 'lucide-react';
+import { Check, ChevronRight, Minus } from 'lucide-react';
 import { SiCoursera } from 'react-icons/si';
 import type { Problem, TopicGroup } from '../types';
 import { usePaceStore } from '../state/store';
 import { useCourseraMode } from '../hooks/useCourseraMode';
 import { getAdminCourseraForGroup } from '../data/adminCoursera';
+import { FLAG } from '../lib/sprites';
+import PixelArt from './pixel/PixelArt';
 import ProblemRow from './ProblemRow';
 import Lane from './Lane';
 import styles from './TopicSection.module.css';
@@ -100,7 +102,7 @@ export default function TopicSection({
         <ChevronRight size={16} className={`${styles.chevron} ${effectiveOpen ? styles.chevronOpen : ''}`} />
         <span className={styles.topicIndex}>{String(index + 1).padStart(2, '0')}</span>
         <span className={styles.titleBlock}>
-          <span className={styles.title}>{group.title}</span>
+          <span className={styles.title}>{group.title.replace(/^\d+\s*·\s*/, '')}</span>
           {note && (
             <span className={`${styles.note} ${effectiveOpen ? styles.noteVisible : ''}`}>{note}</span>
           )}
@@ -141,7 +143,7 @@ export default function TopicSection({
 
           {complete ? (
             <span className={`${styles.cleared} ${justCleared ? styles.clearedStamp : ''}`}>
-              <Flag size={12} />
+              <PixelArt grid={FLAG} pixel={1.5} />
               Cleared
             </span>
           ) : (

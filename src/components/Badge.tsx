@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Check, Flame, Trophy, Zap, type LucideIcon } from 'lucide-react';
 import type { Milestone, MilestoneKind } from '../lib/milestones';
+import Lane from './Lane';
 import styles from './Badge.module.css';
 
 const KIND_ICON: Record<MilestoneKind, LucideIcon> = {
@@ -9,9 +10,6 @@ const KIND_ICON: Record<MilestoneKind, LucideIcon> = {
   day: Zap,
   rank: Trophy,
 };
-
-const RING_RADIUS = 34;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 function formatEarnedOn(iso?: string): string | null {
   if (!iso) return null;
@@ -45,20 +43,6 @@ export default function Badge({ milestone, unlocking, unlockDelayMs = 0, earnedO
       }`}
     >
       <div className={styles.medal}>
-        {!earned && (
-          <svg className={styles.ring} viewBox="0 0 76 76" aria-hidden="true">
-            <circle cx="38" cy="38" r={RING_RADIUS} className={styles.ringTrack} />
-            <circle
-              cx="38"
-              cy="38"
-              r={RING_RADIUS}
-              className={styles.ringFill}
-              strokeDasharray={RING_CIRCUMFERENCE}
-              strokeDashoffset={RING_CIRCUMFERENCE * (1 - fraction)}
-              transform="rotate(-90 38 38)"
-            />
-          </svg>
-        )}
         <div className={styles.disc}>
           <span className={styles.emblem}>{milestone.emblem}</span>
           {milestone.emblemUnit && <span className={styles.unit}>{milestone.emblemUnit}</span>}
@@ -69,6 +53,11 @@ export default function Badge({ milestone, unlocking, unlockDelayMs = 0, earnedO
       </div>
 
       <div className={styles.name}>{milestone.name}</div>
+      {!earned && (
+        <div className={styles.toGo}>
+          <Lane percent={fraction * 100} color="var(--tone)" size="sm" />
+        </div>
+      )}
       <div className={`${styles.meta} ${earned ? '' : 'mono'}`}>
         {earned ? (earnedLabel ? `Earned ${earnedLabel}` : milestone.goal) : `${milestone.current}/${milestone.target}`}
       </div>

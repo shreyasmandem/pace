@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { Info, AlertTriangle, CheckCircle, X } from 'lucide-react';
 import Sidebar from './Sidebar';
 import MobileNav from './MobileNav';
 import SearchPalette from './SearchPalette';
 import Celebrations from './Celebrations';
 import { usePaceStore } from '../state/store';
+import { useDailyPlanFill } from '../hooks/useStudyPlan';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import { subscribeBroadcast, type BroadcastAnnouncement } from '../lib/admin';
 import styles from './Layout.module.css';
@@ -13,6 +14,14 @@ import styles from './Layout.module.css';
 export default function Layout() {
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
+  const navigationType = useNavigationType();
+  useDailyPlanFill();
+
+  // A new page starts at the top. Going back keeps the place you left.
+  useLayoutEffect(() => {
+    if (navigationType !== 'POP') window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
 
   const sidebarCollapsed = usePaceStore((s) => s.sidebarCollapsed);
   const isDesktop = useIsDesktop(1080);

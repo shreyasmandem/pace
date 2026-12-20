@@ -1,48 +1,31 @@
 .badge {
-  --tone: #e0601a;
-  --tone-light: #ff9b5c;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   padding: var(--space-4) var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
   text-align: center;
 }
 
-/* Fixed tones: the medal colors read the same in both themes. */
 .solves {
-  --tone: #e0601a;
-  --tone-light: #ff9b5c;
+  --tone: var(--track-a2z);
 }
 
 .streak {
-  --tone: #d2334f;
-  --tone-light: #ff7a8f;
+  --tone: var(--track-behavioral);
 }
 
 .day {
-  --tone: #1b87b8;
-  --tone-light: #5cc6f0;
+  --tone: var(--track-nc150);
 }
 
 .rank {
-  --tone: #7349c9;
-  --tone-light: #b393ff;
+  --tone: var(--track-nc250);
 }
 
 .medal {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
   margin-bottom: 6px;
-  transition: transform 0.3s var(--easing);
-}
-
-.earned:hover .medal {
-  transform: translateY(-3px) rotate(-6deg);
 }
 
 .disc {
@@ -51,128 +34,107 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
+  width: 68px;
+  height: 68px;
   overflow: hidden;
-}
-
-.earned .disc {
-  background: linear-gradient(150deg, var(--tone-light), var(--tone) 62%);
-  color: #fff;
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--tone) 28%, transparent),
-    inset 0 2px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.18),
-    0 10px 20px -10px var(--tone);
-}
-
-.locked .disc {
-  background: var(--surface-sunken);
-  color: var(--text-tertiary);
-}
-
-.emblem {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.unit {
-  margin-top: 1px;
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-
-.ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.ringTrack,
-.ringFill {
-  fill: none;
-  stroke-width: 3;
-}
-
-.ringTrack {
-  stroke: var(--border-hairline);
-}
-
-.ringFill {
-  stroke: var(--tone);
-  stroke-linecap: round;
-  transition: stroke-dashoffset 0.8s var(--easing);
-}
-
-.kindIcon {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid var(--bg);
-}
-
-.earned .kindIcon {
-  background: var(--tone);
-  color: #fff;
-}
-
-.locked .kindIcon {
+  clip-path: var(--pixel-corners);
   background: var(--surface-hover);
   color: var(--text-tertiary);
 }
 
+.earned .disc {
+  background: var(--tone);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.22), inset 0 4px 0 rgba(255, 255, 255, 0.28);
+  color: #15161c;
+}
+
+:global(:root[data-theme='light']) .earned .disc {
+  color: #fff;
+}
+
+.earned:hover .medal {
+  animation: hop 0.45s steps(3) 1;
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.emblem {
+  font-family: var(--font-pixel);
+  font-size: 2rem;
+  line-height: 0.8;
+}
+
+.unit {
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.kindIcon {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--bg);
+  background: var(--surface-hover);
+  color: var(--text-tertiary);
+}
+
+.earned .kindIcon {
+  background: var(--bg-raised);
+  color: var(--tone);
+}
+
 .name {
-  font-family: var(--font-display);
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-size: 0.89rem;
+  font-weight: 600;
 }
 
 .locked .name {
   color: var(--text-secondary);
 }
 
+.toGo {
+  width: 64px;
+  margin: 2px 0;
+}
+
 .meta {
-  font-size: 0.72rem;
+  font-size: 0.79rem;
   color: var(--text-tertiary);
 }
 
-/* Unlock: the medal spins in and a light sweep crosses its face once. */
+/* Unlock: the tile drops in frame by frame and a light sweep crosses it once. */
 .unlocking .medal {
-  animation: medalIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--unlock-delay) both;
+  animation: medalIn 0.6s steps(8) var(--unlock-delay) both;
 }
 
 .unlocking .disc::after {
   content: '';
   position: absolute;
   inset: -20%;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.6) 50%, transparent 65%);
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.7) 40% 58%, transparent 58%);
   transform: translateX(-120%);
-  animation: shine 0.9s ease-out calc(var(--unlock-delay) + 0.45s) both;
+  animation: shine 0.7s steps(10) calc(var(--unlock-delay) + 0.5s) both;
 }
 
 @keyframes medalIn {
   0% {
     opacity: 0;
-    transform: scale(0.45) rotate(-28deg);
+    transform: translateY(-40px);
   }
-  60% {
+  70% {
     opacity: 1;
-    transform: scale(1.08) rotate(4deg);
+    transform: translateY(6px);
   }
   100% {
     transform: none;
@@ -185,21 +147,16 @@
   }
 }
 
-/* Small medal used inside toasts. */
+/* Small version. */
 .mini {
   display: grid;
   place-items: center;
   flex: none;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(150deg, var(--tone-light), var(--tone) 62%);
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--tone) 30%, transparent),
-    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  clip-path: var(--pixel-corners);
+  background: var(--tone);
+  color: #15161c;
+  font-family: var(--font-pixel);
+  font-size: 1.3rem;
 }

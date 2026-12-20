@@ -57,9 +57,9 @@ export default function MermaidDiagram({ code, isStreaming }: MermaidDiagramProp
           themeVariables: isLight
             ? {
                 fontFamily: 'IBM Plex Sans, system-ui, sans-serif',
-                primaryColor: '#fff4ec',
+                primaryColor: '#fff6dc',
                 primaryTextColor: '#16171b',
-                primaryBorderColor: '#d9560a',
+                primaryBorderColor: '#b07a00',
                 lineColor: '#55565f',
                 secondaryColor: '#f1eee7',
                 tertiaryColor: '#ffffff',
@@ -67,13 +67,13 @@ export default function MermaidDiagram({ code, isStreaming }: MermaidDiagramProp
               }
             : {
                 fontFamily: 'IBM Plex Sans, system-ui, sans-serif',
-                primaryColor: '#1d1f2a',
+                primaryColor: '#1a1c21',
                 primaryTextColor: '#f2f1ed',
-                primaryBorderColor: '#ff7a29',
+                primaryBorderColor: '#ffc533',
                 lineColor: '#9c9da8',
-                secondaryColor: '#171822',
-                tertiaryColor: '#121319',
-                background: '#0e0f13',
+                secondaryColor: '#15171b',
+                tertiaryColor: '#111216',
+                background: '#0c0d10',
               },
         });
         const uniqueId = `pace_mmd_${reactId}_${++renderCounter}`;

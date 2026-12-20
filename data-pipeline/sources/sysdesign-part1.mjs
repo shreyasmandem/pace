@@ -63,7 +63,7 @@ Interviewers grade **structured communication and trade-off reasoning**, not rec
         ddiaRef: 'DDIA Ch. 1 & Ch. 3: Memory vs Disk vs Network Order-of-Magnitude Costs',
         links: {
           youtube: 'https://www.youtube.com/watch?v=FqR5vESuKe0',
-          article: 'https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know',
+          article: 'https://gist.github.com/jboner/2841832',
           doc: 'https://colin-scott.github.io/personal_website/research/interactive_latency.html',
           github: 'https://github.com/donnemartin/system-design-primer#latency-numbers-every-programmer-should-know',
         },
@@ -95,7 +95,7 @@ When justifying a cache or CDN: *"A cross-region RTT is ~150 ms, an indexed DB q
         ddiaRef: 'DDIA Ch. 1: Describing Load Parameters',
         links: {
           youtube: 'https://www.youtube.com/watch?v=0myM0k1mjZw',
-          article: 'https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know',
+          article: 'https://systemdesign.one/back-of-the-envelope/',
           github: 'https://github.com/donnemartin/system-design-primer#back-of-the-envelope-calculations',
         },
         studyNote: `## Fast Powers-of-10 Mental Math
@@ -170,7 +170,7 @@ Cache RAM (80/20 rule, 1 day hot) = 3,300 × 10^5 × 0.2 × 500 B ≈ 33 GB (1 R
         links: {
           youtube: 'https://www.youtube.com/watch?v=Rd_2oviGqnA',
           article: 'https://blog.algomaster.io/p/system-design-top-15-trade-offs',
-          doc: 'https://www.hellointerview.com/learn/system-design/patterns/scaling-reads',
+          doc: 'https://github.com/donnemartin/system-design-primer#performance-vs-scalability',
         },
         studyNote: `## The 6 Trade-Offs Asked in Almost Every Placement Interview
 1. **Latency vs Throughput**: Latency = time for 1 request; Throughput = requests/sec. Batching increases throughput at the cost of slightly higher per-item latency.
@@ -305,7 +305,7 @@ Client ─▶ CDN ─▶ API Gateway ─┬─▶ Auth / JWT Validation
         difficulty: 'Medium',
         links: {
           youtube: 'https://www.youtube.com/watch?v=38IqoJd7j5E',
-          article: 'https://www.hellointerview.com/learn/system-design/patterns/realtime-updates',
+          article: 'https://rxdb.info/articles/websockets-sse-polling-webrtc-webtransport.html',
           github: 'https://github.com/ashishps1/awesome-system-design-resources',
         },
         studyNote: `## Decision Matrix for Real-Time Communication
@@ -511,7 +511,7 @@ Network timeouts are ambiguous: the user tapped "Pay ₹500", the Wi-Fi blinked,
         title: 'Multi-Tenant Isolation, Heartbeats & Shuffle Sharding',
         difficulty: 'Hard',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=8dz0riI13j8',
+          youtube: 'https://www.youtube.com/watch?v=Ag0Yn7CzYSY',
           article: 'https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/',
           doc: 'https://blog.algomaster.io/p/heartbeats-in-distributed-systems',
         },
@@ -592,7 +592,7 @@ Write ─▶ WAL (crash safety) + Memtable (in-RAM Red-Black/SkipList)
         ddiaRef: 'DDIA Ch. 3: Other Indexing Structures (Clustered, Covering, Multi-Column)',
         links: {
           youtube: 'https://www.youtube.com/watch?v=BHCSL_ZifI0',
-          article: 'https://www.hellointerview.com/learn/system-design/core-concepts/db-indexing',
+          article: 'https://use-the-index-luke.com/',
           github: 'https://github.com/karanpratapsingh/system-design#indexing',
         },
         studyNote: `## Indexing Rules That Show Production Depth
@@ -613,7 +613,7 @@ Every extra index speeds reads but **slows every \`INSERT/UPDATE/DELETE\`** and 
         ddiaRef: 'DDIA Ch. 3 & Ch. 11: Bloom Filters & Stream Analytics Sketches',
         links: {
           youtube: 'https://www.youtube.com/watch?v=IgyU0iFIoqM',
-          article: 'https://www.hellointerview.com/learn/system-design/deep-dives/data-structures-for-big-data',
+          article: 'https://redis.io/docs/latest/develop/data-types/probabilistic/',
           doc: 'https://algomaster.io/learn/system-design/bloom-filters',
         },
         studyNote: `## When Exact HashSets Won't Fit in RAM
@@ -678,7 +678,7 @@ A 1D B-Tree can filter \`lat BETWEEN a AND b\`, but still scans huge strips of l
         difficulty: 'Easy',
         links: {
           youtube: 'https://www.youtube.com/watch?v=RvaMHMxHjp4',
-          article: 'https://www.hellointerview.com/learn/system-design/patterns/large-blobs',
+          article: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html',
           doc: 'https://www.youtube.com/watch?v=zplIwqWBhwg',
         },
         studyNote: `## Never Store Images/Videos Inside Your Relational Database!
@@ -705,7 +705,7 @@ Never proxy 500 MB uploads through your API servers (wastes bandwidth, ties up w
         ddiaRef: 'DDIA Ch. 7: Implementing Snapshot Isolation (MVCC)',
         links: {
           youtube: 'https://www.youtube.com/watch?v=x6-RN-_i5Xs',
-          article: 'https://www.hellointerview.com/learn/system-design/deep-dives/postgres',
+          article: 'https://www.interdb.jp/pg/',
           doc: 'https://www.postgresql.org/docs/current/transaction-iso.html',
         },
         studyNote: `## Why PostgreSQL Is the Default Interview Workhorse

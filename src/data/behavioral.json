@@ -58,9 +58,9 @@
           "id": "beh-level-calibration",
           "title": "Level Calibration (L3/New Grad vs L4/Mid vs L5/Senior): Avoiding Down-Leveling",
           "difficulty": "Medium",
-          "sourceRef": "Levels.fyi SWE Level Framework · A Life Engineered",
+          "sourceRef": "Levels.fyi SWE Level Framework · Ryan Peterman",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "youtube": "https://www.youtube.com/watch?v=nOapM8i5jr0",
             "doc": "https://www.levels.fyi/blog/swe-level-framework.html"
           },
           "studyNote": "## Same Story, Different Leveling Outcome\nInterviewers calibrate level along four axes: **Autonomy, Scope, Ambiguity, and Technical Influence**.\n\n| Dimension | L3 / SDE-1 / New Grad | L4 / SDE-2 / Mid-Level | L5 / Senior / SDE-3 |\n| :--- | :--- | :--- | :--- |\n| **Scope** | Feature / well-defined module | Full service / multi-sprint project | Multi-service / cross-team architecture |\n| **Ambiguity** | Clarifies edge cases in a given spec | Defines technical spec from product goal | Identifies the problem itself before it's assigned |\n| **Execution** | Ships clean, tested code reliably; unblocks self fast | Anticipates operational failure modes, observability, rollout | Sets team standards, mentors others, multiplies team velocity |\n| **Conflict** | Accepts feedback gracefully, argues from facts | Resolves peer & PM trade-offs with data | Resolves cross-org misalignment; says no to wrong projects |\n\n### 3 Mistakes That Cause Instant Down-Leveling\n1. **Framing every decision as \"my manager told me to...\"** → Even as an intern/new grad, highlight where you **proposed** the approach, spotted an edge case, or wrote the test/monitoring harness unprompted.\n2. **Zero operational awareness** → Mentioning rollout flags, rollback plans, latency budgets, and metrics signals L4+ engineering maturity immediately.\n3. **Focusing purely on syntax/libraries** instead of **why** the architecture mattered to users or the business."
@@ -234,7 +234,7 @@
           "difficulty": "Hard",
           "sourceRef": "Anthropic Official Candidate Guidance · Frontier Lab Loops",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "youtube": "https://www.youtube.com/watch?v=fRVfozP5Ryc",
             "doc": "https://www.anthropic.com/candidate-ai-guidance",
             "article": "https://www.techinterviewhandbook.org/behavioral-interview/"
           },
@@ -244,9 +244,9 @@
           "id": "beh-openai-deepmind",
           "title": "OpenAI & Google DeepMind: High Agency, Research Taste & Zero-Ego Execution",
           "difficulty": "Hard",
-          "sourceRef": "OpenAI Careers · Jeff H Sipe · Tech Interview Handbook",
+          "sourceRef": "OpenAI Careers · Maddy Zhang · Tech Interview Handbook",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=hDK5jsmk-88",
+            "youtube": "https://www.youtube.com/watch?v=e6JisS9tEtY",
             "doc": "https://openai.com/careers/",
             "article": "https://www.techinterviewhandbook.org/behavioral-interview/"
           },
@@ -268,9 +268,9 @@
           "id": "beh-quant-startups",
           "title": "Quant Firms (Jane Street/Citadel) & Early Startups: EV Thinking, Ownership & Velocity",
           "difficulty": "Medium",
-          "sourceRef": "A Life Engineered · Tech Interview Handbook",
+          "sourceRef": "Coding Jesus · Tech Interview Handbook",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "youtube": "https://www.youtube.com/watch?v=wE7KqNtE5M8",
             "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
           },
           "studyNote": "## Two Contrasting High-Bar Cultures\n### 1. Quant / Trading Firms (Jane Street, Citadel, HRT, Optiver, Two Sigma)\n- **Expected-Value & First-Principles Mindset**: Frame decisions in terms of **probabilities, payoffs, worst-case downside, and calibration**.\n- **Low-Ego Truth Seeking**: At Jane Street, admitting *\"Wait, my assumption breaks in case X, let me revise\"* is actively rewarded! Defensiveness is an instant reject.\n- **Systems Correctness & Determinism**: Care deeply about tail latency, race conditions, numerical precision, and silent bugs.\n\n### 2. High-Growth Startups (Seed → Series C)\n- **0→1 Scrappiness + Customer Proximity**: Talking directly to users, shipping an MVP in days, instrumenting usage, and deleting features nobody uses.\n- **Comfort With Chaos**: Wearing multiple hats (backend + infra + on-call + product scoping) without needing a 10-page PRD.\n- **High Slope Over Credentials**: Showing steep learning velocity — how fast you went from zero knowledge in a stack to owning production systems."
@@ -298,9 +298,9 @@
           "id": "beh-proj-tradeoffs",
           "title": "Defending Every Technical Trade-Off: Rejected Alternatives & \"Why Not X?\"",
           "difficulty": "Medium",
-          "sourceRef": "A Life Engineered · Tech Interview Handbook",
+          "sourceRef": "ShowOffer · Tech Interview Handbook",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "youtube": "https://www.youtube.com/watch?v=Y_D114Tr5nI",
             "doc": "https://www.techinterviewhandbook.org/behavioral-interview/"
           },
           "studyNote": "## The #1 Deep-Dive Killer: \"Because I Already Knew It / It Was Popular\"\nFor EVERY major technology box on your resume project, prepare a **3-row Trade-Off Card** so you never freeze on *\"Why didn't you use X?\"*:\n\n| Decision Area | What You Chose | Strong Alternative | Concrete Reason Your Choice Won + When You'd Flip |\n| :--- | :--- | :--- | :--- |\n| **Database** | PostgreSQL | MongoDB / DynamoDB | Relational joins + ACID transactions needed; would flip to DynamoDB at >50k writes/sec key-value scale |\n| **Communication** | Async Queue (Kafka/SQS) | Sync REST/gRPC | Decouples slow workers & absorbs traffic spikes; trades immediate response for eventual consistency |\n| **Caching** | Redis Cache-Aside + TTL | In-process LRU | Shared across horizontal app replicas; trades ~1ms network hop + invalidation complexity for consistency |\n| **Auth** | Short-lived JWT + Refresh | Stateful Sessions | Stateless edge verification; paired with Redis revocation list for forced logout |\n\n### The Magic Second Half of Every Trade-Off Answer\nAlways state **what you GAVE UP** and **at what threshold you would switch**! Admitting *\"MongoDB would have been simpler initially, and if our write rate exceeded X we'd revisit sharding\"* proves genuine engineering judgment."
@@ -320,9 +320,9 @@
           "id": "beh-proj-metrics-benchmarks",
           "title": "Benchmarking Student & Side Projects: Turning \"It Works\" Into Hard Proof",
           "difficulty": "Medium",
-          "sourceRef": "A Life Engineered · Tech Interview Handbook",
+          "sourceRef": "Teal · Tech Interview Handbook",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "youtube": "https://www.youtube.com/watch?v=YnVTgs3I60g",
             "doc": "https://www.techinterviewhandbook.org/resume/"
           },
           "studyNote": "## No Production Users Yet? Measure the Engine!\nThe biggest gap between average student projects and top-1% resumes is **empirical measurement**. Before any interview, spend 2 hours benchmarking your flagship project and recording real numbers:\n\n### 5 Easy, Real Benchmarks Anyone Can Run in 1 Afternoon\n1. **Load & Tail Latency (`k6`, `wrk`, `locust`)**: Measure throughput (req/s), **p50, p95, and p99 latency**, and error rate under 50 / 200 / 500 concurrent virtual users — BEFORE and AFTER adding indexing, caching, or pooling!\n2. **Database Query Plans (`EXPLAIN ANALYZE`)**: Show exact execution time drop (e.g., *Seq Scan 142ms → Composite Index Scan 1.8ms on 500k synthetic rows*).\n3. **Frontend Performance (Lighthouse / Web Vitals / Bundle Visualizer)**: Measure exact bundle KB reduction via code-splitting, LCP/INP improvements, and zero layout shifts.\n4. **Memory & CPU Profiling (`py-spy`, `pprof`, Chrome DevTools)**: Quantify peak RAM reduction or event-loop blocking eliminated.\n5. **ML / AI Eval Suite**: Build a 100–300 example golden test set and report **precision/recall/F1, faithfulness/MRR, token cost per query, and TTFT (Time-to-First-Token)** across ablations!\n\n> **Golden Rule**: NEVER fabricate numbers — interviewers immediately ask *\"How did you measure that?\"* Run one real 5-minute benchmark and own the exact methodology."
@@ -429,10 +429,10 @@
           "id": "beh-arch-influence",
           "title": "Influencing Without Authority & Cross-Functional Alignment (PM, Design, Infra)",
           "difficulty": "Hard",
-          "sourceRef": "A Life Engineered · Mayank Verma",
+          "sourceRef": "Andrew LaCivita · Mayank Verma",
           "links": {
             "youtube": "https://www.youtube.com/watch?v=_vQzGHSuO9c",
-            "article": "https://www.youtube.com/watch?v=4kAVuLbAUAc"
+            "article": "https://www.youtube.com/watch?v=pFOdC7nSJm4"
           },
           "studyNote": "## How to Drive Change When Nobody Reports to You\nPrompt: *\"Tell me about a time you convinced another team or skeptical stakeholders to adopt your idea.\"*\n\n### The Influence Playbook (4 Proven Levers)\n1. **Speak THEIR Metric, Not Yours**: Don't pitch a refactor to a PM as *\"cleaner code\"*. Pitch it as *\"cuts checkout bug rate 40% and lets us ship Q3 experiments 2× faster.\"*\n2. **Lower the Activation Energy**: Don't dump work on another team. Build the proof-of-concept, write the migration script, or submit the first PR to their repo yourself!\n3. **Build Coalition Before the Big Review**: Pre-socialize your RFC with 2–3 key influencers 1:1 before the group meeting so surprises and defensiveness vanish.\n4. **Pilot Small, Let Results Sell**: Get a 1-team pilot win with clear metrics, then let the results pull other teams in organically."
         },
@@ -676,7 +676,7 @@
           "difficulty": "Hard",
           "sourceRef": "Pace Timed Mock Studio · Anthropic / OpenAI / Stripe Bar",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=4kAVuLbAUAc",
+            "youtube": "https://www.youtube.com/watch?v=bmzlaNxpPXw",
             "doc": "https://www.anthropic.com/candidate-ai-guidance",
             "article": "https://stripe.com/jobs/culture"
           },

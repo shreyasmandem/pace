@@ -1,0 +1,42 @@
+.courseIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--px) * 12 + 18px);
+  height: calc(var(--px) * 12 + 18px);
+  background: color-mix(in srgb, var(--tint) 13%, var(--surface));
+  clip-path: var(--pixel-corners);
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Full-width strip the runner moves along. Place it on top of a path or a bar. */
+.lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.runner {
+  position: absolute;
+  bottom: 0;
+  left: calc((100% - var(--runner) - var(--flag)) * var(--at));
+  line-height: 0;
+  transition: left 1.4s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+
+.flag {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  line-height: 0;
+}

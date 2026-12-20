@@ -176,7 +176,7 @@ export default function PythonScratchpad({
                 <>
                   <CheckCircle2 size={12} className={styles.okIcon} />
                   <span>
-                    Passed · <span className="mono">{result.durationMs}ms</span>
+                    Ran · <span className="mono">{result.durationMs}ms</span>
                     {result.loadedNumpy ? ' · NumPy ready' : ''}
                   </span>
                 </>

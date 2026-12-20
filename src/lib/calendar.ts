@@ -1,236 +1,91 @@
 import type { PlanItem } from '../state/store';
+import { addDaysToKey } from './date';
+import { weekdayOf, type StudyGoal } from './studyPlan';
 
-/**
- * Formats a Date object into Google Calendar / iCal compact ISO string:
- * YYYYMMDDTHHmmSSZ
- */
-function toCalendarDateString(date: Date): string {
-  return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const APP_URL = 'https://pace-one-navy.vercel.app/#/planner';
+const TITLE = 'Study with Pace';
+const DETAILS = `Today's list is at ${APP_URL}`;
+const BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+
+/** Local wall-clock time, so the event stays at the same hour wherever the calendar lives. */
+function localStamp(dateKey: string, minutesIntoDay: number): string {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const t = new Date(y, m - 1, d, 0, minutesIntoDay);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${t.getFullYear()}${p(t.getMonth() + 1)}${p(t.getDate())}T${p(t.getHours())}${p(t.getMinutes())}00`;
 }
 
-function escapeIcsText(text: string): string {
-  return String(text || '')
-    .replace(/\\/g, '\\\\')
-    .replace(/\r?\n/g, '\\n')
-    .replace(/;/g, '\\;')
-    .replace(/,/g, '\\,');
+/** One repeating event on the study days, at the given time ("19:00"), up to the interview. */
+function studyBlock(goal: StudyGoal, time: string, today: string) {
+  const [h, min] = time.split(':').map(Number);
+  const startMinutes = h * 60 + min;
+  let first = today;
+  while (!goal.studyDays.includes(weekdayOf(first))) first = addDaysToKey(first, 1);
+  const hasEnd = goal.targetDate !== null && goal.targetDate > first;
+  const until = hasEnd ? `;UNTIL=${addDaysToKey(goal.targetDate!, -1).replace(/-/g, '')}T235959Z` : '';
+  return {
+    start: localStamp(first, startMinutes),
+    end: localStamp(first, startMinutes + goal.minutesPerDay),
+    rrule: `FREQ=WEEKLY;BYDAY=${[...goal.studyDays].sort().map((d) => BYDAY[d]).join(',')}${until}`,
+  };
 }
 
-function escapeMdCell(text: string): string {
-  return String(text || '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
-}
-
-/**
- * Creates a 1-click Google Calendar Web Intent URL for a planned day.
- */
-export function createGoogleCalendarUrl(
-  day: string,
-  items: PlanItem[],
-  startHour = 9,
-  durationHours = 2
-): string {
-  const problemsList = items
-    .map((item, idx) => {
-      const link = item.links?.leetcode || item.links?.codestudio || item.links?.gfg || '';
-      return `${idx + 1}. [${item.difficulty || 'DSA'}] ${item.title}${link ? ` - ${link}` : ''}`;
-    })
-    .join('\n');
-
-  const eventTitle =
-    items.length === 1
-      ? `🎯 Pace DSA: ${items[0].title}`
-      : `🎯 Pace DSA Study Session (${items.length} problems)`;
-
-  const details = [
-    'Pace DSA Study Session & Daily Roadmap',
-    '────────────────────────────────────────',
-    problemsList,
-    '',
-    '• Interactive Planner: https://pace-one-navy.vercel.app/#/planner',
-    '• Study Mentor: Ask Pacer for intuition & Python hints inside the app.',
-  ].join('\n');
-
-  // Construct start and end time in local time
-  const [year, month, dateNum] = day.split('-').map(Number);
-  const start = new Date(year, month - 1, dateNum, startHour, 0, 0);
-  const end = new Date(start.getTime() + durationHours * 3600 * 1000);
-
-  const datesParam = `${toCalendarDateString(start)}/${toCalendarDateString(end)}`;
-
+export function googleStudyBlockUrl(goal: StudyGoal, time: string, today: string): string {
+  const { start, end, rrule } = studyBlock(goal, time, today);
   const params = new URLSearchParams({
     action: 'TEMPLATE',
-    text: eventTitle,
-    details,
-    location: 'Pace DSA Platform',
-    dates: datesParam,
+    text: TITLE,
+    details: DETAILS,
+    dates: `${start}/${end}`,
+    recur: `RRULE:${rrule}`,
+    ctz: Intl.DateTimeFormat().resolvedOptions().timeZone,
   });
-
-  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  return `https://calendar.google.com/calendar/render?${params}`;
 }
 
-/**
- * Generates an RFC 5545 compliant iCalendar (.ics) string for a single day.
- */
-export function generateIcsCalendar(
-  day: string,
-  items: PlanItem[],
-  startHour = 9,
-  durationHours = 2
-): string {
-  const [year, month, dateNum] = day.split('-').map(Number);
-  const start = new Date(year, month - 1, dateNum, startHour, 0, 0);
-  const end = new Date(start.getTime() + durationHours * 3600 * 1000);
-
-  const summary = escapeIcsText(
-    items.length === 1
-      ? `Pace DSA: ${items[0].title}`
-      : `Pace DSA: ${items.length} Problems (${items[0]?.topicTitle || 'Practice'})`
-  );
-
-  const description = escapeIcsText(
-    items
-      .map((item, idx) => `${idx + 1}. [${item.difficulty || 'DSA'}] ${item.title}`)
-      .join('\n')
-  );
-
-  const uid = `pace-${day}-${Date.now()}@pace.app`;
-
+/** The same event as an .ics file, with a reminder when it starts. */
+export function studyBlockIcs(goal: StudyGoal, time: string, today: string): string {
+  const { start, end, rrule } = studyBlock(goal, time, today);
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Pace DSA//Roadmap Planner//EN',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
+    'PRODID:-//Pace//Study plan//EN',
     'BEGIN:VEVENT',
-    `UID:${uid}`,
-    `DTSTAMP:${toCalendarDateString(new Date())}`,
-    `DTSTART:${toCalendarDateString(start)}`,
-    `DTEND:${toCalendarDateString(end)}`,
-    `SUMMARY:${summary}`,
-    `DESCRIPTION:${description}\\n\\nOpen Pace: https://pace-one-navy.vercel.app/#/planner`,
-    'STATUS:CONFIRMED',
-    'TRANSP:OPAQUE',
+    `UID:pace-study-${goal.startedOn}@pace.app`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
+    `DTSTART:${start}`,
+    `DTEND:${end}`,
+    `RRULE:${rrule}`,
+    `SUMMARY:${TITLE}`,
+    `DESCRIPTION:${DETAILS}`,
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
-    'DESCRIPTION:Reminder: Pace DSA Study Session',
-    'TRIGGER:-PT15M',
+    `DESCRIPTION:${TITLE}`,
+    'TRIGGER:PT0M',
     'END:VALARM',
     'END:VEVENT',
     'END:VCALENDAR',
+    '',
   ].join('\r\n');
 }
 
-/**
- * Generates an RFC 5545 compliant multi-event .ics file for a full schedule.
- */
-export function generateWeekIcsCalendar(
-  schedule: Record<string, PlanItem[]>,
-  startHour = 9,
-  durationHours = 2
-): string {
-  const events: string[] = [];
-
-  for (const [day, items] of Object.entries(schedule)) {
-    if (!items || items.length === 0) continue;
-
-    const [year, month, dateNum] = day.split('-').map(Number);
-    const start = new Date(year, month - 1, dateNum, startHour, 0, 0);
-    const end = new Date(start.getTime() + durationHours * 3600 * 1000);
-
-    const summary = escapeIcsText(
-      items.length === 1
-        ? `Pace DSA: ${items[0].title}`
-        : `Pace DSA: ${items.length} Problems (${items[0]?.topicTitle || 'Practice'})`
-    );
-
-    const description = escapeIcsText(
-      items
-        .map((item, idx) => `${idx + 1}. [${item.difficulty || 'DSA'}] ${item.title}`)
-        .join('\n')
-    );
-
-    const uid = `pace-${day}-${Math.random().toString(36).slice(2, 8)}@pace.app`;
-
-    events.push(
-      [
-        'BEGIN:VEVENT',
-        `UID:${uid}`,
-        `DTSTAMP:${toCalendarDateString(new Date())}`,
-        `DTSTART:${toCalendarDateString(start)}`,
-        `DTEND:${toCalendarDateString(end)}`,
-        `SUMMARY:${summary}`,
-        `DESCRIPTION:${description}\\n\\nOpen Pace: https://pace-one-navy.vercel.app/#/planner`,
-        'STATUS:CONFIRMED',
-        'TRANSP:OPAQUE',
-        'BEGIN:VALARM',
-        'ACTION:DISPLAY',
-        'DESCRIPTION:Pace DSA Study Block',
-        'TRIGGER:-PT15M',
-        'END:VALARM',
-        'END:VEVENT',
-      ].join('\r\n')
-    );
-  }
-
-  return [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Pace DSA//Roadmap Planner//EN',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    ...events,
-    'END:VCALENDAR',
-  ].join('\r\n');
-}
-
-/**
- * Triggers a browser download of an .ics calendar file.
- */
 export function downloadIcsFile(filename: string, content: string) {
-  const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
+  const url = URL.createObjectURL(new Blob([content], { type: 'text/calendar;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = filename.endsWith('.ics') ? filename : `${filename}.ics`;
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
-  document.body.removeChild(a);
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/**
- * Generates a clean Markdown study checklist formatted for Notion, Obsidian, or GitHub.
- */
-export function generateMarkdownPlan(day: string, items: PlanItem[]): string {
-  const dateObj = new Date(day + 'T00:00:00');
-  const formattedDate = dateObj.toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'short',
-    day: 'numeric',
+/** Today's list as a Markdown checklist, for Notion, Obsidian or a group chat. */
+export function planAsMarkdown(heading: string, items: PlanItem[], isDone: (it: PlanItem) => boolean): string {
+  const lines = items.map((it) => {
+    const link = it.links?.leetcode || it.links?.practice || it.links?.gfg || it.links?.article || it.links?.youtube;
+    const title = link ? `[${it.title.replace(/[[\]]/g, '')}](${link})` : it.title;
+    return `- [${isDone(it) ? 'x' : ' '}] ${title}${it.difficulty ? ` (${it.difficulty})` : ''}`;
   });
-
-  const lines = [
-    `### 🎯 Pace DSA Study Plan — ${formattedDate}`,
-    '',
-    `| Status | Problem | Difficulty | Topic | Links |`,
-    `|:------:|:--------|:----------:|:------|:------|`,
-  ];
-
-  for (const item of items) {
-    const status = item.completed ? '✅ Done' : '⬜ Pending';
-    const link = item.links?.leetcode
-      ? `[LeetCode](${item.links.leetcode})`
-      : item.links?.gfg
-      ? `[GFG](${item.links.gfg})`
-      : '—';
-
-    lines.push(
-      `| ${status} | ${escapeMdCell(item.title)} | ${escapeMdCell(item.difficulty || 'DSA')} | ${escapeMdCell(item.topicTitle)} | ${link} |`
-    );
-  }
-
-  lines.push('');
-  lines.push(`*Created with [Pace DSA Tracker](https://pace-one-navy.vercel.app)*`);
-
-  return lines.join('\n');
+  return [`### ${heading}`, '', ...lines].join('\n');
 }

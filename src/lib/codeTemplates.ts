@@ -241,38 +241,87 @@ print("SwiGLU output shape:", out.shape, "| std:", round(float(out.std()), 4))
 assert out.shape == (B, T, d_model)
 print("SwiGLU checks passed!")
 `,
-  'cs-drill-blocking-queue': `from collections import deque
-import threading
+  'cs-drill-blocking-queue': `# Your task: fill in enqueue and dequeue, then press Run.
+#
+# A browser can't start real Python threads, so this lab simulates them.
+# Each "thread" is a generator, and only one line is different from real code:
+#     yield self.not_full      means      self.not_full.wait()
+# The scheduler switches threads at random, like an OS would.
+from collections import deque
+import random
+
+class Condition:
+    def __init__(self):
+        self.waiting, self.woken = deque(), []
+    def notify(self):                       # wakes one waiting thread, if any
+        if self.waiting:
+            self.woken.append(self.waiting.popleft())
 
 class BoundedBlockingQueue:
-    """Thread-safe Producer-Consumer queue using 1 Lock + 2 Condition Variables."""
-    def __init__(self, capacity: int) -> None:
+    def __init__(self, capacity: int):
         self.cap = capacity
         self.buf = deque()
-        self.lock = threading.Lock()
-        self.not_full = threading.Condition(self.lock)
-        self.not_empty = threading.Condition(self.lock)
+        self.not_full = Condition()
+        self.not_empty = Condition()
 
-    def enqueue(self, item: int) -> None:
-        with self.not_full:
-            while len(self.buf) == self.cap:   # ALWAYS while, NEVER if!
-                self.not_full.wait()
-            self.buf.append(item)
-            self.not_empty.notify()
+    def enqueue(self, item):
+        # TODO: wait while the queue is full, add the item, wake a consumer
+        raise NotImplementedError("enqueue")
+        yield self.not_full
 
-    def dequeue(self) -> int:
-        with self.not_empty:
-            while not self.buf:                # Spurious wakeup safe!
-                self.not_empty.wait()
-            val = self.buf.popleft()
-            self.not_full.notify()
-            return val
+    def dequeue(self):
+        # TODO: wait while the queue is empty, take the oldest item,
+        #       wake a producer, return the item
+        raise NotImplementedError("dequeue")
+        yield self.not_empty
 
-q = BoundedBlockingQueue(capacity=2)
-q.enqueue(10)
-q.enqueue(20)
-print("Dequeued:", q.dequeue(), q.dequeue())
-print("BoundedBlockingQueue invariant check passed!")
+# ---------------------------- tests ----------------------------
+def producer(q, name, n):
+    for i in range(n):
+        yield from q.enqueue((name, i))
+        assert len(q.buf) <= q.cap, "the queue grew past its capacity"
+        yield None                          # the OS may switch threads here
+
+def consumer(q, n, out):
+    for _ in range(n):
+        item = yield from q.dequeue()
+        out.append(item)
+        yield None
+
+def run(q, threads):
+    ready = list(threads)
+    conds = (q.not_full, q.not_empty)
+    while ready or any(c.waiting for c in conds):
+        assert ready, "deadlock: every thread is waiting and nobody will wake them"
+        t = ready.pop(random.randrange(len(ready)))
+        try:
+            cond = next(t)
+            (ready if cond is None else cond.waiting).append(t)
+        except StopIteration:
+            pass
+        for c in conds:
+            ready += c.woken
+            c.woken.clear()
+
+def test():
+    for seed in range(300):
+        random.seed(seed)
+        q, out = BoundedBlockingQueue(random.choice([1, 2, 3])), []
+        run(q, [producer(q, p, 6) for p in "ABC"] + [consumer(q, 6, out) for _ in range(3)])
+        assert len(out) == 18, f"expected 18 items, got {len(out)}"
+        for p in "ABC":
+            got = [i for name, i in out if name == p]
+            assert got == sorted(got), "items came out in the wrong order"
+
+try:
+    test()
+    print("All 300 random schedules passed. Now explain why \`if\` would fail where \`while\` works.")
+except NotImplementedError as e:
+    print(f"Not written yet: {e}(). Fill in the TODO and run again.")
+except IndexError:
+    print("Failed: a thread took from an empty queue. Was the condition checked again after waking up?")
+except AssertionError as e:
+    print("Failed:", e)
 `,
   'cs-drill-scheduler-paging': `from collections import deque
 

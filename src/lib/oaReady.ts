@@ -16,7 +16,7 @@ import type {
   TopicGroup,
   TrackId,
 } from '../types';
-import { CANDIDATE_MODELS, getGroqApiKey } from './groq';
+import { postToPacer } from './groq';
 
 export interface OAReadyInput {
   companyId: string;
@@ -282,7 +282,7 @@ function isPureNonDSA(topics: string[]): boolean {
 }
 
 /**
- * Optional AI enhancement using Groq to tailor the overall reasoning and section notes.
+ * Optional AI enhancement (through /api/pacer) to tailor the overall reasoning and section notes.
  * Falls back cleanly and immediately if offline or rate-limited.
  */
 async function enhanceWithPacerAI(
@@ -306,59 +306,27 @@ async function enhanceWithPacerAI(
     totalInGroup: g.problems.length,
   }));
 
-  const systemPrompt = `You are Pacer AI, an elite algorithmic interview strategist.
-Return ONLY valid JSON (no markdown fences, no extra prose) matching this exact schema:
-{
-  "overallReasoning": "2-3 crisp, authoritative sentences explaining why this custom OA track is optimal for the candidate's company, time budget, and focus strategy.",
-  "sections": {
-    "<groupId>": "1-2 sharp sentences explaining why this specific section & problem set is critical for this company's OA and what edge-case or time-complexity invariant to watch out for."
-  }
-}`;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12_000);
 
-  const userMessage = JSON.stringify({
-    company: companyName,
-    companyInterviewPattern: companyTip || 'High-frequency algorithmic problem solving under timed OA constraints',
-    prepDays: days,
-    hoursPerDay,
-    totalHours: Math.round(days * hoursPerDay * 10) / 10,
-    strategy: focusMode,
-    candidateNotes: customPrompt || 'None',
-    sections: sectionSummaries,
-  });
+  try {
+    const response = await postToPacer(
+      {
+        kind: 'oa-plan',
+        company: companyName,
+        companyTip,
+        days,
+        hoursPerDay,
+        focusMode,
+        customPrompt,
+        sections: sectionSummaries,
+      },
+      controller.signal
+    );
+    const rawContent = response.ok ? (await response.json()).content : null;
+    const jsonMatch = typeof rawContent === 'string' ? rawContent.match(/\{[\s\S]*\}/) : null;
 
-  for (const model of CANDIDATE_MODELS) {
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5500);
-
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${getGroqApiKey()}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model,
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userMessage },
-          ],
-          temperature: 0.4,
-          max_completion_tokens: 900,
-        }),
-        signal: controller.signal,
-      });
-
-      clearTimeout(timeout);
-      if (!response.ok) continue;
-
-      const data = await response.json();
-      const rawContent = data.choices?.[0]?.message?.content;
-      if (typeof rawContent !== 'string' || !rawContent.trim()) continue;
-
-      const jsonMatch = rawContent.match(/\{[\s\S]*\}/);
-      if (!jsonMatch) continue;
-
+    if (jsonMatch) {
       const parsed = JSON.parse(jsonMatch[0]);
       const nextOverall =
         typeof parsed.overallReasoning === 'string' && parsed.overallReasoning.trim().length > 30
@@ -381,9 +349,11 @@ Return ONLY valid JSON (no markdown fences, no extra prose) matching this exact 
         overallReasoning: nextOverall,
         sectionMeta: nextSectionMeta,
       };
-    } catch {
-      // Fall through to next model or deterministic reasoning
     }
+  } catch {
+    // Fall through to the built-in reasoning
+  } finally {
+    clearTimeout(timeout);
   }
 
   return {

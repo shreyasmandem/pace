@@ -25,7 +25,7 @@
           "difficulty": "Easy",
           "sourceRef": "Designing ML Systems Ch. 6 · Stanford CS229",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=GlYgs6v2YfU",
+            "youtube": "https://www.youtube.com/watch?v=A9SezQlvakw",
             "article": "https://www.hellointerview.com/learn/ml-system-design/in-a-hurry/introduction",
             "github": "https://github.com/khangich/machine-learning-interview"
           },
@@ -92,7 +92,7 @@
           "difficulty": "Easy",
           "sourceRef": "Stanford CS336 · FineWeb / LLaMA 3 Data Pipeline",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=J9gfTLthGVI",
+            "youtube": "https://www.youtube.com/watch?v=06-AZXmwHjo",
             "article": "https://lilianweng.github.io/posts/2024-02-05-human-data-quality/",
             "github": "https://github.com/stanford-cs336/spring2025-lectures"
           },
@@ -363,7 +363,7 @@
           "links": {
             "doc": "https://arxiv.org/abs/2412.19437",
             "article": "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison",
-            "youtube": "https://www.youtube.com/watch?v=Mn_9W1nCFLo"
+            "youtube": "https://www.youtube.com/watch?v=0VLAoVGf_74"
           },
           "studyNote": "## Why DeepSeek-V3 Became a Must-Know AI Lab Interview Paper!\nThree systems + modeling co-design breakthroughs that slashed training & serving costs by ~5×–10×:\n\n1. **MLA (Multi-Head Latent Attention)**:\n   - Even with GQA, KV-cache dominates long-context serving RAM.\n   - MLA compresses both Keys and Values jointly into a **tiny low-rank latent vector `c_KV`** (~512 dims) and caches **ONLY `c_KV`**! At inference, up-projection matrices are **absorbed algebraically** into `W_Q` and `W_O` → **~93% KV-cache reduction** while matching or beating full MHA quality!\n2. **Native FP8 Mixed-Precision Training**:\n   - Fine-grained tile-wise (1×128 / 128×128) quantization prevents activation outliers from wrecking FP8 dynamic range — doubling H800/H100 tensor-core throughput!\n3. **MTP (Multi-Token Prediction)**:\n   - Trains lightweight sequential heads predicting tokens `t+1, t+2` simultaneously → denser training signal AND free built-in **Speculative Decoding draft head** at inference!"
         },
@@ -441,7 +441,7 @@
           "sourceRef": "Google DeepMind Scaling Book · Stanford CS336",
           "links": {
             "article": "https://jax-ml.github.io/scaling-book/",
-            "youtube": "https://www.youtube.com/watch?v=zy8ChVd_oTM",
+            "youtube": "https://www.youtube.com/watch?v=7Lr8aTILCUk",
             "doc": "https://github.com/stanford-cs336/spring2025-lectures"
           },
           "studyNote": "## Thinking Like a Frontier Systems Engineer: The Roofline Model\nEvery GPU operation is either **Compute-Bound** or **Memory-Bandwidth-Bound**, determined by **Arithmetic Intensity** (`AI = FLOPs / Bytes_Moved`):\n- **H100 Ridge Point**: `989 TFLOPS / 3.35 TB/s ≈ 295 FLOPs/byte`!\n  - Large **GEMM (MatMul)** has high AI (`> 295`) → **Compute-Bound** (saturated Tensor Cores!).\n  - Elementwise ops (RMSNorm, Softmax, RoPE, SwiGLU) and **batch-1 LLM decode** have tiny AI (`~1–10`) → **Memory-Bandwidth-Bound** (Tensor Cores sit 95% idle waiting on HBM!).\n\n### How Kernel Fusion (`torch.compile` / Triton) Gives 2×–5× Speedups\n- Unfused PyTorch: `Read HBM → RoPE → Write HBM → Read HBM → RMSNorm → Write HBM`.\n- **Fused Triton Kernel**: Loads tensor into on-chip SRAM **once**, executes all elementwise ops in registers, writes back **once**!\n- **Cluster Interconnect Hierarchy**: Intra-node **NVLink** (~900 GB/s bidirectional) >> Cross-node **InfiniBand / RoCEv2** (~400 Gbps = 50 GB/s per NIC) >> PCIe/Ethernet! Target **MFU (Model FLOPs Utilization) of 40–55%** on large clusters."
@@ -1003,7 +1003,7 @@
           "sourceRef": "Whisper / Streaming Voice Architecture · Multimodal Systems",
           "links": {
             "article": "https://huyenchip.com/2023/10/10/multimodal.html",
-            "youtube": "https://www.youtube.com/watch?v=vAmKB7iPkWw"
+            "youtube": "https://www.youtube.com/watch?v=_spinzpEeFM"
           },
           "studyNote": "## Engineering Natural Sub-500ms Conversational Audio\nHumans pause ~200–300 ms between conversational turns; >800 ms feels robotic!\n- **ASR (Speech → Text)**: Log-Mel spectrogram → Encoder-Decoder (Whisper) or low-latency **Streaming Conformer / RNN-T** emitting partial transcripts token-by-token as the user speaks!\n- **Endpointing / Turn Detection**: Naive silence timers (500 ms) cut users off mid-sentence (*\"Wait, umm...\"*)! Combine **Acoustic VAD (Silero)** + a tiny **Semantic Turn-End Classifier** reading partial transcript!\n- **Streaming TTS (Text → Speech)**: Feed the **first complete phrase/clause** from the LLM stream straight to a neural audio-codec TTS model (acoustic tokens → vocoder) so first audio plays in ~150 ms while the LLM is still generating!\n- **Transport**: Always use **WebRTC (UDP + Opus)** for voice — TCP WebSockets suffer head-of-line stalling on flaky mobile networks!"
         },
@@ -1013,7 +1013,7 @@
           "difficulty": "Medium",
           "sourceRef": "Pinterest Visual Search · CLIP + Multi-Stage Retrieval",
           "links": {
-            "youtube": "https://www.youtube.com/watch?v=L3BTG8ETY_Y",
+            "youtube": "https://www.youtube.com/watch?v=4SwV_gBf8Dc",
             "article": "https://www.hellointerview.com/learn/ml-system-design/core-concepts/embeddings"
           },
           "studyNote": "## End-to-End Blueprint: Visual Search (Pinterest Lens / Google Lens)\n1. **Object Detection & Cropping (<30 ms)**: User snaps a living room photo → lightweight **Object Detector (YOLO / DETR)** proposes bounding boxes (lamp, rug, sofa) so user can tap any exact product crop!\n2. **Multimodal Embedding Generation**: Fine-tuned **CLIP / SigLIP + Metric Learning (ArcFace / Triplet Loss on product pairs)** encodes the cropped image (and optional text modifier like *\"same jacket in green\"*) into a compact normalized 256-dim vector (**Matryoshka Representation Learning** lets you truncate dims for speed!).\n3. **Billion-Scale Retrieval**: **IVF-PQ / HNSW** vector cluster returns Top-200 visually similar catalog items in <15 ms (with exact dedup via perceptual hash!).\n4. **Business Ranker**: Re-ranks Top-200 using visual similarity + in-stock status + price + merchant rating + user affinity!"
@@ -1033,7 +1033,7 @@
           "links": {
             "practice": "https://www.deep-ml.com/problems/23",
             "doc": "https://www.deep-ml.com/problems/39",
-            "youtube": "https://www.youtube.com/watch?v=GlYgs6v2YfU"
+            "youtube": "https://www.youtube.com/watch?v=7q7E91pHoW4"
           },
           "studyNote": "## Classic AI Lab Coding Warm-Up (OpenAI / Anthropic / DeepMind!)\nNaive `exp(x) / sum(exp(x))` **overflows to `NaN`** as soon as any logit exceeds ~88 (FP32) or ~11 (FP16)!\n- **Log-Sum-Exp Stability Trick**: Subtract `m = max(x)` along the softmax axis first:\n  `softmax(x_i) = exp(x_i - m) / sum(exp(x_j - m))`\n  `log_softmax(x_i) = (x_i - m) - log(sum(exp(x_j - m)))`\n- **Why `log_softmax` + NLL Beats `log(softmax(x))`**: Avoids catastrophic underflow when probabilities approach `0` (`log(0) = -inf`)!\n- Practice implementing both vectorized in NumPy/PyTorch with `keepdims=True` and verify the backward Jacobian cleanly!"
         },
@@ -1165,10 +1165,10 @@
           "id": "ai-case-chatgpt",
           "title": "Design ChatGPT / Claude / Gemini (End-to-End Frontier Chat at 100M+ DAU)",
           "difficulty": "Hard",
-          "sourceRef": "Hello Interview · ByteByteGo · Frontier Inference & Streaming",
+          "sourceRef": "Anyscale · ByteByteGo · Frontier Inference & Streaming",
           "links": {
             "youtube": "https://www.youtube.com/watch?v=bSvTVREwSNw",
-            "article": "https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt",
+            "article": "https://www.anyscale.com/blog/continuous-batching-llm-inference",
             "doc": "https://www.youtube.com/watch?v=KDLfKu1Pgag"
           },
           "studyNote": "## Architecture Blueprint: Frontier AI Chat Platform (100M DAU, ~20K Peak QPS)\n```text\nClient ◀═SSE Token Stream═▶ Edge Gateway (Auth, TPM Rate Limit, Input Guardrail)\n                                 │\n                                 ▼\n                       Conversation Service (Postgres/Cassandra History + Context Compaction + Memory)\n                                 │\n                                 ▼\n                   Prefix-Aware Router (Sticky hash on system+prefix → high KV hit rate!)\n                                 │\n                ┌────────────────┴────────────────┐\n                ▼                                 ▼\n     Prefill GPU Cluster (Compute-opt) ──RDMA──▶ Decode GPU Cluster (vLLM PagedAttn, FP8, Cont. Batching)\n                                                      │\n                                      Async Tool Sandbox (Code/Search) + Streaming Output Safety\n```\n### 5 Killer Deep Dives\n1. **Multi-Turn Prefix Caching**: Every new user turn resends turns `1..k-1`! Sticky-routing the conversation to the GPU node holding its warm **Radix/Paged KV-cache blocks** turns 10-turn prefill from 2s → <100 ms!\n2. **Disaggregated Prefill/Decode**: Isolates massive 100K-token PDF uploads from ruining streaming TPOT smoothness for normal chat users!\n3. **Extended Thinking + Tool Loops**: Stream structured SSE events (`thinking_delta`, `tool_use`, `text_delta`) with interrupt/cancel propagation straight to the vLLM worker so aborted requests free GPU slots immediately!\n4. **Tiered Models & Graceful Degradation**: Under traffic surges, shed free-tier traffic smoothly onto smaller distilled models while protecting paid enterprise SLOs!"
@@ -1280,7 +1280,7 @@
           "sourceRef": "Latent Diffusion Serving · Async GPU Queue Architecture",
           "links": {
             "youtube": "https://www.youtube.com/watch?v=ZBKpAp_6TGI",
-            "article": "https://www.hellointerview.com/learn/system-design/patterns/long-running-tasks"
+            "article": "https://huggingface.co/blog/simple_sdxl_optimizations"
           },
           "studyNote": "## Architecture Blueprint: Async GPU Media Generation\nGenerating 4 high-res images takes **2–10 seconds** (and video takes **30–120 seconds**) — NEVER block synchronous HTTP threads!\n```text\nClient ─▶ API Server (Auth, Prompt Safety Check, Credits Reserve) ─▶ Job DB (QUEUED) + Kafka/SQS Priority Queue\n                                                                          │\n                                                                          ▼\n                                      GPU Worker Pool (Distilled DiT + TensorRT/FP8 + Prompt Rewrite)\n                                           ├─▶ Stream Progress / Low-Res Previews (SSE/WebSocket)\n                                           ├─▶ Post-Gen Safety Classifier + Watermark (SynthID/C2PA)\n                                           └─▶ Upload to S3 ─▶ CDN URL ─▶ Mark Job COMPLETED + Deduct Credits\n```\n### Key Deep Dives\n- **Priority Tiers & Dynamic Batching**: Paid users get dedicated fast-lane queues; group same-resolution requests into dynamic batches on H100s!\n- **Prompt Enhancement & Style LoRAs**: Automatically expand terse prompts + hot-swap lightweight style LoRA weights per request without reloading base weights!\n- **Idempotent Credit Billing**: Reserve credits on submit, finalize on success, **auto-refund** on safety block or worker crash!"
         },
@@ -1291,7 +1291,7 @@
           "sourceRef": "Real-Time Multimodal Streaming · WebRTC + Streaming Pipeline",
           "links": {
             "article": "https://huyenchip.com/2023/10/10/multimodal.html",
-            "doc": "https://www.hellointerview.com/learn/system-design/patterns/realtime-updates"
+            "doc": "https://docs.livekit.io/agents/logic/turns/"
           },
           "studyNote": "## Architecture Blueprint: Sub-300ms Voice AI (ChatGPT Voice / Gemini Live)\n```text\nUser Mic ◀═WebRTC (Opus UDP)═▶ Edge Media Server (LiveKit / SFU, nearest PoP!)\n                                      │\n          ┌───────────────────────────┴───────────────────────────┐\n          ▼ (Cascaded Path)                                       ▼ (Native Speech-to-Speech)\n  VAD + Streaming ASR (~80ms) ─▶ Fast LLM TTFT (~120ms)    Single Multimodal Audio-In/Audio-Out GPU\n          ─▶ Sentence Chunker ─▶ Streaming TTS (~90ms)            (~220ms end-to-end!)\n```\n### 4 Hard Engineering Problems\n1. **End-to-End Latency Budget (<350 ms)**: Co-locate Media SFU, ASR, LLM, and TTS inside the **same regional datacenter** (eliminating cross-region RTT!) and stream phrase-by-phrase (never wait for full LLM response before starting TTS!).\n2. **Barge-In (User Interruption)**: Client/Edge VAD detects user speech → sends instant `INTERRUPT` control frame → flushes audio jitter buffer, cancels active LLM decode & TTS stream, and trims unspoken assistant text from conversation history so memory stays accurate!\n3. **Echo Cancellation & Turn-Taking**: Use acoustic AEC + semantic turn-end classifier so natural pauses (*\"Hmm let me think...\"*) don't trigger premature bot responses!\n4. **Async Tool Calls While Speaking**: Emit natural filler acknowledgment (*\"Let me check your booking...\"*) while running slow DB/API tool calls in parallel!"
         }

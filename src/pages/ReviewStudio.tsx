@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -38,6 +38,10 @@ import {
 } from '../lib/spacedRepetition';
 import { formatCountdown } from '../lib/mockInterview';
 import type { ConfidenceRating } from '../types';
+import { courseIcon } from '../lib/sprites';
+import { plainTitle } from '../lib/studyPlan';
+import Lane from '../components/Lane';
+import PixelArt from '../components/pixel/PixelArt';
 import MarkdownView from '../components/MarkdownView';
 import AITutorDrawer from '../components/AITutorDrawer';
 import styles from './ReviewStudio.module.css';
@@ -457,7 +461,10 @@ export default function ReviewStudio() {
               <span className={styles.summaryLbl}>Cards Drilled</span>
             </div>
             <div className={styles.summaryStat}>
-              <span className={styles.summaryVal}>{accuracyPct}%</span>
+              <span className={styles.summaryVal}>
+                {accuracyPct}
+                <span className="pct">%</span>
+              </span>
               <span className={styles.summaryLbl}>Solid Recall</span>
             </div>
             <div className={styles.summaryStat}>
@@ -478,7 +485,7 @@ export default function ReviewStudio() {
               <div className={styles.missedList}>
                 {sprintMissed.map((card) => (
                   <div key={card.id} className={styles.missedRow}>
-                    <span className={styles.missedTitle}>{card.title}</span>
+                    <span className={styles.missedTitle}>{plainTitle(card.title)}</span>
                     <button
                       type="button"
                       className={styles.missedPacerBtn}
@@ -556,25 +563,18 @@ export default function ReviewStudio() {
                 </span>
               </div>
 
-              <div className={styles.progressTrack}>
-                <div
-                  className={styles.progressFill}
-                  style={{
-                    width: `${Math.round(((index + 1) / cards.length) * 100)}%`,
-                    background: currentCard.accent,
-                  }}
-                />
-              </div>
+              <Lane percent={((index + 1) / cards.length) * 100} color={currentCard.accent} size="sm" />
 
               {/* Flashcard Container */}
-              <div className={styles.card}>
-                <div
-                  className={styles.cardAccentBar}
-                  style={{ background: currentCard.accent }}
-                />
-
+              <div
+                key={currentCard.id}
+                className={styles.card}
+                data-tint
+                style={{ '--tint': currentCard.accent } as CSSProperties}
+              >
                 <div className={styles.cardTop}>
                   <div className={styles.cardMeta}>
+                    <PixelArt grid={courseIcon(currentCard.trackId)} pixel={2} />
                     <span
                       className={styles.cardTrackTag}
                       style={{ color: currentCard.accent }}
@@ -618,7 +618,7 @@ export default function ReviewStudio() {
                   onClick={() => !flipped && setFlipped(true)}
                 >
                   <p className={styles.promptCue}>{currentCard.promptCue}</p>
-                  <h2 className={styles.cardTitle}>{currentCard.title}</h2>
+                  <h2 className={styles.cardTitle}>{plainTitle(currentCard.title)}</h2>
                   {currentCard.sourceRef && (
                     <span className={styles.sourceBadge}>{currentCard.sourceRef}</span>
                   )}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Award,
@@ -22,6 +22,7 @@ import {
   Timer,
   X,
 } from 'lucide-react';
+import { findProblemById } from '../data';
 import { usePaceStore } from '../state/store';
 import { streamGroqTutor, type TutorContext } from '../lib/groq';
 import { acquireBodyScrollLock } from '../lib/bodyScrollLock';
@@ -969,9 +970,14 @@ export default function AITutorDrawer({
 
   if (typeof document === 'undefined') return null;
 
+  const problemId = currentProblem?.id ?? problems?.[0]?.id;
+  const accent = (problemId && findProblemById(problemId)?.accent) || 'var(--brand)';
+
   return createPortal(
     <div
       className={`${styles.backdrop} ${isClosing ? styles.backdropClosing : ''}`}
+      data-tint
+      style={{ '--tint': accent } as CSSProperties}
       onClick={handleClose}
     >
       <div

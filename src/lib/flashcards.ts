@@ -101,7 +101,7 @@ function buildCard(
     trackId,
     trackShortLabel: meta?.shortLabel || trackId,
     trackLabel: meta?.label || trackId,
-    accent: meta?.accent || 'var(--accent)',
+    accent: meta?.accent || 'var(--brand)',
     mode: getModeForTrack(trackId),
     groupId,
     groupTitle,

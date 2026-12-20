@@ -12,7 +12,7 @@
   z-index: 40;
   padding: var(--space-5) var(--space-4) var(--space-4);
   border-right: 1px solid var(--border-hairline);
-  background: var(--bg-raised);
+  background: var(--bg);
   box-sizing: border-box;
   transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
               padding 0.22s cubic-bezier(0.16, 1, 0.3, 1);
@@ -49,12 +49,24 @@
   transform: scale(1.05);
 }
 
+.brandText {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.version {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  opacity: 0.8;
+}
+
 .wordmark {
-  font-family: var(--font-display);
-  font-size: 1.36rem;
-  text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-family: var(--font-pixel);
+  font-size: 2rem;
+  letter-spacing: 0.03em;
   color: var(--text-primary);
   line-height: 1;
 }
@@ -106,9 +118,13 @@
 
 .kbd {
   margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--text-tertiary);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
 }
 
 .nav {
@@ -146,13 +162,10 @@
 
 .navBadge {
   margin-left: auto;
-  font-size: 0.65rem;
-  font-weight: 600;
-  font-family: var(--font-mono);
-  padding: 1px 6px;
-  border-radius: var(--radius-full);
-  background: var(--surface-sunken);
-  color: var(--text-tertiary);
+  font-size: 0.74rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
 
 /* Admin Section Styling */
@@ -188,11 +201,8 @@
   display: block;
   padding: 0 var(--space-2);
   margin-bottom: var(--space-3);
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.8rem;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .trackList {
@@ -205,9 +215,11 @@
 }
 
 .trackRow {
-  display: block;
-  padding: var(--space-2) var(--space-2);
-  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 9px var(--space-2);
+  border-radius: var(--radius-sm);
   text-decoration: none;
   transition: background-color 0.15s var(--easing);
 }
@@ -218,6 +230,27 @@
 
 .trackRow.active {
   background: var(--surface);
+}
+
+.trackBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.trackIcon {
+  flex: none;
+  line-height: 0;
+}
+
+.trackRow:hover .trackIcon,
+.collapsedTrackTile:hover .trackIcon {
+  animation: iconHop 0.4s steps(3) 1;
+}
+
+@keyframes iconHop {
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 .trackTop {
@@ -426,26 +459,11 @@
 .collapsedTrackTile:hover {
   border-color: var(--border-strong);
   background: var(--surface-hover);
-  transform: scale(1.05);
 }
 
 .collapsedTrackTile.active {
   border-color: var(--accent);
   background: var(--surface-hover);
-}
-
-.collapsedTrackLabel {
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1;
-}
-
-.collapsedTrackDot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
 }
 
 .collapsedAddTrack {
@@ -508,12 +526,13 @@
   }
 
   .wordmark,
+  .brandText,
   .searchTrigger span,
   .kbd,
   .utilityLink span,
   .navBadge,
   .tracksHeading,
-  .trackTop,
+  .trackBody,
   .streak span,
   .toggleCollapseBtn,
   .toggleExpandBtn,

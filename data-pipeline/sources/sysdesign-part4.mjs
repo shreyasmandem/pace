@@ -57,7 +57,7 @@ flowchart LR
         ddiaRef: 'DDIA Ch. 4 & Ch. 8: 64-Bit IDs, Clocks & Time-Sortability',
         links: {
           youtube: 'https://www.youtube.com/watch?v=5V6Lam8GZo4',
-          article: 'https://www.hellointerview.com/learn/system-design/core-concepts/numbers-to-know',
+          article: 'https://github.com/twitter-archive/snowflake/tree/snowflake-2010',
           github: 'https://github.com/ByteByteGoHq/system-design-101',
         },
         studyNote: `## Why Not Auto-Increment or UUIDv4?
@@ -101,7 +101,7 @@ flowchart LR
         difficulty: 'Medium',
         links: {
           youtube: 'https://www.youtube.com/watch?v=iuqZvajTOyA',
-          article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-cache',
+          article: 'https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/',
           doc: 'https://www.youtube.com/watch?v=Y8StDey3_6Q',
         },
         studyNote: `## Architecture Blueprint: Distributed Cache
@@ -144,7 +144,7 @@ Seed URLs ─▶ URL Frontier (Priority + Per-Host Politeness Queues)
         difficulty: 'Medium',
         links: {
           youtube: 'https://www.youtube.com/watch?v=bBTPZ9NdSk8',
-          article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/notification-system',
+          article: 'https://www.geeksforgeeks.org/system-design/design-notification-services-system-design/',
           doc: 'https://www.youtube.com/watch?v=IScGMqojqKE',
         },
         studyNote: `## Architecture Blueprint: Multi-Channel Notification Platform
@@ -170,7 +170,7 @@ Producers ─▶ Notification API ─▶ Validate + User Prefs/Opt-Out + Rate Ca
         difficulty: 'Hard',
         links: {
           youtube: 'https://www.youtube.com/watch?v=pzDwYHRzEnk',
-          article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/job-scheduler',
+          article: 'https://dropbox.tech/infrastructure/asynchronous-task-scheduling-at-dropbox',
           doc: 'https://www.hellointerview.com/learn/system-design/in-the-wild/slack-job-queue',
         },
         studyNote: `## Architecture Blueprint: Distributed Job Scheduler
@@ -188,7 +188,7 @@ Producers ─▶ Notification API ─▶ Validate + User Prefs/Opt-Out + Rate Ca
         difficulty: 'Hard',
         links: {
           youtube: 'https://www.youtube.com/watch?v=p_q-n09B8KA',
-          article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/metrics-monitoring',
+          article: 'https://prometheus.io/docs/introduction/overview/',
           doc: 'https://www.hellointerview.com/learn/system-design/deep-dives/time-series-databases',
         },
         studyNote: `## Architecture Blueprint: Metrics & Alerting (Write-Heavy!)
@@ -256,8 +256,8 @@ User A ◀═WS═▶ Chat Gateway 1 ─▶ Chat Service ─▶ Cassandra/Scylla
         difficulty: 'Medium',
         links: {
           youtube: 'https://www.youtube.com/watch?v=QmX2NPkJTKg',
-          article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/instagram',
-          doc: 'https://www.hellointerview.com/learn/system-design/patterns/large-blobs',
+          article: 'https://highscalability.com/the-instagram-architecture-facebook-bought-for-a-cool-billio/',
+          doc: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html',
         },
         studyNote: `## Architecture Blueprint: Instagram
 - **Upload Flow**:
@@ -342,7 +342,7 @@ Creator ─▶ Chunked Multipart Upload ─▶ Raw S3 ─▶ Kafka ─▶ GOP Sp
         ddiaRef: 'DDIA Ch. 5: Automatic Conflict Resolution — CRDTs & Operational Transformation',
         links: {
           youtube: 'https://www.youtube.com/watch?v=Z2rK5ykKNSk',
-          article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/google-docs',
+          article: 'https://drive.googleblog.com/2010/09/whats-different-about-new-google-docs_22.html',
           doc: 'https://www.hellointerview.com/learn/system-design/in-the-wild/figma-multiplayer',
         },
         studyNote: `## Architecture Blueprint: Real-Time Multiplayer Docs
@@ -398,7 +398,7 @@ Client ─▶ Submission API ─▶ DB (PENDING) + Kafka/SQS Queue
         difficulty: 'Medium',
         links: {
           youtube: 'https://www.youtube.com/watch?v=M4lR_Va97cQ',
-          article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/yelp',
+          article: 'https://redis.io/docs/latest/develop/data-types/geospatial/',
           doc: 'https://www.hellointerview.com/learn/system-design/deep-dives/proximity-search',
         },
         studyNote: `## Architecture Blueprint: Proximity Service (Yelp / Google Places)
@@ -439,7 +439,7 @@ Yelp's places are static; Uber has **5M active drivers pinging \`(lat, lng)\` ev
         links: {
           youtube: 'https://www.youtube.com/watch?v=fhdPyoO6aXI',
           article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster',
-          doc: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/flash-sale',
+          doc: 'https://aws.amazon.com/solutions/implementations/virtual-waiting-room-on-aws/',
         },
         studyNote: `## Architecture Blueprint: Ticketmaster (Extreme Contention!)
 **The Core Challenge**: Taylor Swift drops 50,000 seats; 10 million fans hit "Buy" at 10:00:00 AM!
@@ -460,7 +460,7 @@ Yelp's places are static; Uber has **5M active drivers pinging \`(lat, lng)\` ev
         difficulty: 'Hard',
         links: {
           youtube: 'https://www.youtube.com/watch?v=olfaBgJrUBI',
-          article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/payment-system',
+          article: 'https://brandur.org/idempotency-keys',
           doc: 'https://stripe.com/blog/payment-api-design',
         },
         studyNote: `## Architecture Blueprint: Financial Payments (Zero Penny Lost!)
@@ -594,7 +594,7 @@ Ad Click ─▶ Edge Redirect Service (302 + Emit ClickEvent) ─▶ Kafka (key 
         links: {
           youtube: 'https://www.youtube.com/watch?v=x-0gZiR2yqg',
           article: 'https://opentelemetry.io/docs/concepts/observability-primer/',
-          doc: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/metrics-monitoring',
+          doc: 'https://sre.google/sre-book/monitoring-distributed-systems/',
         },
         studyNote: `## The 3 Pillars of Production Observability
 1. **Metrics (Aggregated Numbers — "WHAT is broken?")**:

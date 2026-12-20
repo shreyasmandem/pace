@@ -2,7 +2,7 @@
   max-width: 960px;
   margin: 0 auto;
   padding: var(--space-6) var(--space-5) var(--space-8);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .hero {
@@ -20,10 +20,13 @@
 }
 
 .heading {
-  font-size: 2.1rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-pixel);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .sub {
@@ -48,7 +51,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -70,18 +73,18 @@
 }
 
 .modeBadge {
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: 0.74rem;
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--radius-full);
-  background: rgba(255, 122, 41, 0.15);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
   color: var(--accent);
 }
 
 /* Metrics Overview Strip */
 .metricsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
   gap: var(--space-3);
   margin-bottom: var(--space-6);
 }
@@ -100,7 +103,6 @@
 
 .metricCard:hover {
   border-color: var(--border-strong);
-  transform: translateY(-1px);
 }
 
 .metricTop {
@@ -108,20 +110,19 @@
   align-items: center;
   justify-content: space-between;
   color: var(--text-tertiary);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 500;
 }
 
 .metricValue {
-  font-family: var(--font-display);
-  font-size: 1.85rem;
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: 2.7rem;
+  line-height: 1;
   color: var(--text-primary);
-  line-height: 1.1;
 }
 
 .metricSub {
-  font-size: 0.75rem;
+  font-size: 0.81rem;
   color: var(--text-secondary);
 }
 
@@ -153,14 +154,8 @@
 }
 
 .plRankMedal {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--accent) 14%, var(--surface-sunken));
-  border: 1px solid rgba(255, 122, 41, 0.4);
   display: grid;
   place-items: center;
-  font-size: 1.5rem;
   flex-shrink: 0;
 }
 
@@ -174,25 +169,23 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .plTitle {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .plRankTag {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-  background: var(--accent);
-  color: var(--accent-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .plSub {
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
 }
 
@@ -205,7 +198,7 @@
   border: 1px solid var(--border-hairline);
   padding: 8px 14px;
   border-radius: var(--radius-sm);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -242,17 +235,13 @@
 .diffGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
+  gap: var(--space-5);
 }
 
 .diffCard {
-  background: var(--surface-sunken);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .diffCardTop {
@@ -262,35 +251,17 @@
 }
 
 .diffCardName {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .diffCardValue {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
-.diffBarTrack {
-  height: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
-
-.diffBarFill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  transition: width 0.3s ease;
-}
-
-.easyFill { background: var(--difficulty-easy); }
-.mediumFill { background: var(--difficulty-medium); }
-.hardFill { background: var(--difficulty-hard); }
 
 /* Leaderboard Section */
 .leaderboardSection {
@@ -321,21 +292,19 @@
 .livePulseDot {
   width: 8px;
   height: 8px;
-  border-radius: var(--radius-full);
   background: var(--difficulty-easy);
-  box-shadow: 0 0 8px var(--difficulty-easy);
-  animation: pulse 1.8s infinite;
+  animation: blink 1.6s steps(2, jump-none) infinite;
 }
 
-@keyframes pulse {
-  0% { transform: scale(0.95); opacity: 0.7; }
-  50% { transform: scale(1.2); opacity: 1; }
-  100% { transform: scale(0.95); opacity: 0.7; }
+@keyframes blink {
+  to {
+    opacity: 0.25;
+  }
 }
 
 .leaderboardTitle {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -353,7 +322,7 @@
   align-items: center;
   gap: 5px;
   padding: 6px 12px;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -384,8 +353,8 @@
 }
 
 .podiumCard {
-  background: var(--surface-sunken);
-  border: 1px solid var(--border-hairline);
+  background: linear-gradient(color-mix(in srgb, var(--metal) 13%, var(--surface)), var(--surface) 70%);
+  border: 1px solid color-mix(in srgb, var(--metal) 32%, transparent);
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-3);
   display: flex;
@@ -406,36 +375,31 @@
 }
 
 .podiumCard:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
+  border-color: var(--metal);
 }
 
 .podium1 {
-  border-color: rgba(240, 180, 41, 0.4);
-  background: color-mix(in srgb, #f0b429 6%, var(--surface-sunken));
+  --metal: var(--gold);
   order: 2;
-  box-shadow: 0 4px 18px rgba(240, 180, 41, 0.12);
-  padding-top: var(--space-6);
+  padding-bottom: var(--space-7);
   animation-delay: 0.2s;
 }
 
 .podium2 {
-  border-color: rgba(203, 213, 225, 0.3);
-  background: color-mix(in srgb, #cbd5e1 5%, var(--surface-sunken));
+  --metal: var(--silver);
   order: 1;
-  padding-top: var(--space-5);
+  padding-bottom: var(--space-6);
   animation-delay: 0.1s;
 }
 
 .podium3 {
-  border-color: rgba(205, 127, 50, 0.3);
-  background: color-mix(in srgb, #cd7f32 5%, var(--surface-sunken));
+  --metal: var(--bronze);
   order: 3;
 }
 
 .podiumCrown {
-  font-size: 1.4rem;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
+  line-height: 0;
 }
 
 .avatarWrap {
@@ -443,25 +407,13 @@
   height: 44px;
   border-radius: var(--radius-full);
   background: var(--surface);
-  border: 2px solid var(--border-hairline);
+  border: 2px solid var(--metal);
   display: grid;
   place-items: center;
   overflow: hidden;
   margin-bottom: 8px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
-}
-
-.podium1 .avatarWrap {
-  border-color: #f0b429;
-}
-
-.podium2 .avatarWrap {
-  border-color: #cbd5e1;
-}
-
-.podium3 .avatarWrap {
-  border-color: #cd7f32;
 }
 
 .avatarImg {
@@ -482,25 +434,22 @@
 }
 
 .podiumScore {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-family: var(--font-pixel);
+  font-size: 2.2rem;
   line-height: 1;
-  margin-bottom: 4px;
+  color: var(--text-primary);
 }
 
 .podiumScoreLabel {
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   color: var(--text-tertiary);
-  text-transform: uppercase;
 }
 
 .podiumStreak {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--accent);
   margin-top: 6px;
@@ -510,18 +459,15 @@
 .leaderboardTable {
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 
 .rowHeader {
   display: grid;
   grid-template-columns: 50px 1fr 110px 90px 100px;
   padding: 6px 12px;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .leaderboardRow {
@@ -529,35 +475,29 @@
   grid-template-columns: 50px 1fr 110px 90px 100px;
   align-items: center;
   padding: 10px 12px;
-  background: var(--surface-sunken);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
+  border-top: 1px solid var(--border-hairline);
   cursor: pointer;
   transition: all 0.12s ease;
 }
 
 .leaderboardRow:hover {
   background: var(--surface-hover);
-  border-color: var(--border-strong);
-  transform: translateX(2px);
 }
 
 .rowCurrentUser {
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface-sunken));
-  border-color: var(--accent);
-  box-shadow: 0 0 14px rgba(255, 122, 41, 0.15);
+  background: var(--accent-soft);
 }
 
 .rankBadge {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
-.rankTop1 { color: #f0b429; }
-.rankTop2 { color: #cbd5e1; }
-.rankTop3 { color: #cd7f32; }
+.rankTop1 { color: var(--gold); }
+.rankTop2 { color: var(--silver); }
+.rankTop3 { color: var(--bronze); }
 
 .solverCell {
   display: flex;
@@ -574,7 +514,7 @@
   border: 1px solid var(--border-hairline);
   display: grid;
   place-items: center;
-  font-size: 0.75rem;
+  font-size: 0.81rem;
   font-weight: 600;
   overflow: hidden;
   flex-shrink: 0;
@@ -597,19 +537,14 @@
 }
 
 .youBadge {
-  font-size: 0.62rem;
-  font-weight: 800;
-  padding: 1px 6px;
-  border-radius: var(--radius-full);
-  background: var(--accent);
-  color: var(--accent-ink);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .tierPill {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: var(--radius-full);
@@ -620,9 +555,14 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-secondary);
+}
+
+.rowHeader .streakCell {
+  font-size: inherit;
+  color: inherit;
 }
 
 .streakCellActive {
@@ -630,10 +570,9 @@
 }
 
 .scoreCell {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  line-height: 1;
   text-align: right;
   padding-right: 6px;
 }
@@ -659,14 +598,8 @@
 }
 
 .personalRankIcon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  border: 1px solid var(--accent);
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
   flex-shrink: 0;
 }
 
@@ -683,7 +616,7 @@
 }
 
 .personalSub {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
 }
 
@@ -694,7 +627,7 @@
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
@@ -705,7 +638,7 @@
 }
 
 .signInBtn:hover {
-  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 
 /* Competitor Comparison Modal */
@@ -747,7 +680,7 @@
 
 .modalTitle {
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .modalCloseBtn {
@@ -787,7 +720,7 @@
   display: grid;
   place-items: center;
   font-size: 1.3rem;
-  font-weight: 700;
+  font-weight: 600;
   overflow: hidden;
   background: var(--surface-sunken);
 }
@@ -800,7 +733,7 @@
 
 .compareName {
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .compareMeta {
@@ -826,20 +759,20 @@
 }
 
 .compareCardLabel {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--text-tertiary);
-  text-transform: uppercase;
 }
 
 .compareCardVal {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--text-primary);
 }
 
 .compareNudgeBox {
   background: color-mix(in srgb, var(--accent) 8%, var(--surface-sunken));
-  border: 1px solid rgba(255, 122, 41, 0.3);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   padding: 12px 14px;
   border-radius: var(--radius-md);
   font-size: 0.85rem;
@@ -854,7 +787,7 @@
 
 .blockTitle {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: var(--space-4);
 }
 
@@ -889,6 +822,11 @@
   font-weight: 600;
 }
 
+.trackIcon {
+  flex: none;
+  line-height: 0;
+}
+
 .trackLaneWrap {
   flex: 1;
 }
@@ -897,7 +835,7 @@
   flex: none;
   width: 70px;
   text-align: right;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--text-tertiary);
 }
 
@@ -907,7 +845,7 @@
   }
 
   .heading {
-    font-size: 1.6rem;
+    font-size: 2.2rem;
   }
 
   .viewModeToggle {
@@ -915,8 +853,10 @@
   }
 
   .viewModeBtn {
-    flex: 1;
+    flex: 1 1 auto;
     justify-content: center;
+    padding-inline: 8px;
+    white-space: nowrap;
   }
 
   .diffGrid {
@@ -952,12 +892,12 @@
 
   .trackName {
     width: 90px;
-    font-size: 0.8rem;
+    font-size: 0.84rem;
   }
 }
 
 .rulesNoticeCard {
-  background: rgba(255, 122, 41, 0.08);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   border: 1px solid var(--accent);
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-5);
@@ -984,7 +924,7 @@
   margin: 0 0 var(--space-3) var(--space-4);
   padding: 0;
   color: var(--text-secondary);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
 }
 
 .rulesNoticeList li {
@@ -1002,7 +942,7 @@
   padding: var(--space-3);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.81rem;
   overflow-x: auto;
   margin-bottom: var(--space-3);
   color: var(--text-primary);
@@ -1016,7 +956,7 @@
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   padding: 8px 16px;
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -1053,7 +993,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
@@ -1080,21 +1020,20 @@
 }
 
 .readinessStatLabel {
-  font-size: 0.76rem;
+  font-size: 0.81rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
 .readinessStatVal {
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 800;
+  font-family: var(--font-pixel);
+  font-size: 2.4rem;
+  line-height: 1;
   color: var(--text-primary);
-  line-height: 1.15;
 }
 
 .readinessStatSub {
-  font-size: 0.74rem;
+  font-size: 0.81rem;
   color: var(--text-tertiary);
 }
 
@@ -1132,7 +1071,7 @@
 
 .mockModeTag {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 600;
   padding: 2px 7px;
   border-radius: var(--radius-sm);
@@ -1157,8 +1096,8 @@
 }
 
 .signalPill {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   padding: 2px 8px;
   border-radius: var(--radius-full);
 }
@@ -1179,7 +1118,7 @@
 }
 
 .mockMetaText {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--text-tertiary);
 }
 
@@ -1213,7 +1152,7 @@
   border-radius: var(--radius-sm);
   background: var(--surface-subtle);
   border: 1px solid var(--border-hairline);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
 }
 
@@ -1223,7 +1162,7 @@
 
 .mockSummary {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -1233,7 +1172,7 @@
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px dashed var(--border-strong);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -1255,7 +1194,7 @@
   background: var(--accent-soft);
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   color: var(--accent);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
   transition: filter 0.15s ease, transform 0.12s ease;
@@ -1263,7 +1202,6 @@
 
 .weaknessPlanBtn:hover {
   filter: brightness(1.1);
-  transform: translateY(-1px);
 }
 
 .radarHeroCard {
@@ -1284,45 +1222,28 @@
   gap: 8px;
 }
 
-.scoreGauge {
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-
-.scoreGaugeInner {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
 .scoreNum {
-  font-family: var(--font-display);
-  font-size: 1.85rem;
-  font-weight: 800;
-  color: var(--text-primary);
+  font-family: var(--font-pixel);
+  font-size: 5rem;
   line-height: 1;
+  color: var(--text-primary);
 }
 
 .scoreOutOf {
-  font-size: 0.7rem;
-  color: var(--text-tertiary);
-  margin-top: 2px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.scoreLine {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
 }
 
 .scoreLabel {
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.81rem;
+  font-weight: 600;
   color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .pillarGrid {
@@ -1341,7 +1262,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
 }
 
 .pillarName {
@@ -1354,20 +1275,13 @@
 }
 
 .pillarVal {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
-}
-
-.pillarFill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  background: var(--accent);
-  transition: width 0.3s var(--easing);
 }
 
 .radarCols {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
 }
 
@@ -1385,14 +1299,14 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.86rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .radarEmpty {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--text-tertiary);
   line-height: 1.45;
 }
@@ -1429,7 +1343,7 @@
 }
 
 .radarTopicName {
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
@@ -1438,15 +1352,15 @@
 }
 
 .radarScoreStrong {
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.81rem;
+  font-weight: 600;
   color: var(--difficulty-easy);
   flex: none;
 }
 
 .radarScoreWeak {
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.81rem;
+  font-weight: 600;
   color: var(--difficulty-hard);
   flex: none;
 }
@@ -1456,7 +1370,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.71rem;
+  font-size: 0.78rem;
   color: var(--text-tertiary);
 }
 
@@ -1467,6 +1381,6 @@
   }
 
   .radarCols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

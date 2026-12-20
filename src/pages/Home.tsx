@@ -1,14 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { useDayKey } from '../lib/useDayKey';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Bookmark,
-  Flame,
-  NotebookPen,
-  CalendarDays,
-  Check,
-  Sparkles,
+  Plus,
 } from 'lucide-react';
 import { TRACK_META } from '../data';
 import { getDayOfYear } from '../data/dailyQuotes';
@@ -17,10 +12,15 @@ import { useAuthUser } from '../hooks/useAuth';
 import { usePaceStore, currentStreak } from '../state/store';
 import { signInWithGoogle, firebaseEnabled } from '../lib/firebase';
 import { publishToLeaderboard, buildPublishStats } from '../lib/leaderboard';
-import PaceRing from '../components/PaceRing';
+import CourseIcon from '../components/pixel/CourseIcon';
+import Landscape from '../components/pixel/Landscape';
+import Runner from '../components/pixel/Runner';
 import CountUp from '../components/CountUp';
 import Lane from '../components/Lane';
 import Avatar from '../components/Avatar';
+import HomeToday from '../components/plan/HomeToday';
+import { useToday } from '../hooks/useStudyPlan';
+import { trackPointer } from '../lib/trackPointer';
 import styles from './Home.module.css';
 
 export default function Home() {
@@ -32,10 +32,8 @@ export default function Home() {
   const notes = usePaceStore((s) => s.notes);
   const bookmarks = usePaceStore((s) => s.bookmarks);
   const solveLog = usePaceStore((s) => s.solveLog);
-  const progress = usePaceStore((s) => s.progress);
-  const planner = usePaceStore((s) => s.planner || {});
-  const togglePlanItem = usePaceStore((s) => s.togglePlanItem);
-  useDayKey(); // re-render at midnight so streaks/today-state never go stale
+  const { items: todayItems, isDone } = useToday();
+  const todayKey = useDayKey(); // re-render at midnight so streaks/today-state never go stale
   const streak = currentStreak(solveLog);
 
   const [signingIn, setSigningIn] = useState(false);
@@ -63,13 +61,6 @@ export default function Home() {
   const bookmarkCount = Object.keys(bookmarks).length;
 
   const todayDate = useMemo(() => new Date(), []);
-  const todayKey = useMemo(() => {
-    const y = todayDate.getFullYear();
-    const m = String(todayDate.getMonth() + 1).padStart(2, '0');
-    const day = String(todayDate.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
-  }, [todayDate]);
-
   const dayOfYear = useMemo(() => getDayOfYear(todayDate), [todayDate]);
   const dateFormatted = useMemo(() => {
     return todayDate.toLocaleDateString('en-US', {
@@ -79,10 +70,7 @@ export default function Home() {
     });
   }, [todayDate]);
 
-  const todayItems = planner[todayKey] || [];
-  const todaySolved = todayItems.filter((it) =>
-    it.problemId ? progress[it.problemId] : it.completed
-  ).length;
+  const todaySolved = todayItems.filter(isDone).length;
 
   const firstName = user?.displayName
     ? user.displayName.trim().split(/\s+/)[0]
@@ -103,74 +91,77 @@ export default function Home() {
     ? `${timeGreeting}, Engineer.`
     : `${timeGreeting}. Welcome to Pace.`;
 
-  const curatedMotivation = useMemo(() => {
-    if (registeredTracks.length === 0) {
-      return "You're at the starting line. Select your first curriculum below — Striver's A2Z, NeetCode 150, or Blind 75 — to build your roadmap, unlock personalized analytics, and start compounding your daily problem solving.";
-    }
+  const solvedToday = (solveLog[todayKey] ?? 0) > 0;
+  const trackCount = `${registeredTracks.length} track${registeredTracks.length === 1 ? '' : 's'}`;
+  const summary =
+    registeredTracks.length === 0
+      ? "Pick a course below to start. Striver's A2Z, NeetCode 150 and Blind 75 are the usual first choices."
+      : aggregate.solved === 0
+      ? `${aggregate.total} problems across ${trackCount}. Solve the first one today to start a streak.`
+      : `${aggregate.solved} of ${aggregate.total} solved across ${trackCount}. ${
+          streak === 0
+            ? 'Solve one today to start a new streak.'
+            : solvedToday
+            ? `Today counts: your streak is ${streak} day${streak === 1 ? '' : 's'}.`
+            : `One solve today keeps your ${streak}-day streak.`
+        }`;
 
-    const trackCountLabel = `${registeredTracks.length} track${registeredTracks.length === 1 ? '' : 's'}`;
-    const solvedCount = aggregate.solved;
-    const percentLabel = `${Math.round(aggregate.percent)}%`;
-
-    if (todaySolved > 0) {
-      return `Great momentum today — you've completed ${todaySolved} problem${todaySolved === 1 ? '' : 's'} today with an active ${streak}-day streak! You are at ${solvedCount} of ${aggregate.total} (${percentLabel}) across ${trackCountLabel}. Keep the compounding rhythm going.`;
-    }
-
-    if (streak > 0) {
-      return `Your ${streak}-day streak is waiting on you today. You've solved ${solvedCount} problem${solvedCount === 1 ? '' : 's'} (${percentLabel}) across ${trackCountLabel}. Tackle a problem from your queue to keep the flame burning strong.`;
-    }
-
-    if (solvedCount > 0) {
-      return `Welcome back! You've mastered ${solvedCount} problem${solvedCount === 1 ? '' : 's'} (${percentLabel}) across ${trackCountLabel}. Today is day 1 of your new streak — pick an algorithm and make it count.`;
-    }
-
-    return `Your curriculum is locked in with ${aggregate.total} curated problems across ${trackCountLabel}. Consistency beats intensity — pick your first problem below to ignite your Day 1 streak!`;
-  }, [registeredTracks.length, aggregate.solved, aggregate.total, aggregate.percent, todaySolved, streak]);
+  // With a list for today, the runner crosses the page as you work through it.
+  const overall = registeredTracks.length > 0 ? aggregate.percent : 0;
+  const runnerPercent = todayItems.length > 0 ? (todaySolved / todayItems.length) * 100 : overall;
+  const runnerLabel =
+    todayItems.length > 0
+      ? todaySolved === todayItems.length
+        ? `All ${todayItems.length} done today`
+        : `${todaySolved} of ${todayItems.length} done today`
+      : registeredTracks.length > 0
+      ? `${Math.round(overall)}% of your tracks done`
+      : 'The start line';
 
   return (
-    <div className={styles.page}>
-      <header className={styles.intro}>
-        <div className={styles.headerTop}>
-          <span className={styles.dateBadge}>
-            <CalendarDays size={13} />
-            <span>{dateFormatted}</span>
-            <span className={styles.badgeDot}>•</span>
-            <span className={styles.badgeDay}>
-              Day {dayOfYear} of{' '}
+    <>
+      <header className={styles.scene}>
+        <Landscape />
+        <div className={styles.sceneInner}>
+          <div className={styles.headerTop}>
+            <span className={styles.date}>
+              {dateFormatted} · Day {dayOfYear} of{' '}
               {(() => {
                 const y = new Date().getFullYear();
                 return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365;
               })()}
             </span>
-          </span>
-
-          {user && (
-            <Link to="/settings" className={styles.userStatusPill} title="Account & Display Name Settings">
-              <Avatar
-                src={user.photoURL}
-                name={user.displayName || user.email}
-                className={styles.userStatusAvatar}
-                fallbackClassName={styles.userStatusInitial}
-              />
-              <span className={styles.userStatusName}>{user.displayName || user.email}</span>
-            </Link>
-          )}
+            {user && (
+              <Link to="/settings" className={styles.account} title="Account & Display Name Settings">
+                <Avatar
+                  src={user.photoURL}
+                  name={user.displayName || user.email}
+                  className={styles.accountAvatar}
+                  fallbackClassName={styles.accountInitial}
+                />
+                <span className={styles.accountName}>{user.displayName || user.email}</span>
+              </Link>
+            )}
+          </div>
+          <h1 className={styles.heading}>{headingText}</h1>
+          <p className={styles.sub}>{summary}</p>
+          <div className={styles.path}>
+            <Runner percent={runnerPercent} />
+          </div>
         </div>
-        <h1 className={styles.heading}>{headingText}</h1>
-        <p className={styles.sub}>{curatedMotivation}</p>
       </header>
 
-      {/* Quick 1-Click Google Sign-In Banner on Home page when logged out */}
+      <div className={styles.page}>
+        <p className={styles.runnerLabel}>{runnerLabel}</p>
+
+        <HomeToday />
+
       {!user && firebaseEnabled && (
         <section className={styles.homeAuthBanner}>
           <div className={styles.homeAuthContent}>
-            <div className={styles.homeAuthBadge}>
-              <Sparkles size={13} />
-              <span>1-Click Cloud Sync</span>
-            </div>
-            <h2 className={styles.homeAuthTitle}>Join Pace &amp; Compete on the Leaderboard</h2>
+            <h2 className={styles.homeAuthTitle}>Keep your progress everywhere</h2>
             <p className={styles.homeAuthSub}>
-              Sign in with Google in one click to sync your solved algorithms, maintain daily streaks across devices, and compete on the global leaderboard.
+              Sign in with Google to sync solved problems and streaks across your devices and join the global leaderboard.
             </p>
           </div>
           <div className={styles.homeAuthAction}>
@@ -204,123 +195,36 @@ export default function Home() {
         </section>
       )}
 
-      <section className={styles.momentum}>
-        <PaceRing
-          percent={registeredTracks.length > 0 ? aggregate.percent : 0}
-          value={registeredTracks.length > 0 ? `${Math.round(aggregate.percent)}%` : '0%'}
-          label={registeredTracks.length > 0 ? 'enrolled tracks' : 'no tracks'}
-        />
-        <div className={styles.momentumStats}>
-          <div className={styles.momentumFigure}>
-            <span className={`${styles.figureValue} numeric`}>
-              <CountUp value={registeredTracks.length > 0 ? aggregate.solved : 0} />
-            </span>
-            <span className={styles.figureLabel}>
-              {registeredTracks.length > 0
-                ? `problems solved of ${aggregate.total} (${registeredTracks.length} track${
-                    registeredTracks.length > 1 ? 's' : ''
-                  })`
-                : 'problems solved (register a track below to begin)'}
-            </span>
-          </div>
-          <div className={styles.momentumRow}>
-            <span className={styles.chip}>
-              <Flame size={14} className={streak > 0 ? styles.chipIconActive : undefined} />
-              {streak} day streak
-            </span>
-            <span className={styles.chip}>
-              <NotebookPen size={14} />
-              {noteCount} {noteCount === 1 ? 'note' : 'notes'}
-            </span>
-            <span className={styles.chip}>
-              <Bookmark size={14} />
-              {bookmarkCount} bookmarked
-            </span>
-          </div>
+      <section className={styles.figures} aria-label="Your progress">
+        <div>
+          <span className={`${styles.figureValue} numeric`}>
+            <CountUp value={Math.round(overall)} />
+            <span className="pct">%</span>
+          </span>
+          <span className={styles.figureLabel}>of enrolled tracks</span>
         </div>
-      </section>
-
-      {/* Today's Study Plan Section */}
-      <section className={styles.plannerCard}>
-        <div className={styles.plannerHeader}>
-          <div className={styles.plannerTitleRow}>
-            <CalendarDays size={18} color="var(--accent)" />
-            <h2 className={styles.plannerTitle}>Today's Roadmap</h2>
-            {todayItems.length > 0 && (
-              <span className={styles.plannerBadge}>
-                {todaySolved} / {todayItems.length} solved
-              </span>
-            )}
-          </div>
-          <Link to="/planner" className={styles.plannerLink}>
-            <span>{todayItems.length > 0 ? 'Full Planner' : 'Open Planner'}</span>
-            <ArrowRight size={14} />
-          </Link>
+        <div>
+          <span className={`${styles.figureValue} numeric`}>
+            <CountUp value={registeredTracks.length > 0 ? aggregate.solved : 0} />
+          </span>
+          <span className={styles.figureLabel}>
+            {registeredTracks.length > 0 ? `solved of ${aggregate.total} (${trackCount})` : 'problems solved'}
+          </span>
         </div>
-
-        {todayItems.length === 0 ? (
-          <div className={styles.plannerEmptyPrompt}>
-            <div className={styles.plannerEmptyText}>
-              <span className={styles.plannerEmptyTitle}>
-                No problems scheduled for today
-              </span>
-              <span className={styles.plannerEmptySub}>
-                Plan your next topics or questions with Google Calendar sync.
-              </span>
-            </div>
-            <Link to="/planner" className={styles.plannerCtaBtn}>
-              <Sparkles size={14} color="var(--accent)" />
-              <span>Plan Today</span>
-            </Link>
-          </div>
-        ) : (
-          <div className={styles.plannerProblemsList}>
-            {todayItems.slice(0, 4).map((item) => {
-              const isCompleted = item.problemId
-                ? !!progress[item.problemId]
-                : !!item.completed;
-              return (
-                <div key={item.id} className={styles.plannerProblemItem}>
-                  <div className={styles.plannerItemLeft}>
-                    <button
-                      className={`${styles.plannerCheckBtn} ${
-                        isCompleted ? styles.plannerCheckBtnCompleted : ''
-                      }`}
-                      onClick={() => togglePlanItem(todayKey, item.id)}
-                      aria-label="Toggle completed"
-                    >
-                      {isCompleted && <Check size={13} style={{ strokeWidth: 3 }} />}
-                    </button>
-                    <span
-                      className={`${styles.plannerItemTitle} ${
-                        isCompleted ? styles.plannerItemCompleted : ''
-                      }`}
-                    >
-                      {item.title}
-                    </span>
-                  </div>
-                  <span className={styles.plannerItemMeta}>
-                    {item.topicTitle}
-                  </span>
-                </div>
-              );
-            })}
-            {todayItems.length > 4 && (
-              <div style={{ textAlign: 'right', paddingTop: '4px' }}>
-                <Link
-                  to="/planner"
-                  style={{
-                    fontSize: '0.75rem',
-                    color: 'var(--text-tertiary)',
-                    textDecoration: 'none',
-                  }}
-                >
-                  +{todayItems.length - 4} more problems in Planner →
-                </Link>
-              </div>
-            )}
-          </div>
-        )}
+        <div>
+          <span className={`${styles.figureValue} numeric`}>
+            <CountUp value={streak} />
+          </span>
+          <span className={styles.figureLabel}>day streak</span>
+        </div>
+        <div>
+          <span className={`${styles.figureValue} numeric`}>{noteCount}</span>
+          <span className={styles.figureLabel}>{noteCount === 1 ? 'note' : 'notes'}</span>
+        </div>
+        <div>
+          <span className={`${styles.figureValue} numeric`}>{bookmarkCount}</span>
+          <span className={styles.figureLabel}>bookmarked</span>
+        </div>
       </section>
 
       {/* Enrolled Curriculums Section */}
@@ -334,29 +238,36 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <div className={styles.trackList}>
+          <div className={styles.courses}>
             {registeredTracks.map((id) => {
               const meta = TRACK_META[id];
               const stat = trackStats[id];
               if (!meta || !stat) return null;
-              const started = stat.solved > 0;
               return (
-                <Link key={id} to={`/track/${id}`} className={styles.trackRow}>
-                  <div className={styles.trackInfo}>
-                    <h2 className={styles.trackName}>{meta.label}</h2>
-                    <p className={styles.trackSubtitle}>{meta.subtitle}</p>
-                    <span className={styles.trackSource}>Source curriculum: {meta.source}</span>
+                <Link
+                  key={id}
+                  to={`/track/${id}`}
+                  className={`${styles.course} glow`}
+                  data-tint
+                  style={{ '--tint': meta.accent } as CSSProperties}
+                  onPointerMove={trackPointer}
+                >
+                  <CourseIcon trackId={id} />
+                  <div className={styles.courseText}>
+                    <h3 className={styles.courseName}>{meta.label}</h3>
+                    <p className={styles.courseSubtitle}>{meta.subtitle}</p>
+                    <span className={styles.courseSource}>Source: {meta.source}</span>
                   </div>
-                  <div className={styles.trackProgress}>
-                    <span className={`${styles.trackFraction} mono`}>
+                  <div className={styles.courseFoot}>
+                    <Lane percent={stat.percent} color={meta.accent} />
+                    <span className={`${styles.courseCount} mono`}>
                       {stat.solved}/{stat.total}
                     </span>
-                    <Lane percent={stat.percent} color={meta.accent} />
+                    <span className={styles.courseCta}>
+                      {stat.solved > 0 ? 'Continue' : 'Start'}
+                      <ArrowRight size={15} />
+                    </span>
                   </div>
-                  <span className={styles.trackCta}>
-                    {started ? 'Continue' : 'Start'}
-                    <ArrowRight size={15} />
-                  </span>
                 </Link>
               );
             })}
@@ -381,50 +292,38 @@ export default function Home() {
             Register for a track to unlock its problem list, video solutions, AI tutoring, and personal analytics.
           </p>
 
-          {registeredTracks.length === 0 && (
-            <div className={styles.emptyCurriculumBanner}>
-              <div className={styles.emptyCurriculumIcon}>
-                <Sparkles size={20} />
-              </div>
-              <div className={styles.emptyCurriculumText}>
-                <div className={styles.emptyCurriculumTitle}>Get Started with a Track</div>
-                <div className={styles.emptyCurriculumSub}>
-                  Select one or more tracks below to curate your daily questions, roadmap, and analytics.
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div>
+          <div className={styles.courses}>
             {TRACK_ORDER.filter((id) => !registeredTracks.includes(id)).map((id) => {
               const meta = TRACK_META[id];
               const stat = trackStats[id];
               if (!meta || !stat) return null;
               return (
-                <div key={id} className={styles.unregisteredCard}>
-                  <div className={styles.unregisteredInfo}>
-                    <div className={styles.unregisteredTitleRow}>
-                      <span className={styles.unregisteredTitle}>{meta.label}</span>
-                      <span className={styles.unregisteredTotal}>{stat.total} problems</span>
-                    </div>
-                    <p className={styles.unregisteredDesc}>{meta.subtitle}</p>
-                    <span className={styles.unregisteredSource}>Source: {meta.source}</span>
+                <div
+                  key={id}
+                  className={`${styles.course} glow`}
+                  data-tint
+                  style={{ '--tint': meta.accent } as CSSProperties}
+                  onPointerMove={trackPointer}
+                >
+                  <CourseIcon trackId={id} />
+                  <div className={styles.courseText}>
+                    <h3 className={styles.courseName}>{meta.label}</h3>
+                    <p className={styles.courseSubtitle}>{meta.subtitle}</p>
+                    <span className={styles.courseSource}>Source: {meta.source}</span>
                   </div>
-                  <button
-                    className={styles.registerActionBtn}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      registerTrack(id);
-                    }}
-                  >
-                    + Register
-                  </button>
+                  <div className={styles.courseFoot}>
+                    <span className={styles.courseTotal}>{stat.total} problems</span>
+                    <button type="button" className={styles.register} onClick={() => registerTrack(id)}>
+                      <Plus size={14} /> Register
+                    </button>
+                  </div>
                 </div>
               );
             })}
           </div>
         </section>
       )}
-    </div>
+      </div>
+    </>
   );
 }

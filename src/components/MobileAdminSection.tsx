@@ -248,7 +248,7 @@ export default function MobileAdminSection() {
     const res = await updateBroadcastAnnouncement(target, user?.uid);
     if (res.success) {
       setBroadcast({ ...target });
-      showToast(target.active ? '🚀 Broadcast live!' : '⏸️ Broadcast paused');
+      showToast(target.active ? 'Broadcast live!' : 'Broadcast paused');
     } else {
       showToast(res.error || 'Failed to update broadcast');
     }
@@ -267,7 +267,7 @@ export default function MobileAdminSection() {
         updatedBy: ADMIN_EMAIL,
       });
       setDeleteAlertModalOpen(false);
-      showToast('🗑️ Broadcast deleted');
+      showToast('Broadcast deleted');
     } else {
       showToast(res.error || 'Failed to delete broadcast');
     }
@@ -588,7 +588,7 @@ export default function MobileAdminSection() {
                                 <span>
                                   <strong>{u.solvedCount}</strong> solved
                                 </span>
-                                <span>🔥 {u.streak}d</span>
+                                <span>{u.streak}d streak</span>
                                 <span>{u.weeklyCount}/wk</span>
                                 <button
                                   type="button"
@@ -856,7 +856,7 @@ export default function MobileAdminSection() {
                                   : i === 1
                                   ? '#cbd5e1'
                                   : i === 2
-                                  ? '#ff7a29'
+                                  ? 'var(--bronze)'
                                   : 'var(--text-tertiary)',
                             }}
                           >
@@ -876,7 +876,7 @@ export default function MobileAdminSection() {
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
                           <span style={{ color: 'var(--accent)', fontWeight: 600 }}>
-                            🔥 {u.streak}d
+                            {u.streak}d streak
                           </span>
                           <span className="numeric" style={{ fontWeight: 700 }}>
                             {u.solvedCount}
@@ -983,7 +983,7 @@ service cloud.firestore {
   }
 }`;
                         copyToClipboard(rules, 'rules_copied');
-                        showToast('📋 Firestore rules copied!');
+                        showToast('Firestore rules copied!');
                       }}
                     >
                       <Copy size={13} />

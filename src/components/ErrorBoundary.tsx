@@ -43,10 +43,10 @@ export default class ErrorBoundary extends Component<Props, State> {
             padding: '24px',
             margin: '20px auto',
             maxWidth: '480px',
-            backgroundColor: '#16171d',
-            border: '1px solid #323546',
+            backgroundColor: 'var(--surface)',
+            border: '1px solid var(--border-strong)',
             borderRadius: '12px',
-            color: '#e2e8f0',
+            color: 'var(--text-primary)',
             textAlign: 'center',
             display: 'flex',
             flexDirection: 'column',
@@ -60,10 +60,10 @@ export default class ErrorBoundary extends Component<Props, State> {
               width: '44px',
               height: '44px',
               borderRadius: '50%',
-              backgroundColor: 'rgba(239, 68, 68, 0.15)',
+              backgroundColor: 'color-mix(in srgb, var(--difficulty-hard) 15%, transparent)',
               display: 'grid',
               placeItems: 'center',
-              color: '#ef4444',
+              color: 'var(--difficulty-hard)',
             }}
           >
             <AlertTriangle size={22} />
@@ -75,7 +75,7 @@ export default class ErrorBoundary extends Component<Props, State> {
             style={{
               margin: 0,
               fontSize: '0.85rem',
-              color: '#94a3b8',
+              color: 'var(--text-secondary)',
               lineHeight: 1.5,
               wordBreak: 'break-word',
             }}
@@ -90,8 +90,8 @@ export default class ErrorBoundary extends Component<Props, State> {
               gap: '6px',
               padding: '8px 18px',
               borderRadius: '8px',
-              backgroundColor: '#e65c00',
-              color: '#ffffff',
+              backgroundColor: 'var(--accent)',
+              color: 'var(--accent-ink)',
               border: 'none',
               fontSize: '0.85rem',
               fontWeight: 500,

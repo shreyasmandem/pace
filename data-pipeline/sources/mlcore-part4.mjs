@@ -354,24 +354,75 @@ Compute router logits \`x @ W_g\`, pick Top-\`K\` indices & softmax-normalized g
     problems: [
       {
         id: 'ml-interview-cheatsheet',
-        title: '50 Rapid-Fire ML & LLM Mechanics Questions (Placement to Frontier Labs)',
+        title: '50 Rapid-Fire ML & LLM Questions with Answers (Placement to Frontier Labs)',
         difficulty: 'Easy',
         sourceRef: 'CS229 + Karpathy + Frontier Lab Oral Screening Compendium',
         links: {
           github: 'https://github.com/khangich/machine-learning-interview',
           doc: 'https://github.com/alirezadir/Machine-Learning-Interviews',
         },
-        studyNote: `## High-Frequency Oral Questions — Test Yourself Before Clicking Pacer!
-1. **Why divide attention by \`sqrt(d_k)\`?** (Exact variance proof + softmax Jacobian saturation!)
-2. **Why does L1 induce sparsity while L2 doesn't?** (Diamond corners + constant subgradient \`±λ\`!)
-3. **Why does Logistic Regression use Cross-Entropy instead of MSE?** (Convexity + vanishing \`σ'(z)\`!)
-4. **Why does AdamW beat Adam + L2?** (L2 inside \`g_t\` gets divided by \`sqrt(v̂_t)\`!)
-5. **Why can't you use BatchNorm easily in LLMs?** (Variable lengths, small micro-batches, train/eval mismatch!)
-6. **Why initialize LoRA \`A ~ N(0, σ^2)\` and \`B = 0\` (not both 0)?** (\`ΔW=0\` at init + avoids \`0\`-gradient saddle!)
-7. **Why does FlashAttention stay mathematically exact in \`O(N)\` memory?** (SRAM block tiling + Online Safe Softmax rescaling!)
-8. **Why is BF16 preferred over FP16 for LLM training?** (8-bit exponent = FP32 range → no loss scaling!)
-9. **How does DPO cancel the intractable partition function \`Z(x)\`?** (Subtracting \`r(x, y_w) - r(x, y_l)\` cancels \`β log Z(x)\`!)
-10. **How does GRPO eliminate PPO's Critic network?** (Group-relative normalized rewards across \`G\` rollouts per prompt!)`,
+        studyNote: `## 50 questions you should be able to answer in under a minute each
+Cover the answer, say yours out loud, then check. If you can't explain why, open that topic's own guide.
+
+### Classical ML & statistics (1–16)
+1. **What is the bias–variance trade-off?** Simple models miss the pattern (bias); flexible models chase noise (variance). You want the lowest total error on unseen data.
+2. **How do you tell overfitting from underfitting?** Low training error with high validation error is overfitting. High error on both is underfitting.
+3. **Why does L1 give sparse weights and L2 doesn't?** L1's pull towards zero stays constant (\`±λ\`), so small weights reach exactly zero. L2's pull shrinks with the weight and fades out.
+4. **Which prior does each correspond to?** L2 is a Gaussian prior on the weights, L1 is a Laplace prior (MAP estimation).
+5. **Why cross-entropy instead of MSE for logistic regression?** Cross-entropy is convex here, and its gradient is \`(p - y)x\`. With MSE an extra \`p(1 - p)\` factor makes confident mistakes learn slowly.
+6. **Precision vs recall?** Precision: of the items you flagged, how many were right. Recall: of the true items, how many you found.
+7. **Why is accuracy misleading on imbalanced data?** With 1% positives, always predicting negative scores 99% and finds nothing.
+8. **ROC-AUC vs PR-AUC?** With few positives, ROC-AUC can look good while precision is poor. PR-AUC shows that directly.
+9. **What does an AUC of 0.8 mean?** A random positive is scored above a random negative 80% of the time.
+10. **Bagging vs boosting?** Bagging averages independent models and mainly cuts variance. Boosting adds models that fix earlier errors and mainly cuts bias.
+11. **Why do random forests sample features at each split?** To make the trees less correlated, so averaging removes more variance.
+12. **What does gradient boosting fit at each step?** A small tree to the negative gradient of the loss. For squared error that is the residual.
+13. **Which models need feature scaling?** Those using distances or gradient descent (k-NN, k-means, SVM, linear models, neural nets). Trees don't.
+14. **What is data leakage?** Training uses information you won't have at prediction time, such as scaling with test-set statistics or a feature created after the outcome.
+15. **Does k-means always converge?** Yes, the objective never increases, but only to a local optimum. Use k-means++ and several restarts.
+16. **What does PCA find?** Orthogonal directions of highest variance: the eigenvectors of the covariance matrix of centred data.
+
+### Neural networks & optimisation (17–28)
+17. **Why do we need non-linear activations?** Without them, any stack of linear layers collapses into one linear layer.
+18. **Why can't you initialise all weights to zero?** Every neuron in a layer gets the same gradient, so they never become different.
+19. **He vs Xavier initialisation?** He uses variance \`2 / fan_in\` for ReLU, which zeroes about half its inputs. Xavier suits tanh-like activations.
+20. **What causes vanishing gradients, and what helps?** Multiplying many factors below 1. Residual connections, normalisation, ReLU-type activations and good initialisation help.
+21. **How do residual connections help?** The gradient of \`x + f(x)\` includes an identity term, so it has a direct path back.
+22. **What is the gradient of softmax with cross-entropy?** With respect to the logits it is \`p - y\`.
+23. **Momentum vs RMSProp vs Adam?** Momentum averages gradients, RMSProp scales by their recent size, Adam does both with bias correction.
+24. **Why AdamW instead of Adam with L2?** In Adam the L2 term is divided by \`sqrt(v)\`, so weights with large gradients are decayed less. AdamW applies the decay separately.
+25. **Why warm up the learning rate?** Early gradients and Adam's statistics are noisy, so large first steps can destabilise training.
+26. **What changes in dropout between training and inference?** Training zeroes units and scales the rest by \`1 / (1 - p)\`. Inference uses all units with no scaling.
+27. **BatchNorm vs LayerNorm?** BatchNorm normalises each feature across the batch. LayerNorm normalises across features within one example, so it doesn't depend on batch size.
+28. **Why don't LLMs use BatchNorm?** Variable-length sequences and small per-device batches make batch statistics unreliable, and it behaves differently at inference.
+
+### Transformers (29–39)
+29. **Why divide attention scores by \`sqrt(d_k)\`?** The dot product of unit-variance vectors has variance \`d_k\`. Large scores saturate softmax and kill its gradient.
+30. **What are queries, keys and values?** A query is what a token looks for, a key is what each token offers, and a value is what it passes on when matched.
+31. **Why several attention heads?** Each head can learn a different kind of relation. Total cost stays about the same because each head is smaller.
+32. **What is the cost of self-attention?** O(n² · d) time, and O(n²) memory if you store the full attention matrix.
+33. **Why does attention need positional information?** Without it, shuffling the input tokens just shuffles the outputs, so order is invisible.
+34. **What does RoPE do?** It rotates queries and keys by an angle based on position, so their dot product depends on relative distance.
+35. **What is the causal mask?** It sets scores for future tokens to minus infinity before softmax so a token can't see what comes next.
+36. **Pre-norm vs post-norm?** Pre-norm normalises before each sub-layer and keeps the residual path clean, which makes deep models easier to train.
+37. **What does the KV cache store?** Keys and values of earlier tokens, so each new token needs only its own. It trades memory for speed.
+38. **How big is the KV cache?** \`2 × layers × kv_heads × head_dim × seq_len × batch × bytes\`. The 2 covers keys and values.
+39. **What does grouped-query attention save?** Several query heads share one key/value head, which shrinks the KV cache by that factor with little quality loss.
+
+### Efficiency & training at scale (40–45)
+40. **Is FlashAttention an approximation?** No, it gives the same result. It computes attention in tiles that fit fast on-chip memory, avoiding storing the n × n matrix.
+41. **Why BF16 over FP16 for training?** BF16 has FP32's 8-bit exponent, so it rarely overflows or underflows and doesn't need loss scaling.
+42. **Why does LoRA start with one matrix random and the other zero?** The update \`BA\` is zero at first, so training starts from the original model. If both were zero, neither would get a gradient.
+43. **What is the trade-off in a mixture of experts?** Only a few experts run per token, so compute stays low, but all parameters must sit in memory and routing needs balancing.
+44. **Temperature vs top-p?** Temperature sharpens or flattens the distribution. Top-p keeps the smallest set of tokens whose probability adds to p.
+45. **Why does speculative decoding not change the output distribution?** The large model checks the draft tokens with an accept/reject rule that samples exactly from its own distribution.
+
+### Alignment & reinforcement learning (46–50)
+46. **What are the steps of classic RLHF?** Supervised fine-tuning, training a reward model on preference pairs, then optimising the policy (often PPO) with a KL penalty.
+47. **Why is there a KL penalty?** It keeps the policy near the reference model, so it can't drift far to exploit flaws in the reward model.
+48. **How does DPO avoid a reward model?** It writes the reward in terms of the policy and reference. The unknown \`Z(x)\` cancels when you compare two answers to the same prompt.
+49. **How does GRPO work without a critic?** It samples a group of answers per prompt and uses each answer's reward relative to the group mean as the advantage.
+50. **What is reward hacking?** The model raises the reward score without doing the task better, for example by writing longer answers because the reward model likes length.`,
       },
       {
         id: 'ml-tensor-shape-drills',

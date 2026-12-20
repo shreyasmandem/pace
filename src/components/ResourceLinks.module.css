@@ -1,118 +1,72 @@
 .row {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   flex: none;
 }
 
+/* Each site keeps its own colour; the tile appears on hover. */
 .link {
+  --site: #94a3b8;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 4px;
-  background: var(--surface-sunken);
-  color: var(--text-tertiary);
-  transition: background-color 0.15s var(--easing), color 0.15s var(--easing), transform 0.15s var(--easing);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--site);
+  transition: background-color 0.15s var(--easing);
 }
 
 .link:hover {
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--site) 20%, transparent);
 }
 
 .monogram {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: 21px;
+  line-height: 1;
 }
 
 .youtube {
-  background: color-mix(in srgb, #ff0000 14%, var(--surface-sunken));
-  color: #ff3b3b;
-}
-
-.youtube:hover {
-  background: color-mix(in srgb, #ff0000 22%, var(--surface-sunken));
+  --site: #ff4d4d;
 }
 
 .leetcode {
-  background: color-mix(in srgb, #ffa116 16%, var(--surface-sunken));
-  color: #ffa116;
-}
-
-.leetcode:hover {
-  background: color-mix(in srgb, #ffa116 26%, var(--surface-sunken));
+  --site: #ffa116;
 }
 
 .gfg {
-  background: color-mix(in srgb, #2f8d46 16%, var(--surface-sunken));
-  color: #3dbb5f;
-}
-
-.gfg:hover {
-  background: color-mix(in srgb, #2f8d46 26%, var(--surface-sunken));
+  --site: #3dbb5f;
 }
 
 .neetcode {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.neetcode:hover {
-  background: color-mix(in srgb, var(--accent) 26%, var(--surface-sunken));
+  --site: var(--track-nc150);
 }
 
 .codestudio {
-  background: color-mix(in srgb, #7c5cff 16%, var(--surface-sunken));
-  color: #9c85ff;
-}
-
-.codestudio:hover {
-  background: color-mix(in srgb, #7c5cff 26%, var(--surface-sunken));
+  --site: #9c85ff;
 }
 
 .article {
-  background: color-mix(in srgb, #64748b 16%, var(--surface-sunken));
-  color: #94a3b8;
-}
-
-.article:hover {
-  background: color-mix(in srgb, #64748b 26%, var(--surface-sunken));
+  --site: #94a3b8;
 }
 
 .practice {
-  background: color-mix(in srgb, #3b6ef6 16%, var(--surface-sunken));
-  color: #6690ff;
-}
-
-.practice:hover {
-  background: color-mix(in srgb, #3b6ef6 26%, var(--surface-sunken));
+  --site: #6690ff;
 }
 
 .github {
-  background: color-mix(in srgb, var(--text-secondary) 14%, var(--surface-sunken));
-  color: var(--text-primary);
-}
-
-.github:hover {
-  background: color-mix(in srgb, var(--text-secondary) 24%, var(--surface-sunken));
+  --site: var(--text-primary);
 }
 
 .doc {
-  background: color-mix(in srgb, #14b8a6 16%, var(--surface-sunken));
-  color: #2dd4bf;
-}
-
-.doc:hover {
-  background: color-mix(in srgb, #14b8a6 26%, var(--surface-sunken));
+  --site: var(--track-csfund);
 }
 
 .coursera {
-  background: color-mix(in srgb, #0056d2 18%, var(--surface-sunken));
-  color: #3b82f6;
+  --site: #3b82f6;
 }
 
-.coursera:hover {
-  background: color-mix(in srgb, #0056d2 30%, var(--surface-sunken));
-  color: #60a5fa;
+:global(:root[data-theme='light']) .link {
+  filter: saturate(1.15) brightness(0.8);
 }

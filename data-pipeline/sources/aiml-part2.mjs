@@ -91,7 +91,7 @@ Cross-entropy pretraining loss follows smooth power laws in Compute \`C\`, Param
         sourceRef: 'Google DeepMind Scaling Book · Stanford CS336',
         links: {
           article: 'https://jax-ml.github.io/scaling-book/',
-          youtube: 'https://www.youtube.com/watch?v=zy8ChVd_oTM',
+          youtube: 'https://www.youtube.com/watch?v=7Lr8aTILCUk',
           doc: 'https://github.com/stanford-cs336/spring2025-lectures',
         },
         studyNote: `## Thinking Like a Frontier Systems Engineer: The Roofline Model

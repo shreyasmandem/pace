@@ -68,10 +68,9 @@
   }
 
   .label {
-    font-size: 0.65rem;
+    font-size: 0.74rem;
     font-weight: 500;
-    letter-spacing: 0.01em;
-    line-height: 1;
+      line-height: 1;
     transition: color 0.15s ease;
   }
 

@@ -298,7 +298,7 @@ Combines **TWO** classic design patterns seamlessly:
         title: 'LLD: Design an In-Memory Pub-Sub / Message Queue (Kafka-Lite)',
         difficulty: 'Medium',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=oUJbuFMyBDk',
+          youtube: 'https://www.youtube.com/watch?v=_7Ft2GzR2tY',
           github: 'https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/pub-sub-system.md',
         },
         studyNote: `## Design Blueprint: In-Memory Pub-Sub / Kafka-Lite (Flipkart / Uber Favorite!)

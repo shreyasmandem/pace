@@ -561,7 +561,7 @@ Standard HTTP access logs (\`200 OK, 1.4s\`) are blind to why an AI app hallucin
         sourceRef: 'Whisper / Streaming Voice Architecture · Multimodal Systems',
         links: {
           article: 'https://huyenchip.com/2023/10/10/multimodal.html',
-          youtube: 'https://www.youtube.com/watch?v=vAmKB7iPkWw',
+          youtube: 'https://www.youtube.com/watch?v=_spinzpEeFM',
         },
         studyNote: `## Engineering Natural Sub-500ms Conversational Audio
 Humans pause ~200–300 ms between conversational turns; >800 ms feels robotic!
@@ -576,7 +576,7 @@ Humans pause ~200–300 ms between conversational turns; >800 ms feels robotic!
         difficulty: 'Medium',
         sourceRef: 'Pinterest Visual Search · CLIP + Multi-Stage Retrieval',
         links: {
-          youtube: 'https://www.youtube.com/watch?v=L3BTG8ETY_Y',
+          youtube: 'https://www.youtube.com/watch?v=4SwV_gBf8Dc',
           article: 'https://www.hellointerview.com/learn/ml-system-design/core-concepts/embeddings',
         },
         studyNote: `## End-to-End Blueprint: Visual Search (Pinterest Lens / Google Lens)

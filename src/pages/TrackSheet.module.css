@@ -2,17 +2,14 @@
   max-width: 920px;
   margin: 0 auto;
   padding: var(--space-6) var(--space-5) var(--space-8);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .hero {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-6);
-  margin-bottom: var(--space-6);
-  padding-bottom: var(--space-5);
-  border-bottom: 1px solid var(--border-hairline);
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
 }
 
 .heroText {
@@ -21,46 +18,58 @@
 }
 
 .title {
-  font-size: 1.9rem;
-  margin-bottom: var(--space-2);
+  font-family: var(--font-pixel);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .subtitle {
-  font-size: 0.95rem;
+  margin: var(--space-2) 0 6px;
+  font-size: 0.97rem;
+  line-height: 1.5;
   color: var(--text-secondary);
-  margin-bottom: var(--space-3);
 }
 
 .sourceLink {
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   color: var(--text-tertiary);
 }
 
 .sourceLink:hover {
-  color: var(--text-secondary);
+  color: var(--accent);
 }
 
-.heroStat {
-  flex: none;
-  width: 220px;
+.progress {
+  margin-bottom: var(--space-6);
+}
+
+.progressTop {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--space-3);
 }
 
 .heroFigure {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: 3.2rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.heroFraction {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
 .difficultyBreakdown {
   display: flex;
-  gap: var(--space-3);
-  font-size: 0.72rem;
-  color: var(--text-tertiary);
-  margin-top: 2px;
+  gap: var(--space-4);
+  margin-left: auto;
+  font-size: 0.83rem;
 }
 
 .diffEasy {
@@ -75,9 +84,10 @@
   color: var(--difficulty-hard);
 }
 
-.heroFraction {
-  font-size: 0.8rem;
-  color: var(--text-tertiary);
+/* Room for the runner, who stands on the bar below. */
+.path {
+  position: relative;
+  height: 46px;
 }
 
 .toolbar {
@@ -129,7 +139,7 @@
   height: 28px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
   background: transparent;
   border: none;
@@ -145,7 +155,7 @@
   background: var(--surface-hover);
   color: var(--text-primary);
   font-weight: 600;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
 }
 
 .resetButton {
@@ -156,7 +166,7 @@
   padding: 0 var(--space-3);
   border-radius: var(--radius-md);
   color: var(--text-tertiary);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -201,13 +211,22 @@
   }
 
   .hero {
-    flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
+    gap: var(--space-4);
   }
 
-  .heroStat {
-    width: auto;
-    align-items: flex-start;
+  .hero > :first-child {
+    --px: 3px !important;
+  }
+
+  .hero > :first-child svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .difficultyBreakdown {
+    flex-basis: 100%;
+    margin-left: 0;
   }
 
   .resetButton {
@@ -217,104 +236,61 @@
 
 /* Registration Gate */
 .gateContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: var(--space-8) var(--space-6);
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-surface) 100%);
-  border: 1px solid var(--border-hairline);
+  padding: var(--space-6);
   border-radius: var(--radius-lg);
-  margin-top: var(--space-4);
-  gap: var(--space-5);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-}
-
-.gateIconWrapper {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
-  margin-bottom: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
 }
 
 .gateTitle {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-primary);
   margin-bottom: var(--space-2);
+  font-size: 1.3rem;
 }
 
 .gateDesc {
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-  max-width: 540px;
+  max-width: 62ch;
+  font-size: 0.95rem;
   line-height: 1.6;
+  color: var(--text-secondary);
 }
 
 .gateFeatures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: var(--space-3);
-  width: 100%;
-  max-width: 600px;
-  margin: var(--space-2) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-7);
+  margin: var(--space-5) 0;
 }
 
 .gateFeatureItem {
-  background: var(--surface-sunken);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  text-align: left;
+  gap: 2px;
 }
 
 .gateFeatureLabel {
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .gateFeatureVal {
-  font-size: 0.98rem;
   font-weight: 600;
-  color: var(--text-primary);
 }
 
 .registerCtaBtn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
+  height: 42px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   font-weight: 600;
-  padding: 12px 28px;
-  border-radius: var(--radius-full);
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 40%, transparent);
-  transition: all 0.15s ease;
 }
 
 .registerCtaBtn:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 55%, transparent);
-}
-
-.registerCtaBtn:active {
-  transform: translateY(1px);
+  background: var(--accent-strong);
 }
 
 .badgeRow {
@@ -329,13 +305,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
-  border-radius: var(--radius-full);
-  font-size: 0.72rem;
-  font-weight: 600;
-  background: color-mix(in srgb, var(--difficulty-easy) 15%, transparent);
+  font-size: 0.82rem;
   color: var(--difficulty-easy);
-  border: 1px solid color-mix(in srgb, var(--difficulty-easy) 30%, transparent);
 }
 
 .deleteCustomBtn {

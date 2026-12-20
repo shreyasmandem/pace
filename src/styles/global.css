@@ -31,7 +31,7 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
@@ -77,6 +77,48 @@ ul {
   outline: none;
   box-shadow: var(--focus-ring);
   border-radius: var(--radius-sm);
+}
+
+/* A page or section that takes on a course's colour. Set --tint on the element. */
+[data-tint] {
+  --accent: var(--tint);
+  --accent-strong: color-mix(in srgb, var(--tint) 78%, var(--text-primary));
+  --accent-soft: color-mix(in srgb, var(--tint) 14%, transparent);
+  --border-focus: color-mix(in srgb, var(--tint) 50%, transparent);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--tint);
+}
+
+/* Cards that catch the light under the cursor. --mx and --my come from trackPointer(). */
+.glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent) 20%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s var(--easing);
+}
+
+.glow:hover::before,
+.glow:focus-visible::before {
+  opacity: 1;
+}
+
+/* Percent sign beside a pixel number: smaller, in the normal font. */
+.pct {
+  margin-left: 0.08em;
+  font-family: var(--font-body);
+  font-size: 0.5em;
 }
 
 .numeric {

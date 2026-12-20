@@ -4,6 +4,7 @@ import { auth, db } from '../lib/firebase';
 import { usePaceStore, currentStreak, type ChatMessage, type PlanItem, type TrackId, type TutorLanguage } from './store';
 import type { CustomTrack, ReviewState, MockScorecard } from '../types';
 import { syncCustomTracksRegistry } from '../data';
+import { cleanGoal, type StudyGoal } from '../lib/studyPlan';
 import { publishToLeaderboard, buildPublishStats } from '../lib/leaderboard';
 import {
   getLocalDeletedUsers,
@@ -26,6 +27,7 @@ type SyncableState = {
   codeDrafts: Record<string, string>;
   solveLog: Record<string, number>;
   planner: Record<string, PlanItem[]>;
+  studyGoal: StudyGoal | null;
   registeredTracks: TrackId[];
   customTracks: Record<string, CustomTrack>;
   tutorLanguage?: TutorLanguage;
@@ -41,6 +43,7 @@ const SYNC_FIELDS: (keyof SyncableState)[] = [
   'codeDrafts',
   'solveLog',
   'planner',
+  'studyGoal',
   'registeredTracks',
   'customTracks',
   'tutorLanguage',
@@ -154,11 +157,17 @@ function pickSyncable(state: ReturnType<typeof usePaceStore.getState>): Syncable
     codeDrafts: cleanCodeDraftsMap(state.codeDrafts),
     solveLog: state.solveLog || {},
     planner: cleanPlannerMap(state.planner),
+    studyGoal: cleanGoal(state.studyGoal),
     registeredTracks: cleanRegisteredTracks(state.registeredTracks, customTracks),
     customTracks,
     tutorLanguage: state.tutorLanguage || 'python',
     tutorChats: cleanTutorChatsMap(state.tutorChats),
   };
+}
+
+function newerGoal(a: StudyGoal | null, b: StudyGoal | null): StudyGoal | null {
+  if (!a || !b) return a ?? b;
+  return a.updatedAt >= b.updatedAt ? a : b;
 }
 
 function mergeSolveLog(a: Record<string, number> | undefined, b: Record<string, number> | undefined) {
@@ -301,6 +310,7 @@ function pushToFirestore(uid: string) {
       codeDrafts: payload.codeDrafts,
       solveLog: payload.solveLog,
       planner: payload.planner,
+      studyGoal: payload.studyGoal,
       registeredTracks: payload.registeredTracks,
       customTracks: payload.customTracks,
       tutorLanguage: payload.tutorLanguage || 'python',
@@ -319,6 +329,7 @@ function pushToFirestore(uid: string) {
         'codeDrafts',
         'solveLog',
         'planner',
+        'studyGoal',
         'registeredTracks',
         'customTracks',
         'tutorLanguage',
@@ -338,6 +349,8 @@ function pushToFirestore(uid: string) {
 }
 
 function schedulePush(uid: string) {
+  // Nothing has arrived from the server yet. The first snapshot merges local changes and pushes them.
+  if (isInitialLoad) return;
   if (pushTimer) clearTimeout(pushTimer);
   setStatus('syncing');
   pushTimer = setTimeout(() => {
@@ -402,6 +415,11 @@ async function startSyncing(user: User) {
       // Ignore in-flight local writes
       if (snap.metadata.hasPendingWrites) return;
 
+      // The first snapshot is usually this browser's cached copy, which can be days old. Merging
+      // that and pushing it back would overwrite work done on another device since, so wait for
+      // the server's copy unless there is no connection.
+      if (isInitialLoad && snap.metadata.fromCache && navigator.onLine) return;
+
       const remoteData = snap.data() as Partial<SyncableState & { updatedAt?: number; resetVersion?: number; deleted?: boolean; banned?: boolean; ghostMode?: boolean }>;
 
       // Sync ghost mode preference across devices for admin
@@ -451,6 +469,7 @@ async function startSyncing(user: User) {
           codeDrafts: cleanCodeDraftsMap(remoteData.codeDrafts),
           solveLog: {},
           planner: cleanPlannerMap(remoteData.planner),
+          studyGoal: null,
           registeredTracks: [],
           customTracks: {},
           tutorChats: {},
@@ -480,6 +499,7 @@ async function startSyncing(user: User) {
           local.mockHistory.length > 0 ||
           Object.keys(local.codeDrafts).length > 0 ||
           Object.keys(local.planner).length > 0 ||
+          local.studyGoal !== null ||
           local.registeredTracks.length > 0 ||
           Object.keys(local.customTracks || {}).length > 0 ||
           Object.keys(local.tutorChats || {}).length > 0;
@@ -531,6 +551,7 @@ async function startSyncing(user: User) {
               ...cleanPlannerMap(remoteData.planner),
               ...local.planner,
             },
+            studyGoal: newerGoal(local.studyGoal, cleanGoal(remoteData.studyGoal)),
             registeredTracks: mergedRegistered,
             customTracks: mergedCustomTracks,
             tutorLanguage: remoteData.tutorLanguage || local.tutorLanguage || 'python',
@@ -565,6 +586,7 @@ async function startSyncing(user: User) {
         codeDrafts: cleanCodeDraftsMap(remoteData.codeDrafts),
         solveLog: remoteData.solveLog || {},
         planner: cleanPlannerMap(remoteData.planner),
+        studyGoal: cleanGoal(remoteData.studyGoal),
         registeredTracks: cleanRegisteredTracks(remoteData.registeredTracks, remoteCustomTracks),
         customTracks: remoteCustomTracks,
         tutorLanguage: remoteData.tutorLanguage || local.tutorLanguage || 'python',

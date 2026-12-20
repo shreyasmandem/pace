@@ -1,14 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Jersey+10&display=swap');
 
 :root {
-  --font-display: 'Archivo', system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-body: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  /* Page titles and big numbers only. Never for anything longer than a few words.
+     It runs small and has one weight: set it about a third larger than the body font would be. */
+  --font-pixel: 'Jersey 10', 'Geist', system-ui, sans-serif;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-full: 999px;
 
   --space-1: 4px;
@@ -22,82 +25,99 @@
 
   --easing: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --track-a2z: #ff7a29;
-  --track-nc150: #5fc4e8;
-  --track-nc250: #b695f0;
-  --track-blind75: #4cd08a;
-  --track-sysdesign: #f472b6;
-  --track-aiml: #fbbf24;
-  --track-mlcore: #818cf8;
-  --track-csfund: #2dd4bf;
-  --track-behavioral: #fb7185;
-  --track-quant: #a3e635;
+  /* Stepped corners, like a sprite. For course icons and stamps. */
+  --pixel-corners: polygon(
+    0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+
+  --track-a2z: #ff8a4c;
+  --track-nc150: #56c2ff;
+  --track-nc250: #b79bff;
+  --track-blind75: #59d499;
+  --track-sysdesign: #ff7ac6;
+  --track-aiml: #ffd166;
+  --track-mlcore: #8c9eff;
+  --track-csfund: #3fdcc8;
+  --track-behavioral: #ff8080;
+  --track-quant: #b4e64c;
 
   color-scheme: dark;
-  --bg: #0b0c0f;
-  --bg-raised: #121319;
-  --bg-surface: #171822;
-  --surface: #171822;
-  --surface-subtle: rgba(255, 255, 255, 0.04);
-  --surface-hover: #1d1f2a;
-  --surface-sunken: #0e0f13;
-  --border-hairline: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --border-focus: rgba(255, 122, 41, 0.55);
-  --text-primary: #f2f1ed;
-  --text-secondary: #9c9da8;
-  --text-tertiary: #6a6b76;
-  --accent: #ff7a29;
-  --accent-strong: #ffa066;
-  --accent-ink: #150c04;
-  --accent-soft: rgba(255, 122, 41, 0.14);
-  --difficulty-easy: #4cd08a;
-  --difficulty-medium: #f0b429;
-  --difficulty-hard: #f0596b;
-  --difficulty-practice: #9c9da8;
+  --bg: #08090b;
+  --bg-raised: #0e0f12;
+  --bg-surface: #111216;
+  --surface: #111216;
+  --surface-subtle: rgba(255, 255, 255, 0.03);
+  --surface-hover: #191a1f;
+  --surface-sunken: #0b0c0e;
+  --border-hairline: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-focus: rgba(255, 197, 51, 0.5);
+  --text-primary: #f4f4f3;
+  --text-secondary: #a3a4ab;
+  --text-tertiary: #7d7e87;
+  --ground: var(--bg);
+  --brand: #ffc533;
+  --gold: #ffc533;
+  --silver: #c9d3e0;
+  --bronze: #d98b4a;
+  --accent: #ffc533;
+  --accent-strong: #ffd970;
+  --accent-ink: #171204;
+  --accent-soft: rgba(255, 197, 51, 0.13);
+  --difficulty-easy: #59d499;
+  --difficulty-medium: #ffa24c;
+  --difficulty-hard: #ff6363;
+  --difficulty-practice: #a3a4ab;
   --shadow-color: 0deg 0% 0%;
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
-  --heat-0: #252733;
-  --heat-1: #1f4d33;
-  --heat-2: #2a7a4b;
-  --heat-3: #38b267;
-  --heat-4: #5ee39a;
+  --heat-0: #1a1b20;
+  --heat-1: #14432f;
+  --heat-2: #1f7a50;
+  --heat-3: #36b07a;
+  --heat-4: #7df0b8;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f7f5f0;
+  --bg: #fafaf9;
   --bg-raised: #ffffff;
   --bg-surface: #ffffff;
   --surface: #ffffff;
   --surface-subtle: rgba(20, 20, 24, 0.04);
-  --surface-hover: #efebe2;
-  --surface-sunken: #f1eee7;
+  --surface-hover: #f0f0ee;
+  --surface-sunken: #f3f3f1;
   --border-hairline: rgba(20, 20, 24, 0.1);
   --border-strong: rgba(20, 20, 24, 0.18);
-  --border-focus: rgba(217, 86, 10, 0.55);
+  --border-focus: rgba(154, 93, 0, 0.5);
   --text-primary: #16171b;
   --text-secondary: #55565f;
-  --text-tertiary: #85868f;
-  --accent: #d9560a;
-  --accent-strong: #b5480a;
-  --accent-ink: #fff8f1;
-  --accent-soft: rgba(217, 86, 10, 0.1);
-  --track-a2z: #d9560a;
+  --text-tertiary: #6e6f78;
+  --brand: #965900;
+  --gold: #b07a00;
+  --silver: #7a8797;
+  --bronze: #a35a1c;
+  --accent: #965900;
+  --accent-strong: #7a4800;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(150, 89, 0, 0.1);
+  --track-a2z: #c24a08;
   --track-nc150: #0e86b0;
   --track-nc250: #7a4fcf;
   --track-blind75: #12915c;
   --track-sysdesign: #c02669;
-  --track-aiml: #b45309;
+  --track-aiml: #8a6100;
   --track-mlcore: #4338ca;
   --track-csfund: #0d9488;
   --track-behavioral: #be123c;
   --track-quant: #4d7c0f;
   --difficulty-easy: #12915c;
-  --difficulty-medium: #9a6400;
+  --difficulty-medium: #b04a00;
   --difficulty-hard: #c4223f;
   --difficulty-practice: #6d6e77;
-  --heat-0: #ebe7de;
+  --heat-0: #e9e9e6;
   --heat-1: #b7e4c4;
   --heat-2: #6fcf8f;
   --heat-3: #2f9e57;
@@ -107,38 +127,42 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']):not([data-theme='light']) {
     color-scheme: light;
-    --bg: #f7f5f0;
+    --bg: #fafaf9;
     --bg-raised: #ffffff;
     --bg-surface: #ffffff;
     --surface: #ffffff;
     --surface-subtle: rgba(20, 20, 24, 0.04);
-    --surface-hover: #efebe2;
-    --surface-sunken: #f1eee7;
+    --surface-hover: #f0f0ee;
+    --surface-sunken: #f3f3f1;
     --border-hairline: rgba(20, 20, 24, 0.1);
     --border-strong: rgba(20, 20, 24, 0.18);
-    --border-focus: rgba(217, 86, 10, 0.55);
+    --border-focus: rgba(154, 93, 0, 0.5);
     --text-primary: #16171b;
     --text-secondary: #55565f;
-    --text-tertiary: #85868f;
-    --accent: #d9560a;
-    --accent-strong: #b5480a;
-    --accent-ink: #fff8f1;
-    --accent-soft: rgba(217, 86, 10, 0.1);
-    --track-a2z: #d9560a;
+    --text-tertiary: #6e6f78;
+    --brand: #965900;
+  --gold: #b07a00;
+  --silver: #7a8797;
+  --bronze: #a35a1c;
+  --accent: #965900;
+    --accent-strong: #7a4800;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(150, 89, 0, 0.1);
+    --track-a2z: #c24a08;
     --track-nc150: #0e86b0;
     --track-nc250: #7a4fcf;
     --track-blind75: #12915c;
     --track-sysdesign: #c02669;
-    --track-aiml: #b45309;
+    --track-aiml: #8a6100;
     --track-mlcore: #4338ca;
     --track-csfund: #0d9488;
     --track-behavioral: #be123c;
     --track-quant: #4d7c0f;
     --difficulty-easy: #12915c;
-    --difficulty-medium: #9a6400;
+    --difficulty-medium: #b04a00;
     --difficulty-hard: #c4223f;
     --difficulty-practice: #6d6e77;
-  --heat-0: #ebe7de;
+  --heat-0: #e9e9e6;
   --heat-1: #b7e4c4;
   --heat-2: #6fcf8f;
   --heat-3: #2f9e57;

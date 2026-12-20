@@ -255,7 +255,7 @@ export default function AdminPanel() {
     const res = await updateBroadcastAnnouncement(target, user?.uid);
     if (res.success) {
       setBroadcast({ ...target });
-      showToast(target.active ? '🚀 Announcement published live to all users!' : '⏸️ Announcement paused / deactivated');
+      showToast(target.active ? 'Announcement published live to all users!' : 'Announcement paused / deactivated');
     } else {
       showToast(res.error || 'Failed to update announcement');
     }
@@ -275,7 +275,7 @@ export default function AdminPanel() {
         updatedBy: ADMIN_EMAIL,
       });
       setDeleteAlertModalOpen(false);
-      showToast('🗑️ Announcement permanently deleted from platform');
+      showToast('Announcement permanently deleted from platform');
     } else {
       showToast(res.error || 'Failed to delete announcement');
     }
@@ -577,10 +577,10 @@ export default function AdminPanel() {
               >
                 <option value="all">All Active Users ({activeUsers.length})</option>
                 {deletedUsers.length > 0 && (
-                  <option value="deleted">🗑️ Deleted Accounts ({deletedUsers.length})</option>
+                  <option value="deleted">Deleted Accounts ({deletedUsers.length})</option>
                 )}
                 {suspendedUsers.length > 0 && (
-                  <option value="suspended">⛔ Suspended Users ({suspendedUsers.length})</option>
+                  <option value="suspended">Suspended Users ({suspendedUsers.length})</option>
                 )}
                 <option value="grandmaster">Grandmaster (450+)</option>
                 <option value="master">Master (250+)</option>
@@ -712,7 +712,7 @@ export default function AdminPanel() {
                               }}
                               className="numeric"
                             >
-                              🔥 {u.streak}d
+                              {u.streak}d streak
                             </span>
                           </td>
 
@@ -924,7 +924,7 @@ export default function AdminPanel() {
               <label className={styles.formLabel}>Announcement Message</label>
               <textarea
                 className={styles.formTextarea}
-                placeholder="e.g., 🚀 NeetCode 250 curriculum is now live! Register in settings to start preparing."
+                placeholder="e.g., NeetCode 250 curriculum is now live! Register in settings to start preparing."
                 value={broadcast.message}
                 onChange={(e) => setBroadcast((b) => ({ ...b, message: e.target.value }))}
               />
@@ -1132,7 +1132,7 @@ export default function AdminPanel() {
                         fontFamily: 'var(--font-mono)',
                         fontWeight: 700,
                         fontSize: '0.9rem',
-                        color: i === 0 ? '#f0b429' : i === 1 ? '#cbd5e1' : i === 2 ? '#ff7a29' : 'var(--text-tertiary)',
+                        color: i === 0 ? 'var(--gold)' : i === 1 ? 'var(--silver)' : i === 2 ? 'var(--bronze)' : 'var(--text-tertiary)',
                         width: 24,
                       }}
                     >
@@ -1142,7 +1142,7 @@ export default function AdminPanel() {
                     <span style={{ fontSize: '0.78rem', color: 'var(--text-tertiary)' }}>{u.email}</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                    <span style={{ color: 'var(--accent)', fontWeight: 600 }}>🔥 {u.streak} days</span>
+                    <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{u.streak} day streak</span>
                     <span style={{ fontWeight: 700 }}>{u.solvedCount} solved</span>
                   </div>
                 </div>
@@ -1254,7 +1254,7 @@ service cloud.firestore {
   }
 }`;
                 copyToClipboard(rules, 'rules_copied');
-                showToast('📋 Production Firestore rules copied to clipboard!');
+                showToast('Production Firestore rules copied to clipboard!');
               }}
             >
               <Copy size={14} />
@@ -1549,7 +1549,7 @@ service cloud.firestore {
                 ({deleteTarget.email || deleteTarget.uid})?
               </p>
               <p style={{ fontSize: '0.82rem', color: '#f87171' }}>
-                ⚠️ This will immediately purge their document from both the{' '}
+                This will immediately purge their document from both the{' '}
                 <code>users</code> and <code>leaderboard</code> Firestore collections. This action cannot be undone.
               </p>
 

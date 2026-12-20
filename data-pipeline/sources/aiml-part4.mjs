@@ -15,7 +15,7 @@ export const AIML_PART4 = [
         links: {
           practice: 'https://www.deep-ml.com/problems/23',
           doc: 'https://www.deep-ml.com/problems/39',
-          youtube: 'https://www.youtube.com/watch?v=GlYgs6v2YfU',
+          youtube: 'https://www.youtube.com/watch?v=7q7E91pHoW4',
         },
         studyNote: `## Classic AI Lab Coding Warm-Up (OpenAI / Anthropic / DeepMind!)
 Naive \`exp(x) / sum(exp(x))\` **overflows to \`NaN\`** as soon as any logit exceeds ~88 (FP32) or ~11 (FP16)!
@@ -203,10 +203,10 @@ Combine the exact components inside LLaMA 3 / Qwen / Gemma:
         id: 'ai-case-chatgpt',
         title: 'Design ChatGPT / Claude / Gemini (End-to-End Frontier Chat at 100M+ DAU)',
         difficulty: 'Hard',
-        sourceRef: 'Hello Interview · ByteByteGo · Frontier Inference & Streaming',
+        sourceRef: 'Anyscale · ByteByteGo · Frontier Inference & Streaming',
         links: {
           youtube: 'https://www.youtube.com/watch?v=bSvTVREwSNw',
-          article: 'https://www.hellointerview.com/learn/system-design/problem-breakdowns/chatgpt',
+          article: 'https://www.anyscale.com/blog/continuous-batching-llm-inference',
           doc: 'https://www.youtube.com/watch?v=KDLfKu1Pgag',
         },
         studyNote: `## Architecture Blueprint: Frontier AI Chat Platform (100M DAU, ~20K Peak QPS)
@@ -428,7 +428,7 @@ API Clients ─▶ Global Anycast Edge ─▶ Regional Control Plane (Auth, Org 
         sourceRef: 'Latent Diffusion Serving · Async GPU Queue Architecture',
         links: {
           youtube: 'https://www.youtube.com/watch?v=ZBKpAp_6TGI',
-          article: 'https://www.hellointerview.com/learn/system-design/patterns/long-running-tasks',
+          article: 'https://huggingface.co/blog/simple_sdxl_optimizations',
         },
         studyNote: `## Architecture Blueprint: Async GPU Media Generation
 Generating 4 high-res images takes **2–10 seconds** (and video takes **30–120 seconds**) — NEVER block synchronous HTTP threads!
@@ -453,7 +453,7 @@ Client ─▶ API Server (Auth, Prompt Safety Check, Credits Reserve) ─▶ Job
         sourceRef: 'Real-Time Multimodal Streaming · WebRTC + Streaming Pipeline',
         links: {
           article: 'https://huyenchip.com/2023/10/10/multimodal.html',
-          doc: 'https://www.hellointerview.com/learn/system-design/patterns/realtime-updates',
+          doc: 'https://docs.livekit.io/agents/logic/turns/',
         },
         studyNote: `## Architecture Blueprint: Sub-300ms Voice AI (ChatGPT Voice / Gemini Live)
 \`\`\`text

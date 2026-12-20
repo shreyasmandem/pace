@@ -484,7 +484,7 @@ In ML we map **billions of parameters \`θ ∈ R^N\` → 1 scalar loss \`L ∈ R
         studyNote: `## Evolution of Non-Linearities From 1990s to Modern LLMs
 - **Sigmoid**: \`σ'(x) = σ(x)(1 - σ(x)) ≤ 0.25\`! Multiplying \`0.25\` across 20 layers shrinks gradients by \`10^-12\` (vanishing gradient) + non-zero-centered outputs cause zig-zag updates! Use ONLY on final binary probability output!
 - **ReLU (\`max(0, x)\`)**: Constant gradient \`1\` for \`x > 0\` → unlocked deep networks! *Issue*: **Dying ReLU** (if a large update pushes a neuron permanently \`< 0\`, its gradient stays \`0\` forever!).
-- **GELU / SiLU (Swish = \`x · σ(x)\`)**: Smooth, non-monotonic slight negative dip near \`x ≈ -0.5\`, zero dead-neuron corner — standard in GPT-2/BERT/ViT!
+- **GELU / SiLU (Swish = \`x · σ(x)\`)**: Smooth, with a slight negative dip (lowest near \`x ≈ -0.75\` for GELU and \`x ≈ -1.28\` for SiLU), zero dead-neuron corner — standard in GPT-2/BERT/ViT!
 - **SwiGLU (LLaMA / PaLM / Qwen / DeepSeek)**: \`(SiLU(x W_gate) ⊙ (x W_up)) W_down\` — multiplicative gating acts like dynamic per-token feature routing!`,
       },
       {
