@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { ExternalLink, Maximize2, X } from 'lucide-react';
 import type { Clip } from '../../lib/lesson';
-import { isWatched, saveVideoPosition, videoPosition } from '../../lib/videoPosition';
+import { isOver, isWatched, saveVideoPosition, videoPosition } from '../../lib/videoPosition';
 import styles from './lesson.module.css';
 
 const PLAYER = 'https://www.youtube-nocookie.com';
@@ -19,7 +19,7 @@ export const clipKey = (clip: Clip) => clip.videoId ?? clip.listId ?? clip.href;
 
 function playerUrl(clip: Clip): string {
   const saved = videoPosition(clipKey(clip));
-  const start = saved && saved.at > 10 && !isWatched(saved) ? Math.floor(saved.at) : clip.start;
+  const start = saved && saved.at > 10 && !isOver(saved) ? Math.floor(saved.at) : clip.start;
   const params = new URLSearchParams({ enablejsapi: '1', rel: '0', playsinline: '1', origin: window.location.origin });
   if (start > 0) params.set('start', String(start));
   // A lesson is its one video: naming the playlist too would roll on into the next lesson's.

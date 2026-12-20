@@ -27,5 +27,8 @@ export function saveVideoPosition(key: string, position: VideoPosition): void {
   }
 }
 
-/** Credits and sign-offs don't count. */
-export const isWatched = (p: VideoPosition | undefined) => Boolean(p && p.length > 0 && p.at / p.length >= 0.9);
+/** Right at the end, so opening it again starts from the beginning. */
+export const isOver = (p: VideoPosition | undefined) => Boolean(p && p.length > 0 && p.at / p.length >= 0.97);
+
+/** Most of it is enough: nobody should have to sit through the recap and sign-off. */
+export const isWatched = (p: VideoPosition | undefined) => Boolean(p && p.length > 0 && p.at / p.length >= 0.8);

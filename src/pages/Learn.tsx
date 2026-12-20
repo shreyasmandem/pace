@@ -245,7 +245,7 @@ function Lesson({
             </span>
             {complete ? 'Done' : 'Mark as done'}
           </button>
-          {clip && !complete && <span className={styles.hint}>Finishing the video ticks this for you.</span>}
+          {clip && !complete && <span className={styles.hint}>Watch 80% of the video and this ticks itself.</span>}
         </div>
       </div>
 
