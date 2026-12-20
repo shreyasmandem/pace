@@ -15,7 +15,7 @@ const DAWN: Palette = { sky: ['#16163a', '#34265f', '#6d3a74', '#b8566f', '#f090
 const DAY: Palette = { sky: ['#0b2342', '#103a63', '#175887', '#2a7fa8', '#58aebd'], far: '#1f5f7d', mid: '#123c50', light: '#fff3c4', stars: 0 };
 const DUSK: Palette = { sky: ['#150f30', '#371d58', '#73306f', '#c04d62', '#ff9455'], far: '#5b2a5f', mid: '#2a173f', light: '#ffd27a', stars: 0.5 };
 
-export function paletteAt(hour: number): Palette {
+function paletteAt(hour: number): Palette {
   if (hour >= 5 && hour < 8) return DAWN;
   if (hour >= 8 && hour < 17) return DAY;
   if (hour >= 17 && hour < 20) return DUSK;
@@ -23,14 +23,14 @@ export function paletteAt(hour: number): Palette {
 }
 
 /** Same numbers every time, so the scenery doesn't reshuffle between visits. */
-function random(seed: number) {
+export function random(seed: number) {
   return () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed / 2 ** 32;
   };
 }
 
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+export const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 /** A ridge line built from a few sine waves, rounded to whole pixels. */
 function ridge(x: number, base: number, height: number, stretch: number, phase: number): number {
@@ -38,7 +38,7 @@ function ridge(x: number, base: number, height: number, stretch: number, phase: 
   return Math.round(base - ((wave + 1) / 2) * height);
 }
 
-export function paintScenery(w: number, h: number, p: Palette, ground: string): HTMLCanvasElement {
+function paintScenery(w: number, h: number, p: Palette, ground: string): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;

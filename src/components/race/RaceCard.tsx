@@ -14,7 +14,7 @@ import { useDayKey } from '../../lib/useDayKey';
 import { useRaceCard } from '../../state/race';
 import { usePaceStore } from '../../state/store';
 import PixelArt from '../pixel/PixelArt';
-import RaceTrack from './RaceTrack';
+import Climb from './Climb';
 import styles from './race.module.css';
 
 const TABS: { metric: RaceMetric; label: string }[] = [
@@ -40,7 +40,7 @@ function Week({ solveLog, today }: { solveLog: Record<string, number>; today: st
         const day = new Date(`${key}T12:00`).toLocaleDateString('en-US', { weekday: 'short' });
         return (
           <li key={key} className={`${lit ? styles.lit : ''} ${key === today ? styles.today : ''}`}>
-            <span data-tint style={{ '--tint': lit ? 'var(--track-a2z)' : 'var(--text-tertiary)' } as CSSProperties}>
+            <span data-tint style={{ '--tint': lit ? 'var(--brand)' : 'var(--text-tertiary)' } as CSSProperties}>
               <PixelArt grid={FLAME} pixel={2} />
             </span>
             <span aria-hidden="true">{key === today ? 'Today' : day}</span>
@@ -52,7 +52,7 @@ function Week({ solveLog, today }: { solveLog: Record<string, number>; today: st
   );
 }
 
-/** You against the people nearest you on the leaderboard. */
+/** You and the people nearest you on the leaderboard, on the same mountain. Dark in both themes. */
 export default function RaceCard() {
   const close = () => useRaceCard.getState().setOpen(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -92,7 +92,7 @@ export default function RaceCard() {
     [entries, user?.uid]
   );
 
-  // Other people solving things shouldn't restart the race unless it changes who is where.
+  // Other people solving things shouldn't restart the climb unless it changes who is where.
   const race = useMemo(() => {
     if (!others) return null;
     looks.current[metric] ??= { last: readLastLook(who, metric) };
@@ -107,10 +107,10 @@ export default function RaceCard() {
   }, [others, failed, who, metric, mine]);
 
   const text = failed
-    ? { title: "Can't reach the track", detail: 'The leaderboard did not load. Check your connection and open this again.' }
+    ? { title: "Can't see the mountain", detail: 'The leaderboard did not load. Check your connection and open this again.' }
     : race
       ? describe(race, metric, mine)
-      : { title: 'Lining everyone up', detail: 'Finding the people closest to you.' };
+      : { title: 'Packing the ropes', detail: 'Finding the people closest to you.' };
   const solvedToday = (solveLog[today] ?? 0) > 0;
   const next = openToday.length > 0 ? '/planner' : tracks[0] ? `/learn/${tracks[0]}` : '/';
 
@@ -134,7 +134,7 @@ export default function RaceCard() {
         </header>
 
         <div className={styles.bar}>
-          <div className={styles.tabs} role="group" aria-label="Race by">
+          <div className={styles.tabs} role="group" aria-label="Climb by">
             {TABS.map((t) => (
               <button key={t.metric} type="button" aria-pressed={metric === t.metric} onClick={() => setMetric(t.metric)}>
                 {t.label}
@@ -144,13 +144,13 @@ export default function RaceCard() {
           {race && !failed && mine > 0 && (
             <button type="button" className={styles.again} onClick={() => setReplay((n) => n + 1)}>
               <RotateCcw size={14} />
-              Race again
+              Climb again
             </button>
           )}
         </div>
 
         {race && !failed ? (
-          <RaceTrack key={`${metric}-${replay}`} racers={racers} metric={metric} />
+          <Climb key={`${metric}-${replay}`} racers={racers} metric={metric} />
         ) : (
           !failed && <div className={styles.waiting} />
         )}
@@ -182,11 +182,11 @@ export default function RaceCard() {
 
         {!user && (
           <p className={styles.note}>
-            Only you can see your runner. <Link to="/login" onClick={close}>Log in</Link> to join everyone else's race.
+            Only you can see yourself here. <Link to="/login" onClick={close}>Log in</Link> to join everyone else's climb.
           </p>
         )}
         {user && isPaceAdmin(user) && isGhostModeEnabled() && (
-          <p className={styles.note}>Ghost mode is on, so only you can see your runner.</p>
+          <p className={styles.note}>Ghost mode is on, so only you can see yourself here.</p>
         )}
       </div>
     </dialog>

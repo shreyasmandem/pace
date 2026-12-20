@@ -217,7 +217,7 @@ export default function Home() {
             <CountUp value={streak} />
           </span>
           <button type="button" className={styles.figureButton} onClick={() => useRaceCard.getState().setOpen(true)} aria-haspopup="dialog">
-            day streak, see the race
+            day streak, see the climb
           </button>
         </div>
         <div>

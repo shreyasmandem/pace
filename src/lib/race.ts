@@ -8,7 +8,7 @@ export interface Racer {
   score: number;
   rank: number;
   side: 'me' | 'ahead' | 'level' | 'behind';
-  /** Where they finish along the track, 0 to 1. */
+  /** How far up they are, 0 to 1. */
   at: number;
 }
 
@@ -59,7 +59,7 @@ export function buildRace(others: LeaderboardEntry[], metric: RaceMetric, mine: 
   const passed = last ? behind.filter((e) => last.ahead.includes(e.uid)) : [];
   const passedBy = last ? ahead.filter((e) => last.behind.includes(e.uid)) : [];
 
-  // Anyone you just overtook gets a lane first: that is the good part.
+  // Anyone you just overtook gets a place first: that is the good part.
   const beaten = [...passed, ...behind.filter((e) => !passed.includes(e))];
   const behindCount = Math.min(beaten.length, 4 - Math.min(2, ahead.length));
   const aheadCount = Math.min(ahead.length, 4 - behindCount);
@@ -134,26 +134,26 @@ export function describe(race: Race, metric: RaceMetric, mine: number): { title:
   const oneMore = metric === 'streak' && mine > 0 ? 'One more day' : 'One solve today';
   const gap = next ? next[metric] - mine : 0;
 
-  if (total === 1) return { title: 'You have the track to yourself', detail: 'Nobody else is racing yet.' };
+  if (total === 1) return { title: 'You have the mountain to yourself', detail: 'Nobody else is climbing yet.' };
 
   if (mine === 0) {
-    if (!next) return { title: 'Nobody has left the line', detail: 'One solve today and you are first.' };
+    if (!next) return { title: 'Nobody has left base camp', detail: 'One solve today and the summit is yours.' };
     return {
-      title: "You're on the start line",
+      title: "You're at base camp",
       detail:
         level > 0
-          ? `One solve today and you run past ${level === 1 ? 'the other person' : `all ${level} people`} stuck here with you.`
+          ? `One solve today and you climb past ${level === 1 ? 'the other person' : `all ${level} people`} down here with you.`
           : `${firstName(next.displayName)} is the closest, ${points(metric, gap)} ahead.`,
     };
   }
 
   if (rank === 1) {
-    if (level > 0) return { title: "You're tied for first", detail: `${oneMore} breaks the tie.` };
-    const lead = chaser ? ` ${firstName(chaser.displayName)} is closest, ${points(metric, mine - chaser[metric])} back.` : '';
-    return { title: "You're winning", detail: `${behind === 1 ? 'One person is' : `All ${behind} others are`} behind you.${lead}` };
+    if (level > 0) return { title: "You're level at the top", detail: `${oneMore} breaks the tie.` };
+    const lead = chaser ? ` ${firstName(chaser.displayName)} is closest, ${points(metric, mine - chaser[metric])} below.` : '';
+    return { title: "You're on the summit", detail: `${behind === 1 ? 'One person is' : `All ${behind} others are`} below you.${lead}` };
   }
 
-  const beaten = behind > 0 ? `${count(behind, 'person is', 'people are')} behind you. ` : '';
+  const beaten = behind > 0 ? `${count(behind, 'person is', 'people are')} below you. ` : '';
   const chase =
     metric === 'streak'
       ? `${firstName(next!.displayName)} is ${points(metric, gap)} ahead.`
