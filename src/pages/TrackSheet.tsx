@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useParams, useSearchParams, Navigate, Link, useNavigate } from 'react-router-dom';
-import { Check, Plus, Search, Trash2 } from 'lucide-react';
+import { Check, Play, Plus, Search, Trash2 } from 'lucide-react';
 import { getTopicNote, getTrack, TRACK_META, getCustomTrack } from '../data';
 import { useDifficultyBreakdown, useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore } from '../state/store';
@@ -178,6 +178,10 @@ export default function TrackSheet() {
           </div>
           <h1 className={styles.title}>{meta.label}</h1>
           <p className={styles.subtitle}>{meta.subtitle}</p>
+          <Link to={`/learn/${id}`} className={styles.learnBtn}>
+            <Play size={14} fill="currentColor" />
+            <span>{stat.solved > 0 ? 'Continue learning' : 'Start learning'}</span>
+          </Link>
           {customTrack ? (
             <Link to={`/company/${customTrack.companyId}`} className={styles.sourceLink}>
               View all {customTrack.companyName} questions & OA Ready Studio →
@@ -276,6 +280,7 @@ export default function TrackSheet() {
             defaultOpen={i === 0 && !query && difficulty === 'All' && status === 'All'}
             forceOpen={Boolean(query.trim()) || status === 'Due'}
             highlightId={highlightId}
+            learnTrackId={customTrack ? undefined : id}
             onOpenTutor={(session) => {
               setTutorSession({
                 topicKey: session.currentProblem ? session.currentProblem.id : `${safeId}_${session.topicId}`,

@@ -7,6 +7,7 @@ import { initSync } from './state/sync';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const TrackSheet = lazy(() => import('./pages/TrackSheet'));
+const Learn = lazy(() => import('./pages/Learn'));
 const Planner = lazy(() => import('./pages/Planner'));
 const ReviewStudio = lazy(() => import('./pages/ReviewStudio'));
 const CompanySheet = lazy(() => import('./pages/CompanySheet'));
@@ -45,6 +46,7 @@ export default function App() {
               <Route path="/planner" element={<Planner />} />
               <Route path="/review" element={<ReviewStudio />} />
               <Route path="/track/:trackId" element={<TrackSheet />} />
+              <Route path="/learn/:trackId/:problemId?" element={<Learn />} />
               <Route path="/companies" element={<CompanySheet />} />
               <Route path="/company/:companyId" element={<CompanySheet />} />
               <Route path="/stats" element={<Stats />} />

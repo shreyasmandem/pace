@@ -370,3 +370,7 @@
     height: 32px;
   }
 }
+
+.learnLink {
+  color: var(--accent);
+}

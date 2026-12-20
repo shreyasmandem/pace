@@ -19,6 +19,7 @@ interface TopicSectionProps {
   defaultOpen?: boolean;
   forceOpen?: boolean;
   highlightId?: string | null;
+  learnTrackId?: string;
   onOpenNotes?: (problemId: string) => void;
   onOpenTutor?: (session: {
     topicId: string;
@@ -36,6 +37,7 @@ export default function TopicSection({
   defaultOpen = false,
   forceOpen = false,
   highlightId,
+  learnTrackId,
   onOpenNotes,
   onOpenTutor,
 }: TopicSectionProps) {
@@ -186,6 +188,7 @@ export default function TopicSection({
                   index={i}
                   ref={p.id === highlightId ? highlightRef : undefined}
                   highlighted={p.id === highlightId}
+                  learnTrackId={learnTrackId}
                   onOpenNotes={onOpenNotes}
                   onOpenTutor={() => {
                     if (onOpenTutor) {

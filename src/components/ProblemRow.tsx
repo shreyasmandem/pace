@@ -1,8 +1,9 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { noteUserSolveIntent } from '../lib/celebrate';
 import { plainTitle } from '../lib/studyPlan';
-import { Bookmark, Check, RotateCw, Sparkles } from 'lucide-react';
+import { Bookmark, Check, Play, RotateCw, Sparkles } from 'lucide-react';
 import type { ConfidenceRating, Problem } from '../types';
 import { usePaceStore } from '../state/store';
 import {
@@ -18,6 +19,8 @@ import { SolveBurst, SolveSweep } from './SolveBurst';
 import styles from './ProblemRow.module.css';
 
 interface ProblemRowProps {
+  /** When set, rows with a video get a "Watch in Pace" button into the lesson player. */
+  learnTrackId?: string;
   problem: Problem;
   index: number;
   highlighted?: boolean;
@@ -40,7 +43,7 @@ const RATING_CLASS: Record<ConfidenceRating, string> = {
 };
 
 const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemRow(
-  { problem, index, highlighted, onOpenNotes, onOpenTutor },
+  { problem, index, highlighted, onOpenNotes, onOpenTutor, learnTrackId },
   ref
 ) {
   const solved = usePaceStore((s) => !!s.progress[problem.id]);
@@ -208,6 +211,17 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
 
       <div className={styles.actions}>
         <ResourceLinks links={problem.links} problemId={problem.id} />
+
+        {learnTrackId && problem.links?.youtube && (
+          <Link
+            to={`/learn/${learnTrackId}/${problem.id}`}
+            className={`${styles.iconButton} ${styles.learnLink}`}
+            aria-label="Watch in Pace"
+            title="Watch in Pace"
+          >
+            <Play size={13} fill="currentColor" />
+          </Link>
+        )}
 
         <button
           className={`${styles.iconButton} ${styles.tutorBtn} ${hasChat || hasNote ? styles.tutorActive : ''}`}

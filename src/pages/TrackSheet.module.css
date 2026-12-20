@@ -365,3 +365,24 @@
   line-height: 1.5;
   margin: 0;
 }
+
+.learnBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 38px;
+  white-space: nowrap;
+  margin: var(--space-2) 0 var(--space-1);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.learnBtn:hover {
+  filter: brightness(1.08);
+}
