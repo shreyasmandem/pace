@@ -216,7 +216,7 @@ aakkkkkkkkkkaa
 dakkkkkkkkkkad
 .daaaaaaaaaad.`);
 
-/** The sidebar's controls, drawn at two screen pixels each. A sun or a gear needs all of 12 by 12 to be readable. */
+/** The sidebar's controls, kept small. The 12 by 12 ones are drawn at 1.5 screen pixels, which makes 18px. */
 export const CONTROL_ICONS = {
   search: art(`
 .llll...

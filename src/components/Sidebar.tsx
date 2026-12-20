@@ -359,7 +359,7 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
               aria-label="Settings"
               title={isCollapsed ? 'Settings' : undefined}
             >
-              <PixelArt grid={CONTROL_ICONS.settings} pixel={2} />
+              <PixelArt grid={CONTROL_ICONS.settings} pixel={1.5} />
             </NavLink>
             <AccountButton />
           </div>

@@ -21,7 +21,7 @@ export default function AccountButton() {
         aria-label="Log in or Sign up"
         title="Log in / Sign up"
       >
-        <PixelArt grid={CONTROL_ICONS.login} pixel={2} />
+        <PixelArt grid={CONTROL_ICONS.login} pixel={1.5} />
       </NavLink>
     );
   }

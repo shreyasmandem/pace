@@ -17,7 +17,7 @@ export default function ThemeToggle() {
       onClick={() => setTheme(resolved === 'dark' ? 'light' : 'dark')}
       aria-label={resolved === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
     >
-      <PixelArt grid={resolved === 'dark' ? CONTROL_ICONS.sun : CONTROL_ICONS.moon} pixel={2} />
+      <PixelArt grid={resolved === 'dark' ? CONTROL_ICONS.sun : CONTROL_ICONS.moon} pixel={1.5} />
     </button>
   );
 }
