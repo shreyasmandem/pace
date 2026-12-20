@@ -5,6 +5,7 @@ import { usePaceStore, currentStreak, type ChatMessage, type PlanItem, type Trac
 import type { CustomTrack, ReviewState, MockScorecard } from '../types';
 import { syncCustomTracksRegistry } from '../data';
 import { cleanGoal, type StudyGoal } from '../lib/studyPlan';
+import { cleanLessonSteps, type StepMap } from '../lib/lesson';
 import { publishToLeaderboard, buildPublishStats } from '../lib/leaderboard';
 import {
   getLocalDeletedUsers,
@@ -20,6 +21,7 @@ export type SyncStatus = 'signed-out' | 'syncing' | 'synced' | 'offline';
 
 type SyncableState = {
   progress: Record<string, boolean>;
+  lessonSteps: Record<string, StepMap>;
   notes: Record<string, string>;
   bookmarks: Record<string, boolean>;
   reviews: Record<string, ReviewState>;
@@ -36,6 +38,7 @@ type SyncableState = {
 
 const SYNC_FIELDS: (keyof SyncableState)[] = [
   'progress',
+  'lessonSteps',
   'notes',
   'bookmarks',
   'reviews',
@@ -150,6 +153,7 @@ function pickSyncable(state: ReturnType<typeof usePaceStore.getState>): Syncable
   const customTracks = cleanCustomTracksMap(state.customTracks);
   return {
     progress: cleanProgressMap(state.progress),
+    lessonSteps: cleanLessonSteps(state.lessonSteps),
     notes: cleanNotesMap(state.notes),
     bookmarks: cleanBookmarksMap(state.bookmarks),
     reviews: cleanReviewsMap(state.reviews),
@@ -168,6 +172,14 @@ function pickSyncable(state: ReturnType<typeof usePaceStore.getState>): Syncable
 function newerGoal(a: StudyGoal | null, b: StudyGoal | null): StudyGoal | null {
   if (!a || !b) return a ?? b;
   return a.updatedAt >= b.updatedAt ? a : b;
+}
+
+function mergeLessonSteps(a: Record<string, StepMap>, b: Record<string, StepMap>, progress: Record<string, boolean>) {
+  const merged: Record<string, StepMap> = {};
+  for (const id of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (!progress[id]) merged[id] = { ...b[id], ...a[id] };
+  }
+  return merged;
 }
 
 function mergeSolveLog(a: Record<string, number> | undefined, b: Record<string, number> | undefined) {
@@ -303,6 +315,7 @@ function pushToFirestore(uid: string) {
     doc(db, 'users', uid),
     {
       progress: payload.progress,
+      lessonSteps: payload.lessonSteps,
       notes: payload.notes,
       bookmarks: payload.bookmarks,
       reviews: payload.reviews,
@@ -322,6 +335,7 @@ function pushToFirestore(uid: string) {
     {
       mergeFields: [
         'progress',
+        'lessonSteps',
         'notes',
         'bookmarks',
         'reviews',
@@ -462,6 +476,7 @@ async function startSyncing(user: User) {
         syncCustomTracksRegistry({});
         const cleanReset: SyncableState = {
           progress: {},
+          lessonSteps: {},
           notes: cleanNotesMap(remoteData.notes),
           bookmarks: cleanBookmarksMap(remoteData.bookmarks),
           reviews: {},
@@ -493,6 +508,7 @@ async function startSyncing(user: User) {
         isInitialLoad = false;
         const hasLocalProgress =
           Object.keys(local.progress).length > 0 ||
+          Object.keys(local.lessonSteps).length > 0 ||
           Object.keys(local.bookmarks).length > 0 ||
           Object.keys(local.notes).length > 0 ||
           Object.keys(local.reviews).length > 0 ||
@@ -524,11 +540,10 @@ async function startSyncing(user: User) {
             .sort((a, b) => b.createdAt - a.createdAt)
             .slice(0, 50);
 
+          const mergedProgress = { ...cleanProgressMap(remoteData.progress), ...local.progress };
           const merged: SyncableState = {
-            progress: {
-              ...cleanProgressMap(remoteData.progress),
-              ...local.progress,
-            },
+            progress: mergedProgress,
+            lessonSteps: mergeLessonSteps(local.lessonSteps, cleanLessonSteps(remoteData.lessonSteps), mergedProgress),
             notes: {
               ...cleanNotesMap(remoteData.notes),
               ...local.notes,
@@ -579,6 +594,7 @@ async function startSyncing(user: User) {
       syncCustomTracksRegistry(remoteCustomTracks);
       const cleanRemote: SyncableState = {
         progress: cleanProgressMap(remoteData.progress),
+        lessonSteps: cleanLessonSteps(remoteData.lessonSteps),
         notes: cleanNotesMap(remoteData.notes),
         bookmarks: cleanBookmarksMap(remoteData.bookmarks),
         reviews: cleanReviewsMap(remoteData.reviews),

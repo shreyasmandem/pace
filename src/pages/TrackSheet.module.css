@@ -373,9 +373,9 @@
   width: fit-content;
   min-height: 38px;
   white-space: nowrap;
-  margin: var(--space-2) 0 var(--space-1);
+  margin: var(--space-2) var(--space-4) var(--space-1) 0;
   padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 0.9rem;

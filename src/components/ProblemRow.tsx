@@ -1,9 +1,9 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { noteUserSolveIntent } from '../lib/celebrate';
+import { lessonPlan, type LessonStep } from '../lib/lesson';
 import { plainTitle } from '../lib/studyPlan';
-import { Bookmark, Check, Play, RotateCw, Sparkles } from 'lucide-react';
+import { Bookmark, Play, RotateCw, Sparkles } from 'lucide-react';
 import type { ConfidenceRating, Problem } from '../types';
 import { usePaceStore } from '../state/store';
 import {
@@ -15,11 +15,12 @@ import {
 import { useCourseraMode } from '../hooks/useCourseraMode';
 import { getAdminCourseraForProblem } from '../data/adminCoursera';
 import ResourceLinks from './ResourceLinks';
-import { SolveBurst, SolveSweep } from './SolveBurst';
+import StepTick from './lesson/StepTick';
+import { SolveSweep } from './SolveBurst';
 import styles from './ProblemRow.module.css';
 
 interface ProblemRowProps {
-  /** When set, rows with a video get a "Watch in Pace" button into the lesson player. */
+  /** When set, the row is a lesson of this course: its title opens the lesson page. */
   learnTrackId?: string;
   problem: Problem;
   index: number;
@@ -34,6 +35,8 @@ const DIFFICULTY_CLASS: Record<string, string> = {
   Hard: styles.hard,
   Practice: styles.practice,
 };
+
+const NO_STEPS: LessonStep[] = [];
 
 const RATING_CLASS: Record<ConfidenceRating, string> = {
   again: styles.confAgain,
@@ -62,6 +65,7 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
   const popoverRef = useRef<HTMLDivElement>(null);
 
   const due = isReviewDue(review);
+  const steps = learnTrackId ? lessonPlan(problem).steps : NO_STEPS;
 
   useEffect(() => {
     if (!popoverOpen) return;
@@ -102,14 +106,6 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
     const top = showAbove ? rect.top - 92 : rect.bottom + 6;
     setPopoverPos({ top, left });
     setPopoverOpen(true);
-  };
-
-  const handleToggle = () => {
-    if (!solved) {
-      noteUserSolveIntent(problem.id);
-      setBurstKey((k) => k + 1);
-    }
-    toggleProblem(problem.id);
   };
 
   const handleRate = (rating: ConfidenceRating) => {
@@ -155,20 +151,29 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
   return (
     <div ref={ref} className={`${styles.row} ${highlighted ? styles.highlighted : ''}`}>
       {solved && burstKey > 0 && <SolveSweep key={burstKey} />}
-      <button
-        className={`${styles.checkbox} ${solved ? styles.checked : ''}`}
-        onClick={handleToggle}
-        aria-pressed={solved}
-        aria-label={solved ? `Mark ${problem.title} as not solved` : `Mark ${problem.title} as solved`}
-      >
-        {solved && <Check size={12} strokeWidth={3} className={burstKey > 0 ? styles.checkDraw : undefined} />}
-        {solved && burstKey > 0 && <SolveBurst key={burstKey} />}
-      </button>
+      <StepTick
+        id={problem.id}
+        title={plainTitle(problem.title)}
+        steps={steps}
+        done={solved}
+        onToggle={() => toggleProblem(problem.id)}
+        onComplete={() => setBurstKey((k) => k + 1)}
+        className={styles.checkbox}
+        doneClassName={styles.checked}
+      />
 
       <span className={`${styles.index} mono`}>{String(index + 1).padStart(2, '0')}</span>
 
       <div className={styles.titleCol}>
-        {primaryLink ? (
+        {learnTrackId ? (
+          <Link
+            to={`/learn/${learnTrackId}/${problem.id}`}
+            className={`${styles.titleLink} ${solved ? styles.titleSolved : ''}`}
+            title={plainTitle(problem.title)}
+          >
+            {plainTitle(problem.title)}
+          </Link>
+        ) : primaryLink ? (
           <a
             href={primaryLink}
             target="_blank"
@@ -210,9 +215,9 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
       </span>
 
       <div className={styles.actions}>
-        <ResourceLinks links={problem.links} problemId={problem.id} />
+        <ResourceLinks links={problem.links} problemId={problem.id} highlight={Boolean(learnTrackId) && !steps.includes('watch')} />
 
-        {learnTrackId && problem.links?.youtube && (
+        {learnTrackId && steps.includes('watch') && (
           <Link
             to={`/learn/${learnTrackId}/${problem.id}`}
             className={`${styles.iconButton} ${styles.learnLink}`}

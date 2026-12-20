@@ -454,6 +454,18 @@
   overflow-wrap: anywhere;
 }
 
+.rowTitleLink {
+  align-self: flex-start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rowTitleLink:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
 .rowNext .rowTitle {
   font-size: 1.15rem;
   font-weight: 600;

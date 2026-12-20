@@ -504,6 +504,7 @@ export async function adminDeleteUser(
           {
             deleted: true,
             progress: {},
+            lessonSteps: {},
             solveLog: {},
             notes: {},
             bookmarks: {},
@@ -822,12 +823,13 @@ export async function adminResetUserProgress(
       doc(db, 'users', uid),
       {
         progress: {},
+        lessonSteps: {},
         solveLog: {},
         planner: {},
         tutorChats: {},
         updatedAt: Date.now(),
       },
-      { mergeFields: ['progress', 'solveLog', 'planner', 'tutorChats', 'updatedAt'] }
+      { mergeFields: ['progress', 'lessonSteps', 'solveLog', 'planner', 'tutorChats', 'updatedAt'] }
     );
 
     await setDoc(

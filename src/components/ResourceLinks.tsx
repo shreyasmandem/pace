@@ -9,29 +9,36 @@ import styles from './ResourceLinks.module.css';
 interface ResourceDef {
   key: keyof ProblemLinks;
   label: string;
+  /** A word or two, shown beside the icon when the links are highlighted. */
+  short: string;
   icon?: IconType;
   monogram?: string;
   className: string;
 }
 
 const RESOURCES: ResourceDef[] = [
-  { key: 'practice', label: 'Practice problem', monogram: 'F', className: styles.practice },
-  { key: 'article', label: 'Read explanation', icon: FileText, className: styles.article },
-  { key: 'doc', label: 'Deep-dive docs / paper', icon: BookOpen, className: styles.doc },
-  { key: 'github', label: 'GitHub guide / code', icon: SiGithub, className: styles.github },
-  { key: 'youtube', label: 'Video lecture', icon: SiYoutube, className: styles.youtube },
-  { key: 'leetcode', label: 'LeetCode', icon: SiLeetcode, className: styles.leetcode },
-  { key: 'gfg', label: 'GeeksforGeeks', icon: SiGeeksforgeeks, className: styles.gfg },
-  { key: 'neetcode', label: 'NeetCode', monogram: 'N', className: styles.neetcode },
-  { key: 'codestudio', label: 'Code360', monogram: 'C', className: styles.codestudio },
+  { key: 'practice', label: 'Practice problem', short: 'Solve', monogram: 'F', className: styles.practice },
+  { key: 'article', label: 'Read explanation', short: 'Read', icon: FileText, className: styles.article },
+  { key: 'doc', label: 'Deep-dive docs / paper', short: 'Docs', icon: BookOpen, className: styles.doc },
+  { key: 'github', label: 'GitHub guide / code', short: 'GitHub', icon: SiGithub, className: styles.github },
+  { key: 'youtube', label: 'Video lecture', short: 'Watch', icon: SiYoutube, className: styles.youtube },
+  { key: 'leetcode', label: 'LeetCode', short: 'LeetCode', icon: SiLeetcode, className: styles.leetcode },
+  { key: 'gfg', label: 'GeeksforGeeks', short: 'GfG', icon: SiGeeksforgeeks, className: styles.gfg },
+  { key: 'neetcode', label: 'NeetCode', short: 'NeetCode', monogram: 'N', className: styles.neetcode },
+  { key: 'codestudio', label: 'Code360', short: 'Code360', monogram: 'C', className: styles.codestudio },
 ];
+
+const SOLVE: (keyof ProblemLinks)[] = ['leetcode', 'gfg', 'practice', 'codestudio', 'neetcode'];
 
 export default function ResourceLinks({
   links,
   problemId,
+  highlight = false,
 }: {
   links?: ProblemLinks | null;
   problemId?: string;
+  /** For lessons with no video: these links are the lesson, so they stand out and the main one is named. */
+  highlight?: boolean;
 }) {
   const courseraMode = useCourseraMode();
   const coursera = courseraMode !== 'off' ? getAdminCourseraForProblem(problemId) : null;
@@ -74,8 +81,11 @@ export default function ResourceLinks({
     });
   }
 
+  // Solving comes before reading, whatever order the icons are in.
+  const main = active.find((r) => SOLVE.includes(r.key)) ?? active[0];
+
   return (
-    <div className={styles.row}>
+    <div className={`${styles.row} ${highlight ? styles.highlight : ''}`}>
       {items.map((item) =>
         item.kind === 'coursera' ? (
           <a
@@ -104,6 +114,7 @@ export default function ResourceLinks({
             ) : (
               <span className={styles.monogram}>{item.def.monogram}</span>
             )}
+            {highlight && item.def === main && <span>{item.def.short}</span>}
           </a>
         )
       )}

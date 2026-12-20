@@ -1,0 +1,1140 @@
+/* The lesson page sits straight on the ground like the planner: hairlines instead of cards, square
+   edges, pixel type for headings. Shared components inside pick up the square corners as well. */
+.page {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--space-5) var(--space-8);
+  color: var(--text-primary);
+}
+
+.page h2 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.page p {
+  margin: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- course bar ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 64px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+.back > span:first-child {
+  transition: transform 0.15s steps(2);
+}
+
+.back:hover > span:first-child {
+  transform: translateX(-4px);
+}
+
+.barProgress {
+  flex: 1;
+  min-width: 40px;
+}
+
+.barCount {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+}
+
+/* ---------- syllabus ---------- */
+
+.syllabus {
+  border-right: 1px solid var(--border-hairline);
+}
+
+.fold {
+  display: none;
+}
+
+.topics {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-4) var(--space-4) var(--space-6) 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.topic {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topic:hover,
+.topic[aria-expanded='true'] {
+  color: var(--text-primary);
+}
+
+.topic[aria-expanded='true'] .topicName {
+  font-weight: 600;
+}
+
+.topicNumber {
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--text-tertiary);
+}
+
+.topic[aria-expanded='true'] .topicNumber {
+  color: var(--accent);
+}
+
+.topicName {
+  flex: 1;
+  min-width: 0;
+}
+
+.topicCount {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+.lessons {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.lessonLink {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 8px 8px 10px;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.lessonLink:hover {
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.lessonDone {
+  color: var(--text-tertiary);
+}
+
+.here,
+.here:hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.here::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+.lessonName {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.here .lessonName {
+  display: block;
+}
+
+.box {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border: 2px solid var(--border-strong);
+  color: var(--accent-ink);
+}
+
+.boxDone {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.pips {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  padding-top: 6px;
+}
+
+.pips i {
+  width: 5px;
+  height: 5px;
+  background: var(--border-strong);
+}
+
+.pips i[data-on] {
+  background: var(--accent);
+}
+
+/* ---------- lesson heading ---------- */
+
+.main {
+  width: 100%;
+  max-width: 832px;
+  margin: 0 auto;
+  padding: var(--space-6) 0 0 var(--space-6);
+  box-sizing: border-box;
+}
+
+.page .crumb {
+  margin-bottom: var(--space-3);
+  font-size: 0.87rem;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.page .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-4);
+  margin-top: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.meta [data-difficulty='Easy'] {
+  color: var(--difficulty-easy);
+}
+
+.meta [data-difficulty='Medium'] {
+  color: var(--difficulty-medium);
+}
+
+.meta [data-difficulty='Hard'] {
+  color: var(--difficulty-hard);
+}
+
+/* ---------- steps ---------- */
+
+.top {
+  scroll-margin-top: var(--space-4);
+  margin: var(--space-5) 0 var(--space-5);
+}
+
+/* Room for the runner, who stands on the stretches below. */
+.track {
+  position: relative;
+  height: 42px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  gap: 6px;
+}
+
+.stretch {
+  position: relative;
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  background: var(--border-strong);
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
+}
+
+.stretch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+  transition: transform 1.1s var(--easing);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  border-bottom: 4px solid transparent;
+}
+
+.tabOpen .tab {
+  border-bottom-color: var(--accent);
+}
+
+.tab > button:first-child {
+  min-height: 44px;
+  padding: 0 6px 0 0;
+  border: 0;
+  background: none;
+  color: var(--text-tertiary);
+  font-family: var(--font-pixel);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tab > button:first-child:hover {
+  color: var(--text-secondary);
+}
+
+.tabOpen .tab > button:first-child {
+  color: var(--text-primary);
+}
+
+.tabBox {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.tabBox.boxDone {
+  background: var(--accent);
+}
+
+.tabBox:hover {
+  border-color: var(--accent);
+}
+
+/* A comfortable target around a small box. */
+.tabBox::after {
+  content: '';
+  position: absolute;
+  inset: -13px -13px -13px -4px;
+}
+
+.panel {
+  animation: step 0.28s var(--easing) both;
+}
+
+@keyframes step {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- cleared ---------- */
+
+.cleared {
+  position: relative;
+  margin-top: var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.page .cleared h2 {
+  font-size: 2.2rem;
+  color: var(--accent);
+}
+
+/* ---------- buttons ---------- */
+
+.go,
+.side {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.go {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.go:hover {
+  background: var(--accent-strong);
+}
+
+.go svg {
+  transition: transform 0.15s steps(2);
+}
+
+.go:hover svg {
+  transform: translateX(3px);
+}
+
+.side {
+  border: 1px solid var(--border-strong);
+  background: none;
+  color: var(--text-primary);
+}
+
+.side:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.side:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.textLink {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.textLink:hover {
+  text-decoration-color: var(--accent);
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- watch ---------- */
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.blocked {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  color: #fff;
+}
+
+.videoDocked {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 60;
+  width: 300px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Out of sight but still loaded, so going back to it or jumping to a moment is instant. */
+.videoHidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dockBar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dockBar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.dockBar button:hover {
+  color: var(--text-primary);
+}
+
+.clips {
+  display: flex;
+  gap: var(--space-5);
+  padding-top: var(--space-3);
+}
+
+.clips button {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.87rem;
+  cursor: pointer;
+}
+
+.clips button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+/* One writing line, used for moments in the video and for questions to Pacer. */
+.quick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.quick:focus-within {
+  border-color: var(--accent);
+}
+
+.quick input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: none;
+  color: var(--text-primary);
+  font-size: 0.93rem;
+}
+
+.quick input::placeholder,
+.paper::placeholder {
+  color: var(--text-tertiary);
+}
+
+.quick button {
+  height: 40px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quick button:disabled {
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+.stamp {
+  flex: none;
+  font-family: var(--font-pixel);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* ---------- notes ---------- */
+
+.block {
+  margin-top: var(--space-6);
+}
+
+.panel > .block:first-child,
+.panel > .guide:first-child {
+  margin-top: 0;
+}
+
+.block > h2 {
+  margin-bottom: var(--space-3);
+}
+
+.guide[data-after] {
+  margin-top: var(--space-6);
+}
+
+.guide {
+  max-width: 72ch;
+  font-size: 0.97rem;
+  line-height: 1.7;
+}
+
+.page .lead {
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 54px;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: padding 0.15s steps(3);
+}
+
+.links a:hover {
+  padding-left: 8px;
+  background: var(--accent-soft);
+}
+
+.links strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.links a > svg:first-child {
+  flex: none;
+  color: var(--site);
+}
+
+.linkArrow {
+  margin: 0 8px 0 auto;
+  color: var(--text-tertiary);
+}
+
+.links a:hover .linkArrow {
+  color: var(--accent);
+}
+
+:global(:root[data-theme='light']) .links svg {
+  filter: saturate(1.15) brightness(0.75);
+}
+
+/* Lessons without a video: the links are the lesson, each a block in its site's colour. */
+.linksBig {
+  display: grid;
+  gap: 6px;
+  border-top: 0;
+}
+
+.linksBig a {
+  gap: var(--space-4);
+  min-height: 78px;
+  padding: 0 var(--space-5);
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--site) 14%, var(--surface));
+  font-size: 0.87rem;
+}
+
+.linksBig a:hover {
+  padding-left: calc(var(--space-5) + 8px);
+  background: color-mix(in srgb, var(--site) 26%, var(--surface));
+}
+
+.linksBig a > svg:first-child {
+  width: 26px;
+  height: 26px;
+}
+
+.linksBig strong {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.linksBig a .linkArrow {
+  width: 22px;
+  height: 22px;
+  margin-right: 0;
+  color: var(--site);
+}
+
+.moments {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.moments button {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.moments button:hover .stamp {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.paper {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  outline: 0;
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.paper:focus {
+  border-color: var(--accent);
+}
+
+/* ---------- practice ---------- */
+
+.page .cue {
+  max-width: 68ch;
+  margin-bottom: var(--space-4);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.cue strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.verdict {
+  margin-top: var(--space-5);
+}
+
+.verdict h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.verdict ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px var(--space-5);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.verdict li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.93rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  animation: step 0.3s var(--easing) both;
+}
+
+.verdict li[data-hit] {
+  color: var(--text-primary);
+}
+
+.pad {
+  margin-top: var(--space-6);
+}
+
+.pad:first-child {
+  margin-top: 0;
+}
+
+.pad summary {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-pixel);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pad summary::marker {
+  color: var(--accent);
+}
+
+/* ---------- foot of the lesson ---------- */
+
+.finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.cleared + .finish {
+  margin-top: 0;
+}
+
+.tickLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font-size: 0.93rem;
+  cursor: pointer;
+}
+
+.tickLine .box {
+  margin: 0;
+}
+
+.tickLine:hover .box {
+  border-color: var(--accent);
+}
+
+.move {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.page .upNext {
+  max-width: none;
+  margin-top: var(--space-2);
+  font-size: 0.83rem;
+  text-align: right;
+  color: var(--text-secondary);
+}
+
+.pacer {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.pacerHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-3);
+}
+
+.asks button {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.asks button:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.asks button:disabled {
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+.reply {
+  margin: var(--space-3) 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--accent);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.reply[data-failed] {
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.page .asked {
+  margin-bottom: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- tick box used in lists on other pages ---------- */
+
+/* Fills from the bottom, one part per step. */
+.tickPart {
+  border-color: var(--accent) !important;
+  background: linear-gradient(to top, color-mix(in srgb, var(--accent) 55%, transparent) calc(var(--part) * 100%), transparent 0) !important;
+}
+
+.stepMenu {
+  position: fixed;
+  z-index: 200;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  animation: step 0.16s var(--easing) both;
+}
+
+.stepMenu p {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.stepMenu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.stepMenu button:hover {
+  background: var(--surface-hover);
+}
+
+.stepMenu [aria-checked='true'] .box {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.stepMenu .stepMenuAll {
+  margin-top: 4px;
+  border-top: 1px solid var(--border-hairline);
+  font-weight: 600;
+}
+
+/* ---------- narrow ---------- */
+
+@media (max-width: 1080px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main {
+    padding: var(--space-5) 0 0;
+  }
+
+  .syllabus {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .fold {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 0.87rem;
+    cursor: pointer;
+  }
+
+  .fold span:first-child {
+    margin-right: auto;
+  }
+
+  .fold span:nth-child(2) {
+    color: var(--text-primary);
+  }
+
+  .unfolded .fold svg {
+    transform: rotate(90deg);
+  }
+
+  .topics {
+    display: none;
+    position: static;
+    max-height: 60vh;
+    padding: 0 0 var(--space-4);
+  }
+
+  .unfolded .topics {
+    display: block;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 0 var(--space-4) var(--space-7);
+  }
+
+  .bar {
+    height: 56px;
+    gap: var(--space-3);
+  }
+
+  .back {
+    font-size: 1.25rem;
+  }
+
+  .barProgress {
+    display: none;
+  }
+
+  .barCount {
+    margin-left: auto;
+  }
+
+  .tab > button:first-child {
+    font-size: 1.5rem;
+  }
+
+  .screen {
+    margin: 0 calc(var(--space-4) * -1);
+  }
+
+  .videoDocked {
+    right: var(--space-3);
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    width: 220px;
+  }
+
+  .videoDocked .screen {
+    margin: 0;
+  }
+
+  .move {
+    flex: 1 0 100%;
+    flex-direction: row-reverse;
+  }
+
+  .move .go {
+    flex: 1;
+  }
+
+  .page .upNext {
+    text-align: left;
+  }
+
+  .verdict ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

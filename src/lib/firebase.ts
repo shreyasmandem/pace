@@ -117,6 +117,7 @@ async function runPostGoogleSignInModeration(user: User) {
         try {
           await setDoc(doc(db, 'users', user.uid), {
             progress: {},
+            lessonSteps: {},
             notes: {},
             bookmarks: {},
             solveLog: {},

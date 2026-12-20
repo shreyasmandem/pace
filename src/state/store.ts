@@ -17,6 +17,7 @@ import {
 import { todayDateKey } from '../lib/date';
 import { streakInfo } from '../lib/streak';
 import { scheduleReview } from '../lib/spacedRepetition';
+import { cleanLessonSteps, type LessonStep, type StepMap } from '../lib/lesson';
 import { cleanGoal, type StudyGoal } from '../lib/studyPlan';
 
 export type Theme = 'light' | 'dark' | 'system';
@@ -130,6 +131,11 @@ interface PaceState {
   progress: Record<string, boolean>;
   toggleProblem: (id: string) => void;
   setManyProblems: (ids: string[], value: boolean) => void;
+
+  /** Steps done in lessons that are not complete yet. A complete lesson has no entry: it has them all. */
+  lessonSteps: Record<string, StepMap>;
+  /** Marks one step. The lesson becomes complete with its last step, and stops being complete if one is undone. */
+  setLessonStep: (id: string, step: LessonStep, done: boolean, steps: LessonStep[]) => void;
 
   notes: Record<string, string>;
   setNote: (id: string, text: string) => void;
@@ -261,9 +267,11 @@ export const usePaceStore = create<PaceState>()(
           const notes = { ...state.notes };
           const bookmarks = { ...state.bookmarks };
           const reviews = { ...(state.reviews || {}) };
+          const lessonSteps = { ...state.lessonSteps };
 
           for (const id of trackProblemIds) {
             if (protectedIds.has(id)) continue;
+            delete lessonSteps[id];
             delete progress[id];
             delete notes[id];
             delete bookmarks[id];
@@ -296,6 +304,7 @@ export const usePaceStore = create<PaceState>()(
             notes,
             bookmarks,
             reviews,
+            lessonSteps,
             planner,
           };
         }),
@@ -374,19 +383,50 @@ export const usePaceStore = create<PaceState>()(
             delete progress[id];
             delete reviews[id];
           }
+          const lessonSteps = { ...state.lessonSteps };
+          delete lessonSteps[id];
           return {
             progress,
             reviews,
+            lessonSteps,
             solveLog: log,
           };
+        }),
+      lessonSteps: {},
+      setLessonStep: (id, step, done, steps) =>
+        set((state) => {
+          const wasComplete = Boolean(state.progress[id]);
+          const saved: StepMap = {};
+          for (const s of steps) if (s === step ? done : wasComplete || state.lessonSteps[id]?.[s]) saved[s] = true;
+          const complete = steps.every((s) => saved[s]);
+
+          const lessonSteps = { ...state.lessonSteps };
+          if (complete || Object.keys(saved).length === 0) delete lessonSteps[id];
+          else lessonSteps[id] = saved;
+          if (complete === wasComplete) return { lessonSteps };
+
+          const progress = { ...state.progress };
+          const reviews = { ...(state.reviews || {}) };
+          const solveLog = { ...state.solveLog };
+          const day = todayISO();
+          solveLog[day] = (solveLog[day] || 0) + (complete ? 1 : -1);
+          if (solveLog[day] <= 0) delete solveLog[day];
+          if (complete) progress[id] = true;
+          else {
+            delete progress[id];
+            delete reviews[id];
+          }
+          return { lessonSteps, progress, reviews, solveLog };
         }),
       setManyProblems: (ids, value) =>
         set((state) => {
           const progress = { ...state.progress };
+          const lessonSteps = { ...state.lessonSteps };
           const log = { ...state.solveLog };
           const day = todayISO();
           let delta = 0;
           for (const id of ids) {
+            delete lessonSteps[id];
             const current = !!progress[id];
             if (value && !current) {
               progress[id] = true;
@@ -400,7 +440,7 @@ export const usePaceStore = create<PaceState>()(
             log[day] = Math.max(0, (log[day] || 0) + delta);
             if (log[day] <= 0) delete log[day];
           }
-          return { progress, solveLog: log };
+          return { progress, lessonSteps, solveLog: log };
         }),
 
       notes: {},
@@ -546,6 +586,8 @@ export const usePaceStore = create<PaceState>()(
             const wasSolved = Boolean(state.progress[target.problemId]);
             const progress = { ...state.progress };
             const log = { ...state.solveLog };
+            const lessonSteps = { ...state.lessonSteps };
+            delete lessonSteps[target.problemId];
             const day = todayISO();
 
             if (nextCompleted && !wasSolved) {
@@ -557,9 +599,9 @@ export const usePaceStore = create<PaceState>()(
               if (log[day] <= 0) delete log[day];
               const reviews = { ...(state.reviews || {}) };
               delete reviews[target.problemId];
-              return { planner, progress, reviews, solveLog: log };
+              return { planner, progress, reviews, lessonSteps, solveLog: log };
             }
-            return { planner, progress, solveLog: log };
+            return { planner, progress, lessonSteps, solveLog: log };
           }
 
           return { planner };
@@ -637,14 +679,17 @@ export const usePaceStore = create<PaceState>()(
           const bookmarks = { ...state.bookmarks };
           const reviews = { ...(state.reviews || {}) };
           const codeDrafts = { ...(state.codeDrafts || {}) };
+          const lessonSteps = { ...state.lessonSteps };
           for (const id of problemIds) {
+            delete lessonSteps[id];
+            delete codeDrafts[`answer:${id}`];
             delete progress[id];
             delete notes[id];
             delete bookmarks[id];
             delete reviews[id];
             delete codeDrafts[id];
           }
-          return { progress, notes, bookmarks, reviews, codeDrafts };
+          return { progress, notes, bookmarks, reviews, codeDrafts, lessonSteps };
         }),
       resetAll: () => {
         try {
@@ -671,6 +716,7 @@ export const usePaceStore = create<PaceState>()(
         syncCustomTracksRegistry({});
         set({
           progress: {},
+          lessonSteps: {},
           notes: {},
           bookmarks: {},
           reviews: {},
@@ -688,6 +734,7 @@ export const usePaceStore = create<PaceState>()(
       exportSnapshot: () => {
         const {
           progress,
+          lessonSteps,
           notes,
           bookmarks,
           reviews,
@@ -705,6 +752,7 @@ export const usePaceStore = create<PaceState>()(
           {
             exportedAt: new Date().toISOString(),
             progress,
+            lessonSteps: lessonSteps || {},
             notes,
             bookmarks,
             reviews: reviews || {},
@@ -732,6 +780,7 @@ export const usePaceStore = create<PaceState>()(
           syncCustomTracksRegistry(importedCustomTracks);
           set({
             progress: isPlainObject(parsed.progress) ? parsed.progress : {},
+            lessonSteps: cleanLessonSteps(parsed.lessonSteps),
             notes: isPlainObject(parsed.notes) ? parsed.notes : {},
             bookmarks: isPlainObject(parsed.bookmarks) ? parsed.bookmarks : {},
             reviews: isPlainObject(parsed.reviews) ? (parsed.reviews as Record<string, ReviewState>) : {},
@@ -765,6 +814,7 @@ export const usePaceStore = create<PaceState>()(
         tutorLanguage: state.tutorLanguage || 'python',
         sidebarCollapsed: Boolean(state.sidebarCollapsed),
         progress: state.progress,
+        lessonSteps: state.lessonSteps || {},
         notes: state.notes,
         tutorChats: state.tutorChats || {},
         bookmarks: state.bookmarks,
@@ -812,6 +862,7 @@ export const usePaceStore = create<PaceState>()(
           lookVersion: LOOK_VERSION,
           tutorLanguage: persistedState?.tutorLanguage ?? 'python',
           progress: isPlainObject(persistedState?.progress) ? persistedState.progress : {},
+          lessonSteps: cleanLessonSteps(persistedState?.lessonSteps),
           notes: isPlainObject(persistedState?.notes) ? persistedState.notes : {},
           tutorChats: isPlainObject(persistedState?.tutorChats) ? persistedState.tutorChats : {},
           bookmarks: isPlainObject(persistedState?.bookmarks) ? persistedState.bookmarks : {},

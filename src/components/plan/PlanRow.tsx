@@ -1,13 +1,15 @@
-import { useState, type CSSProperties } from 'react';
-import { Check, ExternalLink, BookOpen } from 'lucide-react';
-import { TRACK_META } from '../../data';
+import { useMemo, useState, type CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import { TRACK_META, findProblemById } from '../../data';
 import { usePaceStore, type PlanItem } from '../../state/store';
-import { noteUserSolveIntent } from '../../lib/celebrate';
+import { lessonPlan } from '../../lib/lesson';
 import { CONFIDENCE_OPTIONS, previewNextInterval } from '../../lib/spacedRepetition';
 import { formatMinutes, plainTitle } from '../../lib/studyPlan';
 import type { ProblemLinks, TrackId } from '../../types';
 import ResourceLinks from '../ResourceLinks';
-import { SolveBurst, SolveSweep } from '../SolveBurst';
+import StepTick from '../lesson/StepTick';
+import { SolveSweep } from '../SolveBurst';
 import PlanMenu, { type MenuAction } from './PlanMenu';
 import styles from './plan.module.css';
 
@@ -71,11 +73,10 @@ export default function PlanRow({
   const track = item.trackId ? TRACK_META[item.trackId as TrackId] : undefined;
   const askRecall = done && item.problemId && onOpenGuide && review?.lastReviewed !== today;
 
-  const toggle = () => {
-    if (!done && item.problemId) noteUserSolveIntent(item.problemId);
-    setJustTicked(!done);
-    togglePlanItem(item.date, item.id);
-  };
+  const lesson = useMemo(() => {
+    const found = item.problemId ? findProblemById(item.problemId) : null;
+    return found && { to: `/learn/${found.trackId}/${found.problem.id}`, steps: lessonPlan(found.problem).steps };
+  }, [item.problemId]);
 
   const meta = [item.topicTitle !== item.title ? item.topicTitle : null, item.difficulty, item.minutes && formatMinutes(item.minutes)]
     .filter(Boolean)
@@ -84,18 +85,24 @@ export default function PlanRow({
   return (
     <li className={`${styles.row} ${next ? styles.rowNext : ''} ${done ? styles.rowDone : ''}`} data-tint style={{ '--tint': track?.accent ?? 'var(--brand)' } as CSSProperties}>
       {done && justTicked && <SolveSweep />}
-      <button
-        type="button"
+      <StepTick
+        id={item.problemId}
+        title={plainTitle(item.title)}
+        steps={lesson?.steps ?? []}
+        done={done}
+        onToggle={() => togglePlanItem(item.date, item.id)}
+        onComplete={() => setJustTicked(true)}
         className={styles.tick}
-        aria-pressed={done}
-        aria-label={done ? `Mark ${item.title} as not done` : `Mark ${item.title} as done`}
-        onClick={toggle}
-      >
-        {done && <Check size={14} strokeWidth={3} />}
-        {done && justTicked && <SolveBurst />}
-      </button>
+        iconSize={14}
+      />
       <div className={styles.rowBody}>
-        <span className={styles.rowTitle}>{plainTitle(item.title)}</span>
+        {lesson ? (
+          <Link to={lesson.to} className={`${styles.rowTitle} ${styles.rowTitleLink}`}>
+            {plainTitle(item.title)}
+          </Link>
+        ) : (
+          <span className={styles.rowTitle}>{plainTitle(item.title)}</span>
+        )}
         {(track || meta) && (
           <span className={styles.rowMeta}>
             {track && <span className={styles.rowTrack}>{track.shortLabel}</span>}
@@ -103,19 +110,24 @@ export default function PlanRow({
             {meta}
           </span>
         )}
-        {next && (hasGuide || link) && (
+        {next && (lesson || hasGuide || link) && (
           <div className={styles.rowStart}>
-            {hasGuide && (
+            {lesson && (
+              <Link to={lesson.to} className={styles.primary}>
+                Start the lesson <ArrowRight size={15} />
+              </Link>
+            )}
+            {!lesson && hasGuide && (
               <button type="button" className={styles.primary} onClick={onOpenGuide}>
                 <BookOpen size={15} /> Read the guide
               </button>
             )}
             {link && (
-              <a href={link.href} target="_blank" rel="noopener noreferrer" className={hasGuide ? styles.secondary : styles.primary}>
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className={lesson || hasGuide ? styles.secondary : styles.primary}>
                 {link.label} <ExternalLink size={14} />
               </a>
             )}
-            {!hasGuide && onOpenGuide && item.problemId && (
+            {!lesson && !hasGuide && onOpenGuide && item.problemId && (
               <button type="button" className={styles.secondary} onClick={onOpenGuide}>
                 Ask Pacer for a hint
               </button>
@@ -125,8 +137,8 @@ export default function PlanRow({
         {askRecall && <RecallButtons problemId={item.problemId!} question="How well did you know it?" />}
       </div>
       <div className={styles.rowLinks}>
-        {!done && item.links && <ResourceLinks links={item.links as ProblemLinks} problemId={item.problemId} />}
-        {!done && !next && hasGuide && (
+        {!done && item.links && <ResourceLinks links={item.links as ProblemLinks} problemId={item.problemId} highlight={Boolean(lesson && !lesson.steps.includes('watch'))} />}
+        {!done && hasGuide && (lesson || !next) && (
           <button type="button" className={styles.textButton} onClick={onOpenGuide} aria-label={`Study guide for ${plainTitle(item.title)}`}>
             Guide
           </button>

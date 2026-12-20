@@ -7,6 +7,7 @@ import { useCourseraMode } from '../hooks/useCourseraMode';
 import { getAdminCourseraForGroup } from '../data/adminCoursera';
 import { FLAG } from '../lib/sprites';
 import PixelArt from './pixel/PixelArt';
+import { topicName } from './lesson/Syllabus';
 import ProblemRow from './ProblemRow';
 import Lane from './Lane';
 import styles from './TopicSection.module.css';
@@ -104,7 +105,7 @@ export default function TopicSection({
         <ChevronRight size={16} className={`${styles.chevron} ${effectiveOpen ? styles.chevronOpen : ''}`} />
         <span className={styles.topicIndex}>{String(index + 1).padStart(2, '0')}</span>
         <span className={styles.titleBlock}>
-          <span className={styles.title}>{group.title.replace(/^\d+\s*·\s*/, '')}</span>
+          <span className={styles.title}>{topicName(group)}</span>
           {note && (
             <span className={`${styles.note} ${effectiveOpen ? styles.noteVisible : ''}`}>{note}</span>
           )}

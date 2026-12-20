@@ -22,7 +22,7 @@ export interface FlashcardItem {
   patternTip?: string;
 }
 
-function getModeForTrack(trackId: TrackId): 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant' {
+export function getModeForTrack(trackId: TrackId): 'dsa' | 'sysdesign' | 'aiml' | 'mlcore' | 'csfund' | 'behavioral' | 'quant' {
   if (trackId === 'behavioral') return 'behavioral';
   if (trackId === 'quant') return 'quant';
   if (trackId === 'csfund') return 'csfund';
@@ -32,7 +32,7 @@ function getModeForTrack(trackId: TrackId): 'dsa' | 'sysdesign' | 'aiml' | 'mlco
   return 'dsa';
 }
 
-function buildPromptCue(problem: Problem, trackId: TrackId): string {
+export function buildPromptCue(problem: Problem, trackId: TrackId): string {
   if (problem.id.startsWith('ml-drill-') || problem.id.startsWith('ai-code-')) {
     return 'State the exact equations, tensor shapes, and numerical traps before coding from scratch:';
   }

@@ -129,7 +129,7 @@ export default function TodayView({ plan, onOpenProblem }: { plan: Plan; onOpenP
                   <RecallButtons problemId={r.problem.id} question="How did it go?" />
                 </div>
                 <div className={styles.rowLinks}>
-                  <ResourceLinks links={r.problem.links} problemId={r.problem.id} />
+                  <ResourceLinks links={r.problem.links} problemId={r.problem.id} highlight={!r.problem.links?.youtube} />
                 </div>
               </li>
             ))}
