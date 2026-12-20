@@ -12,6 +12,7 @@ import {
   formatMinutes,
   isCodingTrack,
   lastNewDay,
+  plural,
   weekdayOf,
   type PlanFit,
   type PlanPath,
@@ -90,7 +91,8 @@ function budget(goal: StudyGoal, today: string): number | null {
   if (!end) return null;
   let days = 0;
   for (let d = today; d <= end; d = addDaysToKey(d, 1)) if (goal.studyDays.includes(weekdayOf(d))) days++;
-  return Math.round(days * goal.minutesPerDay * (1 - REVIEW_SHARE));
+  // A little short of the real total, since a topic can't be split across two days.
+  return Math.round(days * goal.minutesPerDay * (1 - REVIEW_SHARE) * 0.92);
 }
 
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').replace(/\s*—\s*/g, ', ').trim().slice(0, max) : '');
@@ -165,7 +167,12 @@ export function readDraft(raw: string, student: Student, topics: Topic[]): PlanD
 
   const path = buildPath(goal, progress);
   const schedule = buildSchedule(goal, path, planner, today, { includeToday: true });
-  return { goal, reply: text(data.reply, 500), leftOut, path, schedule, fit: checkFit(goal, path, schedule, planner, today), raw };
+  // Pacer sometimes quotes its own bookkeeping. Say it plainly from the plan instead.
+  let reply = text(data.reply, 500);
+  if (!reply || /\d\s*(min|minutes)\b|budget|\bscope\b|\bcore\b/i.test(reply)) {
+    reply = `I started with ${phases[0].name.toLowerCase()}${phases.length > 1 ? ` and finish with ${phases[phases.length - 1].name.toLowerCase()}` : ''}.${out.length > 0 ? ` ${plural(out.length, 'topic')} didn’t fit, listed below.` : ''}`;
+  }
+  return { goal, reply, leftOut, path, schedule, fit: checkFit(goal, path, schedule, planner, today), raw };
 }
 
 async function ask(body: Record<string, unknown>, signal: AbortSignal): Promise<string> {
