@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
 import { TRACK_META, findProblemById } from '../../data';
 import { usePaceStore, type PlanItem } from '../../state/store';
-import { lessonPlan } from '../../lib/lesson';
+import { bestPractice, lessonPlan } from '../../lib/lesson';
 import { CONFIDENCE_OPTIONS, previewNextInterval } from '../../lib/spacedRepetition';
 import { formatMinutes, plainTitle } from '../../lib/studyPlan';
 import type { ProblemLinks, TrackId } from '../../types';
@@ -14,10 +14,6 @@ import PlanMenu, { type MenuAction } from './PlanMenu';
 import styles from './plan.module.css';
 
 const LINK_LABELS: [keyof ProblemLinks, string][] = [
-  ['leetcode', 'Solve on LeetCode'],
-  ['practice', 'Open the problem'],
-  ['gfg', 'Solve on GeeksforGeeks'],
-  ['codestudio', 'Solve on Code360'],
   ['article', 'Read the article'],
   ['youtube', 'Watch the video'],
   ['doc', 'Read the docs'],
@@ -25,6 +21,8 @@ const LINK_LABELS: [keyof ProblemLinks, string][] = [
 ];
 
 function mainLink(links?: ProblemLinks | null): { href: string; label: string } | null {
+  const solve = bestPractice(links);
+  if (solve) return { href: solve.href, label: `Solve on ${solve.name}` };
   for (const [key, label] of LINK_LABELS) {
     const href = links?.[key];
     if (href) return { href, label };
@@ -69,14 +67,16 @@ export default function PlanRow({
   const togglePlanItem = usePaceStore((s) => s.togglePlanItem);
   const [justTicked, setJustTicked] = useState(false);
   const review = usePaceStore((s) => (item.problemId ? s.reviews[item.problemId] : undefined));
-  const link = mainLink(item.links as ProblemLinks | undefined);
   const track = item.trackId ? TRACK_META[item.trackId as TrackId] : undefined;
   const askRecall = done && item.problemId && onOpenGuide && review?.lastReviewed !== today;
 
   const lesson = useMemo(() => {
     const found = item.problemId ? findProblemById(item.problemId) : null;
-    return found && { to: `/learn/${found.trackId}/${found.problem.id}`, steps: lessonPlan(found.problem).steps };
+    return found && { to: `/learn/${found.trackId}/${found.problem.id}`, steps: lessonPlan(found.problem).steps, links: found.problem.links };
   }, [item.problemId]);
+  // The course's own links first: the copy saved with the plan may be out of date.
+  const links = lesson?.links ?? (item.links as ProblemLinks | undefined);
+  const link = mainLink(links);
 
   const meta = [item.topicTitle !== item.title ? item.topicTitle : null, item.difficulty, item.minutes && formatMinutes(item.minutes)]
     .filter(Boolean)
@@ -137,7 +137,7 @@ export default function PlanRow({
         {askRecall && <RecallButtons problemId={item.problemId!} question="How well did you know it?" />}
       </div>
       <div className={styles.rowLinks}>
-        {!done && item.links && <ResourceLinks links={item.links as ProblemLinks} problemId={item.problemId} highlight={Boolean(lesson && !lesson.steps.includes('watch'))} />}
+        {!done && links && <ResourceLinks links={links} problemId={item.problemId} highlight={Boolean(lesson && !lesson.steps.includes('watch'))} />}
         {!done && hasGuide && (lesson || !next) && (
           <button type="button" className={styles.textButton} onClick={onOpenGuide} aria-label={`Study guide for ${plainTitle(item.title)}`}>
             Guide

@@ -10,6 +10,7 @@ import { getDayOfYear } from '../data/dailyQuotes';
 import { useAggregateStat, useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { useAuthUser } from '../hooks/useAuth';
 import { usePaceStore, currentStreak } from '../state/store';
+import { useRaceCard } from '../state/race';
 import { signInWithGoogle, firebaseEnabled } from '../lib/firebase';
 import { publishToLeaderboard, buildPublishStats } from '../lib/leaderboard';
 import CourseIcon from '../components/pixel/CourseIcon';
@@ -215,7 +216,9 @@ export default function Home() {
           <span className={`${styles.figureValue} numeric`}>
             <CountUp value={streak} />
           </span>
-          <span className={styles.figureLabel}>day streak</span>
+          <button type="button" className={styles.figureButton} onClick={() => useRaceCard.getState().setOpen(true)} aria-haspopup="dialog">
+            day streak, see the race
+          </button>
         </div>
         <div>
           <span className={`${styles.figureValue} numeric`}>{noteCount}</span>

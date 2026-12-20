@@ -15,7 +15,7 @@ const DAWN: Palette = { sky: ['#16163a', '#34265f', '#6d3a74', '#b8566f', '#f090
 const DAY: Palette = { sky: ['#0b2342', '#103a63', '#175887', '#2a7fa8', '#58aebd'], far: '#1f5f7d', mid: '#123c50', light: '#fff3c4', stars: 0 };
 const DUSK: Palette = { sky: ['#150f30', '#371d58', '#73306f', '#c04d62', '#ff9455'], far: '#5b2a5f', mid: '#2a173f', light: '#ffd27a', stars: 0.5 };
 
-function paletteAt(hour: number): Palette {
+export function paletteAt(hour: number): Palette {
   if (hour >= 5 && hour < 8) return DAWN;
   if (hour >= 8 && hour < 17) return DAY;
   if (hour >= 17 && hour < 20) return DUSK;
@@ -38,7 +38,7 @@ function ridge(x: number, base: number, height: number, stretch: number, phase: 
   return Math.round(base - ((wave + 1) / 2) * height);
 }
 
-function paintScenery(w: number, h: number, p: Palette, ground: string): HTMLCanvasElement {
+export function paintScenery(w: number, h: number, p: Palette, ground: string): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;

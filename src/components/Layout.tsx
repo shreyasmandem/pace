@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { Info, AlertTriangle, CheckCircle, X } from 'lucide-react';
 import Sidebar from './Sidebar';
@@ -6,13 +6,17 @@ import MobileNav from './MobileNav';
 import SearchPalette from './SearchPalette';
 import Celebrations from './Celebrations';
 import { usePaceStore } from '../state/store';
+import { useRaceCard } from '../state/race';
 import { useDailyPlanFill } from '../hooks/useStudyPlan';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import { subscribeBroadcast, type BroadcastAnnouncement } from '../lib/admin';
 import styles from './Layout.module.css';
 
+const RaceCard = lazy(() => import('./race/RaceCard'));
+
 export default function Layout() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const raceOpen = useRaceCard((s) => s.open);
   const location = useLocation();
   const navigationType = useNavigationType();
   useDailyPlanFill();
@@ -200,6 +204,11 @@ export default function Layout() {
       </main>
       <MobileNav onOpenSearch={() => setSearchOpen(true)} />
       {searchOpen && <SearchPalette onClose={() => setSearchOpen(false)} />}
+      {raceOpen && (
+        <Suspense fallback={null}>
+          <RaceCard />
+        </Suspense>
+      )}
       <Celebrations />
     </div>
   );

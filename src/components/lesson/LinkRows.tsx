@@ -17,8 +17,8 @@ function LinkIcon({ link }: { link: LessonLink }) {
 const VERB: Record<string, string> = { Solve: 'Solve on', Article: 'Read on', Docs: 'Read on', Paper: 'Read the paper on', Code: 'Code on' };
 
 /**
- * A lesson's links, one line each. They open in a new tab. `big` is for lessons with no video, where
- * the links are where the learning happens.
+ * A lesson's links, one line each. They open in a new tab. `big` is for the practice link, and for
+ * the reading of lessons with no video, where that is the lesson.
  */
 export default function LinkRows({ links, big = false }: { links: LessonLink[]; big?: boolean }) {
   return (

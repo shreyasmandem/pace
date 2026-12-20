@@ -1,6 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { streamGroqTutor, type TutorContext } from '../../lib/groq';
-import type { LessonStep } from '../../lib/lesson';
 import { usePaceStore, type ChatMessage } from '../../state/store';
 import MarkdownView from '../MarkdownView';
 import styles from './lesson.module.css';
@@ -15,11 +14,7 @@ const ASKS = {
   },
   hint: { label: 'Give me a hint', prompt: 'Give me one hint that gets me moving on this, without giving the answer away.' },
 };
-const FOR_STEP: Record<LessonStep, (keyof typeof ASKS)[]> = {
-  watch: ['simple', 'real', 'sum', 'quiz'],
-  notes: ['simple', 'sum', 'real', 'quiz'],
-  practice: ['hint', 'quiz', 'simple', 'real', 'sum'],
-};
+const ORDER = ['simple', 'hint', 'sum', 'real', 'quiz'] as const;
 const NONE: ChatMessage[] = [];
 
 export interface PacerHandle {
@@ -27,8 +22,8 @@ export interface PacerHandle {
 }
 
 /** Pacer inside the lesson. Shares its conversation with the full chat, so either can carry on. */
-const AskPacer = forwardRef<PacerHandle, { lessonId: string; step: LessonStep; context: TutorContext; onOpenChat: () => void }>(function AskPacer(
-  { lessonId, step, context, onOpenChat },
+const AskPacer = forwardRef<PacerHandle, { lessonId: string; context: TutorContext; onOpenChat: () => void }>(function AskPacer(
+  { lessonId, context, onOpenChat },
   ref
 ) {
   const chat = usePaceStore((s) => s.tutorChats?.[lessonId] ?? NONE);
@@ -88,7 +83,7 @@ const AskPacer = forwardRef<PacerHandle, { lessonId: string; step: LessonStep; c
         </button>
       </div>
       <div className={styles.asks}>
-        {FOR_STEP[step].map((k) => (
+        {ORDER.map((k) => (
           <button key={k} type="button" disabled={thinking} onClick={() => ask(ASKS[k].prompt, ASKS[k].label)}>
             {ASKS[k].label}
           </button>

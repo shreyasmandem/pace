@@ -1,4 +1,4 @@
-import type { Problem } from '../types';
+import type { Problem, ProblemLinks } from '../types';
 
 /**
  * A lesson is one item of a course. It has up to three steps, worked out from its links, and is
@@ -75,11 +75,34 @@ const NAMES: Record<string, string> = {
   'hpbn.co': 'High Performance Browser Networking',
 };
 
+const SOLVE_FIELDS: (keyof ProblemLinks)[] = ['leetcode', 'practice', 'gfg', 'codestudio', 'neetcode'];
+const READ_FIELDS: (keyof ProblemLinks)[] = ['article', 'doc', 'github'];
+const PREFERRED = ['LeetCode', 'GeeksforGeeks'];
+
+/**
+ * The one place to practise. A topic is often listed on several sites, and they all set the same
+ * problem, so only the best is offered: LeetCode, then GeeksforGeeks, then whatever there is.
+ */
+export function bestPractice(links: ProblemLinks | null | undefined): LessonLink | null {
+  const options: LessonLink[] = [];
+  for (const field of [...SOLVE_FIELDS, ...READ_FIELDS]) {
+    const href = links?.[field];
+    if (!href || isYouTube(href)) continue;
+    const site = host(href);
+    if (SOLVE_FIELDS.includes(field) || PRACTICE_HOSTS.includes(site)) options.push({ href, name: NAMES[site] ?? site, kind: 'Solve' });
+  }
+  return PREFERRED.map((name) => options.find((o) => o.name === name)).find(Boolean) ?? options[0] ?? null;
+}
+
+/** Whether a link filed as reading really goes to a site for solving. */
+export const isPracticeSite = (href: string) => PRACTICE_HOSTS.includes(host(href));
+
 export interface LessonPlan {
+  /** In the order they appear on the page. */
   steps: LessonStep[];
   clips: Clip[];
   reading: LessonLink[];
-  practice: LessonLink[];
+  practice: LessonLink | null;
 }
 
 const cache = new WeakMap<Problem, LessonPlan>();
@@ -91,10 +114,9 @@ export function lessonPlan(problem: Problem): LessonPlan {
   const links = problem.links ?? {};
   const clips: Clip[] = [];
   const reading: LessonLink[] = [];
-  const practice: LessonLink[] = [];
   const seen = new Set<string>();
 
-  const add = (href: string | null | undefined, kind: string, solve: boolean, fallback?: string) => {
+  const add = (href: string | null | undefined, kind: string) => {
     if (!href || seen.has(href)) return;
     seen.add(href);
     const clip = toClip(href);
@@ -103,27 +125,22 @@ export function lessonPlan(problem: Problem): LessonPlan {
       return;
     }
     const site = host(href);
-    const name = NAMES[site] ?? fallback ?? site;
-    if (solve || PRACTICE_HOSTS.includes(site)) practice.push({ href, name, kind: 'Solve' });
-    else reading.push({ href, name, kind: site === 'arxiv.org' ? 'Paper' : kind });
+    if (kind === 'Solve' || PRACTICE_HOSTS.includes(site)) return;
+    reading.push({ href, name: NAMES[site] ?? site, kind: site === 'arxiv.org' ? 'Paper' : kind });
   };
 
-  add(links.youtube, 'Video', false);
-  add(links.leetcode, 'Solve', true, 'LeetCode');
-  add(links.practice, 'Solve', true, 'Practice problem');
-  add(links.gfg, 'Solve', true, 'GeeksforGeeks');
-  add(links.codestudio, 'Solve', true, 'Code360');
-  add(links.neetcode, 'Solve', true, 'NeetCode');
-  add(links.article, 'Article', false);
-  add(links.doc, 'Docs', false);
-  add(links.github, 'Code', false);
+  add(links.youtube, 'Video');
+  // A few of these are videos, whatever field they are filed under.
+  for (const field of SOLVE_FIELDS) add(links[field], 'Solve');
+  add(links.article, 'Article');
+  add(links.doc, 'Docs');
+  add(links.github, 'Code');
 
-  const steps: LessonStep[] = [];
-  if (clips.length > 0) steps.push('watch');
-  if (clips.length > 0 || reading.length > 0 || problem.studyNote) steps.push('notes');
-  steps.push('practice');
+  // Practice comes right after the video. With no video the notes are the lesson, so they lead.
+  const steps: LessonStep[] =
+    clips.length > 0 ? ['watch', 'practice', 'notes'] : reading.length > 0 || problem.studyNote ? ['notes', 'practice'] : ['practice'];
 
-  const plan = { steps, clips, reading, practice };
+  const plan = { steps, clips, reading, practice: bestPractice(links) };
   cache.set(problem, plan);
   return plan;
 }

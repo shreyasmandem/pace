@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { lessonPlan, type LessonStep } from '../lib/lesson';
+import { bestPractice, lessonPlan, type LessonStep } from '../lib/lesson';
 import { plainTitle } from '../lib/studyPlan';
 import { Bookmark, Play, RotateCw, Sparkles } from 'lucide-react';
 import type { ConfidenceRating, Problem } from '../types';
@@ -128,10 +128,7 @@ const ProblemRow = forwardRef<HTMLDivElement, ProblemRowProps>(function ProblemR
   );
 
   const primaryLink =
-    problem.links?.leetcode ||
-    problem.links?.practice ||
-    problem.links?.gfg ||
-    problem.links?.codestudio ||
+    bestPractice(problem.links)?.href ||
     problem.links?.article ||
     problem.links?.github ||
     problem.links?.doc ||

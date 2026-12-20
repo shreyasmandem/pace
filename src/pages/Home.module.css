@@ -205,6 +205,33 @@
   line-height: 0.95;
 }
 
+.figureButton {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* The number above is part of the target. */
+.figureButton::before {
+  content: '';
+  position: absolute;
+  inset: -52px 0 -8px;
+}
+
+.figureButton:hover {
+  color: var(--text-primary);
+  text-decoration-color: var(--accent);
+}
+
 .figureLabel {
   font-size: 0.85rem;
   color: var(--text-secondary);

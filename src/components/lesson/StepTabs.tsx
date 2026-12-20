@@ -5,26 +5,42 @@ import { SolveBurst } from '../SolveBurst';
 import Runner from '../pixel/Runner';
 import styles from './lesson.module.css';
 
+/** The tick box of one part, beside its name at the top and again where that part is on the page. */
+export function StepBox({ step, done, burst, onMark }: { step: LessonStep; done: boolean; burst: boolean; onMark: (step: LessonStep, done: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={done}
+      aria-label={`${STEP_LABEL[step]} done`}
+      title={done ? 'Mark as not done' : 'Mark as done'}
+      className={`${styles.box} ${styles.tabBox} ${done ? styles.boxDone : ''}`}
+      onClick={() => onMark(step, !done)}
+    >
+      {done && <Check size={13} strokeWidth={3.5} />}
+      {burst && <SolveBurst />}
+    </button>
+  );
+}
+
 /**
- * The lesson as a short course to run: one stretch per step, the flag at the end. Steps can be
- * opened and ticked in any order.
+ * The lesson as a short course to run: one stretch per part, the flag at the end. The names jump to
+ * that part of the page. Parts can be ticked in any order.
  */
 export default function StepTabs({
   steps,
   done,
-  open,
   justDone,
   watched,
-  onOpen,
+  onJump,
   onMark,
 }: {
   steps: LessonStep[];
   done: LessonStep[];
-  open: LessonStep;
   justDone: LessonStep | null;
   /** How much of the video has played, 0 to 1. */
   watched: number;
-  onOpen: (step: LessonStep) => void;
+  onJump: (step: LessonStep) => void;
   onMark: (step: LessonStep, done: boolean) => void;
 }) {
   return (
@@ -37,24 +53,13 @@ export default function StepTabs({
           const isDone = done.includes(s);
           const fill = isDone ? 1 : s === 'watch' ? watched : 0;
           return (
-            <div key={s} className={open === s ? styles.tabOpen : ''}>
+            <div key={s}>
               <span className={styles.stretch} style={{ '--fill': fill } as CSSProperties} />
               <span className={styles.tab}>
-                <button type="button" aria-current={open === s ? 'step' : undefined} onClick={() => onOpen(s)}>
+                <button type="button" onClick={() => onJump(s)}>
                   {STEP_LABEL[s]}
                 </button>
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={isDone}
-                  aria-label={`${STEP_LABEL[s]} done`}
-                  title={isDone ? 'Mark as not done' : 'Mark as done'}
-                  className={`${styles.box} ${styles.tabBox} ${isDone ? styles.boxDone : ''}`}
-                  onClick={() => onMark(s, !isDone)}
-                >
-                  {isDone && <Check size={13} strokeWidth={3.5} />}
-                  {justDone === s && <SolveBurst />}
-                </button>
+                <StepBox step={s} done={isDone} burst={justDone === s} onMark={onMark} />
               </span>
             </div>
           );

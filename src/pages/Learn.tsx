@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { TRACK_META, getTopicNote, getTrack } from '../data';
 import { noteUserSolveIntent } from '../lib/celebrate';
 import { buildPromptCue, getModeForTrack } from '../lib/flashcards';
@@ -22,7 +22,7 @@ import LessonVideo, { clipKey, type VideoHandle } from '../components/lesson/Les
 import LinkRows from '../components/lesson/LinkRows';
 import MyNotes, { QuickNote } from '../components/lesson/MyNotes';
 import SelfCheck from '../components/lesson/SelfCheck';
-import StepTabs from '../components/lesson/StepTabs';
+import StepTabs, { StepBox } from '../components/lesson/StepTabs';
 import Syllabus, { topicName } from '../components/lesson/Syllabus';
 import { RecallButtons } from '../components/plan/PlanRow';
 import CourseIcon from '../components/pixel/CourseIcon';
@@ -96,7 +96,6 @@ function Lesson({
   next?: Problem;
 }) {
   const meta = TRACK_META[trackId];
-  const [params] = useSearchParams();
   const language = usePaceStore((s) => s.tutorLanguage || 'python');
   const complete = usePaceStore((s) => Boolean(s.progress[lesson.id]));
   const saved = usePaceStore((s) => s.lessonSteps[lesson.id]);
@@ -105,10 +104,6 @@ function Lesson({
   const { steps, clips, reading, practice } = lessonPlan(lesson);
   const done = stepsDone(steps, saved, complete);
 
-  const [step, setStep] = useState<LessonStep>(() => {
-    const asked = params.get('step') as LessonStep | null;
-    return asked && steps.includes(asked) ? asked : steps[0];
-  });
   const [clipIndex, setClipIndex] = useState(0);
   const clip = clips[clipIndex];
   const [time, setTime] = useState(() => {
@@ -120,7 +115,7 @@ function Lesson({
   const [drawer, setDrawer] = useState(false);
   const video = useRef<VideoHandle>(null);
   const pacer = useRef<PacerHandle>(null);
-  const top = useRef<HTMLDivElement>(null);
+  const parts = useRef<Partial<Record<LessonStep, HTMLElement | null>>>({});
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -134,11 +129,7 @@ function Lesson({
   const canCode = codeDrill || DSA.has(trackId);
   const to = (p: Problem) => `/learn/${trackId}/${p.id}`;
 
-  const open = (s: LessonStep) => {
-    setStep(s);
-    // Keep the steps in view: the next panel may be much shorter than the one just left.
-    if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView();
-  };
+  const jump = (s: LessonStep) => parts.current[s]?.scrollIntoView({ behavior: 'smooth' });
 
   const mark = (s: LessonStep, value: boolean) => {
     const last = value && done.length === steps.length - 1 && !done.includes(s);
@@ -152,11 +143,6 @@ function Lesson({
   const onWatched = () => {
     if (done.includes('watch')) return;
     if (clips.every((c) => c === clip || isWatched(videoPosition(clipKey(c))))) mark('watch', true);
-  };
-
-  const seek = (seconds: number) => {
-    open('watch');
-    video.current?.seek(seconds);
   };
 
   const context: TutorContext = {
@@ -177,7 +163,70 @@ function Lesson({
   };
 
   const watched = time.length > 0 ? Math.min(1, time.at / time.length) : 0;
-  const stepDone = done.includes(step);
+
+  const heading = (s: LessonStep) => (
+    <div className={styles.partHead}>
+      <h2>{STEP_LABEL[s]}</h2>
+      <StepBox step={s} done={done.includes(s)} burst={justDone === s} onMark={mark} />
+    </div>
+  );
+
+  const practicePart = (
+    <section key="practice" ref={(el) => void (parts.current.practice = el)} className={styles.part}>
+      {heading('practice')}
+      {practice && <LinkRows links={[practice]} big />}
+      {!practice && !codeDrill && (
+        <SelfCheck
+          lessonId={lesson.id}
+          cue={buildPromptCue(lesson, trackId)}
+          title={title}
+          studyNote={lesson.studyNote}
+          onOpenNotes={() => jump('notes')}
+          onMark={(answer) =>
+            pacer.current?.ask(
+              `Mark my answer to this lesson as an interviewer would. Say what is right, what is wrong, and the one thing to add.\n\nMy answer:\n${answer.slice(0, 4000)}`,
+              'Mark my answer'
+            )
+          }
+        />
+      )}
+      {canCode && (
+        <details className={styles.pad} open={codeDrill}>
+          <summary>{practice ? 'Try it here first' : 'Write it here'}</summary>
+          <PythonScratchpad
+            draftKey={lesson.id}
+            problemId={lesson.id}
+            title={title}
+            mode={mode}
+            onAskPacerReview={(code) =>
+              pacer.current?.ask(
+                `Review my Python for "${title}". Check correctness, edge cases and complexity, and point at the exact lines to fix.\n\n\`\`\`python\n${code.slice(0, 5000)}\n\`\`\``,
+                'Review my code'
+              )
+            }
+          />
+        </details>
+      )}
+    </section>
+  );
+
+  const notesPart = steps.includes('notes') && (
+    <section key="notes" ref={(el) => void (parts.current.notes = el)} className={styles.part}>
+      {heading('notes')}
+      {/* With no video, the reading is the lesson, so it comes first and stands out. */}
+      {!clip && reading.length > 0 && <LinkRows links={reading} big />}
+      {lesson.studyNote ? (
+        <div className={styles.guide}>
+          <MarkdownView content={lesson.studyNote} idPrefix="note" />
+        </div>
+      ) : (
+        topicNote && <p className={styles.lead}>{topicNote}</p>
+      )}
+      {clip && reading.length > 0 && <LinkRows links={reading} />}
+      <h3>Your notes</h3>
+      <MyNotes lessonId={lesson.id} onSeek={clip ? (seconds) => video.current?.seek(seconds) : undefined} />
+    </section>
+  );
 
   return (
     <main className={styles.main}>
@@ -191,128 +240,43 @@ function Lesson({
         {lesson.ddiaRef && <span>{lesson.ddiaRef}</span>}
       </p>
 
-      <div ref={top} className={styles.top}>
-        <StepTabs steps={steps} done={done} open={step} justDone={justDone} watched={watched} onOpen={open} onMark={mark} />
+      <div className={styles.top}>
+        <StepTabs steps={steps} done={done} justDone={justDone} watched={watched} onJump={jump} onMark={mark} />
       </div>
 
       {clip && (
-        <LessonVideo
-          ref={video}
-          clip={clip}
-          title={title}
-          docked={step !== 'watch'}
-          onTime={(at, length) => {
-            if (Math.floor(at) !== Math.floor(time.at) || length !== time.length) setTime({ at, length });
-          }}
-          onWatched={onWatched}
-          onExpand={() => open('watch')}
-        />
+        <section ref={(el) => void (parts.current.watch = el)} aria-label="Watch">
+          <LessonVideo
+            ref={video}
+            clip={clip}
+            title={title}
+            onTime={(at, length) => {
+              if (Math.floor(at) !== Math.floor(time.at) || length !== time.length) setTime({ at, length });
+            }}
+            onWatched={onWatched}
+          />
+          {clips.length > 1 && (
+            <div className={styles.clips} role="group" aria-label="Videos in this lesson">
+              {clips.map((c, i) => (
+                <button
+                  key={clipKey(c)}
+                  type="button"
+                  aria-pressed={i === clipIndex}
+                  onClick={() => {
+                    setClipIndex(i);
+                    setTime(videoPosition(clipKey(c)) ?? { at: 0, length: 0 });
+                  }}
+                >
+                  Video {i + 1}
+                </button>
+              ))}
+            </div>
+          )}
+          <QuickNote lessonId={lesson.id} at={time.at} video={video} />
+        </section>
       )}
 
-      <div key={step} className={styles.panel}>
-        {step === 'watch' && (
-          <>
-            {clips.length > 1 && (
-              <div className={styles.clips} role="group" aria-label="Videos in this lesson">
-                {clips.map((c, i) => (
-                  <button
-                    key={clipKey(c)}
-                    type="button"
-                    aria-pressed={i === clipIndex}
-                    onClick={() => {
-                      setClipIndex(i);
-                      setTime(videoPosition(clipKey(c)) ?? { at: 0, length: 0 });
-                    }}
-                  >
-                    Video {i + 1}
-                  </button>
-                ))}
-              </div>
-            )}
-            <QuickNote lessonId={lesson.id} at={time.at} video={video} />
-          </>
-        )}
-
-        {step === 'notes' && (
-          <>
-            {/* With no video, the reading is the lesson, so it comes first and stands out. */}
-            {!clip && reading.length > 0 && (
-              <section className={styles.block}>
-                <h2>Start here</h2>
-                <LinkRows links={reading} big />
-              </section>
-            )}
-            {lesson.studyNote ? (
-              <section className={styles.guide} data-after={!clip && reading.length > 0 ? '' : undefined}>
-                <MarkdownView content={lesson.studyNote} idPrefix="note" />
-              </section>
-            ) : (
-              topicNote && (
-                <section className={styles.block}>
-                  <h2>The idea behind this topic</h2>
-                  <p className={styles.lead}>{topicNote}</p>
-                </section>
-              )
-            )}
-            {clip && reading.length > 0 && (
-              <section className={styles.block}>
-                <h2>{lesson.studyNote ? 'Go deeper' : 'Read'}</h2>
-                <LinkRows links={reading} />
-              </section>
-            )}
-            <section className={styles.block}>
-              <h2>Your notes</h2>
-              <MyNotes lessonId={lesson.id} onSeek={clip ? seek : undefined} />
-            </section>
-          </>
-        )}
-
-        {step === 'practice' && (
-          <>
-            {practice.length > 0 && (
-              <section className={styles.block}>
-                <h2>Solve it</h2>
-                <LinkRows links={practice} big={!clip} />
-              </section>
-            )}
-            {practice.length === 0 && !codeDrill && (
-              <section className={styles.block}>
-                <h2>Say it back</h2>
-                <SelfCheck
-                  lessonId={lesson.id}
-                  cue={buildPromptCue(lesson, trackId)}
-                  title={title}
-                  studyNote={lesson.studyNote}
-                  onOpenNotes={() => open('notes')}
-                  onMark={(answer) =>
-                    pacer.current?.ask(
-                      `Mark my answer to this lesson as an interviewer would. Say what is right, what is wrong, and the one thing to add.\n\nMy answer:\n${answer.slice(0, 4000)}`,
-                      'Mark my answer'
-                    )
-                  }
-                />
-              </section>
-            )}
-            {canCode && (
-              <details className={styles.pad} open={codeDrill}>
-                <summary>{practice.length > 0 ? 'Try it here first' : 'Write it here'}</summary>
-                <PythonScratchpad
-                  draftKey={lesson.id}
-                  problemId={lesson.id}
-                  title={title}
-                  mode={mode}
-                  onAskPacerReview={(code) =>
-                    pacer.current?.ask(
-                      `Review my Python for "${title}". Check correctness, edge cases and complexity, and point at the exact lines to fix.\n\n\`\`\`python\n${code.slice(0, 5000)}\n\`\`\``,
-                      'Review my code'
-                    )
-                  }
-                />
-              </details>
-            )}
-          </>
-        )}
-      </div>
+      {clip ? [practicePart, notesPart] : [notesPart, practicePart]}
 
       {complete && (
         <section className={styles.cleared} aria-live="polite">
@@ -323,10 +287,6 @@ function Lesson({
       )}
 
       <div className={styles.finish}>
-        <button type="button" role="checkbox" aria-checked={stepDone} className={styles.tickLine} onClick={() => mark(step, !stepDone)}>
-          <span className={`${styles.box} ${stepDone ? styles.boxDone : ''}`}>{stepDone && <Check size={11} strokeWidth={3.5} />}</span>
-          {STEP_LABEL[step]} done
-        </button>
         <div className={styles.move}>
           {prev && (
             <Link to={to(prev)} className={styles.textLink} title={plainTitle(prev.title)}>
@@ -340,7 +300,7 @@ function Lesson({
       </div>
       {next && <p className={styles.upNext}>Up next: {plainTitle(next.title)}</p>}
 
-      <AskPacer ref={pacer} lessonId={lesson.id} step={step} context={context} onOpenChat={() => setDrawer(true)} />
+      <AskPacer ref={pacer} lessonId={lesson.id} context={context} onOpenChat={() => setDrawer(true)} />
 
       {/* On the body, so the square corners of this page don't reach the shared drawer. */}
       {drawer &&

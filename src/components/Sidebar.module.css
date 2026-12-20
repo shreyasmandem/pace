@@ -137,12 +137,12 @@
 .utilityLink {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  height: 36px;
+  gap: var(--space-3);
+  height: 40px;
   padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 500;
   text-decoration: none;
   transition: background-color 0.15s var(--easing), color 0.15s var(--easing);
@@ -156,7 +156,7 @@
 
 .utilityLink.active {
   color: var(--text-primary);
-  background: var(--surface-hover);
+  background: var(--accent-soft);
   font-weight: 600;
 }
 
@@ -165,7 +165,7 @@
   font-size: 0.74rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--text-secondary);
+  color: var(--accent-strong);
 }
 
 /* Admin Section Styling */
@@ -175,18 +175,7 @@
 
 .adminLink {
   width: 100%;
-  color: var(--text-secondary);
-}
-
-.adminLink:hover {
-  color: var(--text-primary);
-  background: var(--surface-hover);
-}
-
-.adminLink.active {
-  color: var(--text-primary);
-  background: var(--surface-hover);
-  font-weight: 600;
+  margin-left: calc(var(--space-2) * -1);
 }
 
 .tracks {
@@ -242,6 +231,12 @@
   line-height: 0;
 }
 
+.menuIcon {
+  flex: none;
+  line-height: 0;
+}
+
+.utilityLink:hover .menuIcon,
 .trackRow:hover .trackIcon,
 .collapsedTrackTile:hover .trackIcon {
   animation: iconHop 0.4s steps(3) 1;
@@ -340,25 +335,49 @@
 .streak {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
-  font-size: 0.8rem;
+  gap: var(--space-2);
+  min-height: 36px;
+  margin-left: calc(var(--space-2) * -1);
+  padding: 0 10px 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s var(--easing), color 0.15s var(--easing);
 }
 
-.flameActive {
-  color: var(--accent);
-  transform-origin: 50% 90%;
-  animation: flameFlare 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+.streak:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
 }
 
-@keyframes flameFlare {
-  0% { transform: scale(0.7); }
-  40% { transform: scale(1.35) rotate(-8deg); filter: drop-shadow(0 0 6px var(--accent)); }
-  100% { transform: none; filter: none; }
+.streakLit {
+  color: var(--text-primary);
 }
 
-.flameIdle {
-  color: var(--text-tertiary);
+.flame {
+  flex: none;
+  line-height: 0;
+  transform-origin: 50% 100%;
+}
+
+.streakLit .flame {
+  animation: flameFlicker 0.9s steps(2) infinite alternate;
+}
+
+.streak:hover .flame {
+  animation: iconHop 0.4s steps(3) infinite;
+}
+
+@keyframes flameFlicker {
+  to {
+    transform: scaleY(0.88);
+  }
 }
 
 .footerActions {
@@ -495,6 +514,11 @@
   width: 100%;
 }
 
+.sidebar.collapsed .adminLink,
+.sidebar.collapsed .streak {
+  margin-left: 0;
+}
+
 .sidebar.collapsed .adminSection {
   width: 100%;
   display: flex;
@@ -590,6 +614,10 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
+  }
+
+  .streak {
+    margin-left: 0;
   }
 
   .footerActions {

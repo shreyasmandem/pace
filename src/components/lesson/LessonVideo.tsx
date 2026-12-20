@@ -29,25 +29,26 @@ function playerUrl(clip: Clip): string {
 
 /**
  * The YouTube player. It talks to the player by message rather than loading YouTube's own script,
- * so nothing from YouTube runs in Pace. Stays mounted while other steps are open: `docked` shrinks
- * it into the corner, which keeps the sound going.
+ * so nothing from YouTube runs in Pace. If you scroll past it while it plays, it moves into the
+ * corner and carries on.
  */
 const LessonVideo = forwardRef<
   VideoHandle,
   {
     clip: Clip;
     title: string;
-    docked: boolean;
     onTime: (at: number, length: number) => void;
     onWatched: () => void;
-    onExpand: () => void;
   }
->(function LessonVideo({ clip, title, docked, onTime, onWatched, onExpand }, ref) {
+>(function LessonVideo({ clip, title, onTime, onWatched }, ref) {
   const frame = useRef<HTMLIFrameElement>(null);
   const time = useRef({ at: 0, length: 0, state: -1, savedAt: 0 });
   const heard = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  const slot = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+  const [docked, setDocked] = useState(false);
   const key = clipKey(clip);
   // Worked out once per video: saving the position must not reload the player.
   const [src, setSrc] = useState(() => ({ key, url: playerUrl(clip) }));
@@ -128,40 +129,60 @@ const LessonVideo = forwardRef<
     };
   }, [key, send]);
 
-  const hidden = docked && !playing;
+  useEffect(() => {
+    const seen = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio > 0.3), { threshold: [0, 0.3, 0.31] });
+    seen.observe(slot.current!);
+    return () => seen.disconnect();
+  }, []);
+
+  // Pausing it in the corner leaves it there, so it can be played again.
+  useEffect(() => {
+    if (inView) setDocked(false);
+    else if (playing) setDocked(true);
+  }, [inView, playing]);
 
   return (
-    <div className={`${docked ? styles.videoDocked : ''} ${hidden ? styles.videoHidden : ''}`}>
-      <div className={styles.screen}>
-        {blocked ? (
-          <div className={styles.blocked}>
-            <p>This video only plays on YouTube.</p>
-            <a href={clip.href} target="_blank" rel="noopener noreferrer" className={styles.go}>
-              Watch on YouTube <ExternalLink size={14} />
-            </a>
+    <div ref={slot} className={styles.slot}>
+      <div className={docked ? styles.videoDocked : ''}>
+        <div className={styles.screen}>
+          {blocked ? (
+            <div className={styles.blocked}>
+              <p>This video only plays on YouTube.</p>
+              <a href={clip.href} target="_blank" rel="noopener noreferrer" className={styles.go}>
+                Watch on YouTube <ExternalLink size={14} />
+              </a>
+            </div>
+          ) : (
+            <iframe
+              ref={frame}
+              key={src.key}
+              src={src.url}
+              title={title}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          )}
+        </div>
+        {docked && (
+          <div className={styles.dockBar}>
+            <button type="button" onClick={() => slot.current?.scrollIntoView({ block: 'center' })}>
+              <Maximize2 size={13} /> Back to the video
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                command('pauseVideo');
+                setPlaying(false);
+                setDocked(false);
+              }}
+              aria-label="Pause and put the video back"
+            >
+              <X size={15} />
+            </button>
           </div>
-        ) : (
-          <iframe
-            ref={frame}
-            key={src.key}
-            src={src.url}
-            title={title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
         )}
       </div>
-      {docked && !hidden && (
-        <div className={styles.dockBar}>
-          <button type="button" onClick={onExpand}>
-            <Maximize2 size={13} /> Back to the video
-          </button>
-          <button type="button" onClick={() => command('pauseVideo')} aria-label="Pause and hide the video">
-            <X size={15} />
-          </button>
-        </div>
-      )}
     </div>
   );
 });

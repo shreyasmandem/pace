@@ -1,5 +1,7 @@
 import type { PlanItem } from '../state/store';
+import type { ProblemLinks } from '../types';
 import { addDaysToKey } from './date';
+import { bestPractice } from './lesson';
 import { weekdayOf, type StudyGoal } from './studyPlan';
 
 const APP_URL = 'https://pace-one-navy.vercel.app/#/planner';
@@ -83,7 +85,7 @@ export function downloadIcsFile(filename: string, content: string) {
 /** Today's list as a Markdown checklist, for Notion, Obsidian or a group chat. */
 export function planAsMarkdown(heading: string, items: PlanItem[], isDone: (it: PlanItem) => boolean): string {
   const lines = items.map((it) => {
-    const link = it.links?.leetcode || it.links?.practice || it.links?.gfg || it.links?.article || it.links?.youtube;
+    const link = bestPractice(it.links as ProblemLinks | undefined)?.href || it.links?.article || it.links?.youtube;
     const title = link ? `[${it.title.replace(/[[\]]/g, '')}](${link})` : it.title;
     return `- [${isDone(it) ? 'x' : ' '}] ${title}${it.difficulty ? ` (${it.difficulty})` : ''}`;
   });

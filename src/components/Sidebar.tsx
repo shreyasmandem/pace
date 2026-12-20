@@ -2,24 +2,19 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { useDayKey } from '../lib/useDayKey';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
-  Flame,
   Search,
   Settings,
-  BarChart3,
-  Building2,
-  CalendarDays,
-  Layers,
   PanelLeftClose,
   PanelLeftOpen,
-  ShieldCheck,
 } from 'lucide-react';
 import { TRACK_META } from '../data';
 import { useTrackStats, useVisibleTracks } from '../hooks/useTrackStats';
 import { usePaceStore, currentStreak } from '../state/store';
+import { useRaceCard } from '../state/race';
 import { getDueReviewIds } from '../lib/spacedRepetition';
 import { useToday } from '../hooks/useStudyPlan';
 import { useIsDesktop } from '../hooks/useIsDesktop';
-import { courseIcon } from '../lib/sprites';
+import { FLAME, MENU_ICONS, courseIcon } from '../lib/sprites';
 import type { TrackId } from '../types';
 import Lane from './Lane';
 import PixelArt from './pixel/PixelArt';
@@ -35,6 +30,24 @@ function TrackIcon({ id }: { id: TrackId }) {
     </span>
   );
 }
+
+const MENU_TINTS: Record<keyof typeof MENU_ICONS, string> = {
+  plan: 'var(--track-aiml)',
+  review: 'var(--track-nc250)',
+  companies: 'var(--track-blind75)',
+  stats: 'var(--track-nc150)',
+  admin: 'var(--track-behavioral)',
+};
+
+function MenuIcon({ id }: { id: keyof typeof MENU_ICONS }) {
+  return (
+    <i className={styles.menuIcon}>
+      <PixelArt grid={MENU_ICONS[id]} pixel={2} />
+    </i>
+  );
+}
+
+const menuTint = (id: keyof typeof MENU_ICONS) => ({ '--tint': MENU_TINTS[id] }) as CSSProperties;
 
 export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const [enrollModalOpen, setEnrollModalOpen] = useState(false);
@@ -152,10 +165,12 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
       <nav className={styles.nav}>
         <NavLink
           to="/planner"
+          data-tint
+          style={menuTint('plan')}
           className={({ isActive }) => `${styles.utilityLink} ${isActive ? styles.active : ''}`}
           title={isCollapsed ? 'My plan' : undefined}
         >
-          <CalendarDays size={16} />
+          <MenuIcon id="plan" />
           {!isCollapsed && (
             <>
               <span>My plan</span>
@@ -170,10 +185,12 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
 
         <NavLink
           to="/review"
+          data-tint
+          style={menuTint('review')}
           className={({ isActive }) => `${styles.utilityLink} ${isActive ? styles.active : ''}`}
           title={isCollapsed ? 'Flashcards & Review' : undefined}
         >
-          <Layers size={16} />
+          <MenuIcon id="review" />
           {!isCollapsed && (
             <>
               <span>Flashcards &amp; Review</span>
@@ -184,10 +201,12 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
 
         <NavLink
           to="/companies"
+          data-tint
+          style={menuTint('companies')}
           className={`${styles.utilityLink} ${isCompanyActive ? styles.active : ''}`}
           title={isCollapsed ? 'Company DSA (500+)' : undefined}
         >
-          <Building2 size={16} />
+          <MenuIcon id="companies" />
           {!isCollapsed && (
             <>
               <span>Company DSA</span>
@@ -198,10 +217,12 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
 
         <NavLink
           to="/stats"
+          data-tint
+          style={menuTint('stats')}
           className={({ isActive }) => `${styles.utilityLink} ${isActive ? styles.active : ''}`}
           title={isCollapsed ? 'Progress & streaks' : undefined}
         >
-          <BarChart3 size={16} />
+          <MenuIcon id="stats" />
           {!isCollapsed && <span>Progress &amp; streaks</span>}
         </NavLink>
       </nav>
@@ -300,33 +321,39 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
           <div className={styles.adminSection}>
             <NavLink
               to="/admin"
+              data-tint
+              style={menuTint('admin')}
               className={({ isActive }) =>
                 `${styles.utilityLink} ${styles.adminLink} ${isActive ? styles.active : ''}`
               }
               title={isCollapsed ? 'Admin Panel' : undefined}
             >
-              <ShieldCheck size={16} />
+              <MenuIcon id="admin" />
               {!isCollapsed && <span>Admin Panel</span>}
             </NavLink>
           </div>
         )}
 
         <div className={styles.footerRow}>
-          <div
-            className={styles.streak}
-            title={`${streak} day active streak`}
+          <button
+            type="button"
+            className={`${styles.streak} ${streak > 0 ? styles.streakLit : ''}`}
+            data-tint
+            style={{ '--tint': streak > 0 ? 'var(--track-a2z)' : 'var(--text-tertiary)' } as CSSProperties}
+            onClick={() => useRaceCard.getState().setOpen(true)}
+            aria-haspopup="dialog"
+            aria-label={`${streak} day streak. See who you are beating.`}
+            title="See who you're beating"
           >
-            <Flame
-              key={streak}
-              size={16}
-              className={streak > 0 ? styles.flameActive : styles.flameIdle}
-            />
+            <i key={streak} className={styles.flame}>
+              <PixelArt grid={FLAME} pixel={2} />
+            </i>
             {!isCollapsed && (
               <span>
                 <span className="numeric">{streak}</span> day{streak === 1 ? '' : 's'}
               </span>
             )}
-          </div>
+          </button>
 
           <div className={styles.footerActions}>
             <ThemeToggle />

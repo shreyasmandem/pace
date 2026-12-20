@@ -1,6 +1,6 @@
 /**
  * Pixel art, drawn by hand as text. One character is one pixel:
- *   a  main colour    l  lighter    d  darker    w  white    k  near black    .  empty
+ *   a  main colour    l  lighter    d  darker    w  white    k  near black    t  tears    .  empty
  * The runner also uses h (hair), s (skin) and p (trousers).
  */
 const art = (text: string) => text.trim().split('\n').map((line) => line.trim());
@@ -69,6 +69,119 @@ s.aaaaaa.s
 ...p..p...
 ..pp..pp..
 ..ww..ww..`);
+
+/** Sat down, facing you, bawling. */
+export const CRY_FRAMES = [
+  art(`
+..........
+..hhhhhh..
+.hhhhhhhh.
+.aaaaaaaa.
+.hskssksh.
+.sstsstss.
+..stkkts..
+..aaaaaa..
+.saaaaaas.
+..aaaaaa..
+.ppp..ppp.
+.www..www.`),
+  art(`
+..........
+..........
+..hhhhhh..
+.hhhhhhhh.
+.aaaaaaaa.
+.hskssksh.
+.ttskkstt.
+..tskkst..
+.saaaaaas.
+.saaaaaas.
+.ppp..ppp.
+.www..www.`),
+];
+
+export const FLAME = art(`
+.....a......
+.....aa.....
+.....aaa....
+...a.aaaa...
+..aa.aaaaa..
+..aaaaaaaa..
+.aaaallaaaa.
+.aaallllaaa.
+.aaalllllaa.
+.aaalwwllaa.
+..aalwwlaa..
+...aallaa...`);
+
+/** Sidebar menu. */
+export const MENU_ICONS = {
+  plan: art(`
+...l....l...
+.aalaaaalaa.
+.aalaaaalaa.
+.dddddddddd.
+.lwwwwwwwwl.
+.laawaawaal.
+.laawaawaal.
+.lwwwwwwwwl.
+.laawkkwwwl.
+.laawkkwwwl.
+.llllllllll.
+............`),
+  review: art(`
+............
+...dddddddd.
+...daaaaaad.
+.llllllllad.
+.lwwwwwwlad.
+.lwaaaawlad.
+.lwwwwwwlad.
+.lwaaawwlad.
+.lwwwwwwldd.
+.llllllll...
+............
+............`),
+  companies: art(`
+....llll....
+....lwwl....
+.aaaaaaaaaa.
+.awwawwawwa.
+.aaaaaaaaaa.
+.awwawwawwa.
+.aaaaaaaaaa.
+.awwakkawwa.
+.aaaakkaaaa.
+.aaaakkaaaa.
+dddddddddddd
+............`),
+  stats: art(`
+.........w..
+........www.
+.........w..
+............
+........lll.
+....lll.aaa.
+....aaa.aaa.
+....aaa.aaa.
+lll.aaa.aaa.
+aaa.aaa.aaa.
+aaa.aaa.aaa.
+dddddddddddd`),
+  admin: art(`
+....llll....
+.lllaaaalll.
+.laaaaaaaad.
+.laaaaaawad.
+.laaaaawwad.
+.lawaawwaad.
+.lawwwwaaad.
+..lawwaaad..
+..laaaaaad..
+...laaaad...
+....dddd....
+............`),
+};
 
 export const FLAG = art(`
 dll....

@@ -333,11 +333,6 @@
   align-items: center;
   gap: 4px;
   margin-top: 8px;
-  border-bottom: 4px solid transparent;
-}
-
-.tabOpen .tab {
-  border-bottom-color: var(--accent);
 }
 
 .tab > button:first-child {
@@ -345,7 +340,7 @@
   padding: 0 6px 0 0;
   border: 0;
   background: none;
-  color: var(--text-tertiary);
+  color: var(--text-primary);
   font-family: var(--font-pixel);
   font-size: 2rem;
   line-height: 1;
@@ -353,11 +348,7 @@
 }
 
 .tab > button:first-child:hover {
-  color: var(--text-secondary);
-}
-
-.tabOpen .tab > button:first-child {
-  color: var(--text-primary);
+  color: var(--accent);
 }
 
 .tabBox {
@@ -382,10 +373,6 @@
   content: '';
   position: absolute;
   inset: -13px -13px -13px -4px;
-}
-
-.panel {
-  animation: step 0.28s var(--easing) both;
 }
 
 @keyframes step {
@@ -483,6 +470,12 @@
 
 /* ---------- watch ---------- */
 
+/* Keeps the space while the video is in the corner, so the page doesn't jump. */
+.slot {
+  aspect-ratio: 16 / 9;
+  background: var(--surface-sunken);
+}
+
 .screen {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -516,12 +509,6 @@
   border: 1px solid var(--border-strong);
   background: var(--bg-raised);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-}
-
-/* Out of sight but still loaded, so going back to it or jumping to a moment is instant. */
-.videoHidden {
-  visibility: hidden;
-  pointer-events: none;
 }
 
 .dockBar {
@@ -624,21 +611,39 @@
 
 /* ---------- notes ---------- */
 
-.block {
+.part {
+  scroll-margin-top: var(--space-4);
   margin-top: var(--space-6);
 }
 
-.panel > .block:first-child,
-.panel > .guide:first-child {
+.top + .part {
   margin-top: 0;
 }
 
-.block > h2 {
-  margin-bottom: var(--space-3);
+.partHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-4);
 }
 
-.guide[data-after] {
-  margin-top: var(--space-6);
+.page .partHead h2 {
+  font-size: 2.2rem;
+}
+
+.part > h3 {
+  margin: var(--space-6) 0 var(--space-3);
+  font-family: var(--font-pixel);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.page .linksBig + .guide,
+.page .linksBig + .lead,
+.page .guide + .links,
+.page .lead + .links {
+  margin-top: var(--space-5);
 }
 
 .guide {
@@ -701,7 +706,7 @@
   filter: saturate(1.15) brightness(0.75);
 }
 
-/* Lessons without a video: the links are the lesson, each a block in its site's colour. */
+/* A block in the site's colour, for the links that matter most. */
 .linksBig {
   display: grid;
   gap: 6px;
@@ -843,17 +848,13 @@
 }
 
 .pad {
-  margin-top: var(--space-6);
-}
-
-.pad:first-child {
-  margin-top: 0;
+  margin-top: var(--space-5);
 }
 
 .pad summary {
   margin-bottom: var(--space-3);
   font-family: var(--font-pixel);
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -868,34 +869,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
 }
 
 .cleared + .finish {
   margin-top: 0;
-}
-
-.tickLine {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 42px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--text-primary);
-  font-size: 0.93rem;
-  cursor: pointer;
-}
-
-.tickLine .box {
-  margin: 0;
-}
-
-.tickLine:hover .box {
-  border-color: var(--accent);
 }
 
 .move {
@@ -1107,7 +1087,7 @@
     font-size: 1.5rem;
   }
 
-  .screen {
+  .slot {
     margin: 0 calc(var(--space-4) * -1);
   }
 
@@ -1115,10 +1095,6 @@
     right: var(--space-3);
     bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     width: 220px;
-  }
-
-  .videoDocked .screen {
-    margin: 0;
   }
 
   .move {

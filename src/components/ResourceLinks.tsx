@@ -1,34 +1,62 @@
-import { BookOpen, FileText } from 'lucide-react';
+import { BookOpen, Code2, FileText, type LucideIcon } from 'lucide-react';
 import { SiLeetcode, SiGeeksforgeeks, SiYoutube, SiGithub, SiCoursera } from 'react-icons/si';
 import type { IconType } from 'react-icons';
 import type { ProblemLinks } from '../types';
 import { useCourseraMode } from '../hooks/useCourseraMode';
 import { getAdminCourseraForProblem } from '../data/adminCoursera';
+import { bestPractice, isPracticeSite } from '../lib/lesson';
 import styles from './ResourceLinks.module.css';
 
-interface ResourceDef {
-  key: keyof ProblemLinks;
+interface Resource {
+  href: string;
   label: string;
   /** A word or two, shown beside the icon when the links are highlighted. */
   short: string;
-  icon?: IconType;
+  icon?: IconType | LucideIcon;
   monogram?: string;
   className: string;
 }
 
-const RESOURCES: ResourceDef[] = [
-  { key: 'practice', label: 'Practice problem', short: 'Solve', monogram: 'F', className: styles.practice },
-  { key: 'article', label: 'Read explanation', short: 'Read', icon: FileText, className: styles.article },
-  { key: 'doc', label: 'Deep-dive docs / paper', short: 'Docs', icon: BookOpen, className: styles.doc },
-  { key: 'github', label: 'GitHub guide / code', short: 'GitHub', icon: SiGithub, className: styles.github },
-  { key: 'youtube', label: 'Video lecture', short: 'Watch', icon: SiYoutube, className: styles.youtube },
-  { key: 'leetcode', label: 'LeetCode', short: 'LeetCode', icon: SiLeetcode, className: styles.leetcode },
-  { key: 'gfg', label: 'GeeksforGeeks', short: 'GfG', icon: SiGeeksforgeeks, className: styles.gfg },
-  { key: 'neetcode', label: 'NeetCode', short: 'NeetCode', monogram: 'N', className: styles.neetcode },
-  { key: 'codestudio', label: 'Code360', short: 'Code360', monogram: 'C', className: styles.codestudio },
-];
+const SOLVE: Record<string, Pick<Resource, 'short' | 'icon' | 'monogram' | 'className'>> = {
+  LeetCode: { short: 'LeetCode', icon: SiLeetcode, className: styles.leetcode },
+  GeeksforGeeks: { short: 'GfG', icon: SiGeeksforgeeks, className: styles.gfg },
+  NeetCode: { short: 'NeetCode', monogram: 'N', className: styles.neetcode },
+  Code360: { short: 'Code360', monogram: 'C', className: styles.codestudio },
+};
 
-const SOLVE: (keyof ProblemLinks)[] = ['leetcode', 'gfg', 'practice', 'codestudio', 'neetcode'];
+interface Resources {
+  all: Resource[];
+  video?: Resource;
+  solve?: Resource;
+}
+
+/** Reading, the video, then the one best place to practise. */
+function resourcesOf(links: ProblemLinks, withVideo: boolean): Resources {
+  const all: Resource[] = [];
+  const read = (href: string | null | undefined, rest: Omit<Resource, 'href'>) => {
+    if (href && !isPracticeSite(href)) all.push({ href, ...rest });
+  };
+  read(links.article, { label: 'Read explanation', short: 'Read', icon: FileText, className: styles.article });
+  read(links.doc, { label: 'Deep-dive docs / paper', short: 'Docs', icon: BookOpen, className: styles.doc });
+  read(links.github, { label: 'GitHub guide / code', short: 'GitHub', icon: SiGithub, className: styles.github });
+
+  const video =
+    links.youtube && withVideo
+      ? { href: links.youtube, label: 'Video lecture', short: 'Watch', icon: SiYoutube, className: styles.youtube }
+      : undefined;
+  if (video) all.push(video);
+
+  const best = bestPractice(links);
+  const solve = best
+    ? {
+        href: best.href,
+        label: `Solve on ${best.name}`,
+        ...(SOLVE[best.name] ?? { short: best.name, icon: Code2, className: styles.practice }),
+      }
+    : undefined;
+  if (solve) all.push(solve);
+  return { all, video, solve };
+}
 
 export default function ResourceLinks({
   links,
@@ -49,12 +77,7 @@ export default function ResourceLinks({
     coursera && courseraMode === 'smart' && coursera.action === 'replace'
   );
 
-  const active = links
-    ? RESOURCES.filter((r) => {
-        if (r.key === 'youtube' && replaceYoutube) return false;
-        return Boolean(links[r.key]);
-      })
-    : [];
+  const { all: active, video, solve }: Resources = links ? resourcesOf(links, !replaceYoutube) : { all: [] };
 
   if (active.length === 0 && !coursera) return null;
 
@@ -65,13 +88,12 @@ export default function ResourceLinks({
     : '';
 
   // Place Coursera right beside (or in place of) YouTube
-  const ytIdx = active.findIndex((r) => r.key === 'youtube');
-  const insertAt = ytIdx >= 0 ? ytIdx + 1 : active.length;
+  const insertAt = video ? active.indexOf(video) + 1 : solve ? active.indexOf(solve) : active.length;
 
-  const items: Array<
-    | { kind: 'std'; def: ResourceDef; href: string }
-    | { kind: 'coursera'; href: string; title: string }
-  > = active.map((def) => ({ kind: 'std', def, href: links![def.key]! }));
+  const items: Array<{ kind: 'std'; def: Resource } | { kind: 'coursera'; href: string; title: string }> = active.map((def) => ({
+    kind: 'std',
+    def,
+  }));
 
   if (coursera) {
     items.splice(insertAt, 0, {
@@ -81,8 +103,8 @@ export default function ResourceLinks({
     });
   }
 
-  // Solving comes before reading, whatever order the icons are in.
-  const main = active.find((r) => SOLVE.includes(r.key)) ?? active[0];
+  // Solving is the one that gets named, before any reading.
+  const main = solve ?? active[0];
 
   return (
     <div className={`${styles.row} ${highlight ? styles.highlight : ''}`}>
@@ -101,8 +123,8 @@ export default function ResourceLinks({
           </a>
         ) : (
           <a
-            key={item.def.key}
-            href={item.href}
+            key={item.def.href}
+            href={item.def.href}
             target="_blank"
             rel="noopener noreferrer"
             className={`${styles.link} ${item.def.className}`}
