@@ -142,20 +142,6 @@
   gap: var(--space-5);
 }
 
-.field {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.field legend {
-  padding: 0;
-  margin-bottom: var(--space-3);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
 .options {
   display: flex;
   flex-wrap: wrap;
@@ -185,17 +171,6 @@
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
-.optionCount {
-  margin-left: 4px;
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-}
-
-.dayOption {
-  width: 42px;
-  padding: 0;
-}
-
 .check {
   display: flex;
   gap: var(--space-3);
@@ -216,19 +191,6 @@
   accent-color: var(--accent);
 }
 
-.preview {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4) 0;
-  border-top: 1px solid var(--border-hairline);
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.previewTotal {
-  color: var(--text-secondary);
-}
-
 .setupActions {
   display: flex;
   flex-wrap: wrap;
@@ -246,6 +208,267 @@
   align-items: center;
   gap: var(--space-2);
   margin-top: var(--space-2);
+}
+
+/* What you tell Pacer. */
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.brief > span {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.brief textarea,
+.ask input {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.brief textarea {
+  padding: var(--space-3) var(--space-4);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.brief textarea::placeholder,
+.ask input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fact > span,
+.fact legend {
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.fact legend {
+  margin-bottom: 6px;
+}
+
+.fact select option {
+  background: var(--surface);
+}
+
+.days {
+  display: flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.days button {
+  width: 38px;
+  min-height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  font: inherit;
+  font-size: 0.87rem;
+  cursor: pointer;
+}
+
+.days button + button {
+  border-left: 1px solid var(--border-hairline);
+}
+
+.days button:focus-visible {
+  outline-offset: -3px;
+}
+
+.days button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.byHand {
+  border-top: 1px solid var(--border-hairline);
+  padding-top: var(--space-4);
+}
+
+.byHand summary {
+  width: fit-content;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.byHand summary:hover {
+  color: var(--text-primary);
+}
+
+.byHandBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+}
+
+.byHandBody .check {
+  margin-top: 0;
+}
+
+.designing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 260px;
+}
+
+/* ---------- Pacer's proposal ---------- */
+
+.proposal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.reply {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.reply > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 62ch;
+  padding-top: var(--space-2);
+}
+
+.phases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phases > li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.phases > li:last-child {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.phaseDate {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.phaseWhy {
+  max-width: 60ch;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.page .phaseWhy {
+  margin: var(--space-1) 0 var(--space-3);
+}
+
+.phaseTopics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.87rem;
+}
+
+.phaseTopics li::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  vertical-align: 2px;
+  background: var(--accent);
+}
+
+.phaseTopics span {
+  color: var(--text-tertiary);
+}
+
+.leftOut {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.87rem;
+}
+
+.ask {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ask input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font-size: 0.9rem;
+}
+
+.ask button:disabled,
+.setupActions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.phaseStart {
+  margin-bottom: var(--space-3);
+}
+
+.phaseStart strong {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .phases > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .brief textarea,
+  .ask input,
+  .dateInput {
+    font-size: 16px;
+  }
 }
 
 /* ---------- page header ---------- */

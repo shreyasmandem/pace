@@ -22,10 +22,19 @@ export interface StudyGoal {
   first: string[];
   /** Topic keys and problem ids the student took out of the plan. */
   skipped: string[];
+  /** The stages Pacer designed, in order. Empty for a plan made by hand. */
+  phases: PlanPhase[];
   startedOn: string;
   /** The day whose list was last filled in, so removed items don't come back. */
   filledOn: string | null;
   updatedAt: number;
+}
+
+export interface PlanPhase {
+  name: string;
+  why: string;
+  /** Topic keys, in order. */
+  topics: string[];
 }
 
 export interface PlanUnit {
@@ -45,6 +54,7 @@ export interface PlanTopic {
   /** The same two, with each problem counted by its difficulty. */
   weight: number;
   weightDone: number;
+  problemIds: string[];
 }
 
 export interface PlanPath {
@@ -76,7 +86,7 @@ export const REVIEW_MINUTES = 6;
  * much aside and the daily list never uses more, so a student who keeps up finishes no later than
  * the roadmap says.
  */
-const REVIEW_SHARE = 0.3;
+export const REVIEW_SHARE = 0.3;
 const MAX_DAYS = 365 * 3;
 const OVERRUN_MINUTES = 10;
 
@@ -141,7 +151,7 @@ export function topicTitle(trackId: TrackId, groupId: string, title: string): st
 }
 
 export function buildPath(
-  goal: Pick<StudyGoal, 'trackIds' | 'scope' | 'first' | 'skipped'>,
+  goal: Pick<StudyGoal, 'trackIds' | 'scope' | 'first' | 'skipped'> & { phases?: PlanPhase[] },
   progress: Record<string, boolean>
 ): PlanPath {
   const skipped = new Set(goal.skipped);
@@ -168,7 +178,7 @@ export function buildPath(
     for (const group of getTrack(trackId).groups) {
       const key = topicKeyOf(trackId, group.id);
       if (skipped.has(key)) continue;
-      const topic: PlanTopic = { key, trackId, title: topicTitle(trackId, group.id, group.title), total: 0, done: 0, weight: 0, weightDone: 0 };
+      const topic: PlanTopic = { key, trackId, title: topicTitle(trackId, group.id, group.title), total: 0, done: 0, weight: 0, weightDone: 0, problemIds: [] };
       for (const problem of group.problems) {
         if (skipped.has(problem.id)) continue;
         if (goal.scope === 'core' && !isCore(problem, trackId)) continue;
@@ -176,6 +186,7 @@ export function buildPath(
         if (slug && seenSlugs.has(slug)) continue;
         if (slug) seenSlugs.add(slug);
         topic.total += 1;
+        topic.problemIds.push(problem.id);
         topic.weight += weightOf(problem.difficulty);
         if (progress[problem.id] || (slug && solvedSlugs.has(slug))) {
           topic.done += 1;
@@ -198,7 +209,7 @@ export function buildPath(
     if (queue.length > 0) queues.push(queue);
   }
 
-  const units = moveToFront(interleave(queues), goal.first);
+  const units = moveToFront(byPhase(queues, goal.phases ?? []), goal.first);
   return { units, topics, total, done, minutesLeft: units.reduce((n, u) => n + u.minutes, 0) };
 }
 
@@ -217,6 +228,21 @@ function interleave(queues: PlanUnit[][]): PlanUnit[] {
     next.spent += unit.minutes;
     out.push(unit);
   }
+}
+
+/** Phase by phase, with the courses mixed inside each one. Topics in no phase come last. */
+function byPhase(queues: PlanUnit[][], phases: PlanPhase[]): PlanUnit[] {
+  if (phases.length === 0) return interleave(queues);
+  const placed = new Set(phases.flatMap((p) => p.topics));
+  const staged = phases.flatMap(({ topics }) => {
+    const rank = new Map(topics.map((key, i) => [key, i]));
+    return interleave(
+      queues
+        .map((q) => q.filter((u) => rank.has(u.topicKey)).sort((a, b) => rank.get(a.topicKey)! - rank.get(b.topicKey)!))
+        .filter((q) => q.length > 0)
+    );
+  });
+  return [...staged, ...interleave(queues.map((q) => q.filter((u) => !placed.has(u.topicKey))).filter((q) => q.length > 0))];
 }
 
 function moveToFront(units: PlanUnit[], first: string[]): PlanUnit[] {
@@ -452,6 +478,14 @@ export function groupByWeek(schedule: Schedule): PlanWeek[] {
   return [...weeks.values()];
 }
 
+/** The first and last day of each phase, for those with work left. */
+export function phaseDates(phases: PlanPhase[], schedule: Schedule): ({ from: string; to: string } | null)[] {
+  return phases.map(({ topics }) => {
+    const days = schedule.days.filter((d) => d.units.some((u) => topics.includes(u.topicKey)));
+    return days.length > 0 ? { from: days[0].date, to: days[days.length - 1].date } : null;
+  });
+}
+
 /** Finish date if the last two weeks repeat. Null until there are a few days to judge from. */
 export function finishAtRealPace(
   goal: StudyGoal,
@@ -524,6 +558,9 @@ export function cleanGoal(raw: unknown): StudyGoal | null {
     scope: g.scope === 'core' ? 'core' : 'all',
     first: strings(g.first),
     skipped: strings(g.skipped),
+    phases: (Array.isArray(g.phases) ? g.phases : []).flatMap((p) =>
+      p && typeof p.name === 'string' ? [{ name: p.name, why: typeof p.why === 'string' ? p.why : '', topics: strings(p.topics) }] : []
+    ),
     startedOn: g.startedOn,
     filledOn: isKey(g.filledOn) ? g.filledOn : null,
     updatedAt: typeof g.updatedAt === 'number' ? g.updatedAt : 0,

@@ -5,7 +5,7 @@ import { TRACK_META, getTrack } from '../../data';
 import { usePaceStore } from '../../state/store';
 import type { useStudyPlan } from '../../hooks/useStudyPlan';
 import { addDaysToKey } from '../../lib/date';
-import { formatDay, formatMinutes, groupByWeek, isFutureDate, lastNewDay, plainTitle, plural, topicKeyOf, topicTitle, type PlanWeek } from '../../lib/studyPlan';
+import { formatDay, formatMinutes, groupByWeek, isFutureDate, lastNewDay, mondayOf, phaseDates, plainTitle, plural, topicKeyOf, topicTitle, type PlanWeek } from '../../lib/studyPlan';
 import { findProblemById } from '../../data';
 import type { TrackId } from '../../types';
 import Lane from '../Lane';
@@ -27,6 +27,17 @@ export default function RoadmapView({ plan }: { plan: Plan }) {
   const deadline = lastNewDay(goal, today);
   const lateFrom = deadline ? weeks.findIndex((w) => w.start > deadline) : -1;
   const shown = showAll ? weeks : weeks.slice(0, WEEKS_SHOWN);
+
+  // Pacer's phase is named where it begins.
+  const phaseAt = useMemo(() => {
+    const starts = new Map<string, { name: string; why: string }[]>();
+    phaseDates(goal.phases ?? [], schedule).forEach((dates, i) => {
+      if (!dates) return;
+      const week = mondayOf(dates.from);
+      starts.set(week, [...(starts.get(week) ?? []), goal.phases[i]]);
+    });
+    return starts;
+  }, [goal, schedule]);
 
   const tracks = useMemo(() => {
     const byTrack = new Map<TrackId, { done: number; total: number; weight: number; weightDone: number }>();
@@ -72,6 +83,7 @@ export default function RoadmapView({ plan }: { plan: Plan }) {
             <WeekBlock
               key={week.start}
               week={week}
+              phases={phaseAt.get(week.start)}
               today={today}
               lateMarker={i === lateFrom}
               openTopic={openTopic}
@@ -118,6 +130,7 @@ export default function RoadmapView({ plan }: { plan: Plan }) {
 
 function WeekBlock({
   week,
+  phases = [],
   today,
   lateMarker,
   openTopic,
@@ -127,6 +140,7 @@ function WeekBlock({
   trackCount,
 }: {
   week: PlanWeek;
+  phases?: { name: string; why: string }[];
   today: string;
   lateMarker: boolean;
   openTopic: string | null;
@@ -144,6 +158,12 @@ function WeekBlock({
       <li className={styles.weekBlock}>
         <span className={styles.weekDate}>{current ? 'This week' : formatDay(week.start)}</span>
         <div>
+          {phases.map((p) => (
+            <div key={p.name} className={styles.phaseStart}>
+              <strong>{p.name}</strong>
+              <p className={styles.quiet}>{p.why}</p>
+            </div>
+          ))}
           <h3>
             {plural(week.count, 'item')}
             {current && ' after today'}, about {formatMinutes(week.minutes)}

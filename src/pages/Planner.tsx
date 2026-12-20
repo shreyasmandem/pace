@@ -92,14 +92,22 @@ export default function Planner() {
       <div className={styles.page}>
         <header className={styles.intro}>
           <h1>Make a plan you’ll stick to</h1>
-          <p>
-            Answer four questions. You get a short list each day and a roadmap to your interview. If you miss a day, the plan
-            moves the work for you.
-          </p>
+          <p>Tell Pacer where you stand. You get a short list each day, and if you miss one, the plan moves the work for you.</p>
         </header>
         <PlanSetup onSaved={() => setPanel(null)} />
         <ScheduledBefore />
         {drawer}
+      </div>
+    );
+  }
+
+  if (panel === 'edit') {
+    return (
+      <div className={styles.page}>
+        <header className={styles.intro}>
+          <h1>Change your plan</h1>
+        </header>
+        <PlanSetup onSaved={() => setPanel(null)} onCancel={() => setPanel(null)} />
       </div>
     );
   }
@@ -132,7 +140,7 @@ export default function Planner() {
           <button type="button" className={styles.textButton} aria-expanded={panel === 'remind'} onClick={() => setPanel(panel === 'remind' ? null : 'remind')}>
             Remind me
           </button>
-          <button type="button" className={styles.secondary} aria-expanded={panel === 'edit'} onClick={() => setPanel(panel === 'edit' ? null : 'edit')}>
+          <button type="button" className={styles.secondary} onClick={() => setPanel('edit')}>
             Edit plan
           </button>
         </div>
@@ -161,20 +169,14 @@ export default function Planner() {
 
       {panel === 'remind' && <RemindMe goal={goal} today={plan.today} onClose={() => setPanel(null)} />}
 
-      {panel === 'edit' ? (
-        <PlanSetup onSaved={() => setPanel(null)} onCancel={() => setPanel(null)} />
-      ) : (
-        <>
-          {view === 'roadmap' && (
-            <section className={styles.fit}>
-              <FitSentence goal={goal} fit={plan.fit} />
-              <FitFixes goal={goal} fit={plan.fit} path={plan.path} onChange={(patch) => setStudyGoal({ ...goal, ...patch })} />
-              <PaceLine plan={plan} />
-            </section>
-          )}
-          {view === 'today' ? <TodayView plan={plan} onOpenProblem={setOpenProblem} /> : <RoadmapView plan={plan} />}
-        </>
+      {view === 'roadmap' && (
+        <section className={styles.fit}>
+          <FitSentence goal={goal} fit={plan.fit} />
+          <FitFixes goal={goal} fit={plan.fit} path={plan.path} onChange={(patch) => setStudyGoal({ ...goal, ...patch })} />
+          <PaceLine plan={plan} />
+        </section>
       )}
+      {view === 'today' ? <TodayView plan={plan} onOpenProblem={setOpenProblem} /> : <RoadmapView plan={plan} />}
       {drawer}
     </div>
   );

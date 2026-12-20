@@ -1,5 +1,6 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { buildSystemPrompt, contextField, type PromptContext } from '../src/lib/tutorPrompt.js';
+import { PLAN_PROMPT, planDetails } from '../src/lib/planPrompt.js';
 
 /**
  * Server side of Pacer. Holds the Groq key, builds the prompts and caps usage, so the
@@ -7,6 +8,7 @@ import { buildSystemPrompt, contextField, type PromptContext } from '../src/lib/
  *
  *   POST { kind: 'tutor', ctx, history, message }  -> text/event-stream of {t} | {done} | {error}
  *   POST { kind: 'oa-plan', company, ... }         -> { content: string }
+ *   POST { kind: 'study-plan', note, topics, ... } -> { content: string }, the plan as JSON
  */
 export const config = { maxDuration: 60 };
 
@@ -279,6 +281,44 @@ async function completeOaPlan(apiKey: string, details: string): Promise<Response
   return fail(502, 'Pacer is busy right now.');
 }
 
+async function completeStudyPlan(apiKey: string, details: string): Promise<Response> {
+  const messages: Message[] = [
+    { role: 'system', content: PLAN_PROMPT },
+    { role: 'user', content: details },
+  ];
+  const deadline = Date.now() + 52_000;
+  for (const model of MODELS) {
+    const left = deadline - Date.now();
+    if (left < 5000) break;
+    try {
+      const upstream = await callGroq(
+        apiKey,
+        {
+          model,
+          messages,
+          temperature: 0.3,
+          max_completion_tokens: 4000,
+          response_format: { type: 'json_object' },
+          ...(model.startsWith('openai/') ? { reasoning_effort: 'medium' } : { reasoning_format: 'hidden' }),
+        },
+        AbortSignal.timeout(Math.min(left, 35_000))
+      );
+      if (keyRejected(upstream.status)) return fail(503, NOT_SET_UP);
+      if (!upstream.ok) {
+        console.warn(`[pacer] study-plan ${model} failed with HTTP ${upstream.status}`);
+        continue;
+      }
+      const content = (await upstream.json()).choices?.[0]?.message?.content;
+      if (typeof content !== 'string') continue;
+      JSON.parse(content); // An answer cut short is no use. Let the next model try.
+      return Response.json({ content });
+    } catch (err) {
+      console.warn(`[pacer] study-plan ${model} failed:`, err instanceof Error ? err.message : err);
+    }
+  }
+  return fail(502, 'Pacer is busy right now. Try again in a minute.');
+}
+
 function fail(status: number, error: string): Response {
   return Response.json({ error }, { status });
 }
@@ -310,6 +350,11 @@ export async function POST(request: Request): Promise<Response> {
   if (body.kind === 'oa-plan') {
     const details = parseOaPlan(body);
     return details ? completeOaPlan(apiKey, details) : fail(400, 'Invalid request.');
+  }
+
+  if (body.kind === 'study-plan') {
+    const details = planDetails(body);
+    return details ? completeStudyPlan(apiKey, details) : fail(400, 'Invalid request.');
   }
 
   const message = typeof body.message === 'string' ? body.message.trim() : '';
