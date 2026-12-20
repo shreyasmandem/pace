@@ -216,7 +216,7 @@ aakkkkkkkkkkaa
 dakkkkkkkkkkad
 .daaaaaaaaaad.`);
 
-/** Small controls, 8 by 8: two screen pixels each makes 16px. */
+/** The sidebar's controls, drawn at two screen pixels each. A sun or a gear needs all of 12 by 12 to be readable. */
 export const CONTROL_ICONS = {
   search: art(`
 .llll...
@@ -228,41 +228,57 @@ l....l..
 .....aaa
 ......aa`),
   sun: art(`
-...ll...
-.l....l.
-...aa...
-l.aaaa.l
-l.aaaa.l
-...aa...
-.l....l.
-...ll...`),
+.....ll.....
+.l...ll...l.
+..l......l..
+....aaaa....
+...allaaa...
+ll.alaaaa.ll
+ll.aaaaaa.ll
+...aaaaaa...
+....aaaa....
+..l......l..
+.l...ll...l.
+.....ll.....`),
   moon: art(`
-..lll...
-.laa....
-laa.....
-laa.....
-laaa...a
-.aaaaaaa
-..aaaaa.
-...aaa..`),
+....llll....
+..llaa......
+.laaa.......
+.laa.....l..
+laaa....lll.
+laaa.....l..
+laaa........
+laaaa.....a.
+.laaaa...aa.
+.aaaaaaaaaa.
+..aaaaaaaa..
+....dddd....`),
   settings: art(`
-.l.ll.l.
-llllllll
-.la..al.
-la....aa
-aa....aa
-.aa..aa.
-aaaaaaaa
-.a.aa.a.`),
+....llll....
+.ll.llll.ll.
+.llllllllaa.
+..laaaaaaa..
+llaaa..aaaaa
+llaa....aaaa
+llaa....aaaa
+laaaa..aaaaa
+..aaaaaaaa..
+.aaaaaaaadd.
+.dd.dddd.dd.
+....dddd....`),
   login: art(`
-...aaaaa
-.......a
-...l...a
-....l..a
-lllll..a
-...l...a
-.......a
-...aaaaa`),
+....aaaaaaa.
+....a.....a.
+..........a.
+....l.....a.
+....ll....a.
+lllllll...a.
+lllllll...a.
+....ll....a.
+....l.....a.
+..........a.
+....a.....a.
+....aaaaaaa.`),
   close: art(`
 aaaaaaaa
 a.a....a

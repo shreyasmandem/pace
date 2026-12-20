@@ -355,7 +355,7 @@ export default function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) 
               to="/settings"
               className={styles.iconButton}
               data-tint
-              style={{ '--tint': 'var(--track-mlcore)' } as CSSProperties}
+              style={{ '--tint': 'var(--text-secondary)' } as CSSProperties}
               aria-label="Settings"
               title={isCollapsed ? 'Settings' : undefined}
             >
