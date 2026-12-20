@@ -2,6 +2,8 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 're
 import { streamGroqTutor, type TutorContext } from '../../lib/groq';
 import { usePaceStore, type ChatMessage } from '../../state/store';
 import MarkdownView from '../MarkdownView';
+import PacerBot from '../pacer/PacerBot';
+import { quizPrompt, usePacerMood } from '../pacer/usePacerMood';
 import styles from './lesson.module.css';
 
 const ASKS = {
@@ -10,7 +12,7 @@ const ASKS = {
   real: { label: 'Real-life example', prompt: 'Give me a real-life example of where this shows up in production systems or interviews.' },
   quiz: {
     label: 'Quiz me',
-    prompt: 'Ask me 3 short questions that check whether I understood this lesson. Number them and wait for my answers. Do not give the answers yet.',
+    prompt: quizPrompt('this lesson'),
   },
   hint: { label: 'Give me a hint', prompt: 'Give me one hint that gets me moving on this, without giving the answer away.' },
 };
@@ -33,6 +35,12 @@ const AskPacer = forwardRef<PacerHandle, { lessonId: string; context: TutorConte
   const [thinking, setThinking] = useState(false);
   const abort = useRef<AbortController | null>(null);
   const root = useRef<HTMLElement>(null);
+  const { mood, finish } = usePacerMood({
+    loading: thinking,
+    writing: Boolean(shown?.reply),
+    failed: Boolean(shown?.failed),
+    typing: question.trim().length > 0,
+  });
 
   useEffect(() => () => abort.current?.abort(), []);
 
@@ -58,6 +66,7 @@ const AskPacer = forwardRef<PacerHandle, { lessonId: string; context: TutorConte
         add(lessonId, { role: 'user', content: message });
         add(lessonId, { role: 'assistant', content: reply });
         setShown({ asked: label, reply });
+        if (!controller.signal.aborted) finish(reply);
       }
     } catch (err) {
       if (controller.signal.aborted) setShown(partial ? { asked: label, reply: partial } : null);
@@ -92,7 +101,7 @@ const AskPacer = forwardRef<PacerHandle, { lessonId: string; context: TutorConte
       {shown && (
         <div className={styles.reply} data-failed={shown.failed || undefined} aria-live="polite">
           <p className={styles.asked}>{shown.asked}</p>
-          {shown.reply ? <MarkdownView content={shown.reply} isStreaming={thinking} idPrefix="pacer" /> : <p className={styles.hint}>Thinking…</p>}
+          {shown.reply ? <MarkdownView content={shown.reply} isStreaming={thinking} idPrefix="pacer" /> : <p className={styles.hint}>Working it out…</p>}
           {thinking && (
             <button type="button" className={styles.textLink} onClick={() => abort.current?.abort()}>
               Stop
@@ -100,6 +109,9 @@ const AskPacer = forwardRef<PacerHandle, { lessonId: string; context: TutorConte
           )}
         </div>
       )}
+      <div className={styles.pacerBot}>
+        <PacerBot mood={mood} subject={context.mode} seed={chat.length >> 1} written={shown?.reply.length} board onPoke={() => {}} />
+      </div>
       <form
         className={styles.quick}
         onSubmit={(e) => {

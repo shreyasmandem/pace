@@ -1,0 +1,15 @@
+.bot {
+  flex: none;
+  display: block;
+  color: var(--accent);
+  image-rendering: pixelated;
+}
+
+.poke {
+  flex: none;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}

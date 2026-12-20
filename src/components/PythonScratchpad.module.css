@@ -3,7 +3,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-5) var(--space-4);
   gap: var(--space-3);
   overflow: hidden;
 }
@@ -41,30 +41,27 @@
 .toolBtn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: var(--surface-subtle);
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
   color: var(--text-secondary);
-  font-size: 0.81rem;
+  font-size: 0.86rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
 .toolBtn:hover {
-  background: var(--surface-hover);
   color: var(--text-primary);
-  border-color: var(--border-strong);
 }
 
 .runBtn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
-  border-radius: var(--radius-sm);
+  min-height: 36px;
+  padding: 0 14px;
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--accent-ink);
@@ -87,7 +84,6 @@
   flex: 1 1 56%;
   min-height: 180px;
   display: flex;
-  border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background: #090a0d;
   overflow: hidden;
@@ -114,10 +110,9 @@
 .console {
   flex: 0 1 40%;
   min-height: 125px;
-  max-height: 240px;
+  max-height: 300px;
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-md);
   border: 1px solid var(--border-hairline);
   background: var(--surface-sunken);
   overflow: hidden;
@@ -130,7 +125,6 @@
   gap: 8px;
   padding: 7px 10px;
   border-bottom: 1px solid var(--border-hairline);
-  background: var(--surface-subtle);
   flex: none;
   flex-wrap: wrap;
 }
@@ -138,8 +132,9 @@
 .consoleStatus {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
+  gap: 10px;
+  min-width: 0;
+  font-size: 0.84rem;
   color: var(--text-secondary);
 }
 
@@ -154,20 +149,20 @@
 .reviewBtn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
-  background: var(--accent-soft);
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--accent);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   transition: filter 0.15s ease, transform 0.12s ease;
 }
 
 .reviewBtn:hover:not(:disabled) {
-  filter: brightness(1.1);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .reviewBtn:disabled {
@@ -212,6 +207,10 @@
 }
 
 @media (max-width: 760px) {
+  .wrap {
+    padding-inline: var(--space-4);
+  }
+
   .editor {
     font-size: 0.85rem;
   }

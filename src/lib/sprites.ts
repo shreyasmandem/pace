@@ -183,6 +183,39 @@ dddddddddddd`),
 ............`),
 };
 
+/** Pacer, without a face or arms: PacerBot draws those, since they move. */
+export const PACER_BODY = art(`
+......ll......
+......dd......
+.llllllllllll.
+laaaaaaaaaaaal
+lakkkkkkkkkkal
+aakkkkkkkkkkaa
+aakkkkkkkkkkaa
+aakkkkkkkkkkaa
+dakkkkkkkkkkad
+.daaaaaaaaaad.
+.....dddd.....
+..laaaaaaaal..
+..aaaaaaaaaa..
+..aaaaaaaaaa..
+..dddddddddd..
+...dd....dd...
+..lll....lll..`);
+
+/** Just the head, for beside its messages. */
+export const PACER_HEAD = art(`
+......ll......
+......dd......
+.llllllllllll.
+laaaaaaaaaaaal
+lakkkkkkkkkkal
+aakkllkkllkkaa
+aakkllkkllkkaa
+aakkkkkkkkkkaa
+dakkkkkkkkkkad
+.daaaaaaaaaad.`);
+
 export const FLAG = art(`
 dll....
 dllaa..

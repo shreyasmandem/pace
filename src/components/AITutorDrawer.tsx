@@ -3,21 +3,16 @@ import { createPortal } from 'react-dom';
 import {
   Award,
   BookOpen,
-  Bot,
   Check,
-  Code2,
   Flag,
-  GraduationCap,
   Maximize2,
   Mic,
   MicOff,
   Minimize2,
-  NotebookPen,
   Pause,
   Play,
   RotateCcw,
   Send,
-  Sparkles,
   Square,
   Timer,
   X,
@@ -42,8 +37,12 @@ import {
 } from '../lib/mockInterview';
 import type { PythonRunResult } from '../lib/pyodideRunner';
 import type { ConfidenceRating, MockScorecard } from '../types';
+import { PACER_HEAD } from '../lib/sprites';
 import ErrorBoundary from './ErrorBoundary';
 import MarkdownView from './MarkdownView';
+import PacerBot from './pacer/PacerBot';
+import { quizPrompt, usePacerMood, verdict } from './pacer/usePacerMood';
+import PixelArt from './pixel/PixelArt';
 import PythonScratchpad from './PythonScratchpad';
 import styles from './AITutorDrawer.module.css';
 
@@ -81,6 +80,8 @@ interface BrowserSpeechRecognition {
 }
 
 const EMPTY_MESSAGES: any[] = [];
+
+const GREETINGS = ['Boop.', 'Ask me something hard.', 'I run on your questions.', 'Ready when you are.', 'That tickles.', 'No question is too small.'];
 
 export default function AITutorDrawer({
   topicKey,
@@ -208,7 +209,10 @@ export default function AITutorDrawer({
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
   const voiceBaseInputRef = useRef<string>('');
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [greeting, setGreeting] = useState('');
+  const threadRef = useRef<HTMLDivElement>(null);
+  // Follows the reply down, unless you have scrolled up to read.
+  const following = useRef(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const notesTextareaRef = useRef<HTMLTextAreaElement>(null);
   const closingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -412,7 +416,9 @@ export default function AITutorDrawer({
   // Push history state on mobile viewports only so back swipe closes drawer instead of navigating away
   useEffect(() => {
     const isMobileViewport = typeof window !== 'undefined' && window.innerWidth <= 760;
-    if (isMobileViewport) {
+    // A moment later, so React's double mount in development doesn't push, go back, and close the drawer.
+    const pushId = setTimeout(() => {
+      if (!isMobileViewport) return;
       const key = 'pacer_' + Date.now();
       stateKeyRef.current = key;
       try {
@@ -421,7 +427,7 @@ export default function AITutorDrawer({
       } catch {
         // ignore
       }
-    }
+    }, 0);
 
     const handlePopState = () => {
       if (historyPushedRef.current) {
@@ -436,6 +442,7 @@ export default function AITutorDrawer({
     window.addEventListener('popstate', handlePopState);
 
     return () => {
+      clearTimeout(pushId);
       window.removeEventListener('popstate', handlePopState);
       if (closingTimeoutRef.current) {
         clearTimeout(closingTimeoutRef.current);
@@ -548,21 +555,46 @@ export default function AITutorDrawer({
   const note = usePaceStore((s) => (s.notes && s.notes[noteKey]) ?? '');
   const setNote = usePaceStore((s) => s.setNote);
 
-  const scrollToBottom = (smooth = true) => {
-    messagesEndRef.current?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+  const { mood, finish } = usePacerMood({
+    loading,
+    writing: streamingContent.length > 0,
+    failed: Boolean(error),
+    hearing: isListening,
+    typing: input.trim().length > 0,
+  });
+  const lastMessage = chatMessages[chatMessages.length - 1];
+  const inARow = (() => {
+    let n = 0;
+    for (const m of [...chatMessages].reverse()) {
+      if (m.role !== 'assistant') continue;
+      if (verdict(m.content) !== 'right') break;
+      n += 1;
+    }
+    return n;
+  })();
+
+  const poke = () => setGreeting((g) => GREETINGS[(GREETINGS.indexOf(g) + 1) % GREETINGS.length]);
+  useEffect(() => {
+    if (!greeting) return;
+    const id = setTimeout(() => setGreeting(''), 2600);
+    return () => clearTimeout(id);
+  }, [greeting]);
+
+  const scrollToBottom = () => {
+    const el = threadRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   };
 
   useEffect(() => {
     if (tab === 'tutor') {
-      scrollToBottom(false);
+      following.current = true;
+      scrollToBottom();
     }
   }, [chatMessages.length, tab, effectiveChatKey]);
 
   useEffect(() => {
-    if (loading) {
-      scrollToBottom(false);
-    }
-  }, [loading, thinkingStep, streamingContent]);
+    if (loading && following.current) scrollToBottom();
+  }, [loading, streamingContent]);
 
   useEffect(() => {
     if (tab === 'tutor') {
@@ -625,6 +657,7 @@ export default function AITutorDrawer({
 
       if (assistantReply) {
         addTutorMessage(effectiveChatKey, { role: 'assistant', content: assistantReply });
+        if (!abortController.signal.aborted) finish(assistantReply);
 
         if (options?.parseScorecard || mockStudioOpen) {
           const parsed = parseScorecardFromReply(assistantReply, {
@@ -922,7 +955,7 @@ export default function AITutorDrawer({
     : [
         {
           title: 'Help me get the idea',
-          prompt: `I don't really get ${topicTitle} yet. How should I think about it before I write any code?`,
+          prompt: `I don't really get ${targetTitle} yet. How should I think about it before I write any code?`,
         },
         ...(currentProblem
           ? [
@@ -947,7 +980,7 @@ export default function AITutorDrawer({
             ]),
         {
           title: 'Where do people slip up?',
-          prompt: `Where do people usually slip up with ${topicTitle}? What edge cases should I watch for?`,
+          prompt: `Where do people usually slip up with ${targetTitle}? What edge cases should I watch for?`,
         },
       ];
 
@@ -962,6 +995,23 @@ export default function AITutorDrawer({
     }
     handleSendMessage(prompt);
   };
+
+  const followUps = [
+    { title: 'Make it simpler', prompt: 'Explain that again in simpler words, with one small example.' },
+    { title: 'Example', prompt: `Show me one concrete example for "${targetTitle}", step by step.` },
+    lastMessage && verdict(lastMessage.content)
+      ? { title: 'Hint', prompt: 'Give me a small hint for your last question, without the answer.' }
+      : { title: 'Quiz me', prompt: quizPrompt(`"${targetTitle}"`) },
+  ];
+  const companionLine = greeting && !loading
+    ? greeting
+    : mood === 'think' ? THINKING_MESSAGES[thinkingStep]
+    : mood === 'write' ? 'Writing it up…'
+    : mood === 'win' ? (inARow > 1 ? `${inARow} right in a row!` : 'You got it!')
+    : mood === 'aww' ? 'So close. Try the next one.'
+    : mood === 'happy' ? 'There you go.'
+    : mood === 'hear' ? 'Listening…'
+    : error ?? (inARow > 1 ? `${inARow} right in a row` : '');
 
   const mockPhases = MOCK_PHASES[effectiveMode];
   const mockTotalSec = mockPlannedMins * 60;
@@ -987,6 +1037,7 @@ export default function AITutorDrawer({
         onTouchEnd={handleTouchEnd}
         role="dialog"
         aria-modal="true"
+        aria-labelledby="pacer-title"
       >
         <ErrorBoundary fallbackTitle="Pacer encountered an error" onReset={handleClose}>
         {/* Mobile Drag Indicator */}
@@ -994,66 +1045,40 @@ export default function AITutorDrawer({
 
         {/* Header */}
         <div className={styles.header} onTouchEnd={handleHeaderTouchEnd}>
-          <div className={styles.headerTitleArea}>
-            <h3 className={styles.title} title={topicTitle}>
-              {topicTitle}
-            </h3>
-            {currentProblem && (
-              <div className={styles.problemTag}>
-                <span>Problem:</span> <strong>{currentProblem.title}</strong>
-              </div>
-            )}
+          <div className={styles.headerTop}>
+            <div className={styles.headerTitleArea}>
+              <h3 id="pacer-title" className={styles.title} title={targetTitle}>
+                {targetTitle}
+              </h3>
+              {currentProblem && topicTitle !== targetTitle && <p className={styles.problemTag}>{topicTitle}</p>}
+            </div>
+            <button
+              className={`${styles.iconBtn} ${styles.fullscreenBtn}`}
+              onClick={() => setIsFullScreen((prev) => !prev)}
+              title={isFullScreen ? 'Exit full screen' : 'Full screen'}
+              aria-label={isFullScreen ? 'Exit full screen' : 'Full screen'}
+            >
+              {isFullScreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+            </button>
+            <button className={styles.iconBtn} onClick={handleClose} aria-label="Close">
+              <X size={18} />
+            </button>
           </div>
 
           <div className={styles.headerControls}>
-            {/* Tab switch: Study Guide (when available) | Pacer AI | Python Scratchpad | Personal Notes */}
-            <div className={styles.tabToggle}>
-              {hasStudyGuide && (
-                <button
-                  className={`${styles.tabBtn} ${tab === 'guide' ? styles.tabActive : ''}`}
-                  onClick={() => setTab('guide')}
-                  title={
-                    isBehavioral
-                      ? 'Study Guide & Behavioral Playbook'
-                      : isQuant
-                      ? 'Study Guide & Quant Notes'
-                      : isCSFund
-                      ? 'Study Guide & CS Core Notes'
-                      : isMLCore
-                      ? 'Study Guide & Math Notes'
-                      : isAIML
-                      ? 'Study Guide & Frontier Notes'
-                      : 'Study Guide & DDIA Notes'
-                  }
-                  aria-label="Study Guide"
-                >
-                  <BookOpen size={14} />
+            <div className={styles.tabToggle} role="group" aria-label="Pacer">
+              {(
+                [
+                  ...(hasStudyGuide ? [['guide', 'Guide']] : []),
+                  ['tutor', 'Chat'],
+                  ['code', 'Code'],
+                  ['notes', 'Notes'],
+                ] as [typeof tab, string][]
+              ).map(([id, label]) => (
+                <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}>
+                  {label}
                 </button>
-              )}
-              <button
-                className={`${styles.tabBtn} ${tab === 'tutor' ? styles.tabActive : ''}`}
-                onClick={() => setTab('tutor')}
-                title="Pacer AI Tutor"
-                aria-label="Pacer AI Tutor"
-              >
-                <Bot size={14} />
-              </button>
-              <button
-                className={`${styles.tabBtn} ${tab === 'code' ? styles.tabActive : ''}`}
-                onClick={() => setTab('code')}
-                title="Python / NumPy Scratchpad (Pyodide)"
-                aria-label="Python Scratchpad"
-              >
-                <Code2 size={14} />
-              </button>
-              <button
-                className={`${styles.tabBtn} ${tab === 'notes' ? styles.tabActive : ''}`}
-                onClick={() => setTab('notes')}
-                title="Personal Notes"
-                aria-label="Personal Notes"
-              >
-                <NotebookPen size={14} />
-              </button>
+              ))}
             </div>
 
             {/* Timed Mock Mode Toggle */}
@@ -1063,10 +1088,11 @@ export default function AITutorDrawer({
                 setTab('tutor');
                 setMockStudioOpen((v) => !v);
               }}
-              title={mockStudioOpen ? 'Hide Timed Mock Studio' : 'Open Timed Mock Studio'}
-              aria-label="Timed Mock Studio"
+              title={mockStudioOpen ? 'Hide the mock interview timer' : 'Timed mock interview'}
+              aria-label="Timed mock interview"
+              aria-pressed={mockStudioOpen}
             >
-              <Timer size={14} />
+              <Timer size={16} />
             </button>
 
             {/* Clear Chat Button */}
@@ -1084,26 +1110,13 @@ export default function AITutorDrawer({
                     setTimeout(() => setConfirmClear(false), 3000);
                   }
                 }}
-                title={confirmClear ? 'Click again to confirm clear' : 'Reset chat'}
+                title={confirmClear ? 'Click again to clear this chat' : 'Clear chat'}
+                aria-label={confirmClear ? 'Click again to clear this chat' : 'Clear chat'}
               >
-                <RotateCcw size={14} className={confirmClear ? styles.clearConfirmIcon : ''} />
+                <RotateCcw size={16} className={confirmClear ? styles.clearConfirmIcon : ''} />
               </button>
             )}
 
-            {/* Fullscreen Toggle for PC/Tablet */}
-            <button
-              className={`${styles.iconBtn} ${styles.fullscreenBtn}`}
-              onClick={() => setIsFullScreen((prev) => !prev)}
-              title={isFullScreen ? 'Exit Full Screen' : 'Full Screen Focus Studio'}
-              aria-label={isFullScreen ? 'Exit Full Screen' : 'Enter Full Screen'}
-            >
-              {isFullScreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-            </button>
-
-            {/* Close Button */}
-            <button className={styles.closeBtn} onClick={handleClose} aria-label="Close">
-              <X size={17} />
-            </button>
           </div>
         </div>
 
@@ -1123,7 +1136,7 @@ export default function AITutorDrawer({
             {currentProblem?.id && (
               <div className={styles.guideReviewBox}>
                 <div className={styles.guideReviewTop}>
-                  <span className={styles.starterLabel}>Spaced Repetition Confidence</span>
+                  <span className={styles.starterLabel}>How well do you know it?</span>
                   {review && (
                     <span className={styles.guideReviewMeta}>
                       Next review: <strong>{formatDueLabel(review)}</strong>
@@ -1149,14 +1162,13 @@ export default function AITutorDrawer({
             )}
 
             <div className={styles.guideActions}>
-              <span className={styles.starterLabel}>Practice with Pacer AI</span>
+              <span className={styles.starterLabel}>Practise with Pacer</span>
               <div className={styles.guideActionRow}>
                 <button
                   type="button"
                   className={styles.starterChip}
                   onClick={() => launchPromptFromGuide(starterPrompts[0].prompt)}
                 >
-                  <Sparkles size={13} />
                   <span>{starterPrompts[0].title}</span>
                 </button>
                 <button
@@ -1169,7 +1181,6 @@ export default function AITutorDrawer({
                     )
                   }
                 >
-                  <Bot size={13} />
                   <span>
                     {isBehavioral
                       ? 'Run HM / Behavioral Mock'
@@ -1358,13 +1369,18 @@ export default function AITutorDrawer({
             )}
 
             {/* Messages Thread */}
-            <div className={styles.thread}>
+            <div
+              ref={threadRef}
+              className={styles.thread}
+              onScroll={(e) => {
+                const el = e.currentTarget;
+                following.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
+              }}
+            >
               {chatMessages.length === 0 ? (
                 <div className={styles.welcomeContainer}>
-                  <div className={styles.welcomeIconWrapper}>
-                    <GraduationCap size={28} />
-                  </div>
-                  <h4 className={styles.welcomeTitle}>Meet Pacer</h4>
+                  <PacerBot mood={mood} subject={effectiveMode} pixel={5} onPoke={poke} />
+                  <h4 className={styles.welcomeTitle}>{greeting || 'Meet Pacer'}</h4>
                   <p className={styles.welcomeDesc}>
                     {isBehavioral ? (
                       <>
@@ -1404,14 +1420,13 @@ export default function AITutorDrawer({
                       </>
                     ) : (
                       <>
-                        Ask about <strong>{topicTitle}</strong>: the idea behind it, a hint when
+                        Ask about <strong>{targetTitle}</strong>: the idea behind it, a hint when
                         you're stuck, or why your code isn't passing. Your chat is saved.
                       </>
                     )}
                   </p>
 
                   <div className={styles.starterPromptGrid}>
-                    <span className={styles.starterLabel}>Quick prompts:</span>
                     {starterPrompts.map((p, idx) => {
                       const isMockChip = p.title.toLowerCase().includes('mock');
                       return (
@@ -1446,9 +1461,11 @@ export default function AITutorDrawer({
                           isUser ? styles.messageUser : styles.messageAssistant
                         }`}
                       >
-                        <div className={styles.messageAvatar} title={isUser ? 'You' : 'Pacer'}>
-                          {isUser ? <span>You</span> : <Sparkles size={13} />}
-                        </div>
+                        {!isUser && (
+                          <span className={styles.messageAvatar} role="img" aria-label="Pacer">
+                            <PixelArt grid={PACER_HEAD} pixel={2} />
+                          </span>
+                        )}
                         <div className={styles.messageBubble}>
                           {isUser ? (
                             <p className={styles.userText}>{msg.content}</p>
@@ -1460,51 +1477,54 @@ export default function AITutorDrawer({
                     );
                   })}
 
-                  {loading && (
+                  {loading && streamingContent && (
                     <div className={`${styles.messageWrapper} ${styles.messageAssistant}`}>
-                      <div className={styles.messageAvatar} title="Pacer">
-                        <Sparkles size={14} className={styles.pulsingIcon} />
+                      <span className={styles.messageAvatar} role="img" aria-label="Pacer">
+                        <PixelArt grid={PACER_HEAD} pixel={2} />
+                      </span>
+                      <div className={styles.messageBubble}>
+                        <MarkdownView content={streamingContent} idPrefix="streaming" isStreaming />
+                        <span className={styles.streamCursor} aria-hidden="true" />
                       </div>
-                      {streamingContent ? (
-                        <div className={`${styles.messageBubble} ${styles.streamingBubble}`}>
-                          <MarkdownView content={streamingContent} idPrefix="streaming" isStreaming />
-                          <span className={styles.streamCursor} aria-hidden="true" />
-                        </div>
-                      ) : (
-                        <div className={styles.thinkingBubble}>
-                          <div className={styles.dotsWave}>
-                            <span className={styles.dot} />
-                            <span className={styles.dot} />
-                            <span className={styles.dot} />
-                          </div>
-                          <span className={styles.thinkingText}>
-                            {THINKING_MESSAGES[thinkingStep]}
-                          </span>
-                        </div>
-                      )}
                     </div>
                   )}
-
-                  {error && (
-                    <div className={styles.errorBanner}>
-                      <span>{error}</span>
-                      <button
-                        type="button"
-                        className={styles.retryBtn}
-                        onClick={() => handleSendMessage(undefined, true)}
-                      >
-                        Retry
-                      </button>
-                    </div>
-                  )}
-
-                  <div ref={messagesEndRef} />
                 </div>
               )}
             </div>
 
             {/* Input Bar with Voice-to-Text Mic */}
             <div className={styles.inputArea}>
+              {chatMessages.length > 0 && (
+                <div className={styles.companion}>
+                  <PacerBot
+                    mood={mood}
+                    subject={effectiveMode}
+                    seed={chatMessages.length >> 1}
+                    written={streamingContent.length}
+                    board
+                    onPoke={poke}
+                  />
+                  <div className={styles.companionSide}>
+                    <p className={styles.status} aria-live="polite">
+                      {companionLine}
+                    </p>
+                    {!loading && !error && !mockRunning && !greeting && lastMessage?.role === 'assistant' && (
+                      <div className={styles.followUps}>
+                        {followUps.map((f) => (
+                          <button key={f.title} type="button" onClick={() => handleSendMessage(f.prompt)}>
+                            {f.title}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    {error && (
+                      <button type="button" className={styles.retryBtn} onClick={() => handleSendMessage(undefined, true)}>
+                        Try again
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
               {voiceError && <div className={styles.voiceNotice}>{voiceError}</div>}
               <div className={styles.inputContainer}>
                 <textarea
@@ -1545,7 +1565,7 @@ export default function AITutorDrawer({
                     title="Stop generating"
                     aria-label="Stop generating"
                   >
-                    <Square size={12} fill="currentColor" />
+                    <Square size={13} fill="currentColor" />
                   </button>
                 ) : (
                   <button
@@ -1564,9 +1584,7 @@ export default function AITutorDrawer({
           /* Manual Notes fallback tab */
           <div className={styles.notesContainer}>
             <div className={styles.notesHeader}>
-              <span className={styles.notesTitle}>
-                {currentProblem ? currentProblem.title : topicTitle}
-              </span>
+              Your notes
             </div>
             <textarea
               ref={notesTextareaRef}

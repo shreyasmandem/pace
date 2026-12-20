@@ -930,6 +930,11 @@
   color: var(--text-secondary);
 }
 
+/* Pacer waits just above the line you write on. */
+.pacerBot {
+  margin: var(--space-3) 0 -3px -6px;
+}
+
 .page .asked {
   margin-bottom: var(--space-2);
   font-size: 0.85rem;

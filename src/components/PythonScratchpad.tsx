@@ -4,15 +4,13 @@ import {
   Copy,
   Play,
   RotateCcw,
-  Sparkles,
   Terminal,
   Loader2,
-  AlertCircle,
-  CheckCircle2,
 } from 'lucide-react';
 import { usePaceStore } from '../state/store';
 import { runPythonCode, type PythonRunResult } from '../lib/pyodideRunner';
 import { getStarterCode } from '../lib/codeTemplates';
+import PacerBot, { type Mood } from './pacer/PacerBot';
 import styles from './PythonScratchpad.module.css';
 
 export interface PythonScratchpadProps {
@@ -108,13 +106,15 @@ export default function PythonScratchpad({
     }
   };
 
+  const mood: Mood = running ? 'think' : !result ? 'idle' : result.ok ? 'happy' : 'oops';
+
   return (
     <div className={styles.wrap}>
       <div className={styles.toolbar}>
         <div className={styles.meta}>
           <Terminal size={13} />
           <span className={styles.langBadge}>
-            {mode === 'mlcore' || mode === 'aiml' ? 'Python 3 · NumPy (Pyodide)' : 'Python 3 (Pyodide)'}
+            {mode === 'mlcore' || mode === 'aiml' ? 'Python 3 with NumPy' : 'Python 3'}
           </span>
         </div>
         <div className={styles.controls}>
@@ -166,30 +166,22 @@ export default function PythonScratchpad({
       <div className={styles.console}>
         <div className={styles.consoleHeader}>
           <div className={styles.consoleStatus}>
+            <PacerBot mood={mood} subject={mode} pixel={2} />
             {running ? (
-              <>
-                <Loader2 size={12} className={styles.spin} />
-                <span>{statusMsg || 'Running…'}</span>
-              </>
+              <span>{statusMsg || 'Running…'}</span>
             ) : result ? (
               result.ok ? (
-                <>
-                  <CheckCircle2 size={12} className={styles.okIcon} />
-                  <span>
-                    Ran · <span className="mono">{result.durationMs}ms</span>
-                    {result.loadedNumpy ? ' · NumPy ready' : ''}
-                  </span>
-                </>
+                <span>
+                  <strong className={styles.okIcon}>It runs</strong> in {result.durationMs}ms
+                  {result.loadedNumpy ? ', with NumPy' : ''}
+                </span>
               ) : (
-                <>
-                  <AlertCircle size={12} className={styles.errIcon} />
-                  <span>
-                    Error · <span className="mono">{result.durationMs}ms</span>
-                  </span>
-                </>
+                <span>
+                  <strong className={styles.errIcon}>That broke.</strong> The last line says why.
+                </span>
               )
             ) : (
-              <span>Output · Press ⌘/Ctrl+Enter or click Run Python</span>
+              <span>Press Ctrl or Cmd + Enter to run</span>
             )}
           </div>
 
@@ -199,8 +191,7 @@ export default function PythonScratchpad({
             onClick={() => onAskPacerReview(code, result)}
             disabled={!code.trim()}
           >
-            <Sparkles size={12} />
-            <span>Review with Pacer</span>
+            {result && !result.ok ? 'Ask Pacer why' : 'Review my code'}
           </button>
         </div>
 
@@ -210,12 +201,12 @@ export default function PythonScratchpad({
               {result.stdout && <span className={styles.stdout}>{result.stdout}</span>}
               {result.stderr && <span className={styles.stderr}>{result.stderr}</span>}
               {!result.stdout && !result.stderr && (
-                <span className={styles.muted}>(No stdout produced)</span>
+                <span className={styles.muted}>Nothing was printed.</span>
               )}
             </>
           ) : (
             <span className={styles.muted}>
-              Runs 100% locally in your browser via WebAssembly (Pyodide + NumPy). Drafts auto-save per item.
+              Your code runs here in the browser and is saved as you type.
             </span>
           )}
         </pre>
