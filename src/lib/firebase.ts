@@ -174,10 +174,8 @@ export async function signInWithGoogle() {
     }
     return cred;
   } catch (err: any) {
-    const isMobileBrowser =
-      typeof window !== 'undefined' &&
-      (navigator.maxTouchPoints > 0 || window.innerWidth <= 768);
-    if (err?.code === 'auth/popup-blocked' && isMobileBrowser) {
+    // A blocked popup (desktop or phone) falls back to signing in on a full page and coming back.
+    if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
       await signInWithRedirect(auth, googleProvider);
       return null;
     }
